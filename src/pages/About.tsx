@@ -1,5 +1,6 @@
 import { Briefcase, GraduationCap, MapPin, Pill, ShieldCheck } from 'lucide-react'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from '../components/ContactActions'
+import portrait from '../assets/shivraj-portrait.webp'
 import MotionShowcase from '../components/MotionShowcase'
 import Page from '../components/Page'
 import { EXPERIENCE, STACK } from '../data/profile'
@@ -136,6 +137,14 @@ export default function About() {
 
         <aside className="lg:col-span-4">
           <Reveal delay={0.1} className="card p-6 lg:sticky lg:top-[92px]">
+            <img
+              src={portrait}
+              alt="Shivraj Konkipudi"
+              width={640}
+              height={640}
+              decoding="async"
+              className="mb-6 h-28 w-28 rounded-full object-cover"
+            />
             <p className="label">At a glance</p>
             <dl className="mt-4 space-y-5">
               {META.map((m) => (
