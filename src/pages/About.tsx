@@ -143,9 +143,11 @@ export default function About() {
               width={640}
               height={640}
               decoding="async"
-              className="mb-6 h-28 w-28 rounded-full object-cover"
+              className="mx-auto h-28 w-28 rounded-full object-cover"
             />
-            <p className="label">At a glance</p>
+            <p className="mt-4 text-center font-display text-[19px] font-bold tracking-tightest text-ink">Shivraj Konkipudi</p>
+            <div className="my-5 h-px bg-line" aria-hidden />
+            <p className="label text-center">At a glance</p>
             <dl className="mt-4 space-y-5">
               {META.map((m) => (
                 <div key={m.k} className="flex gap-3">
@@ -159,7 +161,7 @@ export default function About() {
               ))}
             </dl>
             <div className="mt-6 border-t border-line pt-5">
-              <p className="label mb-3">Quick Actions</p>
+              <p className="label mb-3 text-center">Quick Actions</p>
               <div className="flex flex-col gap-2 [&>*]:w-full [&>span>button]:w-full">
                 <CopyEmailButton variant="solid" label="Copy Email" />
                 <LinkedInLink className="btn-secondary w-full" />
