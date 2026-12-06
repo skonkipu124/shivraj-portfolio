@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -97,6 +97,72 @@ function StackedWork() {
   )
 }
 
+const HERO_TAGS = [
+  { label: 'Clinical Workflows', Icon: Stethoscope, pos: 'left-[-3%] top-[56%] sm:left-[-14%] sm:top-[34%]', delay: 0 },
+  { label: 'Design Systems', Icon: LayoutGrid, pos: 'right-[-3%] top-[70%] sm:right-[-10%] sm:top-[52%]', delay: 1.2 },
+  { label: 'React + TypeScript', Icon: Code2, pos: 'left-[-3%] top-[85%] sm:left-[-8%] sm:top-[76%]', delay: 2.4 },
+]
+
+/** Portrait that breaks out of the top of an accent panel, with domain tags floating around it. */
+function HeroPortrait() {
+  const reduce = useReducedMotion()
+  return (
+    <figure className="relative mx-auto aspect-[4/5] w-full max-w-[440px]">
+      {/* concentric hairline rings behind everything */}
+      <div className="pointer-events-none absolute inset-[-14%] grid place-items-center" aria-hidden>
+        {[100, 78, 56].map((d) => (
+          <span key={d} className="absolute rounded-full border border-teal/15 dark:border-teal/20" style={{ width: `${d}%`, height: `${d * 0.8}%` }} />
+        ))}
+      </div>
+      {/* dark edition: navy light behind the panel */}
+      <div
+        className="pointer-events-none absolute inset-[-18%] hidden dark:block"
+        style={{ background: 'radial-gradient(closest-side at 50% 55%, rgba(56,92,220,0.45), transparent 100%)' }}
+        aria-hidden
+      />
+
+      {/* accent panel */}
+      <div className="absolute inset-x-0 bottom-0 top-[30%] overflow-hidden rounded-[28px] bg-gradient-to-b from-[#D7F3EE] to-[#9ED9CE] shadow-[0_30px_60px_-30px_rgba(15,118,110,0.5)] dark:from-[#22337F] dark:to-[#0F1640] dark:shadow-[0_30px_80px_-30px_rgba(56,92,220,0.7)]">
+        <div
+          className="absolute inset-0 opacity-40 dark:opacity-25"
+          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1.2px)', backgroundSize: '18px 18px' }}
+          aria-hidden
+        />
+        <div className="absolute inset-x-0 top-0 h-px bg-white/60 dark:bg-white/20" aria-hidden />
+      </div>
+
+      {/* portrait: clipped to the panel's sides and rounded bottom, free to break out of the top */}
+      <div className="absolute inset-0 overflow-hidden rounded-b-[28px]">
+        <img
+          src={portrait}
+          alt="Shivraj Konkipudi"
+          width={560}
+          height={656}
+          decoding="async"
+          className="absolute bottom-0 left-1/2 w-[108%] max-w-none -translate-x-1/2 drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]"
+        />
+      </div>
+
+      {/* floating domain tags */}
+      {HERO_TAGS.map((t) => (
+        <motion.div
+          key={t.label}
+          className={`absolute ${t.pos} z-10`}
+          animate={reduce ? undefined : { y: [0, -6, 0] }}
+          transition={{ duration: 5, ease: 'easeInOut', repeat: Infinity, delay: t.delay }}
+        >
+          <span className="flex items-center gap-2 rounded-full border border-line bg-surface/95 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold text-ink shadow-[0_12px_30px_-14px_rgba(17,24,39,0.35)] backdrop-blur-sm dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.7)]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-tint text-teal">
+              <t.Icon size={14} aria-hidden />
+            </span>
+            {t.label}
+          </span>
+        </motion.div>
+      ))}
+    </figure>
+  )
+}
+
 export default function Home() {
   return (
     <Page>
@@ -137,37 +203,8 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-none">
-          <div className="relative aspect-[4/5]">
-            {/* soft light source behind the portrait: teal wash (light), navy glow (dark) */}
-            <div
-              className="absolute inset-[-12%] dark:hidden"
-              style={{ background: 'radial-gradient(closest-side at 50% 42%, rgba(15,118,110,0.16), rgba(15,118,110,0.05) 55%, transparent 100%)' }}
-              aria-hidden
-            />
-            <div
-              className="absolute inset-[-15%] hidden dark:block"
-              style={{ background: 'radial-gradient(closest-side at 50% 42%, rgba(56,92,220,0.55), rgba(28,48,150,0.22) 55%, transparent 100%)' }}
-              aria-hidden
-            />
-            <img
-              src={portrait}
-              alt="Shivraj Konkipudi"
-              width={560}
-              height={656}
-              decoding="async"
-              className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-full object-contain object-bottom"
-              style={{
-                // fade the cropped shoulders and the bottom edge into the page
-                WebkitMaskImage:
-                  'linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 96%)',
-                WebkitMaskComposite: 'source-in',
-                maskImage:
-                  'linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 96%)',
-                maskComposite: 'intersect',
-              }}
-            />
-          </div>
+        <Reveal delay={0.12} className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none">
+          <HeroPortrait />
         </Reveal>
       </section>
       </div>
