@@ -108,13 +108,7 @@ function HeroPortrait() {
   const reduce = useReducedMotion()
   return (
     <figure className="relative mx-auto aspect-square w-full max-w-[420px]">
-      {/* dark edition: soft navy light behind the sticker */}
-      <div
-        className="pointer-events-none absolute inset-[-22%] hidden dark:block"
-        style={{ background: 'radial-gradient(closest-side, rgba(56,92,220,0.45), transparent 100%)' }}
-        aria-hidden
-      />
-      <div className="absolute inset-[6%] overflow-hidden rounded-full shadow-[0_24px_60px_-24px_rgba(17,24,39,0.35)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]">
+      <div className="absolute inset-[6%] overflow-hidden rounded-full">
         <img
           src={portrait}
           alt="Shivraj Konkipudi"
