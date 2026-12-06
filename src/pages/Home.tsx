@@ -98,52 +98,33 @@ function StackedWork() {
 }
 
 const HERO_TAGS = [
-  { label: 'Clinical Workflows', Icon: Stethoscope, pos: 'left-[-3%] top-[56%] sm:left-[-14%] sm:top-[34%]', delay: 0 },
-  { label: 'Design Systems', Icon: LayoutGrid, pos: 'right-[-3%] top-[70%] sm:right-[-10%] sm:top-[52%]', delay: 1.2 },
-  { label: 'React + TypeScript', Icon: Code2, pos: 'left-[-3%] top-[85%] sm:left-[-8%] sm:top-[76%]', delay: 2.4 },
+  { label: 'Clinical Workflows', Icon: Stethoscope, pos: 'left-[-2%] top-[10%] sm:left-[-10%] sm:top-[18%]', delay: 0 },
+  { label: 'Design Systems', Icon: LayoutGrid, pos: 'right-[-2%] top-[66%] sm:right-[-8%] sm:top-[50%]', delay: 1.2 },
+  { label: 'React + TypeScript', Icon: Code2, pos: 'left-[2%] top-[84%] sm:left-[-4%] sm:top-[80%]', delay: 2.4 },
 ]
 
-/** Portrait that breaks out of the top of an accent panel, with domain tags floating around it. */
+/** Portrait in a round white "sticker", with domain tags floating around it. */
 function HeroPortrait() {
   const reduce = useReducedMotion()
   return (
-    <figure className="relative mx-auto aspect-[4/5] w-full max-w-[440px]">
-      {/* concentric hairline rings behind everything */}
-      <div className="pointer-events-none absolute inset-[-14%] grid place-items-center" aria-hidden>
-        {[100, 78, 56].map((d) => (
-          <span key={d} className="absolute rounded-full border border-teal/15 dark:border-teal/20" style={{ width: `${d}%`, height: `${d * 0.8}%` }} />
-        ))}
-      </div>
-      {/* dark edition: navy light behind the panel */}
+    <figure className="relative mx-auto aspect-square w-full max-w-[420px]">
+      {/* dark edition: soft navy light behind the sticker */}
       <div
-        className="pointer-events-none absolute inset-[-18%] hidden dark:block"
-        style={{ background: 'radial-gradient(closest-side at 50% 55%, rgba(56,92,220,0.45), transparent 100%)' }}
+        className="pointer-events-none absolute inset-[-22%] hidden dark:block"
+        style={{ background: 'radial-gradient(closest-side, rgba(56,92,220,0.45), transparent 100%)' }}
         aria-hidden
       />
-
-      {/* accent panel */}
-      <div className="absolute inset-x-0 bottom-0 top-[30%] overflow-hidden rounded-[28px] bg-gradient-to-b from-[#D7F3EE] to-[#9ED9CE] shadow-[0_30px_60px_-30px_rgba(15,118,110,0.5)] dark:from-[#22337F] dark:to-[#0F1640] dark:shadow-[0_30px_80px_-30px_rgba(56,92,220,0.7)]">
-        <div
-          className="absolute inset-0 opacity-40 dark:opacity-25"
-          style={{ backgroundImage: 'radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1.2px)', backgroundSize: '18px 18px' }}
-          aria-hidden
-        />
-        <div className="absolute inset-x-0 top-0 h-px bg-white/60 dark:bg-white/20" aria-hidden />
-      </div>
-
-      {/* portrait: clipped to the panel's sides and rounded bottom, free to break out of the top */}
-      <div className="absolute inset-0 overflow-hidden rounded-b-[28px]">
+      <div className="absolute inset-[6%] rounded-full bg-white p-[10px] shadow-[0_24px_60px_-24px_rgba(17,24,39,0.35),0_2px_6px_rgba(17,24,39,0.08)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.06)]">
         <img
           src={portrait}
           alt="Shivraj Konkipudi"
-          width={560}
-          height={656}
+          width={640}
+          height={640}
           decoding="async"
-          className="absolute bottom-0 left-1/2 w-[108%] max-w-none -translate-x-1/2 drop-shadow-[0_20px_30px_rgba(0,0,0,0.25)]"
+          className="h-full w-full rounded-full object-cover"
         />
       </div>
 
-      {/* floating domain tags */}
       {HERO_TAGS.map((t) => (
         <motion.div
           key={t.label}
