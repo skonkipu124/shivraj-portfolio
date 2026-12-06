@@ -2,6 +2,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } f
 import { ArrowDown, ArrowRight } from 'lucide-react'
 import { useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
+import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
@@ -101,7 +102,8 @@ export default function Home() {
     <Page>
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
-      <section className="page relative pb-16 pt-14 sm:pb-24 sm:pt-24">
+      <section className="page relative grid items-center gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
             <span className="relative flex h-2 w-2" aria-hidden>
@@ -112,7 +114,7 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-7 max-w-[900px] text-[38px] font-bold leading-[1.06] sm:text-[54px] lg:text-[62px]">
+          <h1 className="mt-7 max-w-[900px] text-[38px] font-bold leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
             I design and engineer calm, error-resistant web systems for healthcare.
           </h1>
         </Reveal>
@@ -132,6 +134,43 @@ export default function Home() {
           <Link to="/about" className="btn-secondary">
             About My Background <ArrowRight size={16} aria-hidden />
           </Link>
+        </Reveal>
+        </div>
+
+        <Reveal delay={0.12} className="mx-auto w-full max-w-[380px] lg:col-span-5 lg:max-w-none">
+          <figure className="relative">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-gradient-to-b from-teal-tint to-surface dark:border-teal/20 dark:bg-none">
+              {/* dark edition: navy light source behind the portrait */}
+              <div
+                className="absolute inset-0 hidden dark:block"
+                style={{
+                  background:
+                    'radial-gradient(70% 55% at 50% 38%, rgba(48, 84, 210, 0.55), rgba(22, 36, 110, 0.35) 55%, rgba(11, 12, 16, 0.2) 100%), linear-gradient(180deg, #121833, #0B0C10)',
+                }}
+                aria-hidden
+              />
+              {/* light edition: soft hairline rings */}
+              <div
+                className="absolute left-1/2 top-[34%] h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-line dark:border-teal/15"
+                aria-hidden
+              />
+              <img
+                src={portrait}
+                alt="Portrait of Shivraj Konkipudi"
+                width={560}
+                height={656}
+                className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto max-w-none object-contain"
+                decoding="async"
+              />
+            </div>
+            <figcaption className="card absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-3 px-4 py-3 shadow-[0_16px_40px_-20px_rgba(17,24,39,0.35)] sm:left-6 sm:right-auto">
+              <span>
+                <span className="block font-display text-[15px] font-bold tracking-tightest text-ink">Shivraj Konkipudi</span>
+                <span className="block text-[12.5px] text-muted">Healthcare Product Engineer · UX/UI</span>
+              </span>
+              <span className="chip shrink-0 border-teal-line bg-teal-tint text-teal">M.Sc. UX/UI</span>
+            </figcaption>
+          </figure>
         </Reveal>
       </section>
       </div>
