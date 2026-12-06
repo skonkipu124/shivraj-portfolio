@@ -137,40 +137,37 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="mx-auto w-full max-w-[380px] lg:col-span-5 lg:max-w-none">
-          <figure className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-line bg-gradient-to-b from-teal-tint to-surface dark:border-teal/20 dark:bg-none">
-              {/* dark edition: navy light source behind the portrait */}
-              <div
-                className="absolute inset-0 hidden dark:block"
-                style={{
-                  background:
-                    'radial-gradient(70% 55% at 50% 38%, rgba(48, 84, 210, 0.55), rgba(22, 36, 110, 0.35) 55%, rgba(11, 12, 16, 0.2) 100%), linear-gradient(180deg, #121833, #0B0C10)',
-                }}
-                aria-hidden
-              />
-              {/* light edition: soft hairline rings */}
-              <div
-                className="absolute left-1/2 top-[34%] h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-teal-line dark:border-teal/15"
-                aria-hidden
-              />
-              <img
-                src={portrait}
-                alt="Portrait of Shivraj Konkipudi"
-                width={560}
-                height={656}
-                className="absolute inset-x-0 bottom-0 mx-auto h-[94%] w-auto max-w-none object-contain"
-                decoding="async"
-              />
-            </div>
-            <figcaption className="card absolute -bottom-5 left-4 right-4 flex items-center justify-between gap-3 px-4 py-3 shadow-[0_16px_40px_-20px_rgba(17,24,39,0.35)] sm:left-6 sm:right-auto">
-              <span>
-                <span className="block font-display text-[15px] font-bold tracking-tightest text-ink">Shivraj Konkipudi</span>
-                <span className="block text-[12.5px] text-muted">Healthcare Product Engineer · UX/UI</span>
-              </span>
-              <span className="chip shrink-0 border-teal-line bg-teal-tint text-teal">M.Sc. UX/UI</span>
-            </figcaption>
-          </figure>
+        <Reveal delay={0.12} className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:max-w-none">
+          <div className="relative aspect-[4/5]">
+            {/* soft light source behind the portrait: teal wash (light), navy glow (dark) */}
+            <div
+              className="absolute inset-[-12%] dark:hidden"
+              style={{ background: 'radial-gradient(closest-side at 50% 42%, rgba(15,118,110,0.16), rgba(15,118,110,0.05) 55%, transparent 100%)' }}
+              aria-hidden
+            />
+            <div
+              className="absolute inset-[-15%] hidden dark:block"
+              style={{ background: 'radial-gradient(closest-side at 50% 42%, rgba(56,92,220,0.55), rgba(28,48,150,0.22) 55%, transparent 100%)' }}
+              aria-hidden
+            />
+            <img
+              src={portrait}
+              alt="Shivraj Konkipudi"
+              width={560}
+              height={656}
+              decoding="async"
+              className="absolute inset-x-0 bottom-0 mx-auto h-full w-auto max-w-full object-contain object-bottom"
+              style={{
+                // fade the cropped shoulders and the bottom edge into the page
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 96%)',
+                WebkitMaskComposite: 'source-in',
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(to bottom, #000 58%, transparent 96%)',
+                maskComposite: 'intersect',
+              }}
+            />
+          </div>
         </Reveal>
       </section>
       </div>
