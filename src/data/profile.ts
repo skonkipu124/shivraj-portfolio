@@ -1,0 +1,47 @@
+export const EXPERIENCE = [
+  {
+    role: 'UI/UX Designer & Front-End Product Engineer',
+    org: 'Ultra Care Pharmacy (Falls Rx LLC / Riddhi Rx)',
+    dates: '2025 – Present',
+    note: 'Production web interfaces, operator dashboards, and n8n workflow automation across a multi-location pharmacy.',
+  },
+  {
+    role: 'UX/UI & Motion Designer',
+    org: 'Rebecca Everlene Trust Company',
+    dates: '2025',
+    note: 'Interface design and motion systems for web experiences.',
+  },
+  {
+    role: 'Graduate Assistant (UX/UI & Interaction Design)',
+    org: 'Touro University, New York',
+    dates: '2023 – 2024',
+    note: 'Supported UX/UI and interaction design coursework, critiques, and prototyping labs.',
+  },
+  {
+    role: 'Contract Product & Motion Designer',
+    org: 'Deloitte & Adstermonk',
+    dates: '2020 – 2022',
+    note: 'Product UI and motion design for digital products.',
+  },
+  {
+    role: 'Graphics QA Tester',
+    org: 'AMD',
+    dates: '2019 – 2020',
+    note: 'Visual quality and regression testing for graphics drivers and rendering.',
+  },
+]
+
+export const STACK = [
+  {
+    title: 'Product & UX',
+    items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
+  },
+  {
+    title: 'Engineering & Automation',
+    items: ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML/CSS', 'Framer', 'n8n Workflow Automation', 'REST APIs'],
+  },
+  {
+    title: 'Interaction & Prototyping',
+    items: ['Figma', 'Rive', 'Lottie', 'Interactive State Prototyping'],
+  },
+]

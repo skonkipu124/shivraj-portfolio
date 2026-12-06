@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens (RGB channels so Tailwind opacity modifiers work) ── */
+:root {
+  --c-canvas: 250 250 250;      /* #FAFAFA warm alabaster */
+  --c-surface: 255 255 255;
+  --c-well: 248 250 252;
+  --c-line: 229 231 235;        /* #E5E7EB */
+  --c-line-strong: 209 213 219;
+  --c-subtle: 243 244 246;      /* #F3F4F6 */
+  --c-ink: 17 24 39;            /* #111827 */
+  --c-body: 75 85 99;           /* #4B5563 */
+  --c-muted: 107 114 128;       /* #6B7280 */
+  --c-teal: 15 118 110;         /* #0F766E */
+  --c-teal-hover: 17 94 89;     /* #115E59 */
+  --c-teal-tint: 240 253 250;   /* #F0FDFA */
+  --c-teal-line: 204 251 241;   /* #CCFBF1 */
+  --c-on-teal: 255 255 255;
+  --c-danger: 185 28 28;
+  --c-danger-tint: 254 242 242;
+  --c-danger-line: 254 202 202;
+  --c-warn: 180 83 9;
+  --c-warn-tint: 254 243 199;
+  --c-warn-line: 253 230 138;
+  color-scheme: light;
+}
+
+/* Dark edition: deep clinical night, teal light sources, hairline glass-free surfaces */
+.dark {
+  --c-canvas: 11 12 16;         /* #0B0C10 near-black */
+  --c-surface: 22 23 28;        /* #16171C charcoal */
+  --c-well: 16 17 22;
+  --c-line: 38 40 49;           /* #262831 */
+  --c-line-strong: 56 59 72;
+  --c-subtle: 29 30 37;
+  --c-ink: 236 238 245;         /* #ECEEF5 */
+  --c-body: 172 177 192;        /* #ACB1C0 */
+  --c-muted: 130 136 152;       /* #828898 */
+  --c-teal: 122 162 255;        /* #7AA2FF accent blue */
+  --c-teal-hover: 162 191 255;  /* #A2BFFF */
+  --c-teal-tint: 21 29 58;      /* #151D3A */
+  --c-teal-line: 40 58 122;     /* #283A7A */
+  --c-on-teal: 8 13 36;         /* #080D24 */
+  --c-danger: 248 113 113;
+  --c-danger-tint: 40 16 20;
+  --c-danger-line: 85 30 36;
+  --c-warn: 251 191 36;
+  --c-warn-tint: 38 30 12;
+  --c-warn-line: 82 64 18;
+  color-scheme: dark;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    @apply bg-canvas text-body font-sans antialiased;
+    font-size: 16.5px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { @apply font-display text-ink tracking-tightest; text-wrap: balance; }
+  ::selection { background: rgb(var(--c-teal-line)); color: rgb(var(--c-ink)); }
+  :focus-visible { outline: 2px solid rgb(var(--c-teal)); outline-offset: 2px; border-radius: 6px; }
+  [id] { scroll-margin-top: 92px; }
+
+  /* Calm cross-fade when switching themes (only while toggling, so normal interactions stay crisp) */
+  html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {
+    transition: background-color 450ms cubic-bezier(0.22, 1, 0.36, 1), border-color 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 450ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+}
+
+/* ── Dark edition lighting ───────────────────────────────── */
+.dark body {
+  background-color: rgb(var(--c-canvas));
+  /* the moving light source lives in <CursorGlow />; keep a faint static wash at the top */
+  background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(28, 52, 150, 0.18), transparent 75%);
+  background-repeat: no-repeat;
+}
+/* faint engineering grid behind the hero, fading out */
+.dark .hero-grid {
+  background-image:
+    linear-gradient(rgba(236, 244, 242, 0.021) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(236, 244, 242, 0.021) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 30%, transparent 75%);
+}
+.dark .card,
+.dark .glow-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.dark .glow-hover { transition: box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms cubic-bezier(0.22, 1, 0.36, 1); }
+.dark .glow-hover:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(122, 162, 255, 0.25), 0 18px 60px -20px rgba(122, 162, 255, 0.35);
+}
+.dark .btn-primary {
+  /* resting: quiet outline + colored text; hover: lights up to the solid glowing fill */
+  background-color: rgb(var(--c-teal) / 0.06);
+  color: rgb(var(--c-teal));
+  box-shadow: inset 0 0 0 1px rgb(var(--c-teal) / 0.75), 0 0 20px -8px rgba(122, 162, 255, 0.45);
+  transition: background-color 250ms cubic-bezier(0.22, 1, 0.36, 1), color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dark .btn-primary:hover,
+.dark .btn-primary:focus-visible {
+  background-color: rgb(var(--c-teal));
+  color: rgb(var(--c-on-teal));
+  box-shadow: inset 0 0 0 1px rgba(162, 191, 255, 0.6), 0 10px 36px -4px rgba(122, 162, 255, 0.7);
+}
+.grid-reveal { --grid-line: 15 118 110 / 0.16; }  /* light: soft teal lines */
+.dark .grid-reveal { --grid-line: 162 191 255 / 0.13; }
+.grid-reveal {
+  background-image:
+    linear-gradient(rgb(var(--grid-line)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid-line)) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+  mask-image: radial-gradient(280px circle at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0, 0, 0, 0.5) 45%, transparent 100%);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) { .grid-reveal { display: none; } }
+.dark .glow-dot { box-shadow: 0 0 10px 2px rgba(122, 162, 255, 0.7); }
+.dark .glow-line { box-shadow: 0 0 12px rgba(122, 162, 255, 0.8); }
+
+
+@layer components {
+  .label { @apply font-mono text-[12px] font-medium uppercase tracking-label text-muted; }
+  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .card { @apply bg-surface border border-line rounded-2xl; }
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold
+      transition-colors duration-200 ease-calm;
+  }
+  .btn-primary { @apply btn bg-teal text-white hover:bg-teal-hover; }
+  .btn-secondary { @apply btn bg-surface text-ink border border-line hover:border-teal hover:text-teal; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  #resume-print, #resume-print * { visibility: visible; }
+  #resume-print { position: absolute; inset: 0; padding: 0; box-shadow: none; border: 0; }
+  .no-print { display: none !important; }
+}
