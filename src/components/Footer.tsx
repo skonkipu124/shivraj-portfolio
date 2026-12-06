@@ -30,7 +30,7 @@ export default function Footer() {
         </Reveal>
         <div className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
           <p>© 2026 Shivraj Konkipudi · Designed &amp; Engineered with Care</p>
-          <p className="font-mono text-[12px] uppercase tracking-label">React · TypeScript · Tailwind CSS · Framer Motion</p>
+          <p className="font-mono text-[12px] uppercase tracking-label">React · TypeScript · Tailwind CSS · AI Workflow</p>
         </div>
       </div>
     </footer>
