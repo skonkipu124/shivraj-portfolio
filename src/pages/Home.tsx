@@ -103,7 +103,7 @@ const HERO_TAGS = [
   { label: 'React + TypeScript', Icon: Code2, pos: 'left-[2%] top-[84%] sm:left-[-4%] sm:top-[80%]', delay: 2.4 },
 ]
 
-/** Portrait in a round white "sticker", with domain tags floating around it. */
+/** Portrait in a circular cutout, with domain tags floating around it. */
 function HeroPortrait() {
   const reduce = useReducedMotion()
   return (
@@ -114,7 +114,7 @@ function HeroPortrait() {
         style={{ background: 'radial-gradient(closest-side, rgba(56,92,220,0.45), transparent 100%)' }}
         aria-hidden
       />
-      <div className="absolute inset-[6%] rounded-full bg-white p-[10px] shadow-[0_24px_60px_-24px_rgba(17,24,39,0.35),0_2px_6px_rgba(17,24,39,0.08)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.06)]">
+      <div className="absolute inset-[6%] overflow-hidden rounded-full shadow-[0_24px_60px_-24px_rgba(17,24,39,0.35)] dark:shadow-[0_24px_70px_-20px_rgba(0,0,0,0.85)]">
         <img
           src={portrait}
           alt="Shivraj Konkipudi"
