@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronRight, Lock, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { ArrowLeft, ArrowUp, ChevronRight, Lock, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import type { CaseStudy, FlowStep } from '../../data/cases'
 import { EASE, Reveal } from '../../lib/motion'
@@ -40,7 +41,17 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
 
   return (
     <div className="sticky top-[68px] z-40 mt-10 border-y border-line bg-canvas/95 backdrop-blur-md">
-      <nav ref={navRef} className="page flex gap-1 overflow-x-auto" aria-label="Case study sections">
+      <div className="page flex items-center">
+      <Link
+        to="/"
+        state={{ scrollTo: 'selected-work' }}
+        className="mr-1 inline-flex min-h-[48px] shrink-0 items-center gap-1.5 border-r border-line pr-3 text-[14px] font-medium text-muted transition-colors hover:text-ink sm:mr-2 sm:pr-4"
+        aria-label="Back to all work"
+      >
+        <ArrowLeft size={16} aria-hidden />
+        <span className="hidden sm:inline">All work</span>
+      </Link>
+      <nav ref={navRef} className="relative flex min-w-0 flex-1 gap-1 overflow-x-auto" aria-label="Case study sections">
         {sections.map((s) => (
           <a
             key={s.id}
@@ -62,6 +73,16 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
           </a>
         ))}
       </nav>
+      <button
+        type="button"
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className="ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-teal hover:text-ink"
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <ArrowUp size={16} aria-hidden />
+      </button>
+      </div>
     </div>
   )
 }
