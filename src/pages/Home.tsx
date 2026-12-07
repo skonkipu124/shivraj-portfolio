@@ -6,6 +6,7 @@ import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
+import InViewVideo from '../components/InViewVideo'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -42,16 +43,11 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
     >
       {slug === 'enlighten-me' ? (
         <div className="relative aspect-video overflow-hidden border-b border-line bg-[#120A24] lg:col-span-7 lg:aspect-auto lg:border-b-0 lg:border-r">
-          <video
+          <InViewVideo
             src={enVideo}
             poster={enVideoPoster}
             className="absolute inset-0 h-full w-full object-cover"
-            autoPlay={!reduce}
-            muted
-            loop
-            playsInline
-            preload="auto"
-            aria-label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
+            label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
           />
         </div>
       ) : (
