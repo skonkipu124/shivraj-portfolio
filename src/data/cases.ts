@@ -241,7 +241,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     summary:
       'Concept web platform where young adults build a personal AI buddy, talk through what they are carrying, and reach real mentors and peers when a conversation needs a human.',
     bullets: [
-      'Led the project end to end, from interviews and competitive analysis to a high-fidelity Figma prototype in 4 weeks',
+      'Led the project end to end, from 11 interviews (8 peers, 3 teachers) and competitive analysis to a high-fidelity Figma prototype in 4 weeks',
       'Designed a customizable AI buddy: choose an avatar, tune its personality traits, and give it a name',
       'Designed the companion chat with saved conversation history and an always-visible Emergency option',
       'Role: Lead UX/UI Designer · Figma, Illustrator, Photoshop, After Effects',
@@ -258,7 +258,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { value: '4 Weeks', label: 'Research to high-fidelity prototype' },
       { value: '2 Rounds', label: 'Usability testing and iteration' },
       { value: '4 Core Flows', label: 'Home · AI buddy · Chat · Community' },
-      { value: '3 Pillars', label: 'Mental · Emotional · Spiritual' },
+      { value: '11 Interviews', label: '8 peers · 3 teachers' },
     ],
     problems: [
       {
@@ -319,7 +319,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     tradeoffs: [
       { title: 'Personality control vs. safety', body: 'Trait sliders give people real control over their buddy. A production version would cap how far traits can push the tone, so the buddy always stays supportive.' },
       { title: 'Simulated vs. real AI', body: 'The prototype simulates the buddy’s replies. A real model would need safety guardrails, crisis detection, and a tested escalation path before speaking to users.' },
-      { title: 'Speed vs. depth of research', body: 'A 4-week timeline meant informal interviews and community scans rather than formal studies. Two testing rounds helped offset that.' },
+      { title: 'Speed vs. depth of research', body: 'A 4-week timeline meant interviewing 8 classmates and 3 teachers rather than running a formal study with the target audience. Two testing rounds helped offset that.' },
     ],
     nextSteps: [
       'Structured usability study with young adults from the target communities',
