@@ -6,6 +6,9 @@ import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
 import FigmaPrototype from '../components/sandboxes/FigmaPrototype'
+import EnlightenFlow from '../components/enlighten/EnlightenFlow'
+import EmergencyShowcase from '../components/enlighten/EmergencyShowcase'
+import MotionVideo from '../components/enlighten/MotionVideo'
 import PipelineExplorer from '../components/sandboxes/PipelineExplorer'
 import { CASES, type CaseStudy, type FlowStep, type Slug } from '../data/cases'
 import { CASE_MEDIA, CASE_PROCESS } from '../data/media'
@@ -379,12 +382,25 @@ export default function CaseStudyPage() {
           <BeforeAfter c={c} />
         </Reveal>
         <Surface c={c} />
+        {c.slug === 'enlighten-me' && <EnlightenFlow />}
       </section>
 
       {/* 03 */}
       <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
         <Reveal>{SANDBOX[c.slug](c)}</Reveal>
+        {c.slug === 'enlighten-me' && (
+          <>
+            <div className="mt-10">
+              <Reveal className="mb-5 max-w-[720px]">
+                <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">Motion walkthrough</h3>
+                <p className="mt-2 text-[15.5px]">Micro-interactions animated in After Effects and Figma, showing how the experience feels in motion.</p>
+              </Reveal>
+              <MotionVideo id="duK3TT3Ldvw" title="EnlightenME motion walkthrough" caption="EnlightenME motion walkthrough, animated in After Effects and Figma." />
+            </div>
+            <EmergencyShowcase />
+          </>
+        )}
         <DesignArtifacts c={c} />
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {c.executionNotes.map((n, i) => (

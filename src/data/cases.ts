@@ -319,11 +319,13 @@ export const CASES: Record<Slug, CaseStudy> = {
     tradeoffs: [
       { title: 'Personality control vs. safety', body: 'Trait sliders give people real control over their buddy. A production version would cap how far traits can push the tone, so the buddy always stays supportive.' },
       { title: 'Simulated vs. real AI', body: 'The prototype simulates the buddy’s replies. A real model would need safety guardrails, crisis detection, and a tested escalation path before speaking to users.' },
+      { title: 'Desktop first vs. mobile', body: 'I designed EnlightenME for desktop only. Young adults are far more likely to reach for their phone in a hard moment, so a mobile-first version is the most important gap to close.' },
       { title: 'Speed vs. depth of research', body: 'A 4-week timeline meant interviewing 8 classmates and 3 teachers rather than running a formal study with the target audience. Two testing rounds helped offset that.' },
     ],
     nextSteps: [
+      'Mobile-first version of every flow, starting with chat and Emergency',
       'Structured usability study with young adults from the target communities',
-      'A fully specified Emergency flow: location-aware crisis lines (988 and 911 in the US), consent to share location, and a calm hand-off script',
+      'Test the new Emergency flow with users and a mental-health professional, and localize crisis lines outside the US',
       'Mentor vetting and moderation rules for community stories',
       'Accessibility audit against WCAG 2.1 AA',
     ],
