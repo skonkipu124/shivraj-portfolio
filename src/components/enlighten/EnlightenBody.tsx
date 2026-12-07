@@ -8,6 +8,8 @@ import EmergencyShowcase from './EmergencyShowcase'
 import EnlightenFlow from './EnlightenFlow'
 import MotionVideo from './MotionVideo'
 import enPoster from '../../assets/enlighten-me/01-homepage.webp'
+import enVideo from '../../assets/enlighten-me/brand-video.mp4'
+import enVideoPoster from '../../assets/enlighten-me/brand-poster.jpg'
 
 export const ENLIGHTEN_SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem & Research' },
@@ -144,8 +146,14 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
         )}
 
         <div className="mt-14">
-          <SubHead title="Motion walkthrough" intro="Micro-interactions animated in After Effects and Figma, showing how the experience feels in motion." />
-          <MotionVideo id="duK3TT3Ldvw" title="EnlightenME motion walkthrough" caption="EnlightenME motion walkthrough, animated in After Effects and Figma." />
+          <SubHead title="Brand video" intro="A 20-second promo I animated in After Effects, walking through the homepage, buddy customization, and chat on device mockups." />
+          <MotionVideo
+            id="duK3TT3Ldvw"
+            title="EnlightenME brand video"
+            caption="EnlightenME brand video, animated in After Effects."
+            fallbackSrc={enVideo}
+            poster={enVideoPoster}
+          />
         </div>
 
         <Surface c={c} labels={['On screen', 'What people see and touch', 'Behind the screen', 'What the design relies on underneath']} />

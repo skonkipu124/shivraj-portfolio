@@ -6,6 +6,8 @@ import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
+import enVideo from '../assets/enlighten-me/brand-video.mp4'
+import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 
@@ -38,11 +40,27 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       style={{ scale, transformOrigin: 'top center' }}
       className="glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12"
     >
-      <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r">
-        <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(15,118,110,0.45)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(122,162,255,0.35)] rounded-xl">
-          {PREVIEW[slug]()}
+      {slug === 'enlighten-me' ? (
+        <div className="relative aspect-video overflow-hidden border-b border-line bg-[#120A24] lg:col-span-7 lg:aspect-auto lg:border-b-0 lg:border-r">
+          <video
+            src={enVideo}
+            poster={enVideoPoster}
+            className="absolute inset-0 h-full w-full object-cover"
+            autoPlay={!reduce}
+            muted
+            loop
+            playsInline
+            preload="auto"
+            aria-label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
+          />
         </div>
-      </div>
+      ) : (
+        <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r">
+          <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(15,118,110,0.45)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(122,162,255,0.35)] rounded-xl">
+            {PREVIEW[slug]()}
+          </div>
+        </div>
+      )}
       <div className="flex flex-col p-6 sm:p-8 lg:col-span-5">
         <div className="flex items-center justify-between gap-3">
           <span className="font-mono text-[13px] font-semibold text-teal">{c.index}</span>
