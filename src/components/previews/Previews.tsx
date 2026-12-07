@@ -138,45 +138,60 @@ export function PharmacyPreview() {
 }
 
 export function EnlightenPreview() {
-  const moods = [
-    { label: 'Heavy', tint: 'rgba(99,102,241,0.14)', ring: 'rgba(99,102,241,0.6)' },
-    { label: 'Anxious', tint: 'rgba(245,158,11,0.14)', ring: 'rgba(245,158,11,0.65)' },
-    { label: 'Okay', tint: 'rgba(20,184,166,0.14)', ring: 'rgba(20,184,166,0.65)' },
-    { label: 'Light', tint: 'rgba(56,189,248,0.14)', ring: 'rgba(56,189,248,0.65)' },
-  ]
-  const [m, setM] = useState(2)
+  const avatars = ['D', 'M', 'A', 'J', 'R', 'K']
+  const [av, setAv] = useState(0)
+  const [empathy, setEmpathy] = useState(70)
+  const reply =
+    empathy > 60
+      ? 'I’m really sorry that happened. I’m here, take your time.'
+      : empathy > 30
+        ? 'That sounds hard. Want to talk through what happened?'
+        : 'Okay. What do you want to do next?'
   return (
-    <BrowserFrame title="EnlightenME · Mood-adaptive journal">
-      <motion.div
-        className="flex h-[320px] items-center justify-center p-4 sm:h-[380px]"
-        animate={{ backgroundColor: moods[m].tint }}
-        transition={{ duration: 0.45, ease: EASE }}
-      >
-        <div className="w-full max-w-[330px] rounded-xl border border-line bg-surface p-4">
-          <p className="text-[11px] text-muted">Welcome back</p>
-          <p className="font-display text-[15px] font-bold text-ink">How are you arriving today?</p>
-          <div className="mt-3 flex flex-wrap gap-1.5">
-            {moods.map((x, i) => (
+    <BrowserFrame title="EnlightenME · Build your AI buddy">
+      <div className="flex h-[320px] items-center justify-center bg-[#0E1322] p-4 sm:h-[380px]">
+        <div className="w-full max-w-[340px] rounded-xl border border-white/10 bg-[#161C2E] p-4 text-white">
+          <p className="text-[11px] text-white/60">Choose your buddy</p>
+          <div className="mt-2 flex gap-1.5">
+            {avatars.map((a, i) => (
               <button
-                key={x.label}
-                onClick={() => setM(i)}
-                aria-pressed={m === i}
-                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-[11.5px] font-medium text-ink"
-                style={m === i ? { boxShadow: `inset 0 0 0 2px ${x.ring}` } : undefined}
+                key={i}
+                onClick={() => setAv(i)}
+                aria-pressed={av === i}
+                aria-label={`Avatar ${i + 1}`}
+                className={`flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#F59E0B] to-[#F472B6] text-[11px] font-bold text-[#0E1322] transition ${av === i ? 'ring-2 ring-[#C4A5FF] ring-offset-2 ring-offset-[#161C2E]' : 'opacity-60'}`}
               >
-                <span className="h-2 w-2 rounded-full" style={{ background: x.ring }} aria-hidden />
-                {x.label}
+                {a}
               </button>
             ))}
           </div>
-          <div className="mt-3 rounded-lg border border-line bg-subtle/60 p-2.5 text-[11.5px] italic text-muted">Start writing…</div>
-          <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-teal-line bg-teal-tint p-2.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-[10px] font-bold text-on-teal">N</span>
-            <p className="text-[11.5px] text-ink">That sounds like a lot to carry. Thank you for putting it into words.</p>
+          <label className="mt-3 block text-[11px] text-white/60" htmlFor="en-prev-empathy">
+            Empathy <span className="text-white/90">{empathy}</span>
+          </label>
+          <input
+            id="en-prev-empathy"
+            type="range"
+            min={0}
+            max={100}
+            value={empathy}
+            onChange={(e) => setEmpathy(+e.target.value)}
+            className="mt-1 w-full accent-[#C4A5FF]"
+          />
+          <div className="mt-3 space-y-1.5 text-[11.5px]">
+            <p className="ml-auto w-fit max-w-[85%] rounded-lg bg-white/90 px-2.5 py-1.5 text-[#0E1322]">I got bullied in class today.</p>
+            <motion.p
+              key={reply}
+              initial={{ opacity: 0, y: 4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, ease: EASE }}
+              className="w-fit max-w-[85%] rounded-lg bg-[#4F46E5] px-2.5 py-1.5"
+            >
+              {reply}
+            </motion.p>
           </div>
-          <p className="mt-2.5 text-center font-mono text-[9.5px] uppercase tracking-label text-muted">Noor · Gentle AI guide · Private</p>
+          <p className="mt-3 text-center font-mono text-[9.5px] uppercase tracking-label text-white/50">Danny · your AI buddy · Sample</p>
         </div>
-      </motion.div>
+      </div>
     </BrowserFrame>
   )
 }
