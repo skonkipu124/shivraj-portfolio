@@ -5,10 +5,11 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
-import EnlightenDemo from '../components/sandboxes/EnlightenDemo'
+import FigmaPrototype from '../components/sandboxes/FigmaPrototype'
 import PipelineExplorer from '../components/sandboxes/PipelineExplorer'
 import { CASES, type CaseStudy, type FlowStep, type Slug } from '../data/cases'
 import { CASE_MEDIA } from '../data/media'
+import enPoster from '../assets/enlighten-me/01-homepage.webp'
 import { EASE, Reveal } from '../lib/motion'
 
 const SECTIONS = [
@@ -18,10 +19,10 @@ const SECTIONS = [
   { id: 'impact', n: '04', label: 'Impact & Takeaways' },
 ]
 
-const SANDBOX: Record<Slug, () => ReactNode> = {
+const SANDBOX: Record<Slug, (c: CaseStudy) => ReactNode> = {
   authcare: () => <AuthcareSandbox />,
   'pharmacy-automation': () => <PipelineExplorer />,
-  'enlighten-me': () => <EnlightenDemo />,
+  'enlighten-me': (c) => <FigmaPrototype url={c.prototypeUrl!} title={c.title} poster={enPoster} />,
 }
 
 const PROBLEM_ICON = { 'Cognitive Load': Brain, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
@@ -31,10 +32,11 @@ const IS_PREVIEW = import.meta.env.MODE === 'preview'
 /** Original design artifacts: Figma prototype (embedded on the live site) plus any screens or motion clips. */
 function DesignArtifacts({ c }: { c: CaseStudy }) {
   const media = CASE_MEDIA[c.slug] ?? []
-  if (!c.prototypeUrl && media.length === 0) return null
+  const proto = c.slug !== 'enlighten-me' ? c.prototypeUrl : undefined
+  if (!proto && media.length === 0) return null
   return (
     <div className="mt-10 space-y-4">
-      {c.prototypeUrl && (
+      {proto && (
         <Reveal className="card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
             <div className="flex items-center gap-3">
@@ -46,7 +48,7 @@ function DesignArtifacts({ c }: { c: CaseStudy }) {
                 <p className="text-[13.5px] text-muted">The high-fidelity, clickable prototype used in usability testing.</p>
               </div>
             </div>
-            <a href={c.prototypeUrl} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
+            <a href={proto} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
               Open in Figma <ArrowUpRight size={15} aria-hidden />
             </a>
           </div>
@@ -54,7 +56,7 @@ function DesignArtifacts({ c }: { c: CaseStudy }) {
             <div className="aspect-video w-full bg-subtle">
               <iframe
                 title={`${c.title} Figma prototype`}
-                src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(c.prototypeUrl)}`}
+                src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(proto)}`}
                 className="h-full w-full"
                 loading="lazy"
                 allowFullScreen
@@ -349,7 +351,7 @@ export default function CaseStudyPage() {
       {/* 03 */}
       <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
-        <Reveal>{SANDBOX[c.slug]()}</Reveal>
+        <Reveal>{SANDBOX[c.slug](c)}</Reveal>
         <DesignArtifacts c={c} />
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {c.executionNotes.map((n, i) => (

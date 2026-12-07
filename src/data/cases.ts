@@ -303,9 +303,9 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Mood signal that drives prompt selection and visual theme',
       'Micro-interactions that simulate AI feedback in the prototype',
     ],
-    executionTitle: 'EnlightenME Experience Walkthrough',
+    executionTitle: 'EnlightenME Interactive Prototype',
     executionIntro:
-      'A coded recreation of the core flow from my Figma prototype. Personalize your space and AI guide, write a mood-adaptive journal entry, and see the suggestions it shapes.',
+      'The original high-fidelity Figma prototype used in usability testing. Click through the homepage, customize your AI buddy, chat with it, and explore the community of mentors and peers.',
     executionNotes: [
       { title: 'Revised after round one', body: 'The first prototype had tone and layout issues. I revised onboarding, restructured content, and reduced visual noise with clearer hierarchy and spacing.' },
       { title: 'Soft interactions, not clinical ones', body: 'Ideation ran through the Double Diamond, user stories, and Crazy 8s, steering every screen toward a calm, welcoming tone.' },
