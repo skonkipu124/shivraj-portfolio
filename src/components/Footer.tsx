@@ -5,11 +5,11 @@ export default function Footer() {
   return (
     <footer id="contact" className="relative mt-24 border-t border-line bg-surface">
       {/* top hairline + soft glow that drift slowly left to right (dark mode only) */}
-      <div className="pointer-events-none absolute inset-x-0 -top-px hidden h-[260px] overflow-hidden dark:block" aria-hidden>
+      <div className="pointer-events-none absolute inset-x-0 -top-px hidden h-[320px] overflow-hidden dark:block" aria-hidden>
         <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-teal) / 0.25), transparent)' }} />
-        <div className="footer-sweep absolute left-0 top-0 h-[220px] w-[640px]">
+        <div className="footer-sweep absolute left-0 top-0 h-[300px] w-[1280px]">
           <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-teal) / 0.8), transparent)' }} />
-          <div className="absolute inset-0" style={{ background: 'radial-gradient(320px 220px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.26)), transparent 75%)' }} />
+          <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
       <div className="page relative py-16 sm:py-20">

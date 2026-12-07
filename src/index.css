@@ -198,11 +198,11 @@ html.dark.theme-enlighten .glow-line { box-shadow: 0 0 12px rgba(201, 167, 255, 
 
 /* Footer glow drifting left to right, entering and leaving off-screen so the loop is seamless */
 @keyframes footer-sweep {
-  from { transform: translateX(-640px); }
+  from { transform: translateX(-1280px); }
   to { transform: translateX(100vw); }
 }
-.footer-sweep { animation: footer-sweep 16s linear infinite; will-change: transform; }
+.footer-sweep { animation: footer-sweep 11s linear infinite; will-change: transform; }
 @media (prefers-reduced-motion: reduce) {
-  .footer-sweep { animation: none; transform: translateX(15vw); }
+  .footer-sweep { animation: none; transform: translateX(-20vw); }
 }
 html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
