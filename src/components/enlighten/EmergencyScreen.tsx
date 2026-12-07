@@ -3,6 +3,7 @@ import { HeartPulse, MapPin, MessageSquareHeart, Phone, ShieldCheck, Siren, X } 
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../lib/motion'
 import BrowserFrame from '../BrowserFrame'
+import danny from '../../assets/enlighten-me/danny.webp'
 
 /* Style 2 tokens from the EnlightenME style guide. */
 const NAVY = '#0E1322'
@@ -81,8 +82,8 @@ export default function EmergencyScreen() {
               <span className="absolute inset-0 animate-ping rounded-full opacity-30 motion-reduce:hidden" style={{ background: GRAD }} aria-hidden />
               <Siren size={16} aria-hidden /> Emergency
             </button>
-            <div className="flex items-center gap-3 sm:mt-6 sm:flex-col sm:text-center">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#F59E0B] to-[#F472B6] text-[18px] font-bold text-[#0E1322] sm:h-20 sm:w-20 sm:text-[24px]">D</span>
+            <div className="flex items-center gap-3 sm:mt-4 sm:flex-col sm:gap-2 sm:text-center">
+              <img src={danny} alt="Danny, a friendly 3D character with orange hair" className="h-20 w-auto shrink-0 sm:h-[210px]" />
               <div>
                 <p className="font-display text-[17px] font-bold text-white">Danny</p>
                 <p className="text-[11.5px] text-white/50">your AI buddy</p>
