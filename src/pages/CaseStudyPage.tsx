@@ -8,7 +8,7 @@ import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
 import FigmaPrototype from '../components/sandboxes/FigmaPrototype'
 import PipelineExplorer from '../components/sandboxes/PipelineExplorer'
 import { CASES, type CaseStudy, type FlowStep, type Slug } from '../data/cases'
-import { CASE_MEDIA } from '../data/media'
+import { CASE_MEDIA, CASE_PROCESS } from '../data/media'
 import enPoster from '../assets/enlighten-me/01-homepage.webp'
 import { EASE, Reveal } from '../lib/motion'
 
@@ -33,9 +33,37 @@ const IS_PREVIEW = import.meta.env.MODE === 'preview'
 function DesignArtifacts({ c }: { c: CaseStudy }) {
   const media = CASE_MEDIA[c.slug] ?? []
   const proto = c.slug !== 'enlighten-me' ? c.prototypeUrl : undefined
-  if (!proto && media.length === 0) return null
+  const process = CASE_PROCESS[c.slug] ?? []
+  if (!proto && media.length === 0 && process.length === 0) return null
   return (
     <div className="mt-10 space-y-4">
+      {process.length > 0 && (
+        <div className="pb-6">
+          <Reveal className="mb-5 max-w-[720px]">
+            <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">How the design evolved</h3>
+            <p className="mt-2 text-[15.5px]">From the first mood board to the final style, including the version I changed after testing.</p>
+          </Reveal>
+          <div role="list" className="space-y-4">
+            {process.map((p, i) => (
+              <Reveal key={p.title} role="listitem" className="card grid overflow-hidden md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+                <div className="flex flex-col justify-center gap-2 p-5 sm:p-6">
+                  <p className="font-mono text-[11px] uppercase tracking-label text-teal">Step {i + 1}</p>
+                  <h4 className="text-[18px] font-semibold text-ink">{p.title}</h4>
+                  <p className="text-[15px]">{p.body}</p>
+                </div>
+                <div className="flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    loading="lazy"
+                    className={`w-full rounded-lg object-contain ${p.tall ? 'max-h-[460px] w-auto' : 'max-h-[380px]'}`}
+                  />
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      )}
       {proto && (
         <Reveal className="card overflow-hidden">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
@@ -63,6 +91,11 @@ function DesignArtifacts({ c }: { c: CaseStudy }) {
               />
             </div>
           )}
+        </Reveal>
+      )}
+      {media.length > 0 && process.length > 0 && (
+        <Reveal className="max-w-[720px]">
+          <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">Final screens</h3>
         </Reveal>
       )}
       {media.length > 0 && (
