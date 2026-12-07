@@ -47,7 +47,7 @@ export const CASE_PROCESS: Partial<Record<Slug, ProcessStep[]>> = {
     },
     {
       title: 'First iteration',
-      body: 'The first homepage used a cool cyan-on-charcoal palette, a “How it works” strip, user reviews, and a community call to action. Round-one usability testing surfaced tone and layout issues that shaped the next version.',
+      body: 'The first version used a cool cyan-on-charcoal palette, a “How it works” strip, and user reviews. It focused only on the AI buddy, with no community. Round-one usability testing surfaced tone and layout issues that shaped the next version.',
       image: pFirst,
       alt: 'First-iteration EnlightenME homepage in dark charcoal with cyan buttons',
       tall: true,
@@ -59,8 +59,8 @@ export const CASE_PROCESS: Partial<Record<Slug, ProcessStep[]>> = {
       alt: 'Component sheet showing typography, colors, logo lockups, buttons, nav, icons, and cards with hover states',
     },
     {
-      title: 'Style 1 to Style 2',
-      body: 'After round one I moved from Style 1 (black, cyan, geometric sans) to Style 2: deep purples and soft orchid pinks pulled from the dusk palettes in the mood board, with serif headings that feel more personal. Style 2 became the final look.',
+      title: 'Round two: new style and Community',
+      body: 'After round one I moved from Style 1 (black, cyan, geometric sans) to Style 2: deep purples and soft orchid pinks pulled from the dusk palettes in the mood board, with serif headings that feel more personal. Round two also added the Community page, giving people a path from the AI to real mentors and peers. Style 2 became the final look.',
       image: pStyles,
       alt: 'Side-by-side style guides: Style 1 in black and cyan, Style 2 in purple and pink with serif headings',
     },

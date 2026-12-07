@@ -21,7 +21,7 @@ const PROBLEM_ICON = { 'Cognitive Load': Compass, 'System Fragmentation': Layers
 
 const RESEARCH = [
   { icon: Users, k: 'Interviews', v: '11 people: 8 classmates and 3 teachers' },
-  { icon: Layers, k: 'Competitive scan', v: 'Mental health apps, AI chat tools, and spirituality platforms' },
+  { icon: Layers, k: 'Competitive scan', v: 'Calm and Headspace, the leading wellness apps' },
   { icon: Lightbulb, k: 'Ideation', v: 'Double Diamond, user stories, and Crazy 8s' },
 ]
 

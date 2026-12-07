@@ -235,7 +235,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'enlighten-me',
     index: '03',
     title: 'EnlightenME',
-    subtitle: 'AI Companion Web Platform for Mental, Emotional & Spiritual Wellbeing',
+    subtitle: 'AI Companion Web Platform for Mental & Emotional Wellbeing',
     label: 'Product Concept & Interactive Prototype',
     tag: 'DIGITAL HEALTH · AI COMPANION · PRODUCT CONCEPT & PROTOTYPE',
     summary:
@@ -247,7 +247,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Role: Lead UX/UI Designer · Figma, Illustrator, Photoshop, After Effects',
     ],
     lede:
-      'EnlightenME is a concept web platform for mental, emotional, and spiritual wellbeing. Instead of a clinical intake, people meet an AI buddy they design themselves, talk to it in a private chat, and can step into a community of mentors and peers when they want human support. I led it from research through high-fidelity prototyping, designing for trust, comfort, and a clear path to help.',
+      'EnlightenME is a concept web platform for mental and emotional wellbeing. Instead of a clinical intake, people meet an AI buddy they design themselves, talk to it in a private chat, and can step into a community of mentors and peers when they want human support. I led it from research through high-fidelity prototyping, designing for trust, comfort, and a clear path to help.',
     meta: [
       { k: 'Role', v: 'Lead UX/UI Designer (solo, end to end)' },
       { k: 'Context', v: 'UX/UI curriculum · Touro University · 2023' },
@@ -271,7 +271,7 @@ export const CASES: Record<Slug, CaseStudy> = {
         kind: 'System Fragmentation',
         label: 'Scattered support',
         title: 'AI chat and human support live in different places',
-        body: 'Chatbot apps, counseling services, and peer communities each cover one slice. Nothing lets a person start with a low-pressure conversation and move to a real human when they are ready.',
+        body: 'Meditation apps like Calm and Headspace, chatbot apps, counseling services, and peer communities each cover one slice. Nothing lets a person start with a low-pressure conversation and move to a real human when they are ready.',
       },
       {
         kind: 'Compliance / Error Risk',
