@@ -9,14 +9,7 @@ const DECISIONS = [
 
 export default function EmergencyShowcase() {
   return (
-    <div className="mt-12">
-      <Reveal className="mb-5 max-w-[720px]">
-        <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">Designing the Emergency flow</h3>
-        <p className="mt-2 text-[15.5px]">
-          The original prototype placed the Emergency button but stopped there. For this case study I designed what happens next, in the same Style 2
-          system. Try it: tap Emergency.
-        </p>
-      </Reveal>
+    <div>
       <Reveal>
         <EmergencyScreen />
       </Reveal>

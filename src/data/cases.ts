@@ -18,7 +18,7 @@ export interface CaseStudy {
   lede: string
   meta: { k: string; v: string }[]
   metrics: { value: string; label: string }[]
-  problems: { kind: 'Cognitive Load' | 'System Fragmentation' | 'Compliance / Error Risk'; title: string; body: string }[]
+  problems: { kind: 'Cognitive Load' | 'System Fragmentation' | 'Compliance / Error Risk'; label?: string; title: string; body: string }[]
   legacy: FlowStep[]
   redesigned: FlowStep[]
   above: string[]
@@ -263,16 +263,19 @@ export const CASES: Record<Slug, CaseStudy> = {
     problems: [
       {
         kind: 'Cognitive Load',
+        label: 'The first step',
         title: 'Asking for help feels like filling out a form',
         body: 'Most competing products open with clinical questionnaires or generic wellness content. For someone who is already struggling, that first step feels heavy and impersonal, so many never take it.',
       },
       {
         kind: 'System Fragmentation',
+        label: 'Scattered support',
         title: 'AI chat and human support live in different places',
         body: 'Chatbot apps, counseling services, and peer communities each cover one slice. Nothing lets a person start with a low-pressure conversation and move to a real human when they are ready.',
       },
       {
         kind: 'Compliance / Error Risk',
+        label: 'Safety',
         title: 'An AI in a vulnerable moment needs a way out',
         body: 'Some moments are bigger than a conversation: thoughts of suicide or self-harm, or physical warning signs like chest pain. The design had to feel safe enough to open up to, while never leaving someone alone with a bot when the situation turns serious.',
       },
@@ -307,9 +310,9 @@ export const CASES: Record<Slug, CaseStudy> = {
     executionIntro:
       'The original high-fidelity Figma prototype used in usability testing. Click through the homepage, customize your AI buddy, chat with it, and explore the community of mentors and peers.',
     executionNotes: [
-      { title: 'Revised after round one', body: 'The first prototype had tone and layout issues. I revised the flow, restructured content, and reduced visual noise with clearer hierarchy and spacing.' },
       { title: 'A buddy, not a bot', body: 'Everyone has their own likes and dislikes, so no single chatbot personality fits all. Choosing the avatar, name, and temperament makes the buddy feel like theirs, and makes it easier to open up.' },
-      { title: 'Emergency is never hidden', body: 'The Emergency button stays pinned above the buddy in every chat. It is for moments that need real help, like suicidal thoughts or chest pain, and moves the person from the AI to emergency response in one tap.' },
+      { title: 'The buddy stays in the room', body: 'During a chat the buddy’s avatar stays on screen beside the conversation, so it feels like talking to someone rather than typing into a box.' },
+      { title: 'Pick up where you left off', body: 'Past chats are saved by topic and date, like “Issue with a bully” or “Medical issue”, so nobody has to retell their story from the start.' },
     ],
     outcomes: [
       { title: 'Clearer, calmer second round', body: 'In the second usability round, users reported improved clarity, smoother navigation, and stronger emotional engagement.' },

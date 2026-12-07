@@ -1,19 +1,17 @@
-import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, ArrowUpRight, Brain, PenTool, ChevronRight, Layers, Lock, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-react'
-import { useEffect, useState, type ReactNode } from 'react'
+import { ArrowRight, ArrowUpRight, Brain, PenTool, Layers, ShieldAlert, ShieldCheck } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
 import FigmaPrototype from '../components/sandboxes/FigmaPrototype'
-import EnlightenFlow from '../components/enlighten/EnlightenFlow'
-import EmergencyShowcase from '../components/enlighten/EmergencyShowcase'
-import MotionVideo from '../components/enlighten/MotionVideo'
+import EnlightenBody, { ENLIGHTEN_SECTIONS } from '../components/enlighten/EnlightenBody'
 import PipelineExplorer from '../components/sandboxes/PipelineExplorer'
-import { CASES, type CaseStudy, type FlowStep, type Slug } from '../data/cases'
+import { CASES, type CaseStudy, type Slug } from '../data/cases'
 import { CASE_MEDIA, CASE_PROCESS } from '../data/media'
 import enPoster from '../assets/enlighten-me/01-homepage.webp'
-import { EASE, Reveal } from '../lib/motion'
+import { Reveal } from '../lib/motion'
+import { BeforeAfter, SectionHead, SubNav, Surface } from '../components/case/CaseParts'
 
 const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
@@ -119,180 +117,12 @@ function DesignArtifacts({ c }: { c: CaseStudy }) {
   )
 }
 
-function SectionHead({ n, title, intro }: { n: string; title: string; intro?: string }) {
-  return (
-    <Reveal className="mb-8 max-w-[720px]">
-      <p className="label text-teal">Section {n}</p>
-      <h2 className="mt-2 text-[28px] font-bold leading-[1.15] sm:text-[34px]">{title}</h2>
-      {intro && <p className="mt-3 max-w-read text-[16.5px]">{intro}</p>}
-    </Reveal>
-  )
-}
-
-function SubNav() {
-  const [active, setActive] = useState('problem')
-  useEffect(() => {
-    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[]
-    const io = new IntersectionObserver(
-      (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
-        if (vis[0]) setActive(vis[0].target.id)
-      },
-      { rootMargin: '-140px 0px -55% 0px' },
-    )
-    els.forEach((el) => io.observe(el))
-    return () => io.disconnect()
-  }, [])
-
-  return (
-    <div className="sticky top-[68px] z-40 border-y border-line bg-canvas/95 backdrop-blur-md">
-      <nav className="page flex gap-1 overflow-x-auto" aria-label="Case study sections">
-        {SECTIONS.map((s) => (
-          <a
-            key={s.id}
-            href={`#${s.id}`}
-            onClick={(e) => {
-              e.preventDefault()
-              document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })
-            }}
-            className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-2 px-3 text-[14px] font-medium transition-colors duration-200 ${
-              active === s.id ? 'text-ink' : 'text-muted hover:text-ink'
-            }`}
-            aria-current={active === s.id ? 'location' : undefined}
-          >
-            <span className="font-mono text-[11px] text-teal">{s.n}</span>
-            {s.label}
-            {active === s.id && (
-              <motion.span layoutId="subnav" className="glow-line absolute inset-x-3 bottom-0 h-[2px] bg-teal" transition={{ duration: 0.35, ease: EASE }} />
-            )}
-          </a>
-        ))}
-      </nav>
-    </div>
-  )
-}
-
-function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'redesigned' }) {
-  return (
-    <ol className="grid gap-3 md:grid-cols-5">
-      {steps.map((s, i) => (
-        <motion.li
-          key={s.title}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: EASE, delay: i * 0.06 }}
-          className={`relative flex flex-col rounded-xl border bg-surface p-4 ${
-            mode === 'legacy' ? 'border-dashed border-line-strong' : 'border-line'
-          }`}
-        >
-          <span className={`font-mono text-[11px] font-semibold ${mode === 'legacy' ? 'text-muted' : 'text-teal'}`}>
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <p className="mt-1 text-[14.5px] font-semibold leading-snug text-ink">{s.title}</p>
-          <p className="mt-1 text-[13.5px] leading-snug text-body">{s.detail}</p>
-          {s.pain && (
-            <p className="mt-auto pt-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[11.5px] font-medium text-danger">
-                <TriangleAlert size={11} aria-hidden /> {s.pain}
-              </span>
-            </p>
-          )}
-          {i < steps.length - 1 && (
-            <ChevronRight
-              size={16}
-              className="absolute -right-[13px] top-1/2 z-[1] hidden -translate-y-1/2 rounded-full bg-canvas text-muted md:block"
-              aria-hidden
-            />
-          )}
-        </motion.li>
-      ))}
-    </ol>
-  )
-}
-
-function BeforeAfter({ c }: { c: CaseStudy }) {
-  const [mode, setMode] = useState<'legacy' | 'redesigned'>('redesigned')
-  return (
-    <div className="card p-4 sm:p-6">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Workflow view" className="inline-flex rounded-full border border-line bg-subtle p-1">
-          {(
-            [
-              ['legacy', 'Legacy Fragmented Flow'],
-              ['redesigned', 'Redesigned Unified System'],
-            ] as const
-          ).map(([id, label]) => (
-            <button
-              key={id}
-              role="tab"
-              aria-selected={mode === id}
-              onClick={() => setMode(id)}
-              className={`relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors duration-200 ${
-                mode === id ? 'text-ink' : 'text-muted hover:text-ink'
-              }`}
-            >
-              {mode === id && (
-                <motion.span layoutId="ba-pill" className="absolute inset-0 rounded-full border border-line bg-surface" transition={{ duration: 0.35, ease: EASE }} />
-              )}
-              <span className="relative">{label}</span>
-            </button>
-          ))}
-        </div>
-        <p className="text-[13px] text-muted">
-          {mode === 'legacy' ? `${c.legacy.filter((s) => s.pain).length} friction points across 5 steps` : 'Same job, one connected system'}
-        </p>
-      </div>
-      <AnimatePresence mode="wait">
-        <motion.div key={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: EASE }}>
-          <Flow steps={mode === 'legacy' ? c.legacy : c.redesigned} mode={mode} />
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  )
-}
-
-function Surface({ c }: { c: CaseStudy }) {
-  return (
-    <Reveal className="mt-6 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
-      <div className="bg-surface p-6">
-        <p className="label flex items-center gap-2 text-ink">
-          <ShieldCheck size={14} className="text-teal" aria-hidden /> Above the surface
-        </p>
-        <p className="mt-1 text-[13.5px] text-muted">What the user sees on screen</p>
-        <ul className="mt-4 space-y-2.5">
-          {c.above.map((a) => (
-            <li key={a} className="flex gap-2.5 text-[15px] text-ink">
-              <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden />
-              {a}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="border-t border-line bg-subtle p-6 md:border-l md:border-t-0">
-        <p className="label flex items-center gap-2 text-ink">
-          <Lock size={14} className="text-teal" aria-hidden /> Below the surface
-        </p>
-        <p className="mt-1 text-[13.5px] text-muted">Compliance &amp; validation logic underneath</p>
-        <ul className="mt-4 space-y-2.5">
-          {c.below.map((b) => (
-            <li key={b} className="flex gap-2.5 font-mono text-[13px] leading-relaxed text-body">
-              <span className="mt-[2px] shrink-0 text-teal" aria-hidden>
-                ›
-              </span>
-              {b}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </Reveal>
-  )
-}
-
 export default function CaseStudyPage() {
   const { slug } = useParams()
   const c = CASES[slug as Slug]
   if (!c) return <Navigate to="/" replace />
   const next = CASES[c.next]
+  const isEn = c.slug === 'enlighten-me'
 
   return (
     <Page>
@@ -348,73 +178,66 @@ export default function CaseStudyPage() {
       <ProofStrip items={c.metrics} />
 
       <div className="mt-10">
-        <SubNav />
+        <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : SECTIONS} />
       </div>
 
-      {/* 01 */}
-      <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n="01" title="Operational & clinical friction" />
-        <div className="grid gap-4 md:grid-cols-3">
-          {c.problems.map((p, i) => {
-            const Icon = PROBLEM_ICON[p.kind]
-            return (
-              <Reveal key={p.kind} delay={i * 0.06} className="card p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
-                  <Icon size={18} aria-hidden />
-                </span>
-                <p className="label mt-5">{p.kind}</p>
-                <h3 className="mt-1.5 text-[18px] font-semibold leading-snug">{p.title}</h3>
-                <p className="mt-2 text-[15px]">{p.body}</p>
-              </Reveal>
-            )
-          })}
-        </div>
-      </section>
-
-      {/* 02 */}
-      <section id="architecture" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead
-          n="02"
-          title="Workflow architecture"
-          intro="Toggle between the legacy flow and the redesigned system, then see what runs above and below the interface."
-        />
-        <Reveal>
-          <BeforeAfter c={c} />
-        </Reveal>
-        <Surface c={c} />
-        {c.slug === 'enlighten-me' && <EnlightenFlow />}
-      </section>
-
-      {/* 03 */}
-      <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
-        <Reveal>{SANDBOX[c.slug](c)}</Reveal>
-        {c.slug === 'enlighten-me' && (
-          <>
-            <div className="mt-10">
-              <Reveal className="mb-5 max-w-[720px]">
-                <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">Motion walkthrough</h3>
-                <p className="mt-2 text-[15.5px]">Micro-interactions animated in After Effects and Figma, showing how the experience feels in motion.</p>
-              </Reveal>
-              <MotionVideo id="duK3TT3Ldvw" title="EnlightenME motion walkthrough" caption="EnlightenME motion walkthrough, animated in After Effects and Figma." />
+      {isEn ? (
+        <EnlightenBody c={c} />
+      ) : (
+        <>
+          {/* 01 */}
+          <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
+            <SectionHead n="01" title="Operational & clinical friction" />
+            <div className="grid gap-4 md:grid-cols-3">
+              {c.problems.map((p, i) => {
+                const Icon = PROBLEM_ICON[p.kind]
+                return (
+                  <Reveal key={p.kind} delay={i * 0.06} className="card p-6">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
+                      <Icon size={18} aria-hidden />
+                    </span>
+                    <p className="label mt-5">{p.label ?? p.kind}</p>
+                    <h3 className="mt-1.5 text-[18px] font-semibold leading-snug">{p.title}</h3>
+                    <p className="mt-2 text-[15px]">{p.body}</p>
+                  </Reveal>
+                )
+              })}
             </div>
-            <EmergencyShowcase />
-          </>
-        )}
-        <DesignArtifacts c={c} />
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
-          {c.executionNotes.map((n, i) => (
-            <Reveal key={n.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
-              <h3 className="text-[16.5px] font-semibold">{n.title}</h3>
-              <p className="mt-1.5 text-[15px]">{n.body}</p>
+          </section>
+
+          {/* 02 */}
+          <section id="architecture" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+            <SectionHead
+              n="02"
+              title="Workflow architecture"
+              intro="Toggle between the legacy flow and the redesigned system, then see what runs above and below the interface."
+            />
+            <Reveal>
+              <BeforeAfter c={c} />
             </Reveal>
-          ))}
-        </div>
-      </section>
+            <Surface c={c} />
+          </section>
+
+          {/* 03 */}
+          <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+            <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
+            <Reveal>{SANDBOX[c.slug](c)}</Reveal>
+            <DesignArtifacts c={c} />
+            <div className="mt-6 grid gap-4 md:grid-cols-3">
+              {c.executionNotes.map((n, i) => (
+                <Reveal key={n.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
+                  <h3 className="text-[16.5px] font-semibold">{n.title}</h3>
+                  <p className="mt-1.5 text-[15px]">{n.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
 
       {/* 04 */}
       <section id="impact" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n="04" title="Outcomes, trade-offs & next steps" />
+        <SectionHead n={isEn ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : 'Outcomes, trade-offs & next steps'} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
@@ -426,7 +249,7 @@ export default function CaseStudyPage() {
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-12">
           <Reveal className="card p-6 lg:col-span-7">
-            <p className="label">Technical trade-offs</p>
+            <p className="label">{isEn ? 'Design trade-offs' : 'Technical trade-offs'}</p>
             <dl className="mt-4 space-y-4">
               {c.tradeoffs.map((t) => (
                 <div key={t.title}>

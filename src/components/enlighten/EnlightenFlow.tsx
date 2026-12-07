@@ -39,7 +39,7 @@ function Arrow() {
 /** The EnlightenME user flow: the main path, plus the two ways out of a chat. */
 export default function EnlightenFlow() {
   return (
-    <Reveal className="mt-6 rounded-2xl border border-line bg-subtle/60 p-5 sm:p-6">
+    <Reveal className="rounded-2xl border border-line bg-subtle/60 p-5 sm:p-6">
       <p className="label text-ink">User flow</p>
       <p className="mt-1 text-[14px] text-muted">How someone moves through EnlightenME, from first visit to human help.</p>
       <div className="mt-5 grid items-stretch gap-0 lg:grid-cols-[1fr_auto_1fr_auto_1fr]">
