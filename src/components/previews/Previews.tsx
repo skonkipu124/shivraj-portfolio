@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { AlertTriangle, FileText, Meh, ShieldCheck, Smile, Frown, Truck, Voicemail, Workflow } from 'lucide-react'
+import { AlertTriangle, FileText, ShieldCheck, Truck, Voicemail, Workflow } from 'lucide-react'
 import { useState } from 'react'
 import { EASE } from '../../lib/motion'
 import BrowserFrame from '../BrowserFrame'
@@ -138,51 +138,45 @@ export function PharmacyPreview() {
 }
 
 export function EnlightenPreview() {
-  const [mood, setMood] = useState(2)
-  const words = ['Struggling', 'Low', 'Okay', 'Good', 'Great']
-  const Icon = mood <= 1 ? Frown : mood === 2 ? Meh : Smile
+  const moods = [
+    { label: 'Heavy', tint: 'rgba(99,102,241,0.14)', ring: 'rgba(99,102,241,0.6)' },
+    { label: 'Anxious', tint: 'rgba(245,158,11,0.14)', ring: 'rgba(245,158,11,0.65)' },
+    { label: 'Okay', tint: 'rgba(20,184,166,0.14)', ring: 'rgba(20,184,166,0.65)' },
+    { label: 'Light', tint: 'rgba(56,189,248,0.14)', ring: 'rgba(56,189,248,0.65)' },
+  ]
+  const [m, setM] = useState(2)
   return (
-    <BrowserFrame title="Enlighten Me · Daily check-in">
-      <div className="flex h-[320px] items-center justify-center bg-well p-4 sm:h-[380px]">
-        <div className="w-full max-w-[320px] rounded-xl border border-line bg-surface p-4">
-          <div className="mb-3 grid grid-cols-3 gap-1.5" aria-hidden>
-            <span className="h-1 rounded-full bg-teal" />
-            <span className="h-1 rounded-full bg-teal" />
-            <span className="h-1 rounded-full bg-line" />
+    <BrowserFrame title="EnlightenME · Mood-adaptive journal">
+      <motion.div
+        className="flex h-[320px] items-center justify-center p-4 sm:h-[380px]"
+        animate={{ backgroundColor: moods[m].tint }}
+        transition={{ duration: 0.45, ease: EASE }}
+      >
+        <div className="w-full max-w-[330px] rounded-xl border border-line bg-surface p-4">
+          <p className="text-[11px] text-muted">Welcome back</p>
+          <p className="font-display text-[15px] font-bold text-ink">How are you arriving today?</p>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {moods.map((x, i) => (
+              <button
+                key={x.label}
+                onClick={() => setM(i)}
+                aria-pressed={m === i}
+                className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-[11.5px] font-medium text-ink"
+                style={m === i ? { boxShadow: `inset 0 0 0 2px ${x.ring}` } : undefined}
+              >
+                <span className="h-2 w-2 rounded-full" style={{ background: x.ring }} aria-hidden />
+                {x.label}
+              </button>
+            ))}
           </div>
-          <p className="font-display text-[15px] font-bold text-ink">How are you feeling right now?</p>
-          <div className="mt-3 flex items-center gap-3">
-            <motion.span
-              key={mood}
-              initial={{ scale: 0.92 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.3, ease: EASE }}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-tint text-teal"
-            >
-              <Icon size={20} aria-hidden />
-            </motion.span>
-            <div className="min-w-0 flex-1">
-              <p className="text-right font-display text-[14px] font-bold text-teal">{words[mood]}</p>
-              <input
-                type="range"
-                min={0}
-                max={4}
-                value={mood}
-                onChange={(e) => setMood(Number(e.target.value))}
-                aria-label="Preview mood slider"
-                aria-valuetext={words[mood]}
-                className="h-8 w-full cursor-pointer accent-teal"
-              />
-            </div>
+          <div className="mt-3 rounded-lg border border-line bg-subtle/60 p-2.5 text-[11.5px] italic text-muted">Start writing…</div>
+          <div className="mt-2.5 flex items-start gap-2 rounded-lg border border-teal-line bg-teal-tint p-2.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal text-[10px] font-bold text-on-teal">N</span>
+            <p className="text-[11.5px] text-ink">That sounds like a lot to carry. Thank you for putting it into words.</p>
           </div>
-          <div className="mt-3 rounded-lg border border-line bg-subtle/60 p-2.5">
-            <p className="font-mono text-[9.5px] font-semibold uppercase tracking-label text-teal">Matched care plan</p>
-            <p className="mt-0.5 text-[12px] font-semibold text-ink">Lena Ortiz, LCSW · Video</p>
-            <p className="text-[11px] text-muted">Anxiety · Sleep · Evenings</p>
-          </div>
-          <p className="mt-2.5 text-center text-[10.5px] text-muted">In crisis? Call or text 988</p>
+          <p className="mt-2.5 text-center font-mono text-[9.5px] uppercase tracking-label text-muted">Noor · Gentle AI guide · Private</p>
         </div>
-      </div>
+      </motion.div>
     </BrowserFrame>
   )
 }

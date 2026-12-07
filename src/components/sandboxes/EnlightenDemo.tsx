@@ -1,21 +1,50 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowLeft, ArrowRight, CalendarDays, Check, Frown, Heart, Laugh, Meh, Phone, Smile, Annoyed } from 'lucide-react'
-import { useId, useState } from 'react'
+import { ArrowLeft, ArrowRight, Check, Lock, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { EASE } from '../../lib/motion'
 import BrowserFrame from '../BrowserFrame'
 
-const REASONS = ['Feeling anxious', 'Low mood', 'Trouble sleeping', 'Stress at work', 'Relationships', 'Not sure yet']
-const FORMATS = ['Video', 'In person', 'Either']
-const MOODS = [
-  { word: 'Struggling', Icon: Frown },
-  { word: 'Low', Icon: Annoyed },
-  { word: 'Okay', Icon: Meh },
-  { word: 'Good', Icon: Smile },
-  { word: 'Great', Icon: Laugh },
-]
-const STEPS = ['What brings you here', 'Today’s check-in', 'Your care plan']
+/* A coded recreation of the core EnlightenME flow from the Figma prototype. All content is sample data. */
 
-function Chip({ on, children, onClick }: { on: boolean; children: string; onClick: () => void }) {
+const FOCUS = ['Mental', 'Emotional', 'Spiritual'] as const
+type Focus = (typeof FOCUS)[number]
+
+const LANGS = [
+  { id: 'en', label: 'English', hello: 'Welcome back' },
+  { id: 'hi', label: 'हिन्दी', hello: 'फिर से स्वागत है' },
+  { id: 'es', label: 'Español', hello: 'Bienvenido de nuevo' },
+  { id: 'te', label: 'తెలుగు', hello: 'తిరిగి స్వాగతం' },
+] as const
+type Lang = (typeof LANGS)[number]['id']
+
+const GUIDES = [
+  { name: 'Noor', tone: 'Gentle', line: 'That sounds like a lot to carry. Thank you for putting it into words.' },
+  { name: 'Sage', tone: 'Reflective', line: 'What part of today do you keep returning to? That may be where the feeling lives.' },
+  { name: 'Kai', tone: 'Direct', line: 'Name one small thing you can control tonight. Start there.' },
+] as const
+
+// Mood drives the journal's prompt and its color wash (mood-adaptive journaling).
+const MOODS = [
+  { id: 'heavy', label: 'Heavy', tint: 'rgba(99,102,241,0.14)', ring: 'rgba(99,102,241,0.6)', prompt: 'What feels heaviest right now? You don’t have to fix it, just name it.' },
+  { id: 'anxious', label: 'Anxious', tint: 'rgba(245,158,11,0.14)', ring: 'rgba(245,158,11,0.65)', prompt: 'What is your mind rehearsing? Write the worry down so it can rest on the page.' },
+  { id: 'okay', label: 'Okay', tint: 'rgba(20,184,166,0.14)', ring: 'rgba(20,184,166,0.65)', prompt: 'What kept you steady today? Small things count.' },
+  { id: 'light', label: 'Light', tint: 'rgba(56,189,248,0.14)', ring: 'rgba(56,189,248,0.65)', prompt: 'What lifted you today? Capture it so you can come back to it.' },
+] as const
+
+const SUGGEST: Record<Focus, (lang: Lang) => string> = {
+  Mental: () => '5-minute box breathing before bed',
+  Emotional: () => 'A short gratitude note to someone you trust',
+  Spiritual: (lang) =>
+    lang === 'hi' || lang === 'te'
+      ? 'Morning pranayama with a one-line intention'
+      : lang === 'es'
+        ? 'A quiet evening reflexión by candlelight'
+        : 'A 10-minute mindful walk without your phone',
+}
+
+const STEPS = ['Personalize', 'Journal', 'Your space']
+
+function Pill({ on, children, onClick }: { on: boolean; children: ReactNode; onClick: () => void }) {
   return (
     <button
       type="button"
@@ -31,39 +60,46 @@ function Chip({ on, children, onClick }: { on: boolean; children: string; onClic
   )
 }
 
-export default function EnlightenDemo({ compact = false }: { compact?: boolean }) {
+export default function EnlightenDemo() {
   const [step, setStep] = useState(0)
   const [dir, setDir] = useState(1)
-  const [reasons, setReasons] = useState<string[]>(['Feeling anxious'])
-  const [format, setFormat] = useState('Video')
-  const [mood, setMood] = useState(2)
-  const [sleep, setSleep] = useState(6)
-  const [note, setNote] = useState('')
-  const sliderId = useId()
-  const sleepId = useId()
+  const [focus, setFocus] = useState<Focus[]>(['Emotional'])
+  const [lang, setLang] = useState<Lang>('en')
+  const [guideIdx, setGuideIdx] = useState(0)
+  const [moodIdx, setMoodIdx] = useState(2)
+  const [entry, setEntry] = useState('')
+  const [reply, setReply] = useState<'idle' | 'typing' | 'done'>('idle')
+  const timer = useRef<number | undefined>(undefined)
+  useEffect(() => () => window.clearTimeout(timer.current), [])
+
+  const guide = GUIDES[guideIdx]
+  const mood = MOODS[moodIdx]
+  const language = LANGS.find((l) => l.id === lang)!
 
   const go = (n: number) => {
     setDir(n > step ? 1 : -1)
     setStep(n)
   }
-  const toggle = (r: string) => setReasons((xs) => (xs.includes(r) ? xs.filter((x) => x !== r) : [...xs, r]))
-  const MoodIcon = MOODS[mood].Icon
-  const focus = reasons.length ? reasons.filter((r) => r !== 'Not sure yet').slice(0, 2) : []
+  const toggleFocus = (f: Focus) => setFocus((xs) => (xs.includes(f) ? xs.filter((x) => x !== f) : [...xs, f]))
+  const reflect = () => {
+    setReply('typing')
+    window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setReply('done'), 1400)
+  }
 
   return (
-    <div className={compact ? '' : 'card p-3 sm:p-5'}>
-      <BrowserFrame title="Enlighten Me · Patient web app" badge="Synthetic data">
-        <div className="bg-well p-3 sm:p-6">
-          <div className="mx-auto max-w-[560px]">
-            {/* Stepper */}
+    <div className="card p-3 sm:p-5">
+      <BrowserFrame title="EnlightenME · Wellness web platform" badge="Sample data">
+        <motion.div
+          className="p-3 sm:p-6"
+          animate={{ backgroundColor: step === 1 ? mood.tint : 'rgba(0,0,0,0)' }}
+          transition={{ duration: 0.45, ease: EASE }}
+        >
+          <div className="mx-auto max-w-[580px]">
             <ol className="mb-5 grid grid-cols-3 gap-2" aria-label="Progress">
               {STEPS.map((s, i) => (
                 <li key={s}>
-                  <button
-                    onClick={() => go(i)}
-                    aria-current={i === step ? 'step' : undefined}
-                    className="group w-full min-h-[44px] text-left"
-                  >
+                  <button onClick={() => go(i)} aria-current={i === step ? 'step' : undefined} className="group min-h-[44px] w-full text-left">
                     <span className="block h-1 overflow-hidden rounded-full bg-line">
                       <motion.span
                         className="block h-full bg-teal"
@@ -81,10 +117,9 @@ export default function EnlightenDemo({ compact = false }: { compact?: boolean }
             </ol>
 
             <div className="relative overflow-hidden rounded-xl border border-line bg-surface">
-              <AnimatePresence mode="wait" custom={dir} initial={false}>
+              <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={step}
-                  custom={dir}
                   initial={{ opacity: 0, x: 16 * dir }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -12 * dir }}
@@ -92,134 +127,182 @@ export default function EnlightenDemo({ compact = false }: { compact?: boolean }
                   className="p-5 sm:p-6"
                 >
                   {step === 0 && (
-                    <fieldset>
-                      <legend className="font-display text-[20px] font-bold leading-snug text-ink">What brings you here today?</legend>
-                      <p className="mt-1 text-[14px] text-body">Choose any that feel true. You can skip this and come back.</p>
-                      <div className="mt-4 flex flex-wrap gap-2">
-                        {REASONS.map((r) => (
-                          <Chip key={r} on={reasons.includes(r)} onClick={() => toggle(r)}>
-                            {r}
-                          </Chip>
-                        ))}
+                    <div className="space-y-5">
+                      <div>
+                        <h4 className="text-[20px] font-bold leading-snug">Let’s make this space yours.</h4>
+                        <p className="mt-1 text-[14px] text-body">Everything here is private. Change it any time.</p>
                       </div>
-                      <p className="mt-5 text-[14px] font-medium text-ink">How would you like to meet?</p>
-                      <div className="mt-2 flex flex-wrap gap-2" role="radiogroup" aria-label="Session format">
-                        {FORMATS.map((f) => (
-                          <Chip key={f} on={format === f} onClick={() => setFormat(f)}>
-                            {f}
-                          </Chip>
-                        ))}
-                      </div>
-                    </fieldset>
+                      <fieldset>
+                        <legend className="text-[14px] font-medium text-ink">What would you like support with?</legend>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {FOCUS.map((f) => (
+                            <Pill key={f} on={focus.includes(f)} onClick={() => toggleFocus(f)}>
+                              {f}
+                            </Pill>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <fieldset>
+                        <legend className="text-[14px] font-medium text-ink">Preferred language</legend>
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          {LANGS.map((l) => (
+                            <Pill key={l.id} on={lang === l.id} onClick={() => setLang(l.id)}>
+                              {l.label}
+                            </Pill>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <fieldset>
+                        <legend className="text-[14px] font-medium text-ink">Choose your AI guide</legend>
+                        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+                          {GUIDES.map((g, i) => (
+                            <button
+                              key={g.name}
+                              type="button"
+                              aria-pressed={guideIdx === i}
+                              onClick={() => setGuideIdx(i)}
+                              className={`flex min-h-[44px] items-center gap-2.5 rounded-xl border p-2.5 text-left transition-colors duration-200 ${
+                                guideIdx === i ? 'border-teal bg-teal-tint' : 'border-line hover:border-teal'
+                              }`}
+                            >
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-teal text-[13px] font-bold text-on-teal">
+                                {g.name[0]}
+                              </span>
+                              <span>
+                                <span className="block text-[14px] font-semibold text-ink">{g.name}</span>
+                                <span className="block text-[12px] text-muted">{g.tone}</span>
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                      </fieldset>
+                    </div>
                   )}
 
                   {step === 1 && (
                     <div>
-                      <h4 className="text-[20px] font-bold leading-snug">How are you feeling right now?</h4>
-                      <p className="mt-1 text-[14px] text-body">One slider, one optional note. That’s the whole check-in.</p>
-                      <div className="mt-5 flex items-center gap-4">
-                        <motion.span
-                          key={mood}
-                          initial={{ scale: 0.9, opacity: 0.6 }}
-                          animate={{ scale: 1, opacity: 1 }}
+                      <p className="text-[13px] font-medium text-muted">{language.hello}</p>
+                      <h4 className="mt-1 text-[20px] font-bold leading-snug">How are you arriving today?</h4>
+                      <div className="mt-3 flex flex-wrap gap-2" role="radiogroup" aria-label="Mood">
+                        {MOODS.map((m, i) => (
+                          <button
+                            key={m.id}
+                            role="radio"
+                            aria-checked={moodIdx === i}
+                            onClick={() => {
+                              setMoodIdx(i)
+                              setReply('idle')
+                            }}
+                            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-surface px-4 text-[14px] font-medium text-ink transition-shadow duration-200"
+                            style={moodIdx === i ? { boxShadow: `inset 0 0 0 2px ${m.ring}` } : undefined}
+                          >
+                            <span className="h-2.5 w-2.5 rounded-full" style={{ background: m.ring }} aria-hidden />
+                            {m.label}
+                          </button>
+                        ))}
+                      </div>
+                      <AnimatePresence mode="wait" initial={false}>
+                        <motion.p
+                          key={mood.id}
+                          initial={{ opacity: 0, y: 4 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
                           transition={{ duration: 0.3, ease: EASE }}
-                          className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-teal-line bg-teal-tint text-teal"
-                          aria-hidden
+                          className="mt-4 text-[14.5px] italic text-body"
                         >
-                          <MoodIcon size={28} />
-                        </motion.span>
-                        <div className="min-w-0 flex-1">
-                          <label htmlFor={sliderId} className="flex items-baseline justify-between">
-                            <span className="text-[14px] font-medium text-ink">Mood</span>
-                            <span className="font-display text-[18px] font-bold text-teal">{MOODS[mood].word}</span>
-                          </label>
-                          <input
-                            id={sliderId}
-                            type="range"
-                            min={0}
-                            max={4}
-                            step={1}
-                            value={mood}
-                            onChange={(e) => setMood(Number(e.target.value))}
-                            aria-valuetext={`${MOODS[mood].word}, ${mood + 1} of 5`}
-                            className="mt-2 h-11 w-full cursor-pointer accent-teal"
-                          />
-                          <div className="flex justify-between text-[11px] text-muted" aria-hidden>
-                            <span>Struggling</span>
-                            <span>Great</span>
-                          </div>
-                        </div>
-                      </div>
-                      <div className="mt-5">
-                        <label htmlFor={sleepId} className="flex items-baseline justify-between text-[14px] font-medium text-ink">
-                          Hours of sleep last night <span className="font-mono text-[13px] text-teal">{sleep}h</span>
-                        </label>
-                        <input
-                          id={sleepId}
-                          type="range"
-                          min={0}
-                          max={12}
-                          value={sleep}
-                          onChange={(e) => setSleep(Number(e.target.value))}
-                          aria-valuetext={`${sleep} hours`}
-                          className="mt-1 h-11 w-full cursor-pointer accent-teal"
-                        />
-                      </div>
-                      <label className="mt-3 block text-[14px] font-medium text-ink">
-                        Anything you want your provider to know? <span className="font-normal text-muted">(optional)</span>
+                          {mood.prompt}
+                        </motion.p>
+                      </AnimatePresence>
+                      <label className="mt-2 block">
+                        <span className="sr-only">Journal entry</span>
                         <textarea
-                          value={note}
-                          onChange={(e) => setNote(e.target.value)}
-                          rows={2}
-                          className="mt-1.5 block w-full resize-none rounded-lg border border-line px-3 py-2 text-[16px] font-normal text-ink focus:border-teal focus:outline-none"
-                          placeholder="e.g. Work deadline this week"
+                          value={entry}
+                          onChange={(e) => {
+                            setEntry(e.target.value)
+                            if (reply === 'done') setReply('idle')
+                          }}
+                          rows={3}
+                          placeholder="Start writing…"
+                          className="block w-full resize-none rounded-lg border border-line bg-surface px-3 py-2 text-[16px] text-ink focus:border-teal focus:outline-none"
                         />
                       </label>
+                      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1.5 text-[12.5px] text-muted">
+                          <Lock size={13} aria-hidden /> Only you can see this
+                        </span>
+                        <button
+                          onClick={reflect}
+                          disabled={!entry.trim() || reply === 'typing'}
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-teal px-4 text-[14px] font-semibold text-teal transition-colors hover:bg-teal hover:text-on-teal disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-teal"
+                        >
+                          <Sparkles size={15} aria-hidden /> Reflect with {guide.name}
+                        </button>
+                      </div>
+                      <div aria-live="polite" className="min-h-[64px]">
+                        <AnimatePresence mode="wait">
+                          {reply !== 'idle' && (
+                            <motion.div
+                              key={reply}
+                              initial={{ opacity: 0, y: 6 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 0.3, ease: EASE }}
+                              className="mt-3 flex items-start gap-2.5 rounded-xl border border-teal-line bg-teal-tint p-3"
+                            >
+                              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal text-[12px] font-bold text-on-teal">
+                                {guide.name[0]}
+                              </span>
+                              {reply === 'typing' ? (
+                                <span className="flex items-center gap-1 pt-2" aria-label={`${guide.name} is reflecting`}>
+                                  {[0, 1, 2].map((d) => (
+                                    <motion.span
+                                      key={d}
+                                      className="h-1.5 w-1.5 rounded-full bg-teal"
+                                      animate={{ opacity: [0.3, 1, 0.3] }}
+                                      transition={{ duration: 1, repeat: Infinity, delay: d * 0.18 }}
+                                    />
+                                  ))}
+                                </span>
+                              ) : (
+                                <p className="text-[14px] text-ink">{guide.line}</p>
+                              )}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
                     </div>
                   )}
 
                   {step === 2 && (
                     <div>
-                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-label text-teal">Matched care plan</p>
-                      <h4 className="mt-1 text-[20px] font-bold leading-snug">Here’s a calm place to start.</h4>
-                      <div className="mt-4 flex items-start gap-3 rounded-lg border border-line p-3">
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-subtle font-display text-[14px] font-bold text-ink">
-                          LO
+                      <p className="font-mono text-[10.5px] font-semibold uppercase tracking-label text-teal">Your space</p>
+                      <h4 className="mt-1 text-[20px] font-bold leading-snug">A few gentle next steps.</h4>
+                      <div className="mt-4 flex items-center gap-3 rounded-xl border border-line p-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal text-[14px] font-bold text-on-teal">
+                          {guide.name[0]}
                         </span>
                         <div className="min-w-0">
-                          <p className="font-semibold text-ink">Lena Ortiz, LCSW</p>
-                          <p className="text-[13px] text-muted">Therapist · {format === 'In person' ? 'In person' : 'Video'} · Sample provider</p>
-                          <ul className="mt-2 flex flex-wrap gap-1.5">
-                            {[...(focus.length ? focus : ['General support']), format === 'Either' ? 'Video or in person' : format, 'Evenings available'].map((t) => (
-                              <li key={t} className="rounded-full border border-teal-line bg-teal-tint px-2 py-0.5 text-[12px] text-teal">
-                                {t}
-                              </li>
-                            ))}
-                          </ul>
+                          <p className="font-semibold text-ink">
+                            {guide.name} <span className="font-normal text-muted">· {guide.tone} guide</span>
+                          </p>
+                          <p className="text-[13px] text-muted">
+                            Speaking {language.label} · Today you felt {mood.label.toLowerCase()}
+                          </p>
                         </div>
                       </div>
-                      <ul className="mt-4 space-y-2 text-[14px]">
-                        <li className="flex items-start gap-2">
-                          <CalendarDays size={16} className="mt-0.5 shrink-0 text-teal" aria-hidden />
-                          <span>
-                            <span className="font-medium text-ink">First session:</span> Thu, 6:30 PM · 50 min
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Heart size={16} className="mt-0.5 shrink-0 text-teal" aria-hidden />
-                          <span>
-                            <span className="font-medium text-ink">Today’s check-in:</span> {MOODS[mood].word}, {sleep}h sleep
-                            {note && <span className="text-muted"> · “{note.slice(0, 40)}{note.length > 40 ? '…' : ''}”</span>}
-                          </span>
-                        </li>
-                        <li className="flex items-start gap-2">
-                          <Check size={16} className="mt-0.5 shrink-0 text-teal" aria-hidden />
-                          <span>
-                            <span className="font-medium text-ink">Small step:</span>{' '}
-                            {mood <= 1 ? 'A 5-minute grounding exercise before bed' : 'Keep a short evening check-in for 3 days'}
-                          </span>
-                        </li>
+                      <ul className="mt-4 space-y-2">
+                        {(focus.length ? focus : (['Emotional'] as Focus[])).map((f) => (
+                          <li key={f} className="flex items-start gap-2.5 rounded-lg border border-line p-3 text-[14px]">
+                            <span className="mt-0.5 rounded-full bg-teal-tint px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-label text-teal">
+                              {f}
+                            </span>
+                            <span className="text-ink">{SUGGEST[f](lang)}</span>
+                          </li>
+                        ))}
                       </ul>
+                      <p className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] text-muted">
+                        <Lock size={13} aria-hidden /> {entry.trim() ? '1 private journal entry saved' : 'Your journal is private and empty for now'}
+                      </p>
                     </div>
                   )}
                 </motion.div>
@@ -234,31 +317,29 @@ export default function EnlightenDemo({ compact = false }: { compact?: boolean }
                   <ArrowLeft size={15} aria-hidden /> Back
                 </button>
                 {step < 2 ? (
-                  <div className="flex items-center gap-1">
-                    <button
-                      onClick={() => go(step + 1)}
-                      className="inline-flex min-h-[44px] items-center px-3 text-[14px] font-medium text-muted hover:text-ink"
-                    >
-                      Skip
-                    </button>
-                    <button onClick={() => go(step + 1)} className="btn-primary !text-[14px]">
-                      Continue <ArrowRight size={15} aria-hidden />
-                    </button>
-                  </div>
+                  <button onClick={() => go(step + 1)} className="btn-primary !text-[14px]">
+                    Continue <ArrowRight size={15} aria-hidden />
+                  </button>
                 ) : (
-                  <button onClick={() => go(0)} className="btn-secondary !text-[14px]">
+                  <button
+                    onClick={() => {
+                      go(0)
+                      setEntry('')
+                      setReply('idle')
+                    }}
+                    className="btn-secondary !text-[14px]"
+                  >
                     Start over
                   </button>
                 )}
               </div>
             </div>
-
-            <p className="mt-3 flex items-center justify-center gap-1.5 text-center text-[12.5px] text-body">
-              <Phone size={13} aria-hidden className="text-teal" /> In crisis? Call or text <strong className="text-ink">988</strong> any time.
-            </p>
           </div>
-        </div>
+        </motion.div>
       </BrowserFrame>
+      <p className="mt-3 font-mono text-[11px] uppercase tracking-label text-muted">
+        Coded recreation of the Figma prototype · AI responses are simulated
+      </p>
     </div>
   )
 }

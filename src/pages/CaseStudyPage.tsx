@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Brain, ChevronRight, Layers, Lock, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Brain, PenTool, ChevronRight, Layers, Lock, ShieldAlert, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Page from '../components/Page'
@@ -8,6 +8,7 @@ import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
 import EnlightenDemo from '../components/sandboxes/EnlightenDemo'
 import PipelineExplorer from '../components/sandboxes/PipelineExplorer'
 import { CASES, type CaseStudy, type FlowStep, type Slug } from '../data/cases'
+import { CASE_MEDIA } from '../data/media'
 import { EASE, Reveal } from '../lib/motion'
 
 const SECTIONS = [
@@ -24,6 +25,61 @@ const SANDBOX: Record<Slug, () => ReactNode> = {
 }
 
 const PROBLEM_ICON = { 'Cognitive Load': Brain, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
+
+const IS_PREVIEW = import.meta.env.MODE === 'preview'
+
+/** Original design artifacts: Figma prototype (embedded on the live site) plus any screens or motion clips. */
+function DesignArtifacts({ c }: { c: CaseStudy }) {
+  const media = CASE_MEDIA[c.slug] ?? []
+  if (!c.prototypeUrl && media.length === 0) return null
+  return (
+    <div className="mt-10 space-y-4">
+      {c.prototypeUrl && (
+        <Reveal className="card overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
+                <PenTool size={18} aria-hidden />
+              </span>
+              <div>
+                <p className="font-semibold text-ink">Original Figma prototype</p>
+                <p className="text-[13.5px] text-muted">The high-fidelity, clickable prototype used in usability testing.</p>
+              </div>
+            </div>
+            <a href={c.prototypeUrl} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
+              Open in Figma <ArrowUpRight size={15} aria-hidden />
+            </a>
+          </div>
+          {!IS_PREVIEW && (
+            <div className="aspect-video w-full bg-subtle">
+              <iframe
+                title={`${c.title} Figma prototype`}
+                src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(c.prototypeUrl)}`}
+                className="h-full w-full"
+                loading="lazy"
+                allowFullScreen
+              />
+            </div>
+          )}
+        </Reveal>
+      )}
+      {media.length > 0 && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          {media.map((m) => (
+            <Reveal key={m.src} className="card overflow-hidden">
+              {m.type === 'video' ? (
+                <video src={m.src} className="w-full" autoPlay muted loop playsInline aria-label={m.caption} />
+              ) : (
+                <img src={m.src} alt={m.caption} className="w-full" loading="lazy" />
+              )}
+              <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{m.caption}</p>
+            </Reveal>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function SectionHead({ n, title, intro }: { n: string; title: string; intro?: string }) {
   return (
@@ -225,7 +281,7 @@ export default function CaseStudyPage() {
             </nav>
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px] text-body">
               <ShieldCheck size={14} className="shrink-0 text-teal" aria-hidden />
-              Production workflows and interfaces recreated with anonymized synthetic data in compliance with HIPAA.
+              {c.disclaimer ?? 'Production workflows and interfaces recreated with anonymized synthetic data in compliance with HIPAA.'}
             </p>
           </div>
         </Reveal>
@@ -294,6 +350,7 @@ export default function CaseStudyPage() {
       <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
         <Reveal>{SANDBOX[c.slug]()}</Reveal>
+        <DesignArtifacts c={c} />
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {c.executionNotes.map((n, i) => (
             <Reveal key={n.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">

@@ -29,6 +29,10 @@ export interface CaseStudy {
   outcomes: { title: string; body: string }[]
   tradeoffs: { title: string; body: string }[]
   nextSteps: string[]
+  /** Overrides the default HIPAA notice at the top of the case study. */
+  disclaimer?: string
+  /** Optional link to the original design prototype (e.g. Figma). */
+  prototypeUrl?: string
   next: Slug
 }
 
@@ -230,97 +234,100 @@ export const CASES: Record<Slug, CaseStudy> = {
   'enlighten-me': {
     slug: 'enlighten-me',
     index: '03',
-    title: 'Enlighten Me',
-    subtitle: 'Guided Mental Health & Care Navigation Web App',
+    title: 'EnlightenME',
+    subtitle: 'Wellness Web Platform for Mental, Emotional & Spiritual Wellbeing',
     label: 'Product Concept & Interactive Prototype',
-    tag: 'DIGITAL HEALTH · PATIENT EXPERIENCE · PRODUCT CONCEPT & PROTOTYPE',
+    tag: 'DIGITAL HEALTH · WELLNESS WEB PLATFORM · PRODUCT CONCEPT & PROTOTYPE',
     summary:
-      'Accessible, low-friction web platform helping patients navigate mental health screening, provider matching, and daily symptom check-ins without clinical overwhelm.',
+      'Concept web platform giving young adults a private, culturally sensitive alternative to traditional counseling, with a customizable AI guide and mood-adaptive journaling.',
     bullets: [
-      'Simplified multi-step mental health intake into a calm, self-paced progressive disclosure flow',
-      'Designed WCAG 2.1 AA mood tracking and care-plan dashboards for high emotional clarity',
-      'Validated information architecture to reduce drop-off during first-time care discovery',
-      'Role: Lead UX/UI Designer · User Research, Design System, Interactive Prototyping',
+      'Led the project end to end, from interviews and competitive analysis to a high-fidelity Figma prototype in 4 weeks',
+      'Designed personalized onboarding with a customizable AI guide and cultural language settings',
+      'Built mood-adaptive private journaling with micro-interactions that simulate AI feedback',
+      'Role: Lead UX/UI Designer · Figma, Illustrator, Photoshop, After Effects',
     ],
     lede:
-      'People looking for mental health care often meet a long clinical questionnaire before they meet a human. Enlighten Me reframes intake as a short, self-paced conversation, then turns daily check-ins into a care plan they can actually read.',
+      'EnlightenME is a concept web platform designed to support mental, emotional, and spiritual wellness. It is built for young adults who want a private, culturally sensitive alternative to traditional counseling. I led it from research through high-fidelity prototyping, designing for trust, inclusivity, and emotional clarity.',
     meta: [
-      { k: 'Role', v: 'Lead UX/UI Designer' },
-      { k: 'Type', v: 'Product Concept & Interactive Prototype' },
-      { k: 'Methods', v: 'User Research · Design System · Prototyping' },
-      { k: 'Standard', v: 'WCAG 2.1 AA' },
+      { k: 'Role', v: 'Lead UX/UI Designer (solo, end to end)' },
+      { k: 'Context', v: 'UX/UI curriculum · Touro University · 2023' },
+      { k: 'Duration', v: '4 weeks' },
+      { k: 'Tools', v: 'Figma · Illustrator · Photoshop · After Effects' },
     ],
     metrics: [
-      { value: '3 Steps', label: 'Intake → check-in → care plan' },
-      { value: 'WCAG AA', label: 'Contrast, focus, and labels throughout' },
-      { value: 'Skippable', label: 'Every question can be deferred' },
-      { value: '1 Screen', label: 'Care plan summary, no jargon' },
+      { value: '4 Weeks', label: 'Research to high-fidelity prototype' },
+      { value: '2 Rounds', label: 'Usability testing and iteration' },
+      { value: '3 Pillars', label: 'Mental · Emotional · Spiritual' },
+      { value: 'Private', label: 'Journaling visible only to the user' },
     ],
     problems: [
       {
         kind: 'Cognitive Load',
-        title: 'Forty questions before any help',
-        body: 'Standard intake front-loads screening instruments. For someone already struggling, a wall of clinical questions reads as a reason to close the tab.',
+        title: 'Clinical tone feels like a waiting room',
+        body: 'Most competing products leaned heavily into clinical design or generic wellness trends. For someone already struggling, that tone adds weight instead of lifting it.',
       },
       {
         kind: 'System Fragmentation',
-        title: 'Screening, matching, and tracking are separate apps',
-        body: 'Patients repeat their story to a screener, a directory, and a tracking app, and none of them share what was learned.',
+        title: 'Support is scattered across apps',
+        body: 'Mental health apps, AI journaling tools, and spirituality platforms each cover one slice. Nothing brings them together around the person and their culture.',
       },
       {
         kind: 'Compliance / Error Risk',
-        title: 'Missing the moment that matters',
-        body: 'Overwhelming flows cause drop-off precisely among people who need care most, and crisis resources are often buried in a footer.',
+        title: 'Vulnerability without overstepping',
+        body: 'Interviews kept surfacing discomfort with generic or public platforms. The core challenge was designing for vulnerability without overstepping comfort zones or privacy.',
       },
     ],
     legacy: [
-      { title: 'Long screening form', detail: 'All questions on one scrolling page', pain: 'Early drop-off' },
-      { title: 'Clinical scoring', detail: 'Results shown as numbers and codes', pain: 'Anxiety-inducing' },
-      { title: 'Generic directory', detail: 'Filter hundreds of providers manually', pain: 'Decision fatigue' },
-      { title: 'Separate mood app', detail: 'Check-ins disconnected from care', pain: 'Data goes nowhere' },
-      { title: 'Crisis info in footer', detail: 'Hard to find when needed', pain: 'Safety gap' },
+      { title: 'Generic sign-up', detail: 'Same flow for everyone, regardless of need or background', pain: 'Feels impersonal' },
+      { title: 'Public community feeds', detail: 'Sharing happens in front of strangers', pain: 'Privacy discomfort' },
+      { title: 'Clinical questionnaires', detail: 'Screening language borrowed from intake forms', pain: 'Cold tone' },
+      { title: 'One-size-fits-all content', detail: 'Little cultural or spiritual relevance', pain: 'Low resonance' },
+      { title: 'Separate journaling app', detail: 'Reflections disconnected from guidance', pain: 'Fragmented support' },
     ],
     redesigned: [
-      { title: 'One question at a time', detail: 'Plain language, every step skippable' },
-      { title: 'Preferences, not scores', detail: 'Format, timing, and focus areas the patient chooses' },
-      { title: 'Matched shortlist', detail: 'A few explained matches instead of a directory' },
-      { title: 'Gentle daily check-in', detail: 'One slider and an optional note' },
-      { title: 'Readable care plan', detail: 'Next session, small actions, and support always visible' },
+      { title: 'Personalized onboarding', detail: 'Choose focus areas: mental, emotional, spiritual' },
+      { title: 'Customizable AI guide', detail: 'Pick a guide and the tone it speaks in' },
+      { title: 'Cultural language settings', detail: 'Content and phrasing in a familiar voice' },
+      { title: 'Mood-adaptive journaling', detail: 'Prompts and visuals shift with how you feel' },
+      { title: 'Culturally aware suggestions', detail: 'Practices matched to background and goals' },
     ],
     above: [
-      'One calm question per screen with visible progress',
-      'A five-point mood slider with words, not just numbers',
-      'A care-plan card that explains why a provider was matched',
-      '988 crisis support visible on every step',
+      'Calm onboarding that asks one gentle question at a time',
+      'An AI guide whose name and tone the user chooses',
+      'A journal whose prompts and colors respond to mood',
+      'Suggestions that reflect the user’s language and culture',
     ],
     below: [
-      'Progressive disclosure that defers formal screening until rapport exists',
-      'Accessible range input with aria-valuetext and full keyboard support',
-      'Matching rules on modality, availability, and focus areas',
-      'Consent-gated sharing of check-in trends with a provider',
+      'Private-by-default journaling with no public feed',
+      'Preference model linking focus areas, language, and guide tone',
+      'Mood signal that drives prompt selection and visual theme',
+      'Micro-interactions that simulate AI feedback in the prototype',
     ],
-    executionTitle: 'Progressive Triage & Check-In Demo',
+    executionTitle: 'EnlightenME Experience Walkthrough',
     executionIntro:
-      'Walk through the three steps a first-time patient sees: choose what brings you here, log a check-in, and read the matched care-plan summary. Every control works with a keyboard.',
+      'A coded recreation of the core flow from my Figma prototype. Personalize your space and AI guide, write a mood-adaptive journal entry, and see the suggestions it shapes.',
     executionNotes: [
-      { title: 'Defer, don’t demand', body: 'Nothing is required to continue. Skipped answers are simply asked again later, in context.' },
-      { title: 'Words beside numbers', body: 'The slider announces “Okay” or “Struggling” to screen readers, not just “3 of 5”.' },
-      { title: 'Explain the match', body: 'Each matched provider lists the reasons, so the choice feels like the patient’s, not the algorithm’s.' },
+      { title: 'Revised after round one', body: 'The first prototype had tone and layout issues. I revised onboarding, restructured content, and reduced visual noise with clearer hierarchy and spacing.' },
+      { title: 'Soft interactions, not clinical ones', body: 'Ideation ran through the Double Diamond, user stories, and Crazy 8s, steering every screen toward a calm, welcoming tone.' },
+      { title: 'Simulated AI feedback', body: 'Micro-interactions animated in After Effects and Figma simulate the guide responding, so testers could feel the conversation before any model existed.' },
     ],
     outcomes: [
-      { title: 'Shorter path to a person', body: 'Intake asks only what is needed to suggest a first match; deeper screening happens with a clinician.' },
-      { title: 'Clearer information architecture', body: 'The three-step IA was validated to reduce drop-off during first-time care discovery, with screening deferred until after a first match.' },
-      { title: 'Accessible by default', body: 'Tokens, focus states, and components were built against WCAG 2.1 AA from the first frame.' },
+      { title: 'Clearer, calmer second round', body: 'In the second usability round, users reported improved clarity, smoother navigation, and stronger emotional engagement.' },
+      { title: 'A differentiated position', body: 'Personalization, soft interactions, and cultural relevance set EnlightenME apart from clinical apps and generic wellness tools.' },
+      { title: 'Designing with emotional intelligence', body: 'The project shaped how I approach inclusive UX for communities that mainstream products tend to overlook.' },
     ],
     tradeoffs: [
-      { title: 'Less data up front', body: 'Deferring screening means the first match is coarser; the plan sharpens after the first session.' },
-      { title: 'Warmth vs. clinical clarity', body: 'Language stays plain and kind, while clinical terms remain available in an expandable detail view.' },
+      { title: 'Simulated vs. real AI', body: 'The prototype simulates the guide’s responses. A production version would need clear safety guardrails and escalation paths before a real model speaks to users.' },
+      { title: 'Speed vs. depth of research', body: 'A 4-week timeline meant informal interviews and community scans rather than formal studies. Two testing rounds helped offset that.' },
     ],
     nextSteps: [
-      'Test check-in cadence options with returning users',
-      'Provider-side view of consented check-in trends',
-      'Localized content for Spanish-speaking patients',
+      'Structured usability study with young adults from the target communities',
+      'Crisis-safety and escalation guidelines for the AI guide',
+      'Accessibility audit against WCAG 2.1 AA',
     ],
+    disclaimer: 'Concept project with sample content only. Not a clinical or medical service.',
+    prototypeUrl:
+      'https://www.figma.com/proto/tsGFRnbhxLJ1M3O9zkUXQn/EnlightenME-Final--Copy-?page-id=599%3A890&node-id=599-1460&starting-point-node-id=599%3A1460',
     next: 'authcare',
   },
 }
