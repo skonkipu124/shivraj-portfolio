@@ -254,14 +254,12 @@ export const CASES: Record<Slug, CaseStudy> = {
       { k: 'Duration', v: '4 weeks' },
       { k: 'Tools', v: 'Figma · Illustrator · Photoshop · After Effects' },
     ],
-    // TODO(Shiv): if you have them, swap one metric for your interview count (e.g. "8 Interviews").
     metrics: [
       { value: '4 Weeks', label: 'Research to high-fidelity prototype' },
       { value: '2 Rounds', label: 'Usability testing and iteration' },
       { value: '4 Core Flows', label: 'Home · AI buddy · Chat · Community' },
       { value: '3 Pillars', label: 'Mental · Emotional · Spiritual' },
     ],
-    // TODO(Shiv): add 1–2 real interview quotes and the competitors you compared once you share them.
     problems: [
       {
         kind: 'Cognitive Load',
@@ -276,7 +274,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       {
         kind: 'Compliance / Error Risk',
         title: 'An AI in a vulnerable moment needs a way out',
-        body: 'Interviews kept surfacing discomfort with impersonal or public platforms. The design had to feel safe enough to open up to, while never leaving someone alone with a bot when the situation is serious.',
+        body: 'Some moments are bigger than a conversation: thoughts of suicide or self-harm, or physical warning signs like chest pain. The design had to feel safe enough to open up to, while never leaving someone alone with a bot when the situation turns serious.',
       },
     ],
     legacy: [
@@ -290,7 +288,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'Warm homepage', detail: 'One question and one action: Chat Now' },
       { title: 'Build your AI buddy', detail: 'Pick an avatar, tune traits, give it a name' },
       { title: 'Companion chat', detail: 'Topic-based chat history you can return to' },
-      { title: 'Always-visible Emergency', detail: 'A way out sits beside every conversation' },
+      { title: 'Always-visible Emergency', detail: 'One tap from chat to emergency response' },
       { title: 'Mentors & community', detail: 'Book time with mentors, read peer stories' },
     ],
     above: [
@@ -301,25 +299,23 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     below: [
       'Buddy profile linking avatar, name, and personality traits',
-      'Trait values that set the tone of the buddy’s replies',
+      'Trait values (like Empathy and Love) that set the tone of the buddy’s replies',
       'Conversation history grouped by topic, with dates',
-      'Emergency path kept one tap away from every chat',
+      'Emergency path for crisis or medical warning signs, one tap from every chat',
     ],
     executionTitle: 'EnlightenME Interactive Prototype',
     executionIntro:
       'The original high-fidelity Figma prototype used in usability testing. Click through the homepage, customize your AI buddy, chat with it, and explore the community of mentors and peers.',
-    // TODO(Shiv): add the specific round-one problems and before/after screens when available.
     executionNotes: [
       { title: 'Revised after round one', body: 'The first prototype had tone and layout issues. I revised the flow, restructured content, and reduced visual noise with clearer hierarchy and spacing.' },
-      { title: 'A buddy, not a bot', body: 'A friendly 3D avatar, a name the user chooses, and a buddy that stays on screen during the chat make the conversation feel personal instead of transactional.' },
-      { title: 'Simulated AI responses', body: 'Micro-interactions animated in After Effects and Figma simulate the buddy replying, so testers could feel the conversation before any model existed.' },
+      { title: 'A buddy, not a bot', body: 'Everyone has their own likes and dislikes, so no single chatbot personality fits all. Choosing the avatar, name, and temperament makes the buddy feel like theirs, and makes it easier to open up.' },
+      { title: 'Emergency is never hidden', body: 'The Emergency button stays pinned above the buddy in every chat. It is for moments that need real help, like suicidal thoughts or chest pain, and moves the person from the AI to emergency response in one tap.' },
     ],
     outcomes: [
       { title: 'Clearer, calmer second round', body: 'In the second usability round, users reported improved clarity, smoother navigation, and stronger emotional engagement.' },
       { title: 'One path from AI to humans', body: 'Connecting the AI buddy, an Emergency option, and a mentor community in one product sets EnlightenME apart from standalone chatbots and generic wellness apps.' },
       { title: 'Designing with emotional intelligence', body: 'The project shaped how I approach inclusive UX for people who find traditional counseling hard to reach.' },
     ],
-    // TODO(Shiv): describe what the Emergency button does in the prototype, and why each trait slider exists.
     tradeoffs: [
       { title: 'Personality control vs. safety', body: 'Trait sliders give people real control over their buddy. A production version would cap how far traits can push the tone, so the buddy always stays supportive.' },
       { title: 'Simulated vs. real AI', body: 'The prototype simulates the buddy’s replies. A real model would need safety guardrails, crisis detection, and a tested escalation path before speaking to users.' },
@@ -327,7 +323,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     nextSteps: [
       'Structured usability study with young adults from the target communities',
-      'Crisis-safety guidelines and a defined Emergency flow with real resources',
+      'A fully specified Emergency flow: location-aware crisis lines (988 and 911 in the US), consent to share location, and a calm hand-off script',
       'Mentor vetting and moderation rules for community stories',
       'Accessibility audit against WCAG 2.1 AA',
     ],
