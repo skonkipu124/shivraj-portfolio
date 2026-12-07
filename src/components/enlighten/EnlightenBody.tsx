@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Compass, Layers, Lightbulb, ShieldAlert, Users } from 'lucide-react'
 import type { CaseStudy } from '../../data/cases'
 import { CASE_MEDIA, CASE_PROCESS } from '../../data/media'
@@ -38,6 +39,11 @@ function SubHead({ title, intro }: { title: string; intro?: string }) {
 
 /** EnlightenME reads as a design story: problem, process, solution, safety, then outcomes. */
 export default function EnlightenBody({ c }: { c: CaseStudy }) {
+  // Page-level EnlightenME palette (see index.css); removed when leaving the case study.
+  useEffect(() => {
+    document.documentElement.classList.add('theme-enlighten')
+    return () => document.documentElement.classList.remove('theme-enlighten')
+  }, [])
   const process = CASE_PROCESS[c.slug] ?? []
   const media = CASE_MEDIA[c.slug] ?? []
   return (

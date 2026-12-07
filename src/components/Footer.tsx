@@ -6,7 +6,7 @@ export default function Footer() {
     <footer id="contact" className="relative mt-24 border-t border-line bg-surface">
       <div
         className="pointer-events-none absolute inset-x-0 -top-px hidden h-px dark:block"
-        style={{ background: 'linear-gradient(90deg, transparent, rgba(122,162,255,0.7), transparent)' }}
+        style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-teal) / 0.7), transparent)' }}
         aria-hidden
       />
       <div

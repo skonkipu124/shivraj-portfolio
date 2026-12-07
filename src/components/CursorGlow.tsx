@@ -69,7 +69,7 @@ export default function CursorGlow() {
         className="absolute left-0 top-0 hidden h-[900px] w-[1300px] will-change-transform dark:block"
         style={{
           background:
-            'radial-gradient(closest-side, rgba(30, 56, 160, 0.55), rgba(20, 34, 100, 0.28) 50%, transparent 100%)',
+            'radial-gradient(closest-side, var(--glow-a, rgba(30, 56, 160, 0.55)), var(--glow-b, rgba(20, 34, 100, 0.28)) 50%, transparent 100%)',
         }}
       />
       <div ref={gridRef} className="grid-reveal absolute inset-0" />

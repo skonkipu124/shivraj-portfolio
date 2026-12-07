@@ -145,3 +145,54 @@
   #resume-print { position: absolute; inset: 0; padding: 0; box-shadow: none; border: 0; }
   .no-print { display: none !important; }
 }
+
+/* ── EnlightenME case study theme ─────────────────────────────
+   Plum, lavender and orchid sampled from the EnlightenME brand video.
+   Applied to <html> only while the EnlightenME case study is open. */
+html.theme-enlighten {
+  --c-canvas: 251 248 254;      /* #FBF8FE lavender mist */
+  --c-surface: 255 255 255;
+  --c-well: 248 244 253;
+  --c-line: 233 225 243;        /* #E9E1F3 */
+  --c-line-strong: 214 201 232;
+  --c-subtle: 243 237 250;      /* #F3EDFA */
+  --c-ink: 30 18 48;            /* #1E1230 deep plum */
+  --c-body: 79 67 99;           /* #4F4363 */
+  --c-muted: 117 104 138;       /* #75688A */
+  --c-teal: 123 63 196;         /* #7B3FC4 EnlightenME purple */
+  --c-teal-hover: 101 47 168;   /* #652FA8 */
+  --c-teal-tint: 245 237 255;   /* #F5EDFF */
+  --c-teal-line: 226 208 251;   /* #E2D0FB */
+  --c-on-teal: 255 255 255;
+}
+html.dark.theme-enlighten {
+  --c-canvas: 15 7 22;          /* #0F0716 plum black */
+  --c-surface: 26 15 36;        /* #1A0F24 */
+  --c-well: 20 10 29;
+  --c-line: 46 31 60;           /* #2E1F3C */
+  --c-line-strong: 69 48 90;
+  --c-subtle: 35 21 48;         /* #231530 */
+  --c-ink: 243 236 250;         /* #F3ECFA */
+  --c-body: 195 182 210;        /* #C3B6D2 */
+  --c-muted: 149 133 168;       /* #9585A8 */
+  --c-teal: 201 167 255;        /* #C9A7FF lavender */
+  --c-teal-hover: 224 200 255;  /* #E0C8FF */
+  --c-teal-tint: 42 23 64;      /* #2A1740 */
+  --c-teal-line: 78 44 115;     /* #4E2C73 */
+  --c-on-teal: 26 11 46;        /* #1A0B2E */
+  --glow-a: rgba(110, 30, 110, 0.5);   /* magenta plum glow from the video */
+  --glow-b: rgba(60, 20, 90, 0.26);
+}
+html.theme-enlighten.dark body {
+  background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(110, 30, 110, 0.22), transparent 75%);
+}
+html.theme-enlighten .grid-reveal { --grid-line: 123 63 196 / 0.14; }
+html.dark.theme-enlighten .grid-reveal { --grid-line: 214 170 240 / 0.12; }
+html.dark.theme-enlighten .glow-hover:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(201, 167, 255, 0.25), 0 18px 60px -20px rgba(201, 167, 255, 0.35);
+}
+html.dark.theme-enlighten .btn-primary { box-shadow: inset 0 0 0 1px rgb(var(--c-teal) / 0.75), 0 0 20px -8px rgba(201, 167, 255, 0.45); }
+html.dark.theme-enlighten .btn-primary:hover,
+html.dark.theme-enlighten .btn-primary:focus-visible { box-shadow: inset 0 0 0 1px rgba(224, 200, 255, 0.6), 0 10px 36px -4px rgba(201, 167, 255, 0.7); }
+html.dark.theme-enlighten .glow-dot { box-shadow: 0 0 10px 2px rgba(201, 167, 255, 0.7); }
+html.dark.theme-enlighten .glow-line { box-shadow: 0 0 12px rgba(201, 167, 255, 0.8); }
