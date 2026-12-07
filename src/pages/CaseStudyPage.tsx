@@ -177,9 +177,7 @@ export default function CaseStudyPage() {
 
       <ProofStrip items={c.metrics} />
 
-      <div className="mt-10">
-        <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : SECTIONS} />
-      </div>
+      <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : SECTIONS} />
 
       {isEn ? (
         <EnlightenBody c={c} />

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, Lock, ShieldCheck, TriangleAlert } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { CaseStudy, FlowStep } from '../../data/cases'
 import { EASE, Reveal } from '../../lib/motion'
 
@@ -18,6 +18,13 @@ export type NavSection = { id: string; n: string; label: string }
 
 export function SubNav({ sections }: { sections: NavSection[] }) {
   const [active, setActive] = useState(sections[0].id)
+  const navRef = useRef<HTMLElement>(null)
+  // keep the active tab visible when the bar scrolls sideways on small screens
+  useEffect(() => {
+    const nav = navRef.current
+    const link = nav?.querySelector<HTMLElement>(`a[href="#${active}"]`)
+    if (nav && link) nav.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' })
+  }, [active])
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[]
     const io = new IntersectionObserver(
@@ -32,8 +39,8 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
   }, [sections])
 
   return (
-    <div className="sticky top-[68px] z-40 border-y border-line bg-canvas/95 backdrop-blur-md">
-      <nav className="page flex gap-1 overflow-x-auto" aria-label="Case study sections">
+    <div className="sticky top-[68px] z-40 mt-10 border-y border-line bg-canvas/95 backdrop-blur-md">
+      <nav ref={navRef} className="page flex gap-1 overflow-x-auto" aria-label="Case study sections">
         {sections.map((s) => (
           <a
             key={s.id}
