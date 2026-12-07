@@ -76,11 +76,10 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
       <button
         type="button"
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className="ml-1 inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line text-muted transition-colors hover:border-teal hover:text-ink"
-        aria-label="Back to top"
-        title="Back to top"
+        className="ml-1 inline-flex min-h-[48px] shrink-0 flex-col items-center justify-center gap-0.5 px-2 text-muted transition-colors hover:text-ink"
       >
         <ArrowUp size={16} aria-hidden />
+        <span className="whitespace-nowrap text-[10.5px] font-medium leading-none">Scroll to top</span>
       </button>
       </div>
     </div>
