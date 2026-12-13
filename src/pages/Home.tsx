@@ -206,16 +206,27 @@ export default function Home() {
       <ProofStrip items={KPIS} />
 
       <section id="selected-work" className="page pt-20 sm:pt-28">
-        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="label text-teal">Selected Work</p>
-            <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three clinical systems, built end to end</h2>
+        <div className="relative isolate py-10 sm:py-14">
+          {/* bottom layer: soft colour glows */}
+          <div className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-20 sm:-inset-x-16" aria-hidden>
+            <span className="work-glow work-glow-a" />
+            <span className="work-glow work-glow-b" />
+            <span className="work-glow work-glow-c" />
           </div>
-          <p className="max-w-[44ch] text-[15px] text-muted">
-            Every preview is a working React component populated with synthetic healthcare data. Hover or interact to explore.
-          </p>
-        </Reveal>
-        <StackedWork />
+          {/* middle layer: frosted glass panel */}
+          <div className="work-glass pointer-events-none absolute -inset-x-3 inset-y-0 -z-10 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" aria-hidden />
+          {/* top layer: heading and cards */}
+          <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="label text-teal">Selected Work</p>
+              <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three clinical systems, built end to end</h2>
+            </div>
+            <p className="max-w-[44ch] text-[15px] text-muted">
+              Every preview is a working React component populated with synthetic healthcare data. Hover or interact to explore.
+            </p>
+          </Reveal>
+          <StackedWork />
+        </div>
       </section>
     </Page>
   )
