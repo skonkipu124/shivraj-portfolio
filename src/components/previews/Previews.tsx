@@ -19,7 +19,7 @@ export function AuthcarePreview() {
   return (
     <BrowserFrame title="Authcare Companion · Prototype">
       <div
-        className="relative h-[320px] bg-well sm:h-[380px]"
+        className="relative h-[280px] bg-well sm:h-[320px]"
       >
         {/* dispensing screen beneath */}
         <div className="grid h-full grid-cols-2 gap-3 p-4" aria-hidden>
@@ -90,7 +90,7 @@ export function PharmacyPreview() {
   ]
   return (
     <BrowserFrame title="Ops Console · Delivery & Supply Pipeline">
-      <div className="h-[320px] space-y-3 bg-well p-4 sm:h-[380px]">
+      <div className="h-[280px] space-y-3 bg-well p-4 sm:h-[320px]">
         <div className="flex items-center gap-2">
           {stages.map((s, i) => (
             <div key={s.name} className="flex flex-1 items-center gap-2">
@@ -149,7 +149,7 @@ export function EnlightenPreview() {
         : 'Okay. What do you want to do next?'
   return (
     <BrowserFrame title="EnlightenME · Build your AI buddy">
-      <div className="flex h-[320px] items-center justify-center bg-[#0E1322] p-4 sm:h-[380px]">
+      <div className="flex h-[280px] items-center justify-center bg-[#0E1322] p-4 sm:h-[320px]">
         <div className="w-full max-w-[340px] rounded-xl border border-white/10 bg-[#161C2E] p-4 text-white">
           <p className="text-[11px] text-white/60">Choose your buddy</p>
           <div className="mt-2 flex gap-1.5">
