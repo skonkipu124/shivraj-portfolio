@@ -17,6 +17,8 @@ export interface CaseStudy {
   /** One-line pitch and three short tags for the home page card. */
   teaser: string
   highlights: string[]
+  /** Role, stack and three headline numbers shown on the home page card. */
+  card: { role: string; stack: string[]; metrics: { value: string; label: string }[] }
   bullets: string[]
   lede: string
   meta: { k: string; v: string }[]
@@ -46,6 +48,15 @@ export const CASES: Record<Slug, CaseStudy> = {
     title: 'Authcare',
     teaser: 'One docked panel that replaces juggling fax, voicemail, and prior-auth inboxes inside retail pharmacy software.',
     highlights: ['Prior authorization', 'Clinical intake', 'Interactive sandbox'],
+    card: {
+      role: 'Product Engineer & UX Designer',
+      stack: ['Figma', 'React', 'TypeScript', 'Tailwind'],
+      metrics: [
+        { value: '4 → 1', label: 'Intake channels unified' },
+        { value: '5 Stages', label: 'Visible PA lifecycle' },
+        { value: '2 Roles', label: 'Techs & pharmacists' },
+      ],
+    },
     subtitle: 'Prior Authorization & Clinical Intake Companion',
     label: 'Product Concept & Interactive Prototype',
     tag: 'CLINICAL WORKFLOW · B2B WEB APP · PRODUCT CONCEPT & PROTOTYPE',
@@ -145,6 +156,15 @@ export const CASES: Record<Slug, CaseStudy> = {
     title: 'Pharmacy Delivery & Supply Chain AI Automation',
     teaser: 'Automated intake pipeline and exception dashboard for patient deliveries and supply orders across a multi-location pharmacy.',
     highlights: ['AI data pipeline', 'Exception dashboard', 'Multi-location'],
+    card: {
+      role: 'UI/UX Designer & Product Engineer',
+      stack: ['n8n', 'JavaScript', 'PrimeRx', 'Web UI'],
+      metrics: [
+        { value: '4 Sites', label: 'Served by one pipeline' },
+        { value: '3 Systems', label: 'Integrated end to end' },
+        { value: 'Daily', label: 'Fulfillment cycles automated' },
+      ],
+    },
     subtitle: 'Intake pipeline & operator exception dashboard',
     label: 'Live Production Workflow & Internal Tool',
     tag: 'HEALTHCARE OPS · AI WORKFLOW · LIVE PRODUCTION',
@@ -244,6 +264,15 @@ export const CASES: Record<Slug, CaseStudy> = {
     title: 'EnlightenME',
     teaser: 'A web platform where young adults build an AI buddy, talk things through, and reach real people when it matters.',
     highlights: ['AI companion', 'Figma prototype', '11 interviews'],
+    card: {
+      role: 'Lead UX/UI Designer (solo, end to end)',
+      stack: ['Figma', 'Illustrator', 'After Effects'],
+      metrics: [
+        { value: '11', label: 'User interviews' },
+        { value: '2 Rounds', label: 'Usability testing' },
+        { value: '4 Weeks', label: 'Research to hi-fi' },
+      ],
+    },
     subtitle: 'AI Companion Web Platform for Mental & Emotional Wellbeing',
     label: 'Product Concept & Interactive Prototype',
     tag: 'DIGITAL HEALTH · AI COMPANION · PRODUCT CONCEPT & PROTOTYPE',
