@@ -14,6 +14,9 @@ export interface CaseStudy {
   label: 'Product Concept & Interactive Prototype' | 'Live Production Workflow & Internal Tool'
   tag: string
   summary: string
+  /** One-line pitch and three short tags for the home page card. */
+  teaser: string
+  highlights: string[]
   bullets: string[]
   lede: string
   meta: { k: string; v: string }[]
@@ -41,6 +44,8 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'authcare',
     index: '01',
     title: 'Authcare',
+    teaser: 'One docked panel that replaces juggling fax, voicemail, and prior-auth inboxes inside retail pharmacy software.',
+    highlights: ['Prior authorization', 'Clinical intake', 'Interactive sandbox'],
     subtitle: 'Prior Authorization & Clinical Intake Companion',
     label: 'Product Concept & Interactive Prototype',
     tag: 'CLINICAL WORKFLOW · B2B WEB APP · PRODUCT CONCEPT & PROTOTYPE',
@@ -138,6 +143,8 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'pharmacy-automation',
     index: '02',
     title: 'Pharmacy Delivery & Supply Chain AI Automation',
+    teaser: 'Automated intake pipeline and exception dashboard for patient deliveries and supply orders across a multi-location pharmacy.',
+    highlights: ['AI data pipeline', 'Exception dashboard', 'Multi-location'],
     subtitle: 'Intake pipeline & operator exception dashboard',
     label: 'Live Production Workflow & Internal Tool',
     tag: 'HEALTHCARE OPS · AI WORKFLOW · LIVE PRODUCTION',
@@ -235,6 +242,8 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'enlighten-me',
     index: '03',
     title: 'EnlightenME',
+    teaser: 'A web platform where young adults build an AI buddy, talk things through, and reach real people when it matters.',
+    highlights: ['AI companion', 'Figma prototype', '11 interviews'],
     subtitle: 'AI Companion Web Platform for Mental & Emotional Wellbeing',
     label: 'Product Concept & Interactive Prototype',
     tag: 'DIGITAL HEALTH · AI COMPANION · PRODUCT CONCEPT & PROTOTYPE',

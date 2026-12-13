@@ -42,7 +42,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       className="glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12"
     >
       {slug === 'enlighten-me' ? (
-        <div className="relative aspect-video overflow-hidden border-b border-line bg-[#120A24] lg:col-span-7 lg:aspect-auto lg:border-b-0 lg:border-r">
+        <div className="relative aspect-video overflow-hidden border-b border-line bg-[#120A24] lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r">
           <InViewVideo
             src={enVideo}
             poster={enVideoPoster}
@@ -51,37 +51,30 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
           />
         </div>
       ) : (
-        <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-6 lg:col-span-7 lg:border-b-0 lg:border-r">
+        <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-5 lg:col-span-7 lg:border-b-0 lg:border-r">
           <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(15,118,110,0.45)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(122,162,255,0.35)] rounded-xl">
             {PREVIEW[slug]()}
           </div>
         </div>
       )}
-      <div className="flex flex-col p-6 sm:p-8 lg:col-span-5">
+      <div className="flex flex-col p-6 sm:p-7 lg:col-span-5">
         <div className="flex items-center justify-between gap-3">
           <span className="font-mono text-[13px] font-semibold text-teal">{c.index}</span>
           <span className="chip border-line bg-subtle text-muted">
             {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
           </span>
         </div>
-        <p className="label mt-4 leading-relaxed">{c.tag}</p>
-        <h3 className="mt-2 text-[22px] font-bold leading-[1.2] sm:text-[24px]">
-          {c.title}
-          {c.slug !== 'pharmacy-automation' && <span className="text-body">: {c.subtitle}</span>}
-        </h3>
-        <p className="mt-3 text-[15.5px]">{c.summary}</p>
-        <ul className="mt-5 space-y-2.5 border-t border-line pt-5">
-          {c.bullets.map((b) => {
-            const isRole = b.startsWith('Role:')
-            return (
-              <li key={b} className={`flex gap-2.5 text-[14.5px] leading-snug ${isRole ? 'text-muted' : 'text-ink'}`}>
-                <span className={`mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full ${isRole ? 'bg-line' : 'bg-teal'}`} aria-hidden />
-                <span>{b}</span>
-              </li>
-            )
-          })}
+        <h3 className="mt-4 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
+        {c.slug !== 'pharmacy-automation' && <p className="mt-1 text-[14.5px] font-medium leading-snug text-muted">{c.subtitle}</p>}
+        <p className="mt-3 text-[15px] leading-relaxed">{c.teaser}</p>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Highlights">
+          {c.highlights.map((h) => (
+            <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] font-medium text-body">
+              {h}
+            </li>
+          ))}
         </ul>
-        <div className="mt-auto pt-6">
+        <div className="mt-auto pt-5">
           <Link
             to={`/work/${c.slug}`}
             className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border border-teal-line bg-teal-tint px-5 text-[15.5px] font-semibold text-teal transition-colors duration-[250ms] ease-calm hover:border-teal hover:bg-teal hover:text-on-teal dark:border-teal/50 dark:bg-teal/5 dark:hover:bg-teal"
@@ -101,9 +94,9 @@ function StackedWork() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   return (
-    <div ref={ref} className="space-y-8 lg:space-y-16 lg:pb-8">
+    <div ref={ref} className="space-y-8 lg:space-y-20 lg:pb-10">
       {CASE_ORDER.map((s, i) => (
-        <div key={s} className="[@media(min-width:1024px)_and_(min-height:840px)]:sticky" style={{ top: 100 + i * 28 }}>
+        <div key={s} className="[@media(min-width:1024px)_and_(min-height:620px)]:sticky" style={{ top: 92 + i * 24 }}>
           <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
         </div>
       ))}
