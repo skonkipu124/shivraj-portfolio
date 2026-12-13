@@ -67,8 +67,20 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
         <h3 className="mt-4 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
         {c.slug !== 'pharmacy-automation' && <p className="mt-1 text-[14.5px] font-medium leading-snug text-muted">{c.subtitle}</p>}
         <p className="mt-3 text-[15px] leading-relaxed">{c.teaser}</p>
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Highlights">
-          {c.highlights.map((h) => (
+        <p className="mt-3 text-[13.5px] text-muted">
+          <span className="font-semibold text-ink">Role:</span> {c.card.role}
+        </p>
+        <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
+          {c.card.metrics.map((m) => (
+            <div key={m.label} className="rounded-xl border border-line bg-subtle px-3 py-2.5">
+              <dt className="sr-only">{m.label}</dt>
+              <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
+              <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tools">
+          {c.card.stack.map((h) => (
             <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] font-medium text-body">
               {h}
             </li>
