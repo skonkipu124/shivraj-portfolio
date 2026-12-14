@@ -71,19 +71,19 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         </div>
       )}
       <div className="flex flex-col p-6 sm:p-7 lg:col-span-5">
-        {/* Same header as the phone cards: big number beside the name, role and status pill. */}
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4">
+        {/* Big number on the left; name with the status pill on the right, role below. */}
+        {/* Status sits on the top line, right aligned; number, name and role share one left edge below it. */}
+        <div className="flex justify-end">
+          <span className="rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
+            {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
+          </span>
+        </div>
+        <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
           <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
-          <h3 className="text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
-          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] leading-snug">
-            <span className="font-medium text-muted">
-              <span className="sr-only">Role: </span>
-              {c.card.role}
-            </span>
-            <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
-            <span className="shrink-0 rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
-              {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
-            </span>
+          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
+          <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
+            <span className="sr-only">Role: </span>
+            {c.card.role}
           </p>
         </div>
         {c.slug !== 'pharmacy-automation' && <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{c.subtitle}</p>}
@@ -100,7 +100,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
                 )}
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
-                <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label}</dd>
+                <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label.replace('hi-fi', 'hi\u2011fi')}</dd>
               </div>
             )
           })}
