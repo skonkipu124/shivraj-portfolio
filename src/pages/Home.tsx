@@ -149,7 +149,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </div>
       )}
       <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
-        <div className="flex items-start justify-center gap-3">
+        <div className="flex items-center justify-center gap-3">
           <span className="font-display text-[24px] font-bold leading-[1.15] text-teal [@media(max-height:700px)]:text-[21px]">{c.index}</span>
           <h3 className="text-left text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{c.title}</h3>
         </div>
@@ -269,42 +269,47 @@ export default function Home() {
     <Page>
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
-      <section className="page relative grid items-center gap-10 pb-14 pt-10 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
-        <div className="text-center lg:col-span-7 lg:text-left">
+      <section className="page relative grid items-center gap-6 pb-14 pt-6 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-7">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
             <span className="relative flex h-2 w-2" aria-hidden>
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-30 motion-reduce:hidden" />
               <span className="glow-dot relative inline-flex h-2 w-2 rounded-full bg-teal" />
             </span>
-            Open to Full-Time Healthcare Product Engineer &amp; UX/UI Designer Roles
+            <span className="sm:hidden">Open to full-time roles</span>
+            <span className="hidden sm:inline">Open to Full-Time Healthcare Product Engineer &amp; UX/UI Designer Roles</span>
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mx-auto mt-7 max-w-[900px] text-[38px] lg:mx-0 font-bold leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
-            I design and engineer calm, error-resistant web systems for healthcare.
+          <h1 className="mt-5 max-w-[900px] text-[30px] font-bold sm:mt-7 leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
+            <span className="sm:hidden">I design and build calm software for healthcare.</span>
+            <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mx-auto mt-6 max-w-[62ch] text-[17px] sm:text-[18px] lg:mx-0">
+          <p className="mt-4 max-w-[62ch] text-[16px] sm:hidden">
+            Healthcare Product Engineer &amp; UX/UI Designer with 7+ years of experience.
+          </p>
+          <p className="mt-6 hidden max-w-[62ch] text-[18px] sm:block">
             Healthcare Product Engineer and UX/UI Designer with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years of
             experience building human-centered interfaces, design systems, and automated clinical workflows.
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
+        <Reveal delay={0.18} className="mt-7 flex flex-wrap gap-3 sm:mt-9">
           <button
             onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-primary min-w-[248px] sm:min-w-0"
+            className="btn-primary w-full sm:w-auto"
           >
             Explore Selected Work <ArrowDown size={16} aria-hidden />
           </button>
-          <Link to="/about" className="btn-secondary min-w-[248px] sm:min-w-0">
+          <Link to="/about" className="btn-secondary w-full sm:w-auto">
             About My Background <ArrowRight size={16} aria-hidden />
           </Link>
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="mx-auto w-full max-w-[320px] sm:max-w-[400px] lg:col-span-5 lg:max-w-none">
+        <Reveal delay={0.12} className="order-first mx-auto w-full max-w-[230px] sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
           <HeroPortrait />
         </Reveal>
       </section>
