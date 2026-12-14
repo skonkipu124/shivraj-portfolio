@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronsRight, ClipboardCheck, Clock, Code2, GitMerge, LayoutGrid, MapPin, MessagesSquare, RefreshCw, Stethoscope, Users, Workflow, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -23,6 +23,36 @@ const PREVIEW: Record<Slug, () => ReactNode> = {
   authcare: () => <AuthcarePreview />,
   'pharmacy-automation': () => <PharmacyPreview />,
   'enlighten-me': () => <EnlightenPreview />,
+}
+
+/** Icon shown above each metric on the work cards, keyed by the metric value. */
+const METRIC_ICON: Record<string, LucideIcon> = {
+  '4 → 1': GitMerge,
+  '5 Stages': ChevronsRight,
+  '2 Roles': Users,
+  '4 Sites': MapPin,
+  '3 Systems': Workflow,
+  Daily: RefreshCw,
+  '11': MessagesSquare,
+  '2 Rounds': ClipboardCheck,
+  '4 Weeks': Clock,
+}
+
+/** Desktop cards: tighter wording, same meaning, so every name, subtitle and stat label sits on one line. */
+const DESK_TITLE: Partial<Record<Slug, string>> = {
+  'pharmacy-automation': 'Pharmacy Supply Chain AI Automation',
+}
+const DESK_SUBTITLE: Partial<Record<Slug, string>> = {
+  'enlighten-me': 'AI Companion for Mental & Emotional Wellbeing',
+}
+const DESK_METRIC: Record<string, string> = {
+  'Intake channels unified': 'Channels unified',
+  'Visible PA lifecycle': 'PA lifecycle shown',
+  'Techs & pharmacists': 'Techs & RPhs',
+  'Served by one pipeline': 'One pipeline',
+  'Integrated end to end': 'Linked end to end',
+  'Fulfillment cycles automated': 'Cycles automated',
+  'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
 function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
@@ -58,26 +88,39 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         </div>
       )}
       <div className="flex flex-col p-6 sm:p-7 lg:col-span-5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[13px] font-semibold text-teal">{c.index}</span>
-          <span className="chip border-line bg-subtle text-muted">
+        {/* Big number on the left; name with the status pill on the right, role below. */}
+        {/* Status sits on the top line, right aligned; number, name and role share one left edge below it. */}
+        <div className="flex justify-end">
+          <span className="rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
             {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
           </span>
         </div>
-        <h3 className="mt-4 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
-        {c.slug !== 'pharmacy-automation' && <p className="mt-1 text-[14.5px] font-medium leading-snug text-muted">{c.subtitle}</p>}
-        <p className="mt-3 text-[15px] leading-relaxed">{c.teaser}</p>
-        <p className="mt-3 text-[13.5px] text-muted">
-          <span className="font-semibold text-ink">Role:</span> {c.card.role}
-        </p>
-        <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
-          {c.card.metrics.map((m) => (
-            <div key={m.label} className="rounded-xl border border-line bg-subtle px-3 py-2.5">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
-              <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label}</dd>
-            </div>
-          ))}
+        <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
+          <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
+          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{DESK_TITLE[c.slug] ?? c.title}</h3>
+          <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
+            <span className="sr-only">Role: </span>
+            {c.card.role}
+          </p>
+        </div>
+        {c.slug !== 'pharmacy-automation' && <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>}
+        <p className="mt-2 text-[15px] leading-relaxed">{c.teaser}</p>
+        <dl className="mt-5 grid grid-cols-3 gap-2.5" aria-label="Key numbers">
+          {c.card.metrics.map((m) => {
+            const Icon = METRIC_ICON[m.value]
+            return (
+              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-3 py-3 text-center">
+                {Icon && (
+                  <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-teal-tint text-teal" aria-hidden>
+                    <Icon size={17} />
+                  </span>
+                )}
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
+                <dd className="mt-0.5 whitespace-nowrap text-[12px] leading-snug text-muted">{DESK_METRIC[m.label] ?? m.label}</dd>
+              </div>
+            )
+          })}
         </dl>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tools">
           {c.card.stack.map((h) => (
@@ -89,7 +132,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         <div className="mt-auto pt-5">
           <Link
             to={`/work/${c.slug}`}
-            className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border border-teal-line bg-teal-tint px-5 text-[15.5px] font-semibold text-teal transition-colors duration-[250ms] ease-calm hover:border-teal hover:bg-teal hover:text-on-teal dark:border-teal/50 dark:bg-teal/5 dark:hover:bg-teal"
+            className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(13_148_136_/_0.6)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
             aria-label={`Read case study: ${c.title}`}
           >
             Read Case Study
@@ -140,7 +183,9 @@ const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
 const MOBILE_METRIC: Record<string, string> = {
   'Intake channels unified': 'Channels unified',
   'Fulfillment cycles automated': 'Cycles automated',
+  'Research to hi-fi': 'Research to hi\u2011fi',
 }
+
 
 function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
@@ -171,25 +216,33 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
           </span>
           <h3 className="text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px] [@media(max-width:359px)]:text-[17px]">{short.title}</h3>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] leading-[1.3] [@media(max-width:359px)]:text-[12px]">
-            <span className="font-medium text-ink/75" aria-label={`Role: ${short.role}`}>{short.role}</span>
+            <span className="font-medium text-muted" aria-label={`Role: ${short.role}`}>{short.role}</span>
             <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
-            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
+            <span className="shrink-0 rounded-full bg-teal-tint px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-label text-teal">
               {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
             </span>
           </p>
         </div>
-        <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
-          {c.card.metrics.map((m) => (
-            <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-[14.5px] font-bold leading-tight text-teal">{m.value}</dd>
-              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
-            </div>
-          ))}
+        <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
+          {c.card.metrics.map((m) => {
+            const Icon = METRIC_ICON[m.value]
+            return (
+              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-2 py-2.5 text-center">
+                {Icon && (
+                  <span className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-teal-tint text-teal" aria-hidden>
+                    <Icon size={16} />
+                  </span>
+                )}
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="text-[15px] font-bold leading-tight text-teal">{m.value}</dd>
+                <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
+              </div>
+            )
+          })}
         </dl>
         <Link
           to={`/work/${c.slug}`}
-          className="mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-teal-line bg-teal-tint px-4 text-[15px] font-semibold text-teal active:bg-teal active:text-on-teal dark:border-teal/50 dark:bg-teal/5"
+          className="mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(13_148_136_/_0.6)] active:opacity-90"
           aria-label={`Read case study: ${c.title}`}
         >
           Read Case Study
