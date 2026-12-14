@@ -129,8 +129,22 @@ function useDesktopStack() {
   return desktop
 }
 
+/** Shorter name and role for the phone cards, so each fits on one line. */
+const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
+  authcare: { title: 'Authcare', role: 'Product Engineer & UX' },
+  'pharmacy-automation': { title: 'Pharmacy AI Automation', role: 'UX & Product Engineer' },
+  'enlighten-me': { title: 'EnlightenME', role: 'Lead UX/UI Designer' },
+}
+
+/** Shorter metric captions on phones so every tile fits in two lines. */
+const MOBILE_METRIC: Record<string, string> = {
+  'Intake channels unified': 'Channels unified',
+  'Fulfillment cycles automated': 'Cycles automated',
+}
+
 function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
+  const short = MOBILE_SHORT[slug]
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]">
       {slug === 'enlighten-me' ? (
@@ -149,24 +163,27 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </div>
       )}
       <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
-        <div className="flex items-center justify-center gap-3">
-          <span className="font-display text-[24px] font-bold leading-[1.15] text-teal [@media(max-height:700px)]:text-[21px]">{c.index}</span>
-          <h3 className="text-left text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{c.title}</h3>
-        </div>
-        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
-          <p className="text-[13px] text-muted">
-            <span className="font-semibold text-ink">Role:</span> {c.card.role}
-          </p>
-          <span className="chip border-line bg-subtle text-muted">
-            {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
+        {/* Number on the left, sized to the height of the two lines beside it:
+            name on top, then role and status as plain coloured text. */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 text-left">
+          <span className="row-span-2 font-display text-[46px] font-bold leading-[0.95] tracking-tight text-teal [@media(max-height:700px)]:text-[40px] [@media(max-width:359px)]:text-[38px]">
+            {c.index}
           </span>
+          <h3 className="text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px] [@media(max-width:359px)]:text-[17px]">{short.title}</h3>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] leading-[1.3] [@media(max-width:359px)]:text-[12px]">
+            <span className="font-medium text-ink/75" aria-label={`Role: ${short.role}`}>{short.role}</span>
+            <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
+            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
+              {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
+            </span>
+          </p>
         </div>
         <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
           {c.card.metrics.map((m) => (
             <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
               <dt className="sr-only">{m.label}</dt>
               <dd className="text-[14.5px] font-bold leading-tight text-teal">{m.value}</dd>
-              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{m.label}</dd>
+              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
             </div>
           ))}
         </dl>
