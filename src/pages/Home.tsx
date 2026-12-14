@@ -38,6 +38,23 @@ const METRIC_ICON: Record<string, LucideIcon> = {
   '4 Weeks': Clock,
 }
 
+/** Desktop cards: tighter wording, same meaning, so every name, subtitle and stat label sits on one line. */
+const DESK_TITLE: Partial<Record<Slug, string>> = {
+  'pharmacy-automation': 'Pharmacy Supply Chain AI Automation',
+}
+const DESK_SUBTITLE: Partial<Record<Slug, string>> = {
+  'enlighten-me': 'AI Companion for Mental & Emotional Wellbeing',
+}
+const DESK_METRIC: Record<string, string> = {
+  'Intake channels unified': 'Channels unified',
+  'Visible PA lifecycle': 'PA lifecycle shown',
+  'Techs & pharmacists': 'Techs & RPhs',
+  'Served by one pipeline': 'One pipeline',
+  'Integrated end to end': 'Linked end to end',
+  'Fulfillment cycles automated': 'Cycles automated',
+  'Research to hi-fi': 'Research to hi\u2011fi',
+}
+
 function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
   const c = CASES[slug]
   const reduce = useReducedMotion()
@@ -80,13 +97,13 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         </div>
         <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
           <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
-          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
+          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{DESK_TITLE[c.slug] ?? c.title}</h3>
           <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
             <span className="sr-only">Role: </span>
             {c.card.role}
           </p>
         </div>
-        {c.slug !== 'pharmacy-automation' && <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{c.subtitle}</p>}
+        {c.slug !== 'pharmacy-automation' && <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>}
         <p className="mt-2 text-[15px] leading-relaxed">{c.teaser}</p>
         <dl className="mt-5 grid grid-cols-3 gap-2.5" aria-label="Key numbers">
           {c.card.metrics.map((m) => {
@@ -100,7 +117,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
                 )}
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
-                <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label.replace('hi-fi', 'hi\u2011fi')}</dd>
+                <dd className="mt-0.5 whitespace-nowrap text-[12px] leading-snug text-muted">{DESK_METRIC[m.label] ?? m.label}</dd>
               </div>
             )
           })}
