@@ -269,7 +269,7 @@ export default function Home() {
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
       <section className="page relative grid items-center gap-10 pb-14 pt-10 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
-        <div className="lg:col-span-7">
+        <div className="text-center lg:col-span-7 lg:text-left">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
             <span className="relative flex h-2 w-2" aria-hidden>
@@ -280,24 +280,24 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-7 max-w-[900px] text-[38px] font-bold leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
+          <h1 className="mx-auto mt-7 max-w-[900px] text-[38px] lg:mx-0 font-bold leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
             I design and engineer calm, error-resistant web systems for healthcare.
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mt-6 max-w-[62ch] text-[17px] sm:text-[18px]">
+          <p className="mx-auto mt-6 max-w-[62ch] text-[17px] sm:text-[18px] lg:mx-0">
             Healthcare Product Engineer and UX/UI Designer with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years of
             experience building human-centered interfaces, design systems, and automated clinical workflows.
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-9 flex flex-wrap gap-3">
+        <Reveal delay={0.18} className="mt-9 flex flex-wrap justify-center gap-3 lg:justify-start">
           <button
             onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-primary"
+            className="btn-primary min-w-[248px] sm:min-w-0"
           >
             Explore Selected Work <ArrowDown size={16} aria-hidden />
           </button>
-          <Link to="/about" className="btn-secondary">
+          <Link to="/about" className="btn-secondary min-w-[248px] sm:min-w-0">
             About My Background <ArrowRight size={16} aria-hidden />
           </Link>
         </Reveal>
