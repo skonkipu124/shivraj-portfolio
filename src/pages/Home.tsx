@@ -1,6 +1,6 @@
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope } from 'lucide-react'
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
@@ -116,6 +116,126 @@ function StackedWork() {
   )
 }
 
+/** Desktop keeps the sticky deck; phones and short screens get the pinned scroll stack. */
+const DESKTOP_STACK = '(min-width: 1024px) and (min-height: 620px)'
+function useDesktopStack() {
+  const [desktop, setDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia(DESKTOP_STACK).matches)
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_STACK)
+    const on = () => setDesktop(mq.matches)
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  return desktop
+}
+
+function MobileWorkCard({ slug }: { slug: Slug }) {
+  const c = CASES[slug]
+  return (
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]">
+      {slug === 'enlighten-me' ? (
+        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-[#120A24]">
+          <InViewVideo
+            src={enVideo}
+            poster={enVideoPoster}
+            className="absolute inset-0 h-full w-full object-cover"
+            label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
+          />
+        </div>
+      ) : (
+        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-subtle p-3">
+          <div className="pointer-events-none origin-top">{PREVIEW[slug]()}</div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-subtle to-transparent" aria-hidden />
+        </div>
+      )}
+      <div className="flex shrink-0 flex-col px-5 pb-5 pt-4">
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[12.5px] font-semibold text-teal">{c.index}</span>
+          <span className="chip border-line bg-subtle text-muted">
+            {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
+          </span>
+        </div>
+        <h3 className="mt-2 text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px]">{c.title}</h3>
+        <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug [@media(max-height:700px)]:hidden">{c.teaser}</p>
+        <p className="mt-2 text-[12.5px] text-muted">
+          <span className="font-semibold text-ink">Role:</span> {c.card.role}
+        </p>
+        <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
+          {c.card.metrics.map((m) => (
+            <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
+              <dt className="sr-only">{m.label}</dt>
+              <dd className="text-[14.5px] font-bold leading-tight text-teal">{m.value}</dd>
+              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{m.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link
+          to={`/work/${c.slug}`}
+          className="mt-3.5 flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border border-teal-line bg-teal-tint px-4 text-[15px] font-semibold text-teal active:bg-teal active:text-on-teal dark:border-teal/50 dark:bg-teal/5"
+          aria-label={`Read case study: ${c.title}`}
+        >
+          Read Case Study
+          <ArrowRight size={18} aria-hidden />
+        </Link>
+      </div>
+    </article>
+  )
+}
+
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
+
+/** One card of the phone stack: slides up and expands in, then compresses and tucks up behind the next. */
+function MobileStackLayer({ slug, i, n, progress }: { slug: Slug; i: number; n: number; progress: MotionValue<number> }) {
+  // t runs 0 → n-1; each hand-off happens between k+0.15 and k+0.85, holding still around whole numbers
+  const at = (t: number) => t / (n - 1)
+  const keys = [i - 0.85, i - 0.15, i + 0.15, i + 0.85, i + 1.15, i + 1.85].map(at)
+  const y = useTransform(progress, keys, ['105%', '0%', '0%', '-14px', '-14px', '-26px'], { ease })
+  const scale = useTransform(progress, keys, [0.94, 1, 1, 0.9, 0.9, 0.82], { ease })
+  const shade = useTransform(progress, keys, [0, 0, 0, 0.28, 0.28, 0.45], { ease })
+  return (
+    <motion.div className="absolute inset-0" style={{ y, scale, zIndex: i, transformOrigin: 'top center' }}>
+      <MobileWorkCard slug={slug} />
+      <motion.div className="pointer-events-none absolute inset-0 rounded-2xl bg-canvas" style={{ opacity: shade }} aria-hidden />
+    </motion.div>
+  )
+}
+
+function MobileStack() {
+  const ref = useRef<HTMLDivElement>(null)
+  const reduce = useReducedMotion()
+  const n = CASE_ORDER.length
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 })
+  if (reduce) {
+    return (
+      <div className="space-y-6">
+        {CASE_ORDER.map((s) => (
+          <div key={s} className="h-[min(720px,calc(100svh-100px))]">
+            <MobileWorkCard slug={s} />
+          </div>
+        ))}
+      </div>
+    )
+  }
+  return (
+    <div ref={ref} className="relative" style={{ height: `${n * 95}svh` }}>
+      <div className="sticky top-[68px] h-[calc(100svh-68px)] pb-4 pt-9 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-7">
+        <motion.div
+          className="relative h-full"
+          initial={{ opacity: 0, y: 48, scale: 0.94 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.7, ease: EASE }}
+        >
+          {CASE_ORDER.map((s, i) => (
+            <MobileStackLayer key={s} slug={s} i={i} n={n} progress={smooth} />
+          ))}
+        </motion.div>
+      </div>
+    </div>
+  )
+}
+
 const HERO_TAGS = [
   { label: 'Clinical Workflows', Icon: Stethoscope, pos: 'left-[-2%] top-[10%] sm:left-[-10%] sm:top-[18%]', delay: 0 },
   { label: 'Design Systems', Icon: LayoutGrid, pos: 'right-[-2%] top-[66%] sm:right-[-8%] sm:top-[50%]', delay: 1.2 },
@@ -158,6 +278,7 @@ function HeroPortrait() {
 }
 
 export default function Home() {
+  const desktopStack = useDesktopStack()
   return (
     <Page>
       <div className="relative">
@@ -225,7 +346,7 @@ export default function Home() {
               Every preview is a working React component populated with synthetic healthcare data. Hover or interact to explore.
             </p>
           </Reveal>
-          <StackedWork />
+          {desktopStack ? <StackedWork /> : <MobileStack />}
         </div>
       </section>
     </Page>
