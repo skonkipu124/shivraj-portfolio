@@ -53,7 +53,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; overscroll-behavior-x: none; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     @apply bg-canvas text-body font-sans antialiased;
@@ -277,4 +277,10 @@ html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
 }
 @media (prefers-reduced-motion: reduce) {
   .btn-primary:hover::after, .btn-secondary:hover::after { animation: none; }
+}
+
+/* Phones: keep the glass look but drop the costly parts so scrolling stays snappy */
+@media (max-width: 1023px) {
+  .work-glow { animation: none; filter: blur(60px); will-change: auto; }
+  .work-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

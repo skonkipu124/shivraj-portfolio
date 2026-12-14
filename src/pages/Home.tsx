@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from 'framer-motion'
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -185,10 +185,9 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
 /** One card of the phone stack: slides up and expands in, then compresses and tucks up behind the next. */
-function MobileStackLayer({ slug, i, n, progress }: { slug: Slug; i: number; n: number; progress: MotionValue<number> }) {
+function MobileStackLayer({ slug, i, progress }: { slug: Slug; i: number; progress: MotionValue<number> }) {
   // t runs 0 → n-1; each hand-off happens between k+0.15 and k+0.85, holding still around whole numbers
-  const at = (t: number) => t / (n - 1)
-  const keys = [i - 0.85, i - 0.15, i + 0.15, i + 0.85, i + 1.15, i + 1.85].map(at)
+  const keys = [i - 0.85, i - 0.15, i + 0.15, i + 0.85, i + 1.15, i + 1.85]
   const y = useTransform(progress, keys, ['105%', '0%', '0%', '-14px', '-14px', '-26px'], { ease })
   const scale = useTransform(progress, keys, [0.94, 1, 1, 0.9, 0.9, 0.82], { ease })
   const shade = useTransform(progress, keys, [0, 0, 0, 0.28, 0.28, 0.45], { ease })
@@ -205,7 +204,8 @@ function MobileStack() {
   const reduce = useReducedMotion()
   const n = CASE_ORDER.length
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.4 })
+  // JS-side mapping to card steps (0 → n-1); keeps keyframes free of the native scroll-timeline path
+  const step = useTransform(scrollYProgress, (v) => v * (n - 1))
   if (reduce) {
     return (
       <div className="space-y-6">
@@ -228,7 +228,7 @@ function MobileStack() {
           transition={{ duration: 0.7, ease: EASE }}
         >
           {CASE_ORDER.map((s, i) => (
-            <MobileStackLayer key={s} slug={s} i={i} n={n} progress={smooth} />
+            <MobileStackLayer key={s} slug={s} i={i} progress={step} />
           ))}
         </motion.div>
       </div>
@@ -329,7 +329,7 @@ export default function Home() {
       <section id="selected-work" className="page pt-20 sm:pt-28">
         <div className="relative isolate py-10 sm:py-14">
           {/* bottom layer: soft colour glows */}
-          <div className="pointer-events-none absolute -inset-x-6 -inset-y-10 -z-20 sm:-inset-x-16" aria-hidden>
+          <div className="pointer-events-none absolute inset-x-0 -inset-y-10 -z-20 overflow-hidden lg:-inset-x-16" aria-hidden>
             <span className="work-glow work-glow-a" />
             <span className="work-glow work-glow-b" />
             <span className="work-glow work-glow-c" />
