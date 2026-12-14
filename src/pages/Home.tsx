@@ -163,21 +163,20 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </div>
       )}
       <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
-        {/* Number on the left spanning both rows; name on top, role + status below.
-            Role and status grow with their text to fill the row (no fixed 50/50 split). */}
-        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-left">
-          <span className="row-span-2 font-display text-[44px] font-bold leading-none text-teal [@media(max-height:700px)]:text-[38px]">
+        {/* Number on the left, sized to the height of the two lines beside it:
+            name on top, then role and status as plain coloured text. */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 text-left">
+          <span className="row-span-2 font-display text-[46px] font-bold leading-[0.95] tracking-tight text-teal [@media(max-height:700px)]:text-[40px] [@media(max-width:359px)]:text-[38px]">
             {c.index}
           </span>
-          <h3 className="text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{short.title}</h3>
-          <div className="flex gap-1.5 [@media(max-width:359px)]:flex-wrap">
-            <p className="min-w-0 flex-auto rounded-lg border border-line bg-subtle px-2.5 py-1.5 text-[12.5px] font-medium leading-snug text-ink" aria-label={`Role: ${short.role}`}>
-              {short.role}
-            </p>
-            <p className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-subtle px-2 py-1.5 font-mono text-[10.5px] font-semibold uppercase leading-snug tracking-label text-muted">
+          <h3 className="text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px] [@media(max-width:359px)]:text-[17px]">{short.title}</h3>
+          <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] leading-[1.3] [@media(max-width:359px)]:text-[12px]">
+            <span className="font-medium text-ink/75" aria-label={`Role: ${short.role}`}>{short.role}</span>
+            <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
+            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
               {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
-            </p>
-          </div>
+            </span>
+          </p>
         </div>
         <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
           {c.card.metrics.map((m) => (
