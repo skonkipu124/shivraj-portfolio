@@ -149,17 +149,21 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </div>
       )}
       <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
-        <div className="flex items-center justify-center gap-3">
-          <span className="font-display text-[24px] font-bold leading-[1.15] text-teal [@media(max-height:700px)]:text-[21px]">{c.index}</span>
-          <h3 className="text-left text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{c.title}</h3>
-        </div>
-        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
-          <p className="text-[13px] text-muted">
-            <span className="font-semibold text-ink">Role:</span> {c.card.role}
-          </p>
-          <span className="chip border-line bg-subtle text-muted">
-            {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
+        {/* Number on the left spanning both rows; name on top, role + status below.
+            Role and status grow with their text to fill the row (no fixed 50/50 split). */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 text-left">
+          <span className="row-span-2 font-display text-[44px] font-bold leading-none text-teal [@media(max-height:700px)]:text-[38px]">
+            {c.index}
           </span>
+          <h3 className="text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{c.title}</h3>
+          <div className="flex gap-1.5 [@media(max-width:359px)]:flex-wrap">
+            <p className="min-w-0 flex-auto rounded-lg border border-line bg-subtle px-2.5 py-1.5 text-[12.5px] leading-snug text-muted">
+              <span className="font-semibold text-ink">Role:</span> {c.card.role}
+            </p>
+            <p className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-subtle px-2.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase leading-snug tracking-label text-muted">
+              {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
+            </p>
+          </div>
         </div>
         <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
           {c.card.metrics.map((m) => (
