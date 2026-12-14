@@ -340,7 +340,7 @@ export default function Home() {
       <section id="selected-work" className="page pt-12 sm:pt-28">
         <div className="relative isolate py-8 sm:py-14">
           {/* bottom layer: soft colour glows */}
-          <div className="pointer-events-none absolute inset-x-0 -inset-y-10 -z-20 overflow-hidden lg:-inset-x-16" aria-hidden>
+          <div className="pointer-events-none absolute -inset-x-3 inset-y-0 -z-20 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:-inset-y-10 lg:rounded-none" aria-hidden>
             <span className="work-glow work-glow-a" />
             <span className="work-glow work-glow-b" />
             <span className="work-glow work-glow-c" />
