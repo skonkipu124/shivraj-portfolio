@@ -148,8 +148,8 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-subtle to-transparent" aria-hidden />
         </div>
       )}
-      <div className="flex shrink-0 flex-col px-5 pb-5 pt-4">
-        <div className="flex items-center justify-between gap-3">
+      <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
+        <div className="flex items-center justify-center gap-2.5">
           <span className="font-mono text-[12.5px] font-semibold text-teal">{c.index}</span>
           <span className="chip border-line bg-subtle text-muted">
             {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
@@ -171,7 +171,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </dl>
         <Link
           to={`/work/${c.slug}`}
-          className="mt-3.5 flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border border-teal-line bg-teal-tint px-4 text-[15px] font-semibold text-teal active:bg-teal active:text-on-teal dark:border-teal/50 dark:bg-teal/5"
+          className="mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-teal-line bg-teal-tint px-4 text-[15px] font-semibold text-teal active:bg-teal active:text-on-teal dark:border-teal/50 dark:bg-teal/5"
           aria-label={`Read case study: ${c.title}`}
         >
           Read Case Study
