@@ -83,7 +83,7 @@ export default function EmergencyScreen() {
               <Siren size={16} aria-hidden /> Emergency
             </button>
             <div className="flex items-center gap-3 sm:mt-4 sm:flex-col sm:gap-2 sm:text-center">
-              <img src={danny} alt="Danny, a friendly 3D character with orange hair" className="h-20 w-auto shrink-0 sm:h-[210px]" />
+              <img src={danny} loading="lazy" alt="Danny, a friendly 3D character with orange hair" className="h-20 w-auto shrink-0 sm:h-[210px]" />
               <div>
                 <p className="font-display text-[17px] font-bold text-white">Danny</p>
                 <p className="text-[11.5px] text-white/50">your AI buddy</p>

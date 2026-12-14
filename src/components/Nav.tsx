@@ -109,8 +109,11 @@ export default function Nav() {
   const goToWork = useGoToWork()
   const { openResume } = useResume()
   const [contactOpen, setContactOpen] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
-  useEffect(() => setMenuOpen(false), [pathname])
+  // The menu remembers which page it was opened on, so it closes by itself when the page changes.
+  const [menuPath, setMenuPath] = useState<string | null>(null)
+  const menuOpen = menuPath === pathname
+  const setMenuOpen = (open: boolean | ((v: boolean) => boolean)) =>
+    setMenuPath(() => ((typeof open === 'function' ? open(menuOpen) : open) ? pathname : null))
 
   const workActive = pathname === '/' || pathname.startsWith('/work')
 

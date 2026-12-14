@@ -13,20 +13,20 @@ export default function Footer() {
         </div>
       </div>
       <div className="page relative py-16 sm:py-20">
-        <Reveal className="max-w-[720px]">
+        <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?
           </h2>
-          <p className="mt-4 max-w-read text-[17px]">
+          <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
             Authorized to work in the U.S. under F-1 STEM OPT (E-Verify eligible). Let's build high-trust clinical software.
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <CopyEmailButton />
             <LinkedInLink />
             <ResumeDownload />
           </div>
         </Reveal>
-        <div className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-6 text-sm text-muted">
+        <div className="mt-16 flex flex-col items-center gap-3 border-t border-line pt-6 text-center text-sm text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:text-left">
           <p>© 2026 Shivraj Konkipudi · Designed &amp; Engineered with Care</p>
           <p className="font-mono text-[12px] uppercase tracking-label">React · TypeScript · Tailwind CSS · AI Workflow</p>
         </div>
