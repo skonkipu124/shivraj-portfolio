@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronsRight, ClipboardCheck, Clock, Code2, GitMerge, LayoutGrid, MapPin, MessagesSquare, RefreshCw, Stethoscope, Users, Workflow, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -140,6 +140,20 @@ const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
 const MOBILE_METRIC: Record<string, string> = {
   'Intake channels unified': 'Channels unified',
   'Fulfillment cycles automated': 'Cycles automated',
+  'Research to hi-fi': 'Research to hi\u2011fi',
+}
+
+/** Icon shown above each metric on the phone cards, keyed by the metric value. */
+const MOBILE_METRIC_ICON: Record<string, LucideIcon> = {
+  '4 → 1': GitMerge,
+  '5 Stages': ChevronsRight,
+  '2 Roles': Users,
+  '4 Sites': MapPin,
+  '3 Systems': Workflow,
+  Daily: RefreshCw,
+  '11': MessagesSquare,
+  '2 Rounds': ClipboardCheck,
+  '4 Weeks': Clock,
 }
 
 function MobileWorkCard({ slug }: { slug: Slug }) {
@@ -171,25 +185,33 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
           </span>
           <h3 className="text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px] [@media(max-width:359px)]:text-[17px]">{short.title}</h3>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] leading-[1.3] [@media(max-width:359px)]:text-[12px]">
-            <span className="font-medium text-ink/75" aria-label={`Role: ${short.role}`}>{short.role}</span>
+            <span className="font-medium text-muted" aria-label={`Role: ${short.role}`}>{short.role}</span>
             <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
-            <span className="shrink-0 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
+            <span className="shrink-0 rounded-full bg-teal-tint px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-label text-teal">
               {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
             </span>
           </p>
         </div>
-        <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
-          {c.card.metrics.map((m) => (
-            <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-[14.5px] font-bold leading-tight text-teal">{m.value}</dd>
-              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
-            </div>
-          ))}
+        <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
+          {c.card.metrics.map((m) => {
+            const Icon = MOBILE_METRIC_ICON[m.value]
+            return (
+              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-2 py-2.5 text-center">
+                {Icon && (
+                  <span className="mb-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-teal-tint text-teal" aria-hidden>
+                    <Icon size={16} />
+                  </span>
+                )}
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="text-[15px] font-bold leading-tight text-teal">{m.value}</dd>
+                <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
+              </div>
+            )
+          })}
         </dl>
         <Link
           to={`/work/${c.slug}`}
-          className="mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-teal-line bg-teal-tint px-4 text-[15px] font-semibold text-teal active:bg-teal active:text-on-teal dark:border-teal/50 dark:bg-teal/5"
+          className="mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(13_148_136_/_0.6)] active:opacity-90"
           aria-label={`Read case study: ${c.title}`}
         >
           Read Case Study
