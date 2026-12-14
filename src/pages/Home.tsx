@@ -247,7 +247,7 @@ function HeroPortrait() {
       {HERO_TAGS.map((t) => (
         <motion.div
           key={t.label}
-          className={`absolute ${t.pos} z-10`}
+          className={`absolute ${t.pos} z-10 hidden sm:block`}
           animate={reduce ? undefined : { y: [0, -6, 0] }}
           transition={{ duration: 5, ease: 'easeInOut', repeat: Infinity, delay: t.delay }}
         >
@@ -260,6 +260,25 @@ function HeroPortrait() {
         </motion.div>
       ))}
     </figure>
+  )
+}
+
+/** Phones: the domain tags sit in a row under the portrait instead of over it. */
+function HeroTagRow() {
+  return (
+    <ul className="order-first -mt-2 flex flex-wrap justify-center gap-2 sm:hidden">
+      {HERO_TAGS.map((t) => (
+        <li
+          key={t.label}
+          className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-[12px] font-semibold text-ink"
+        >
+          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-tint text-teal">
+            <t.Icon size={12} aria-hidden />
+          </span>
+          {t.label}
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -312,6 +331,7 @@ export default function Home() {
         <Reveal delay={0.12} className="order-first mx-auto w-full max-w-[230px] sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
           <HeroPortrait />
         </Reveal>
+        <HeroTagRow />
       </section>
       </div>
 

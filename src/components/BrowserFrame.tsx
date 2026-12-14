@@ -21,7 +21,7 @@ export default function BrowserFrame({
           <span className="h-2.5 w-2.5 rounded-full bg-line-strong" />
         </div>
         <div className="flex h-6 min-w-0 flex-1 items-center justify-center rounded-md border border-line bg-surface px-2">
-          <span className="truncate font-mono text-[10.5px] text-muted">{title}</span>
+          <span className="truncate font-mono text-[10.5px] font-semibold text-ink lg:font-normal lg:text-muted">{title}</span>
         </div>
         {badge ? (
           <span className="hidden font-mono text-[10px] font-semibold uppercase tracking-label text-teal sm:inline">{badge}</span>
