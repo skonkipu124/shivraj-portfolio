@@ -25,12 +25,12 @@ const PREVIEW: Record<Slug, () => ReactNode> = {
   'enlighten-me': () => <EnlightenPreview />,
 }
 
-function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number; total: number; progress: MotionValue<number> }) {
+function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
   const c = CASES[slug]
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
-  const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : target])
+  const scale = useTransform(progress, [index / total, 1], [1, reduce || !animate ? 1 : target])
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
@@ -102,21 +102,21 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
 }
 
 /** Scroll-stacking deck: on large screens each card pins below the nav and the next slides over it. */
-function StackedWork() {
+function StackedWork({ animate }: { animate: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   return (
     <div ref={ref} className="space-y-8 lg:space-y-20 lg:pb-10">
       {CASE_ORDER.map((s, i) => (
         <div key={s} className="[@media(min-width:1024px)_and_(min-height:620px)]:sticky" style={{ top: 92 + i * 24 }}>
-          <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
+          <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} animate={animate} />
         </div>
       ))}
     </div>
   )
 }
 
-/** Desktop keeps the sticky deck; phones and short screens get the pinned scroll stack. */
+/** The sticky, scaling deck runs only on large screens; phones get a plain list of cards. */
 const DESKTOP_STACK = '(min-width: 1024px) and (min-height: 620px)'
 function useDesktopStack() {
   const [desktop, setDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia(DESKTOP_STACK).matches)
@@ -127,117 +127,6 @@ function useDesktopStack() {
     return () => mq.removeEventListener('change', on)
   }, [])
   return desktop
-}
-
-function MobileWorkCard({ slug }: { slug: Slug }) {
-  const c = CASES[slug]
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]">
-      {slug === 'enlighten-me' ? (
-        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-[#120A24]">
-          <InViewVideo
-            src={enVideo}
-            poster={enVideoPoster}
-            className="absolute inset-0 h-full w-full object-cover"
-            label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
-          />
-        </div>
-      ) : (
-        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-subtle p-3">
-          <div className="pointer-events-none origin-top">{PREVIEW[slug]()}</div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-subtle to-transparent" aria-hidden />
-        </div>
-      )}
-      <div className="flex shrink-0 flex-col px-5 pb-5 pt-4">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[12.5px] font-semibold text-teal">{c.index}</span>
-          <span className="chip border-line bg-subtle text-muted">
-            {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
-          </span>
-        </div>
-        <h3 className="mt-2 text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px]">{c.title}</h3>
-        <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug [@media(max-height:700px)]:hidden">{c.teaser}</p>
-        <p className="mt-2 text-[12.5px] text-muted">
-          <span className="font-semibold text-ink">Role:</span> {c.card.role}
-        </p>
-        <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
-          {c.card.metrics.map((m) => (
-            <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-[14.5px] font-bold leading-tight text-teal">{m.value}</dd>
-              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{m.label}</dd>
-            </div>
-          ))}
-        </dl>
-        <Link
-          to={`/work/${c.slug}`}
-          className="mt-3.5 flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border border-teal-line bg-teal-tint px-4 text-[15px] font-semibold text-teal active:bg-teal active:text-on-teal dark:border-teal/50 dark:bg-teal/5"
-          aria-label={`Read case study: ${c.title}`}
-        >
-          Read Case Study
-          <ArrowRight size={18} aria-hidden />
-        </Link>
-      </div>
-    </article>
-  )
-}
-
-/** One phone card: as the next card slides over it, it eases back and dims. */
-function MobileStackCard({
-  slug,
-  last,
-  next,
-  container,
-}: {
-  slug: Slug
-  last: boolean
-  next: React.RefObject<HTMLDivElement | null>
-  container: React.RefObject<HTMLDivElement | null>
-}) {
-  const { scrollYProgress } = useScroll({ container, target: next, offset: ['start end', 'start start'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1, last ? 1 : 0.9])
-  const y = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : -14])
-  const shade = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : 0.35])
-  return (
-    <motion.div className="relative h-full" style={{ scale, y, transformOrigin: 'top center' }}>
-      <MobileWorkCard slug={slug} />
-      <motion.div className="pointer-events-none absolute inset-0 rounded-2xl bg-canvas" style={{ opacity: shade }} aria-hidden />
-    </motion.div>
-  )
-}
-
-/**
- * Phones: the three cards live in their own snap scroller sized to the screen.
- * The browser does all the scrolling: one swipe settles on one card, and after the
- * last card the next swipe carries on down the page. No scroll hijacking.
- */
-function MobileStack() {
-  const scroller = useRef<HTMLDivElement>(null)
-  const r0 = useRef<HTMLDivElement>(null)
-  const r1 = useRef<HTMLDivElement>(null)
-  const r2 = useRef<HTMLDivElement>(null)
-  const refs = [r0, r1, r2] // one per CASE_ORDER entry
-  return (
-    <motion.div
-      className="mobile-snap h-[calc(100svh-68px)] pb-4 pt-2 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-1"
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.7, ease: EASE }}
-    >
-      <div ref={scroller} className="mobile-deck relative h-full overflow-y-auto rounded-2xl">
-        {/* snap targets live on plain blocks; sticky elements make unreliable snap points */}
-        {CASE_ORDER.map((s, i) => (
-          <span key={`snap-${s}`} className="mobile-deck-stop pointer-events-none absolute inset-x-0 h-full" style={{ top: `${i * 100}%` }} aria-hidden />
-        ))}
-        {CASE_ORDER.map((s, i) => (
-          <div key={s} ref={refs[i]} className="sticky top-0 h-full pt-3.5" style={{ zIndex: i }}>
-            <MobileStackCard slug={s} last={i === CASE_ORDER.length - 1} next={refs[i + 1] ?? refs[i]} container={scroller} />
-          </div>
-        ))}
-      </div>
-    </motion.div>
-  )
 }
 
 const HERO_TAGS = [
@@ -350,7 +239,7 @@ export default function Home() {
               Every preview is a working React component populated with synthetic healthcare data. Hover or interact to explore.
             </p>
           </Reveal>
-          {desktopStack ? <StackedWork /> : <MobileStack />}
+          <StackedWork animate={desktopStack} />
         </div>
       </section>
     </Page>
