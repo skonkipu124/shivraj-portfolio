@@ -268,7 +268,7 @@ export default function Home() {
     <Page>
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
-      <section className="page relative grid items-center gap-12 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
+      <section className="page relative grid items-center gap-10 pb-14 pt-10 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
@@ -303,7 +303,7 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none">
+        <Reveal delay={0.12} className="mx-auto w-full max-w-[320px] sm:max-w-[400px] lg:col-span-5 lg:max-w-none">
           <HeroPortrait />
         </Reveal>
       </section>
@@ -311,8 +311,8 @@ export default function Home() {
 
       <ProofStrip items={KPIS} />
 
-      <section id="selected-work" className="page pt-20 sm:pt-28">
-        <div className="relative isolate py-10 sm:py-14">
+      <section id="selected-work" className="page pt-12 sm:pt-28">
+        <div className="relative isolate py-8 sm:py-14">
           {/* bottom layer: soft colour glows */}
           <div className="pointer-events-none absolute inset-x-0 -inset-y-10 -z-20 overflow-hidden lg:-inset-x-16" aria-hidden>
             <span className="work-glow work-glow-a" />
@@ -322,13 +322,13 @@ export default function Home() {
           {/* middle layer: frosted glass panel */}
           <div className="work-glass pointer-events-none absolute -inset-x-3 inset-y-0 -z-10 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" aria-hidden />
           {/* top layer: heading and cards */}
-          <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-4">
+          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
               <p className="label text-teal">Selected Work</p>
               <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three clinical systems, built end to end</h2>
             </div>
             <p className="max-w-[44ch] text-[15px] text-muted">
-              Every preview is a working React component populated with synthetic healthcare data. Hover or interact to explore.
+              Every preview is a working React component populated with synthetic healthcare data.<span className="hidden lg:inline"> Hover or interact to explore.</span>
             </p>
           </Reveal>
           {desktopStack ? <StackedWork animate /> : <MobileStack />}
