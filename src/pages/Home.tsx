@@ -199,6 +199,148 @@ function MobileStackLayer({ slug, i, progress }: { slug: Slug; i: number; progre
   )
 }
 
+/**
+ * Phones: one swipe = one card. A fling that reaches the stack stops on the first card;
+ * inside the stack each swipe glides to the next (or previous) card, and swiping past
+ * either end hands scrolling back to the page.
+ */
+function useSwipeSteps(ref: React.RefObject<HTMLDivElement | null>, n: number, enabled: boolean) {
+  useEffect(() => {
+    if (!enabled || !window.matchMedia('(pointer: coarse)').matches) return
+    const root = document.documentElement
+    let animating = false
+    let raf = 0
+    let startY = 0
+    let fired = false
+    let touching = false
+    let lastY = window.scrollY
+    let lastTouch = -1e9 // only catch flings, never programmatic jumps (anchors, scroll restore)
+
+    const stops = () => {
+      const el = ref.current
+      if (!el) return null
+      const top = el.getBoundingClientRect().top + window.scrollY
+      const travel = el.offsetHeight - window.innerHeight
+      return Array.from({ length: n }, (_, k) => Math.round(top + (travel * k) / (n - 1)))
+    }
+    const inZone = (y: number, p: number[]) => y >= p[0] - 2 && y <= p[n - 1] + 2
+
+    // kill native momentum: hold the page still for a moment (iOS ignores a single scrollTo mid-fling)
+    let lockY: number | null = null
+    let lockTimer = 0
+    const halt = (y: number) => {
+      lockY = y
+      root.style.overflow = 'hidden'
+      window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })
+      window.clearTimeout(lockTimer)
+      lockTimer = window.setTimeout(() => {
+        root.style.overflow = ''
+        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })
+        lockY = null
+        lastY = window.scrollY
+      }, 280)
+    }
+
+    const glide = (to: number) => {
+      cancelAnimationFrame(raf)
+      const from = window.scrollY
+      const dist = to - from
+      const dur = 620
+      const t0 = performance.now()
+      animating = true
+      root.style.scrollBehavior = 'auto'
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / dur)
+        window.scrollTo(0, from + dist * ease(t))
+        if (t < 1) raf = requestAnimationFrame(tick)
+        else {
+          animating = false
+          root.style.scrollBehavior = ''
+          lastY = window.scrollY
+        }
+      }
+      raf = requestAnimationFrame(tick)
+    }
+
+    const step = (dir: 1 | -1) => {
+      const p = stops()
+      if (!p) return
+      const y = window.scrollY
+      let idx = 0
+      for (let k = 0; k < n; k++) if (Math.abs(p[k] - y) < Math.abs(p[idx] - y)) idx = k
+      const next = idx + dir
+      if (next < 0) glide(p[0] - Math.round(window.innerHeight * 0.55))
+      else if (next >= n) glide(p[n - 1] + Math.round(window.innerHeight * 0.55))
+      else glide(p[next])
+    }
+
+    const onStart = (e: TouchEvent) => {
+      touching = true
+      lastTouch = performance.now()
+      startY = e.touches[0].clientY
+      fired = false
+    }
+    const onMove = (e: TouchEvent) => {
+      const p = stops()
+      if (!p) return
+      if (animating || lockY !== null) {
+        e.preventDefault()
+        return
+      }
+      if (!inZone(window.scrollY, p)) return
+      e.preventDefault()
+      const dy = startY - e.touches[0].clientY
+      if (!fired && Math.abs(dy) > 28) {
+        fired = true
+        step(dy > 0 ? 1 : -1)
+      }
+    }
+    const onEnd = () => {
+      touching = false
+      lastTouch = performance.now()
+    }
+    // a fast fling from outside: stop exactly on the first (or last) card
+    const onScroll = () => {
+      const y = window.scrollY
+      if (lockY !== null) {
+        if (Math.abs(y - lockY) > 1) window.scrollTo({ top: lockY, behavior: 'instant' as ScrollBehavior })
+        return
+      }
+      if (!animating && (touching || performance.now() - lastTouch < 2500)) {
+        const p = stops()
+        if (p) {
+          if (lastY < p[0] - 2 && y > p[0] + 2) halt(p[0])
+          else if (lastY > p[n - 1] + 2 && y < p[n - 1] - 2) halt(p[n - 1])
+          else if (!touching && inZone(y, p)) {
+            // momentum that started inside the zone: settle on the nearest card
+            let idx = 0
+            for (let k = 0; k < n; k++) if (Math.abs(p[k] - y) < Math.abs(p[idx] - y)) idx = k
+            if (Math.abs(p[idx] - y) > 2) glide(p[idx])
+          }
+        }
+      }
+      lastY = window.scrollY
+    }
+
+    window.addEventListener('touchstart', onStart, { passive: true })
+    window.addEventListener('touchmove', onMove, { passive: false })
+    window.addEventListener('touchend', onEnd, { passive: true })
+    window.addEventListener('touchcancel', onEnd, { passive: true })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      window.clearTimeout(lockTimer)
+      root.style.overflow = ''
+      root.style.scrollBehavior = ''
+      window.removeEventListener('touchstart', onStart)
+      window.removeEventListener('touchmove', onMove)
+      window.removeEventListener('touchend', onEnd)
+      window.removeEventListener('touchcancel', onEnd)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [ref, n, enabled])
+}
+
 function MobileStack() {
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
@@ -206,6 +348,7 @@ function MobileStack() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   // JS-side mapping to card steps (0 → n-1); keeps keyframes free of the native scroll-timeline path
   const step = useTransform(scrollYProgress, (v) => v * (n - 1))
+  useSwipeSteps(ref, n, !reduce)
   if (reduce) {
     return (
       <div className="space-y-6">
