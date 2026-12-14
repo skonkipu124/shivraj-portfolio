@@ -31,7 +31,7 @@ export default function FigmaPrototype({ url, title, poster }: { url: string; ti
               aria-label={`Open the ${title} prototype in Figma`}
             >
               {poster && (
-                <img src={poster} alt="" className="absolute inset-0 h-full w-full object-cover object-center opacity-70 transition-opacity duration-300 group-hover:opacity-50" />
+                <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center opacity-70 transition-opacity duration-300 group-hover:opacity-50" />
               )}
               <span className="relative inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/25 bg-black/55 px-5 py-2.5 text-[15px] font-semibold text-white backdrop-blur-md transition-colors group-hover:bg-black/70">
                 <MousePointerClick size={17} aria-hidden /> Open the interactive prototype <ArrowUpRight size={15} aria-hidden />

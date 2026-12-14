@@ -1,13 +1,15 @@
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import type { ReactNode } from 'react'
+import { lazy, Suspense, type ReactNode } from 'react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import CursorGlow from './components/CursorGlow'
 import { ResumeProvider } from './components/ResumeModal'
 import Home from './pages/Home'
-import About from './pages/About'
-import CaseStudyPage from './pages/CaseStudyPage'
+
+// Home ships in the main bundle; the other pages load on demand so the first visit is lighter.
+const About = lazy(() => import('./pages/About'))
+const CaseStudyPage = lazy(() => import('./pages/CaseStudyPage'))
 
 // The hosted single-file preview runs inside a sandboxed frame, so it uses an in-memory router.
 // The real deployment uses clean browser URLs (/about, /work/authcare, …).
@@ -21,12 +23,14 @@ function AnimatedRoutes() {
   const location = useLocation()
   return (
     <AnimatePresence mode="wait" initial={false}>
-      <Routes location={location} key={location.pathname}>
+      <Suspense key={location.pathname} fallback={<div className="min-h-screen" />}>
+      <Routes location={location}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/work/:slug" element={<CaseStudyPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </AnimatePresence>
   )
 }
