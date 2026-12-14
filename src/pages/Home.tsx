@@ -182,17 +182,24 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   )
 }
 
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
-
-/** One card of the phone stack: slides up and expands in, then compresses and tucks up behind the next. */
-function MobileStackLayer({ slug, i, progress }: { slug: Slug; i: number; progress: MotionValue<number> }) {
-  // t runs 0 → n-1; each hand-off happens between k+0.15 and k+0.85, holding still around whole numbers
-  const keys = [i - 0.85, i - 0.15, i + 0.15, i + 0.85, i + 1.15, i + 1.85]
-  const y = useTransform(progress, keys, ['105%', '0%', '0%', '-14px', '-14px', '-26px'], { ease })
-  const scale = useTransform(progress, keys, [0.94, 1, 1, 0.9, 0.9, 0.82], { ease })
-  const shade = useTransform(progress, keys, [0, 0, 0, 0.28, 0.28, 0.45], { ease })
+/** One phone card: as the next card slides over it, it eases back and dims. */
+function MobileStackCard({
+  slug,
+  last,
+  next,
+  container,
+}: {
+  slug: Slug
+  last: boolean
+  next: React.RefObject<HTMLDivElement | null>
+  container: React.RefObject<HTMLDivElement | null>
+}) {
+  const { scrollYProgress } = useScroll({ container, target: next, offset: ['start end', 'start start'] })
+  const scale = useTransform(scrollYProgress, [0, 1], [1, last ? 1 : 0.9])
+  const y = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : -14])
+  const shade = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : 0.35])
   return (
-    <motion.div className="absolute inset-0" style={{ y, scale, zIndex: i, transformOrigin: 'top center' }}>
+    <motion.div className="relative h-full" style={{ scale, y, transformOrigin: 'top center' }}>
       <MobileWorkCard slug={slug} />
       <motion.div className="pointer-events-none absolute inset-0 rounded-2xl bg-canvas" style={{ opacity: shade }} aria-hidden />
     </motion.div>
@@ -200,182 +207,36 @@ function MobileStackLayer({ slug, i, progress }: { slug: Slug; i: number; progre
 }
 
 /**
- * Phones: one swipe = one card. A fling that reaches the stack stops on the first card;
- * inside the stack each swipe glides to the next (or previous) card, and swiping past
- * either end hands scrolling back to the page.
+ * Phones: the three cards live in their own snap scroller sized to the screen.
+ * The browser does all the scrolling: one swipe settles on one card, and after the
+ * last card the next swipe carries on down the page. No scroll hijacking.
  */
-function useSwipeSteps(ref: React.RefObject<HTMLDivElement | null>, n: number, enabled: boolean) {
-  useEffect(() => {
-    if (!enabled || !window.matchMedia('(pointer: coarse)').matches) return
-    const root = document.documentElement
-    let animating = false
-    let raf = 0
-    let startY = 0
-    let fired = false
-    let touching = false
-    let lastY = window.scrollY
-    let lastTouch = -1e9 // only catch flings, never programmatic jumps (anchors, scroll restore)
-
-    const stops = () => {
-      const el = ref.current
-      if (!el) return null
-      const top = el.getBoundingClientRect().top + window.scrollY
-      const travel = el.offsetHeight - window.innerHeight
-      return Array.from({ length: n }, (_, k) => Math.round(top + (travel * k) / (n - 1)))
-    }
-    const inZone = (y: number, p: number[]) => y >= p[0] - 2 && y <= p[n - 1] + 2
-
-    // kill native momentum: hold the page still for a moment (iOS ignores a single scrollTo mid-fling)
-    let lockY: number | null = null
-    let lockTimer = 0
-    const halt = (y: number) => {
-      lockY = y
-      root.style.overflow = 'hidden'
-      window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })
-      window.clearTimeout(lockTimer)
-      lockTimer = window.setTimeout(() => {
-        root.style.overflow = ''
-        window.scrollTo({ top: y, behavior: 'instant' as ScrollBehavior })
-        lockY = null
-        lastY = window.scrollY
-      }, 280)
-    }
-
-    const glide = (to: number) => {
-      cancelAnimationFrame(raf)
-      const from = window.scrollY
-      const dist = to - from
-      const dur = 620
-      const t0 = performance.now()
-      animating = true
-      root.style.scrollBehavior = 'auto'
-      const tick = (now: number) => {
-        const t = Math.min(1, (now - t0) / dur)
-        window.scrollTo(0, from + dist * ease(t))
-        if (t < 1) raf = requestAnimationFrame(tick)
-        else {
-          animating = false
-          root.style.scrollBehavior = ''
-          lastY = window.scrollY
-        }
-      }
-      raf = requestAnimationFrame(tick)
-    }
-
-    const step = (dir: 1 | -1) => {
-      const p = stops()
-      if (!p) return
-      const y = window.scrollY
-      let idx = 0
-      for (let k = 0; k < n; k++) if (Math.abs(p[k] - y) < Math.abs(p[idx] - y)) idx = k
-      const next = idx + dir
-      if (next < 0) glide(p[0] - Math.round(window.innerHeight * 0.55))
-      else if (next >= n) glide(p[n - 1] + Math.round(window.innerHeight * 0.55))
-      else glide(p[next])
-    }
-
-    const onStart = (e: TouchEvent) => {
-      touching = true
-      lastTouch = performance.now()
-      startY = e.touches[0].clientY
-      fired = false
-    }
-    const onMove = (e: TouchEvent) => {
-      const p = stops()
-      if (!p) return
-      if (animating || lockY !== null) {
-        e.preventDefault()
-        return
-      }
-      if (!inZone(window.scrollY, p)) return
-      e.preventDefault()
-      const dy = startY - e.touches[0].clientY
-      if (!fired && Math.abs(dy) > 28) {
-        fired = true
-        step(dy > 0 ? 1 : -1)
-      }
-    }
-    const onEnd = () => {
-      touching = false
-      lastTouch = performance.now()
-    }
-    // a fast fling from outside: stop exactly on the first (or last) card
-    const onScroll = () => {
-      const y = window.scrollY
-      if (lockY !== null) {
-        if (Math.abs(y - lockY) > 1) window.scrollTo({ top: lockY, behavior: 'instant' as ScrollBehavior })
-        return
-      }
-      if (!animating && (touching || performance.now() - lastTouch < 2500)) {
-        const p = stops()
-        if (p) {
-          if (lastY < p[0] - 2 && y > p[0] + 2) halt(p[0])
-          else if (lastY > p[n - 1] + 2 && y < p[n - 1] - 2) halt(p[n - 1])
-          else if (!touching && inZone(y, p)) {
-            // momentum that started inside the zone: settle on the nearest card
-            let idx = 0
-            for (let k = 0; k < n; k++) if (Math.abs(p[k] - y) < Math.abs(p[idx] - y)) idx = k
-            if (Math.abs(p[idx] - y) > 2) glide(p[idx])
-          }
-        }
-      }
-      lastY = window.scrollY
-    }
-
-    window.addEventListener('touchstart', onStart, { passive: true })
-    window.addEventListener('touchmove', onMove, { passive: false })
-    window.addEventListener('touchend', onEnd, { passive: true })
-    window.addEventListener('touchcancel', onEnd, { passive: true })
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      cancelAnimationFrame(raf)
-      window.clearTimeout(lockTimer)
-      root.style.overflow = ''
-      root.style.scrollBehavior = ''
-      window.removeEventListener('touchstart', onStart)
-      window.removeEventListener('touchmove', onMove)
-      window.removeEventListener('touchend', onEnd)
-      window.removeEventListener('touchcancel', onEnd)
-      window.removeEventListener('scroll', onScroll)
-    }
-  }, [ref, n, enabled])
-}
-
 function MobileStack() {
-  const ref = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
-  const n = CASE_ORDER.length
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  // JS-side mapping to card steps (0 → n-1); keeps keyframes free of the native scroll-timeline path
-  const step = useTransform(scrollYProgress, (v) => v * (n - 1))
-  useSwipeSteps(ref, n, !reduce)
-  if (reduce) {
-    return (
-      <div className="space-y-6">
-        {CASE_ORDER.map((s) => (
-          <div key={s} className="h-[min(720px,calc(100svh-100px))]">
-            <MobileWorkCard slug={s} />
+  const scroller = useRef<HTMLDivElement>(null)
+  const r0 = useRef<HTMLDivElement>(null)
+  const r1 = useRef<HTMLDivElement>(null)
+  const r2 = useRef<HTMLDivElement>(null)
+  const refs = [r0, r1, r2] // one per CASE_ORDER entry
+  return (
+    <motion.div
+      className="mobile-snap h-[calc(100svh-68px)] pb-4 pt-2 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-1"
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.7, ease: EASE }}
+    >
+      <div ref={scroller} className="mobile-deck relative h-full overflow-y-auto rounded-2xl">
+        {/* snap targets live on plain blocks; sticky elements make unreliable snap points */}
+        {CASE_ORDER.map((s, i) => (
+          <span key={`snap-${s}`} className="mobile-deck-stop pointer-events-none absolute inset-x-0 h-full" style={{ top: `${i * 100}%` }} aria-hidden />
+        ))}
+        {CASE_ORDER.map((s, i) => (
+          <div key={s} ref={refs[i]} className="sticky top-0 h-full pt-3.5" style={{ zIndex: i }}>
+            <MobileStackCard slug={s} last={i === CASE_ORDER.length - 1} next={refs[i + 1] ?? refs[i]} container={scroller} />
           </div>
         ))}
       </div>
-    )
-  }
-  return (
-    <div ref={ref} className="relative" style={{ height: `${n * 95}svh` }}>
-      <div className="sticky top-[68px] h-[calc(100svh-68px)] pb-4 pt-9 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-7">
-        <motion.div
-          className="relative h-full"
-          initial={{ opacity: 0, y: 48, scale: 0.94 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.7, ease: EASE }}
-        >
-          {CASE_ORDER.map((s, i) => (
-            <MobileStackLayer key={s} slug={s} i={i} progress={step} />
-          ))}
-        </motion.div>
-      </div>
-    </div>
+    </motion.div>
   )
 }
 

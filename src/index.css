@@ -284,3 +284,12 @@ html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
   .work-glow { animation: none; filter: blur(60px); will-change: auto; }
   .work-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Phones: native snap. The page settles on the card deck; inside it, one swipe = one card. */
+@media (max-width: 1023px), (max-height: 619px) {
+  html { scroll-snap-type: y proximity; }
+  .mobile-snap { scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: 68px; }
+}
+.mobile-deck { scroll-snap-type: y mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.mobile-deck::-webkit-scrollbar { display: none; }
+.mobile-deck-stop { scroll-snap-align: start; scroll-snap-stop: always; }
