@@ -25,6 +25,19 @@ const PREVIEW: Record<Slug, () => ReactNode> = {
   'enlighten-me': () => <EnlightenPreview />,
 }
 
+/** Icon shown above each metric on the work cards, keyed by the metric value. */
+const METRIC_ICON: Record<string, LucideIcon> = {
+  '4 → 1': GitMerge,
+  '5 Stages': ChevronsRight,
+  '2 Roles': Users,
+  '4 Sites': MapPin,
+  '3 Systems': Workflow,
+  Daily: RefreshCw,
+  '11': MessagesSquare,
+  '2 Rounds': ClipboardCheck,
+  '4 Weeks': Clock,
+}
+
 function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
   const c = CASES[slug]
   const reduce = useReducedMotion()
@@ -58,26 +71,39 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         </div>
       )}
       <div className="flex flex-col p-6 sm:p-7 lg:col-span-5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="font-mono text-[13px] font-semibold text-teal">{c.index}</span>
-          <span className="chip border-line bg-subtle text-muted">
-            {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
-          </span>
+        {/* Same header as the phone cards: big number beside the name, role and status pill. */}
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4">
+          <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
+          <h3 className="text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
+          <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] leading-snug">
+            <span className="font-medium text-muted">
+              <span className="sr-only">Role: </span>
+              {c.card.role}
+            </span>
+            <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
+            <span className="shrink-0 rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
+              {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
+            </span>
+          </p>
         </div>
-        <h3 className="mt-4 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
-        {c.slug !== 'pharmacy-automation' && <p className="mt-1 text-[14.5px] font-medium leading-snug text-muted">{c.subtitle}</p>}
-        <p className="mt-3 text-[15px] leading-relaxed">{c.teaser}</p>
-        <p className="mt-3 text-[13.5px] text-muted">
-          <span className="font-semibold text-ink">Role:</span> {c.card.role}
-        </p>
-        <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
-          {c.card.metrics.map((m) => (
-            <div key={m.label} className="rounded-xl border border-line bg-subtle px-3 py-2.5">
-              <dt className="sr-only">{m.label}</dt>
-              <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
-              <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label}</dd>
-            </div>
-          ))}
+        {c.slug !== 'pharmacy-automation' && <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{c.subtitle}</p>}
+        <p className="mt-2 text-[15px] leading-relaxed">{c.teaser}</p>
+        <dl className="mt-5 grid grid-cols-3 gap-2.5" aria-label="Key numbers">
+          {c.card.metrics.map((m) => {
+            const Icon = METRIC_ICON[m.value]
+            return (
+              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-3 py-3 text-center">
+                {Icon && (
+                  <span className="mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-teal-tint text-teal" aria-hidden>
+                    <Icon size={17} />
+                  </span>
+                )}
+                <dt className="sr-only">{m.label}</dt>
+                <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
+                <dd className="mt-0.5 text-[12px] leading-snug text-muted">{m.label}</dd>
+              </div>
+            )
+          })}
         </dl>
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tools">
           {c.card.stack.map((h) => (
@@ -89,7 +115,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         <div className="mt-auto pt-5">
           <Link
             to={`/work/${c.slug}`}
-            className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl border border-teal-line bg-teal-tint px-5 text-[15.5px] font-semibold text-teal transition-colors duration-[250ms] ease-calm hover:border-teal hover:bg-teal hover:text-on-teal dark:border-teal/50 dark:bg-teal/5 dark:hover:bg-teal"
+            className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(13_148_136_/_0.6)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
             aria-label={`Read case study: ${c.title}`}
           >
             Read Case Study
@@ -143,18 +169,6 @@ const MOBILE_METRIC: Record<string, string> = {
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
-/** Icon shown above each metric on the phone cards, keyed by the metric value. */
-const MOBILE_METRIC_ICON: Record<string, LucideIcon> = {
-  '4 → 1': GitMerge,
-  '5 Stages': ChevronsRight,
-  '2 Roles': Users,
-  '4 Sites': MapPin,
-  '3 Systems': Workflow,
-  Daily: RefreshCw,
-  '11': MessagesSquare,
-  '2 Rounds': ClipboardCheck,
-  '4 Weeks': Clock,
-}
 
 function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
@@ -194,7 +208,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </div>
         <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
           {c.card.metrics.map((m) => {
-            const Icon = MOBILE_METRIC_ICON[m.value]
+            const Icon = METRIC_ICON[m.value]
             return (
               <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-2 py-2.5 text-center">
                 {Icon && (
