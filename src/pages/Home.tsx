@@ -129,8 +129,22 @@ function useDesktopStack() {
   return desktop
 }
 
+/** Shorter name and role for the phone cards, so each fits on one line. */
+const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
+  authcare: { title: 'Authcare', role: 'Product Engineer & UX' },
+  'pharmacy-automation': { title: 'Pharmacy AI Automation', role: 'UX & Product Engineer' },
+  'enlighten-me': { title: 'EnlightenME', role: 'Lead UX/UI Designer' },
+}
+
+/** Shorter metric captions on phones so every tile fits in two lines. */
+const MOBILE_METRIC: Record<string, string> = {
+  'Intake channels unified': 'Channels unified',
+  'Fulfillment cycles automated': 'Cycles automated',
+}
+
 function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
+  const short = MOBILE_SHORT[slug]
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]">
       {slug === 'enlighten-me' ? (
@@ -155,12 +169,12 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
           <span className="row-span-2 font-display text-[44px] font-bold leading-none text-teal [@media(max-height:700px)]:text-[38px]">
             {c.index}
           </span>
-          <h3 className="text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{c.title}</h3>
+          <h3 className="text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{short.title}</h3>
           <div className="flex gap-1.5 [@media(max-width:359px)]:flex-wrap">
-            <p className="min-w-0 flex-auto rounded-lg border border-line bg-subtle px-2.5 py-1.5 text-[12.5px] leading-snug text-muted">
-              <span className="font-semibold text-ink">Role:</span> {c.card.role}
+            <p className="min-w-0 flex-auto rounded-lg border border-line bg-subtle px-2.5 py-1.5 text-[12.5px] font-medium leading-snug text-ink" aria-label={`Role: ${short.role}`}>
+              {short.role}
             </p>
-            <p className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-subtle px-2.5 py-1.5 font-mono text-[10.5px] font-semibold uppercase leading-snug tracking-label text-muted">
+            <p className="flex shrink-0 items-center justify-center rounded-lg border border-line bg-subtle px-2 py-1.5 font-mono text-[10.5px] font-semibold uppercase leading-snug tracking-label text-muted">
               {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
             </p>
           </div>
@@ -170,7 +184,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
             <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
               <dt className="sr-only">{m.label}</dt>
               <dd className="text-[14.5px] font-bold leading-tight text-teal">{m.value}</dd>
-              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{m.label}</dd>
+              <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
             </div>
           ))}
         </dl>
