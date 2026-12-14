@@ -184,38 +184,85 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
 }
 
 /** One phone card: as the next card slides over it, it eases back and dims. */
-function MobileStackCard({ slug, last, next }: { slug: Slug; last: boolean; next: React.RefObject<HTMLDivElement | null> }) {
-  const { scrollYProgress } = useScroll({ target: next, offset: ['start end', 'start start'] })
-  const scale = useTransform(scrollYProgress, [0, 1], [1, last ? 1 : 0.9])
-  const y = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : -14])
-  const shade = useTransform(scrollYProgress, [0, 1], [0, last ? 0 : 0.35])
-  return (
-    <motion.div className="relative h-full" style={{ scale, y, transformOrigin: 'top center' }}>
-      <MobileWorkCard slug={slug} />
-      <motion.div className="pointer-events-none absolute inset-0 rounded-2xl bg-canvas" style={{ opacity: shade }} aria-hidden />
-    </motion.div>
-  )
-}
+const NAV_H = 68
 
 /**
  * Phones: each card is a screen-sized sticky block in the normal page flow, so the
  * next one slides over the last as you scroll. Plain browser scrolling, no snapping.
+ *
+ * As the next card slides up, the one underneath shrinks and dims. Where the browser
+ * supports scroll-driven CSS animations (current iOS Safari and Chrome) that runs on
+ * the compositor, in lockstep with the finger; JS only measures where each shrink
+ * starts and ends. Older browsers fall back to a light per-frame scroll handler.
  */
 function MobileStack() {
-  const r0 = useRef<HTMLDivElement>(null)
-  const r1 = useRef<HTMLDivElement>(null)
-  const r2 = useRef<HTMLDivElement>(null)
-  const refs = [r0, r1, r2] // one per CASE_ORDER entry
+  const root = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = root.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const wraps = Array.from(el.children) as HTMLElement[]
+    const cards = wraps.map((w) => w.firstElementChild as HTMLElement)
+
+    if (CSS.supports('animation-timeline: scroll()')) {
+      // Scroll positions (px) where each next card starts entering and where it docks.
+      const measure = () => {
+        const top = el.getBoundingClientRect().top + window.scrollY
+        const h = wraps[0].offsetHeight
+        cards.forEach((c, i) => {
+          if (i === cards.length - 1) return
+          const nextTop = top + (i + 1) * h
+          c.style.setProperty('--stack-range', `${nextTop - window.innerHeight}px ${nextTop - NAV_H}px`)
+          c.dataset.shrink = ''
+        })
+      }
+      measure()
+      const ro = new ResizeObserver(measure)
+      ro.observe(document.body)
+      window.addEventListener('resize', measure)
+      return () => {
+        ro.disconnect()
+        window.removeEventListener('resize', measure)
+      }
+    }
+
+    let raf = 0
+    const update = () => {
+      raf = 0
+      const vh = window.innerHeight
+      cards.forEach((c, i) => {
+        const next = wraps[i + 1]
+        if (!next) return
+        const p = Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - NAV_H)))
+        c.style.transform = `translate3d(0, ${-14 * p}px, 0) scale(${1 - 0.1 * p})`
+        ;(c.lastElementChild as HTMLElement).style.opacity = String(0.35 * p)
+      })
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
+
   return (
-    <div>
+    <div ref={root}>
       {CASE_ORDER.map((s, i) => (
         <div
           key={s}
-          ref={refs[i]}
           className="sticky top-[68px] h-[calc(100svh-68px)] pb-4 pt-4 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-3"
           style={{ zIndex: i }}
         >
-          <MobileStackCard slug={s} last={i === CASE_ORDER.length - 1} next={refs[i + 1] ?? refs[i]} />
+          <div className="stack-card relative h-full">
+            <MobileWorkCard slug={s} />
+            <div className="stack-shade pointer-events-none absolute inset-0 rounded-2xl bg-canvas opacity-0" aria-hidden />
+          </div>
         </div>
       ))}
     </div>

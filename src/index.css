@@ -284,3 +284,29 @@ html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
   .work-glow { animation: none; filter: blur(60px); will-change: auto; }
   .work-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/* Phones: stacked work cards shrink and dim as the next card slides over them.
+   Driven by page scroll on the compositor; the range per card is set from JS. */
+.stack-card { transform-origin: top center; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .stack-card[data-shrink],
+    .stack-card[data-shrink] .stack-shade {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: var(--stack-range);
+    }
+    .stack-card[data-shrink] { animation-name: stack-shrink; }
+    .stack-card[data-shrink] .stack-shade { animation-name: stack-shade; }
+  }
+}
+@keyframes stack-shrink {
+  from { transform: none; }
+  to { transform: translate3d(0, -14px, 0) scale(0.9); }
+}
+@keyframes stack-shade {
+  from { opacity: 0; }
+  to { opacity: 0.35; }
+}
