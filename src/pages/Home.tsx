@@ -149,17 +149,18 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </div>
       )}
       <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
-        <div className="flex items-center justify-center gap-2.5">
-          <span className="font-mono text-[12.5px] font-semibold text-teal">{c.index}</span>
+        <div className="flex items-start justify-center gap-3">
+          <span className="font-display text-[24px] font-bold leading-[1.15] text-teal [@media(max-height:700px)]:text-[21px]">{c.index}</span>
+          <h3 className="text-left text-[22px] font-bold leading-[1.15] [@media(max-height:700px)]:text-[19px]">{c.title}</h3>
+        </div>
+        <div className="mt-2.5 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5">
+          <p className="text-[13px] text-muted">
+            <span className="font-semibold text-ink">Role:</span> {c.card.role}
+          </p>
           <span className="chip border-line bg-subtle text-muted">
             {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
           </span>
         </div>
-        <h3 className="mt-2 text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px]">{c.title}</h3>
-        <p className="mt-1.5 line-clamp-2 text-[14px] leading-snug [@media(max-height:700px)]:hidden">{c.teaser}</p>
-        <p className="mt-2 text-[12.5px] text-muted">
-          <span className="font-semibold text-ink">Role:</span> {c.card.role}
-        </p>
         <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
           {c.card.metrics.map((m) => (
             <div key={m.label} className="rounded-lg border border-line bg-subtle px-2.5 py-2">
