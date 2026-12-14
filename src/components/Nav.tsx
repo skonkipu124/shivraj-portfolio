@@ -184,7 +184,7 @@ export default function Nav() {
             transition={{ duration: 0.3, ease: EASE }}
             className="border-b border-line bg-canvas md:hidden"
           >
-            <div className="page flex flex-col py-2">
+            <div className="page flex flex-col items-end py-2 text-right">
               <button onClick={goToWork} className={`${linkBase} !px-0 text-ink`}>Work</button>
               <Link to="/about" className={`${linkBase} !px-0 text-ink`}>About</Link>
               <button onClick={openResume} className={`${linkBase} !px-0 text-ink`}>Resume ↗</button>
