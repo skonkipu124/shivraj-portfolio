@@ -8,6 +8,7 @@ import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
 import InViewVideo from '../components/InViewVideo'
 import MountainBackdrop from '../components/MountainBackdrop'
+import StoryTrail from '../components/StoryTrail'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -402,9 +403,12 @@ function HeroTagRow() {
 
 export default function Home() {
   const desktopStack = useDesktopStack()
+  const storyRef = useRef<HTMLDivElement>(null)
   return (
     <Page>
-      <div className="relative">
+      <div ref={storyRef} className="relative lg:pb-52">
+      <StoryTrail container={storyRef} />
+      <div id="hero" className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
       <MountainBackdrop />
       <section className="page relative grid items-center gap-6 pb-14 pt-6 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
@@ -479,6 +483,7 @@ export default function Home() {
           {desktopStack ? <StackedWork animate /> : <MobileStack />}
         </div>
       </section>
+      </div>
     </Page>
   )
 }
