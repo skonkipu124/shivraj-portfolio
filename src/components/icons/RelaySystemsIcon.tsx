@@ -9,9 +9,9 @@ const CENTERS = [
   [19.5, 6],
   [12, 19],
 ] as const
-/** Straight connectors from one box's edge to the next box's edge. */
-const LEGS = CENTERS.slice(1).map(([bx, by], i) => {
-  const [ax, ay] = CENTERS[i]
+/** Straight connectors from each box's edge to the next box's edge, the last one back to the first. */
+const LEGS = CENTERS.map(([ax, ay], i) => {
+  const [bx, by] = CENTERS[(i + 1) % CENTERS.length]
   const dx = bx - ax
   const dy = by - ay
   const clip = BOX / 2 / Math.max(Math.abs(dx), Math.abs(dy)) // fraction of the way that lies inside a box
@@ -23,12 +23,12 @@ const LEGS = CENTERS.slice(1).map(([bx, by], i) => {
 /** Seconds: the first box sends, the dot travels a leg, the next box pulses as it arrives. */
 const PULSE = 0.3
 const TRAVEL = 0.6
-const REST = 0.6
-const DURATION = PULSE + LEGS.length * (TRAVEL + PULSE) + REST
 /** When each leg starts (the dot leaves just before the sending pulse ends). */
 const LEG_START = LEGS.map((_, i) => PULSE * 0.7 + i * (TRAVEL + PULSE))
-/** When each box pulses: the first sends at the start, the others as the dot arrives. */
-const PULSE_AT = [0, ...LEG_START.map((s) => s + TRAVEL)]
+/** The loop ends the moment the dot gets back to the first box, so it never stops. */
+const DURATION = LEG_START[LEGS.length - 1] + TRAVEL
+/** When each box pulses as the dot arrives; the first box's arrival is the loop's start. */
+const PULSE_AT = [0, ...LEG_START.slice(0, -1).map((s) => s + TRAVEL)]
 const SAMPLES = 16
 
 /** Point at distance d along a polyline. */
@@ -62,8 +62,6 @@ function dotTrack() {
       f.push({ t: LEG_START[i] + (TRAVEL * k) / SAMPLES, x, y, o })
     }
   })
-  const last = f[f.length - 1]
-  f.push({ ...last, t: DURATION })
   const kept = f.filter((fr, k) => k === 0 || fr.t > f[k - 1].t + 1e-6)
   return {
     keyTimes: kept.map((fr) => +(fr.t / DURATION).toFixed(5)).join(';'),
@@ -85,9 +83,9 @@ function pulseTrack(i: number) {
 const loop = { dur: `${DURATION}s`, repeatCount: 'indefinite' } as const
 
 /**
- * "3 systems": three boxes in a triangle, linked by connectors. A small dot leaves the
- * first box, travels the connector to the second, then on to the third, and each box gives a
- * quick pulse as it sends or receives. Same easing as the other work card icons. SVG
+ * "3 systems": three boxes in a triangle, linked by connectors. A small dot travels
+ * from the first box to the second, the third and back to the first, round and round, and
+ * each box gives a quick pulse as the dot arrives. Same easing as the other work card icons. SVG
  * animation so it runs in Safari; pauses while off screen; still under prefers-reduced-motion.
  */
 export default function RelaySystemsIcon({ size = 24 }: { size?: number }) {
