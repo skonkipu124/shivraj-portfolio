@@ -4,10 +4,10 @@ import { ease } from './ease'
 
 /** The four sites, as spots in a gentle zig-zag across the lower half of the 24 × 24 grid. */
 const SPOTS = [
-  [3.5, 18.5],
-  [9, 14],
-  [15, 18.5],
-  [20.5, 14],
+  [5, 18.5],
+  [9.7, 14],
+  [14.3, 18.5],
+  [19, 14],
 ] as const
 /** Seconds: pin drops in, rests on each spot, hops between them, rests on the last, fades. */
 const DROP = 0.4
@@ -67,6 +67,17 @@ function fillTrack(i: number) {
   return { keyTimes: t.join(';'), values: '0;0;1;1;0' }
 }
 
+/** The thin line from spot i to spot i + 1 draws itself in during that hop. */
+function lineTrack(i: number) {
+  const land = LANDS[i + 1]
+  const t = [0, land - HOP, land, DURATION].map((v) => +(v / DURATION).toFixed(5))
+  return { keyTimes: t.join(';'), values: '1;1;0;0', keySplines: '0 0 1 1;0.8 0 0.2 1;0 0 1 1' }
+}
+/** Lines and filled spots fade together at the end of the loop. */
+const FADE_OUT = { values: '1;1;0', keyTimes: `0;${(FADE_START / DURATION).toFixed(5)};1` }
+/** Thinnest line that still reads at icon size, in grid units. */
+const LINE_WIDTH = 0.75
+
 const loop = { dur: `${DURATION}s`, repeatCount: 'indefinite' } as const
 
 /** Lucide "map-pin", tip at (12, 22). */
@@ -81,8 +92,8 @@ function Pin() {
 
 /**
  * "4 sites": a small map pin drops onto the first of four spots, then hops spot to spot in
- * arcs, filling each one in as it lands. On the last spot it rests, then the pin and the
- * filled spots fade and the loop restarts. SVG <animate> so it runs in Safari; pauses while
+ * arcs, drawing a thin line behind it and filling each spot in as it lands. On the last spot it rests, then the pin, the line
+ * and the filled spots fade and the loop restarts. SVG <animate> so it runs in Safari; pauses while
  * off screen; the plain map pin under prefers-reduced-motion.
  */
 export default function HopPinIcon({ size = 24 }: { size?: number }) {
@@ -108,12 +119,25 @@ export default function HopPinIcon({ size = 24 }: { size?: number }) {
       strokeWidth={2}
       strokeLinecap="round"
       strokeLinejoin="round"
+      overflow="visible"
       aria-hidden
     >
       {reduce ? (
         <Pin />
       ) : (
         <>
+          <g strokeWidth={LINE_WIDTH}>
+            <animate attributeName="opacity" {...FADE_OUT} {...loop} />
+            {SPOTS.slice(1).map(([x, y], i) => {
+              const line = lineTrack(i)
+              const [px, py] = SPOTS[i]
+              return (
+                <line key={i} x1={px} y1={py} x2={x} y2={y} pathLength={1} strokeDasharray="1 1" strokeDashoffset={1}>
+                  <animate attributeName="stroke-dashoffset" calcMode="spline" {...line} {...loop} />
+                </line>
+              )
+            })}
+          </g>
           {SPOTS.map(([x, y], i) => {
             const fill = fillTrack(i)
             return (
