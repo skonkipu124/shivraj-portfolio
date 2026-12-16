@@ -383,14 +383,14 @@ function HeroPortrait() {
 /** Phones: the domain tags sit in a row under the portrait instead of over it. */
 function HeroTagRow() {
   return (
-    <ul className="order-first -mt-2 flex flex-wrap justify-center gap-2 sm:hidden">
+    <ul className="order-first -mt-1 flex flex-wrap justify-center gap-1.5 sm:hidden">
       {HERO_TAGS.map((t) => (
         <li
           key={t.label}
-          className="flex items-center gap-1.5 rounded-full border border-line bg-surface py-1 pl-1 pr-3 text-[12px] font-semibold text-ink"
+          className="flex items-center gap-1 rounded-full border border-line bg-surface py-[3px] pl-[3px] pr-2.5 text-[12px] font-semibold text-ink [@media(max-width:374px)]:text-[11.5px]"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-full bg-teal-tint text-teal">
-            <t.Icon size={12} aria-hidden />
+          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-tint text-teal">
+            <t.Icon size={11} aria-hidden />
           </span>
           {t.label}
         </li>
@@ -405,7 +405,10 @@ export default function Home() {
     <Page>
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
-      <section className="page relative grid items-center gap-6 pb-14 pt-6 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
+      {/* Phones: the hero fills exactly one screen below the nav (svh = the height with the
+          browser toolbars showing), and the portrait shrinks on shorter screens so the
+          buttons are always in view. */}
+      <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:min-h-0 sm:items-center sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
@@ -418,13 +421,13 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-5 max-w-[900px] text-[30px] font-bold sm:mt-7 leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
+          <h1 className="mt-3.5 max-w-[900px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-7 leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
             <span className="sm:hidden">I design and build calm software for healthcare.</span>
             <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mt-4 max-w-[62ch] text-[16px] sm:hidden">
+          <p className="mt-2.5 max-w-[62ch] text-[15.5px] leading-normal sm:hidden">
             Healthcare Product Engineer &amp; UX/UI Designer with 7+ years of experience.
           </p>
           <p className="mt-6 hidden max-w-[62ch] text-[18px] sm:block">
@@ -432,20 +435,24 @@ export default function Home() {
             experience building human-centered interfaces, design systems, and automated clinical workflows.
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-7 flex flex-wrap gap-3 sm:mt-9">
+        <Reveal delay={0.18} className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:gap-3">
           <button
             onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-primary w-full sm:w-auto"
+            className="btn-primary w-full px-3 sm:w-auto sm:px-5"
           >
-            Explore Selected Work <ArrowDown size={16} aria-hidden />
+            <span className="sm:hidden">View Work</span>
+            <span className="hidden sm:inline">Explore Selected Work</span>
+            <ArrowDown size={16} aria-hidden />
           </button>
-          <Link to="/about" className="btn-secondary w-full sm:w-auto">
-            About My Background <ArrowRight size={16} aria-hidden />
+          <Link to="/about" className="btn-secondary w-full px-3 sm:w-auto sm:px-5">
+            <span className="sm:hidden">About Me</span>
+            <span className="hidden sm:inline">About My Background</span>
+            <ArrowRight size={16} aria-hidden />
           </Link>
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-first mx-auto w-full max-w-[230px] sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
+        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-440px),230px)] shrink-0 sm:w-full sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
           <HeroPortrait />
         </Reveal>
         <HeroTagRow />
