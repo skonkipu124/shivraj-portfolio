@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, ChevronsRight, ClipboardCheck, Clock, Code2, GitMerge, LayoutGrid, MapPin, MessagesSquare, RefreshCw, Stethoscope, Users, Workflow, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, ChevronsRight, ClipboardCheck, Clock, Code2, LayoutGrid, MapPin, MessagesSquare, RefreshCw, Stethoscope, Users, Workflow, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -7,6 +7,7 @@ import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
 import InViewVideo from '../components/InViewVideo'
+import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -26,8 +27,8 @@ const PREVIEW: Record<Slug, () => ReactNode> = {
 }
 
 /** Icon shown above each metric on the work cards, keyed by the metric value. */
-const METRIC_ICON: Record<string, LucideIcon> = {
-  '4 → 1': GitMerge,
+const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
+  '4 → 1': MergeCirclesIcon,
   '5 Stages': ChevronsRight,
   '2 Roles': Users,
   '4 Sites': MapPin,
