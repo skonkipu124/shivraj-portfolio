@@ -4,9 +4,9 @@ import { useEffect, useRef } from 'react'
 /** Delay between each circle starting its move, in seconds: 80 ms reads as a visible ripple. */
 const STAGGER = 0.08
 /** Seconds for each phase: merge, hold as one circle, expand, hold as four. */
-const MERGE = 1
+const MERGE = 0.6
 const HOLD_MERGED = 3
-const EXPAND = 1
+const EXPAND = 0.6
 const HOLD_APART = 2
 const DURATION = MERGE + HOLD_MERGED + EXPAND + HOLD_APART
 const CENTER = 12
@@ -23,8 +23,8 @@ const CORNERS = [
 const KEY_TIMES = [0, MERGE, MERGE + HOLD_MERGED, MERGE + HOLD_MERGED + EXPAND, DURATION]
   .map((t) => +(t / DURATION).toFixed(4))
   .join(';')
-/** Easing cubic-bezier(0.6, 0, 0.4, 1) on every segment. */
-const SPLINES = Array(4).fill('0.6 0 0.4 1').join(';')
+/** Easing cubic-bezier(0.8, 0, 0.2, 1) on every segment. */
+const SPLINES = Array(4).fill('0.8 0 0.2 1').join(';')
 
 /**
  * "4 → 1 channels unified": four small circles on the corners of a square ease in and
