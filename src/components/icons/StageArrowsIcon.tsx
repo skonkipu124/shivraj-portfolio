@@ -8,9 +8,11 @@ const HOLD = 0.6
 const COUNT = 5
 /** Gap between arrows once they've stacked, in the 24 × 24 Lucide grid. */
 const GAP = 5
-/** Start and end x for each arrow's centre: outside the round tile on both sides. */
+/** Each arrow starts at this x, outside the round tile on the left. */
 const ENTER_X = -20
-const EXIT_X = 44
+/** The stacked group leaves as one piece: every arrow shifts right by the same amount,
+ * far enough that the last one clears the tile. */
+const EXIT_SHIFT = 40
 const ALL_IN = (COUNT - 1) * STAGGER + MOVE
 const DURATION = ALL_IN + HOLD + MOVE + HOLD
 const EASE = '0.8 0 0.2 1'
@@ -21,7 +23,7 @@ const slotX = (i: number) => 12 + (COUNT - 1 - i - (COUNT - 1) / 2) * GAP
 function track(i: number) {
   const slot = slotX(i)
   const from = ENTER_X - slot
-  const to = EXIT_X - slot
+  const to = EXIT_SHIFT
   // wait → enter → wait for the rest → hold stacked → exit together → stay off screen
   const frames: [number, number][] = [
     [0, from],
