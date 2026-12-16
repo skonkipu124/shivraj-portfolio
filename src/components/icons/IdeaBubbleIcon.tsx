@@ -66,9 +66,10 @@ const BULB_D = toPath(BULB)
 
 /** Seconds for each beat of the loop. */
 const BEATS = {
-  pop: 0.5, // the first bubble gives a small pop
+  pop: 0.35, // the first bubble gives a small pop
+  type: 1, // dots type in the first bubble
   emerge: 0.6, // the reply slides out from behind it
-  talk: 0.6, // both hold
+  reply: 1, // dots type in the reply
   toBulb: 0.6, // both become one bulb
   lightOn: 0.3,
   lit: 0.6,
@@ -147,6 +148,27 @@ const BASE = track([
   [AT.toBubble, 1],
   [AT.toBubble + BEATS.toBubble * 0.5, 0],
 ])
+/** Typing dots in a bubble: each appears in turn, they bounce once together, then clear. */
+type Dots = { cx: number; cy: number; from: number; to: number }
+const FIRST_DOTS: Dots = { cx: 8.25, cy: 7.25, from: AT.type, to: AT.emerge }
+const REPLY_DOTS: Dots = { cx: 15.75, cy: 13.5, from: AT.reply, to: AT.toBulb }
+const DOT_GAP = 3
+const dotFade = ({ from, to }: Dots, i: number) =>
+  track([
+    [from + i * 0.18, 0],
+    [from + i * 0.18 + 0.15, 1],
+    [to - 0.2, 1],
+    [to, 0],
+  ])
+const dotBounce = ({ from }: Dots, i: number) => {
+  const t = from + 0.6 + i * 0.08
+  return track([
+    [t, '0 0'],
+    [t + 0.15, '0 -1.2'],
+    [t + 0.3, '0 0'],
+  ])
+}
+
 /** Short rays around the top of the bulb. */
 const RAY_LINES = [-150, -115, -90, -65, -30].map((deg) => {
   const a = (deg * Math.PI) / 180
@@ -157,8 +179,8 @@ const RAY_LINES = [-150, -115, -90, -65, -30].map((deg) => {
 const TILE = { fill: 'rgb(var(--c-teal-tint))' }
 
 /**
- * "11 interviews": discussions turn into an idea. A speech bubble pops, a reply bubble slides
- * out from behind it, then both flow together into one light bulb that lights up (soft fill
+ * "11 interviews": discussions turn into an idea. A speech bubble pops and dots type in, a reply
+ * bubble slides out from behind it and types too, then both flow together into one light bulb that lights up (soft fill
  * and rays), dims, and flows back into the first bubble. Every outline is resampled to the
  * same number of points so SVG can morph between them. SVG <animate> so it runs in Safari;
  * pauses while off screen; the two still bubbles under prefers-reduced-motion.
@@ -211,6 +233,14 @@ export default function IdeaBubbleIcon({ size = 24 }: { size?: number }) {
               <path d={FIRST_D} style={TILE}>
                 <animate attributeName="d" {...FIRST} />
               </path>
+              {[FIRST_DOTS, REPLY_DOTS].map((d) =>
+                [-1, 0, 1].map((k, i) => (
+                  <circle key={`${d.cx}-${k}`} cx={d.cx + k * DOT_GAP} cy={d.cy} r={0.9} fill="currentColor" stroke="none" opacity={0}>
+                    <animate attributeName="opacity" {...dotFade(d, i)} />
+                    <animateTransform attributeName="transform" type="translate" {...dotBounce(d, i)} />
+                  </circle>
+                )),
+              )}
               <path d={BULB_D} fill="currentColor" stroke="none" fillOpacity={0}>
                 <animate attributeName="fill-opacity" {...GLOW} />
               </path>
