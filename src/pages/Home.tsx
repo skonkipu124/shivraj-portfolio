@@ -141,7 +141,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         <div className="mt-auto pt-5">
           <Link
             to={`/work/${c.slug}`}
-            className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(13_148_136_/_0.6)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
+            className="btn-shine flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(13_148_136_/_0.6)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
             aria-label={`Read case study: ${c.title}`}
           >
             Read Case Study
@@ -251,7 +251,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </dl>
         <Link
           to={`/work/${c.slug}`}
-          className="mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(13_148_136_/_0.6)] active:opacity-90"
+          className="btn-shine mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(13_148_136_/_0.6)] active:opacity-90"
           aria-label={`Read case study: ${c.title}`}
         >
           Read Case Study
