@@ -2,15 +2,14 @@ import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 
 /**
- * Seconds per week: the page rests; it tugs loose along its zigzag edge, right side first;
- * then it drops away like a leaf, swaying as it falls out of the tile.
+ * Seconds per week: the page rests; it swings down from one top corner as the perforation
+ * gives way; the last bit tears and it falls, swaying like a leaf, out of the tile. Pages
+ * alternate corners: week 1 hangs from its top left, week 2 from its top right, and so on.
  */
-const HOLD = 0.5
-const TUG = 0.25
-const FALL = 0.8
-/** The fall starts before the tug finishes, so tearing and falling are one motion. */
-const FALL_AT = TUG * 0.6
-const TEAR = FALL_AT + FALL
+const HOLD = 0.4
+const HANG = 0.45
+const FALL = 0.95
+const TEAR = HANG + FALL
 const WEEK = HOLD + TEAR
 const WEEKS = 4
 const FPS = 50
@@ -32,52 +31,108 @@ const zig = Array.from({ length: (R - L) / TOOTH }, (_, i) => {
 const ZIGZAG = `M${L} ${ZIG_LO}${zig}`
 const PAGE = `${ZIGZAG}V${B}H${L}Z`
 
-/** The tug: the right side tears first, so the page pivots on its top left corner. */
-const PIVOT_X = L
-const PIVOT_Y = ZIG_LO
-const TUG_ANGLE = 9
-/** The fall: swings left and right, tilting into each swing, as it drops out of the tile. */
-const DROP = 28
-const SWAY = 2.5
-const SWINGS = 0.9
-const TILT = 20
+/** Hanging from the top left corner, the page swings this far before the last bit tears. */
+const HANG_ANGLE = (38 * Math.PI) / 180
+/** Free fall: gravity and air drag (units/s²), plus a leaf's wobble and glide. */
+const GRAVITY = 70
+const DRAG = 2.2
+const WOBBLE = 55
+const DAMP = 1.2
+const GLIDE = 45
+const GONE = 30
 
 const f = (n: number) => +n.toFixed(2)
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
-const smooth = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2
-const rad = (deg: number) => (deg * Math.PI) / 180
 
-/** One frame of the tear, t seconds after it starts. */
-function frame(t: number) {
-  const tug = smooth(t / TUG)
-  const s = clamp((t - FALL_AT) / FALL)
-  // Tug: rotate about the top left corner, so the page's centre swings down to the right.
-  const a = rad(TUG_ANGLE * tug)
-  const dx = CX - PIVOT_X
-  const dy = CY - PIVOT_Y
-  const tx = PIVOT_X + dx * Math.cos(a) - dy * Math.sin(a)
-  const ty = PIVOT_Y + dx * Math.sin(a) + dy * Math.cos(a)
-  // Fall: gravity starts it slowly, air keeps it steady; it sways and tilts toward the swing.
-  const phase = 2 * Math.PI * SWINGS * s
-  const sway = SWAY * Math.sin(phase) * Math.min(1, s * 4)
-  // Gravity: it starts falling as it tears and keeps speeding up until it is out of the tile.
-  const drop = DROP * (s * s * 0.75 + s * 0.25)
-  const tilt = TUG_ANGLE * (1 - Math.min(1, s * 3)) + TILT * Math.cos(phase - Math.PI / 2) * Math.min(1, s * 3)
+/**
+ * The page's path for one tear, hanging from its top left corner: [time, centre x, centre y,
+ * angle in degrees]. Swings under gravity until it tears, then a small physics simulation.
+ */
+function simulate() {
+  const px = L
+  const py = ZIG_LO
+  const rx = CX - px
+  const ry = CY - py
+  const at = (th: number) => [px + rx * Math.cos(th) - ry * Math.sin(th), py + rx * Math.sin(th) + ry * Math.cos(th)]
+  const out: [number, number, number, number][] = []
+  const steps = Math.round(TEAR * FPS)
+  // Hanging: the angle grows like a fall, slow at first and quicker as more paper gives.
+  let th = 0
+  let w = 0
+  let x = CX
+  let y = CY
+  let vx = 0
+  let vy = 0
+  const sub = 10
+  const dt = 1 / FPS / sub
+  for (let i = 0; i <= steps; i++) {
+    const t = i / FPS
+    if (t <= HANG) {
+      const u = t / HANG
+      th = HANG_ANGLE * u * u
+      w = (2 * HANG_ANGLE * u) / HANG
+      ;[x, y] = at(th)
+      // Velocity of the centre as it swings about the corner, carried into the fall.
+      vx = -w * (rx * Math.sin(th) + ry * Math.cos(th))
+      vy = w * (rx * Math.cos(th) - ry * Math.sin(th))
+    } else {
+      for (let k = 0; k < sub; k++) {
+        // A leaf: it wobbles back and forth about level, and glides toward its low side.
+        const alpha = -WOBBLE * th - DAMP * w
+        const ax = GLIDE * Math.sin(th) * Math.min(1, Math.abs(vy) / 10) - DRAG * vx
+        const ay = GRAVITY - DRAG * vy - 0.4 * GLIDE * Math.abs(Math.sin(th))
+        w += alpha * dt
+        th += w * dt
+        vx += ax * dt
+        vy += ay * dt
+        x += vx * dt
+        y += vy * dt
+      }
+    }
+    out.push([t, x, y, (th * 180) / Math.PI])
+  }
+  return out
+}
+
+/** Keyframes for two weeks: hung from the left corner, then mirrored from the right one. */
+function build() {
+  const path = simulate()
+  const times: number[] = []
+  const move: string[] = []
+  const spin: number[] = []
+  const edge: number[] = []
+  const fade: number[] = []
+  for (const side of [1, -1]) {
+    const start = side === 1 ? 0 : WEEK
+    const rest = (t: number) => {
+      times.push(t)
+      move.push(`${CX} ${CY}`)
+      spin.push(0)
+      edge.push(0)
+      fade.push(1)
+    }
+    rest(start)
+    for (const [t, x, y, deg] of path) {
+      times.push(start + HOLD + t)
+      move.push(`${f(CX + side * (x - CX))} ${f(y)}`)
+      spin.push(f(side * deg))
+      edge.push(f(0.7 * clamp(t / 0.1)))
+      fade.push(f(1 - clamp((y - CY - GONE * 0.55) / (GONE * 0.45))))
+    }
+  }
+  const dur = 2 * WEEK
   return {
-    move: `${f(tx + sway)} ${f(ty + drop)}`,
-    spin: f(tilt),
-    edge: f(0.7 * clamp(t / 0.1)),
-    fade: f(1 - clamp((s - 0.7) / 0.3)),
+    keyTimes: times.map((t) => +(t / dur).toFixed(5)).join(';'),
+    move: move.join(';'),
+    spin: spin.join(';'),
+    edge: edge.join(';'),
+    fade: fade.join(';'),
+    dur: `${dur}s`,
   }
 }
 
-/** Keyframes for one week: still while the page rests, sampled while it tears and falls. */
-const steps = Math.round(TEAR * FPS)
-const times = [0, ...Array.from({ length: steps + 1 }, (_, i) => HOLD + (i / steps) * TEAR)]
-const frames = times.map((t) => frame(Math.max(0, t - HOLD)))
-const keyTimes = times.map((t) => +(t / WEEK).toFixed(5)).join(';')
-const values = (k: keyof ReturnType<typeof frame>) => frames.map((fr) => fr[k]).join(';')
-const week = { dur: `${WEEK}s`, repeatCount: 'indefinite' as const, keyTimes }
+const anim = build()
+const pair = { dur: anim.dur, repeatCount: 'indefinite' as const, keyTimes: anim.keyTimes }
 const month = { dur: `${WEEK * WEEKS}s`, repeatCount: 'indefinite' as const, calcMode: 'discrete' as const }
 
 /** Shows week w (0-based) for one week of the month, `ahead` weeks early. */
@@ -105,8 +160,9 @@ function Digit({ week }: { week: number }) {
 }
 
 /**
- * "4 weeks": a tear-off calendar. Each week's page, with a perforated zigzag top, tugs loose
- * and falls like a leaf, swinging side to side, to show the next week underneath: 1, 2, 3, 4,
+ * "4 weeks": a tear-off calendar. Each week's page, with a perforated zigzag top, swings down
+ * from one top corner (left, then right, alternating) until it tears free and falls like a
+ * leaf, showing the next week underneath: 1, 2, 3, 4,
  * then 1 again. Sampled SVG <animate> keyframes so it runs in Safari; pauses while off
  * screen; a still week 1 under prefers-reduced-motion.
  */
@@ -160,13 +216,13 @@ export default function FlipCalendarIcon({ size = 24 }: { size?: number }) {
           ))}
           {/* The page on top tears away each week and comes back as the next one. */}
           <g>
-            <animate attributeName="opacity" values={values('fade')} {...week} />
-            <animateTransform attributeName="transform" type="translate" values={values('move')} {...week} />
+            <animate attributeName="opacity" values={anim.fade} {...pair} />
+            <animateTransform attributeName="transform" type="translate" values={anim.move} {...pair} />
             <g>
-              <animateTransform attributeName="transform" type="rotate" values={values('spin')} {...week} />
+              <animateTransform attributeName="transform" type="rotate" values={anim.spin} {...pair} />
               <g transform={`translate(${-CX} ${-CY})`} strokeWidth={1}>
                 <path d={PAGE} fill={TILE} strokeOpacity={0}>
-                  <animate attributeName="stroke-opacity" values={values('edge')} {...week} />
+                  <animate attributeName="stroke-opacity" values={anim.edge} {...pair} />
                 </path>
                 <path d={ZIGZAG} strokeOpacity={0.6} />
                 {weeks.map((w) => (
