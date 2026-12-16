@@ -3,8 +3,12 @@ import { useEffect, useRef } from 'react'
 
 /** Delay between each circle starting its move, in seconds: 80 ms reads as a visible ripple. */
 const STAGGER = 0.08
-/** One full cycle: move in, hold as one circle, move back out, hold as four. */
-const DURATION = 3.2
+/** Seconds for each phase: merge, hold as one circle, expand, hold as four. */
+const MERGE = 1
+const HOLD_MERGED = 3
+const EXPAND = 1
+const HOLD_APART = 2
+const DURATION = MERGE + HOLD_MERGED + EXPAND + HOLD_APART
 const CENTER = 12
 const SMALL_R = 2.6
 const MERGED_R = 4.6
@@ -15,10 +19,12 @@ const CORNERS = [
   [18.5, 18.5],
   [5.5, 18.5],
 ] as const
-// out → in → hold in → out → hold out
-const KEY_TIMES = '0;0.35;0.5;0.85;1'
-/** Ease-in-out ("easy ease") on every segment. */
-const SPLINES = Array(4).fill('0.42 0 0.58 1').join(';')
+// apart → merged → hold merged → apart → hold apart
+const KEY_TIMES = [0, MERGE, MERGE + HOLD_MERGED, MERGE + HOLD_MERGED + EXPAND, DURATION]
+  .map((t) => +(t / DURATION).toFixed(4))
+  .join(';')
+/** Easing cubic-bezier(0.6, 0, 0.4, 1) on every segment. */
+const SPLINES = Array(4).fill('0.6 0 0.4 1').join(';')
 
 /**
  * "4 → 1 channels unified": four small circles on the corners of a square ease in and
