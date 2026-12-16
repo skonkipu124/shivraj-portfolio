@@ -1,82 +1,76 @@
 import { useInView, useReducedMotion } from 'framer-motion'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 /**
- * Seconds per week: the page rests, its bottom left corner curls up toward the top right,
- * then the page tears free and tumbles off past the top right corner.
+ * Seconds per week: the page rests; it tugs loose along its zigzag edge, right side first;
+ * then it falls like a leaf, swinging side to side as it drifts down and fades.
  */
 const HOLD = 0.5
-const PEEL = 0.55
-const FLY = 0.7
-/** The fly starts a little before the curl finishes, so the tear feels like one motion. */
-const FLY_AT = PEEL * 0.8
-const TEAR = FLY_AT + FLY
+const TUG = 0.3
+const FALL = 1.1
+const TEAR = TUG + FALL
 const WEEK = HOLD + TEAR
 const WEEKS = 4
 const FPS = 50
 const TILE = 'rgb(var(--c-teal-tint))'
 
-/** The page, below the calendar's header line. */
+/** The page, below the calendar's header line, with a perforated zigzag top edge. */
 const L = 4
 const R = 20
-const T = 11
 const B = 21
+const TOOTH = 2
+const ZIG_HI = 11.4
+const ZIG_LO = 12.4
 const CX = (L + R) / 2
-const CY = (T + B) / 2
-/** The corner lifts along this direction (unit vector, up and to the right). */
-const UX = 0.78
-const UY = -0.625
-/** How far the fold line travels from the corner: the curl's size. */
-const CURL = 5.4
+const CY = (ZIG_HI + B) / 2
+const zig = Array.from({ length: (R - L) / TOOTH }, (_, i) => {
+  const x = L + i * TOOTH
+  return `L${x + TOOTH / 2} ${ZIG_HI}L${x + TOOTH} ${ZIG_LO}`
+}).join('')
+const ZIGZAG = `M${L} ${ZIG_LO}${zig}`
+const PAGE = `${ZIGZAG}V${B}H${L}Z`
 
-type Pt = [number, number]
+/** The tug: the right side tears first, so the page pivots on its top left corner. */
+const PIVOT_X = L
+const PIVOT_Y = ZIG_LO
+const TUG_ANGLE = 9
+/** The fall: swings left and right, tilting into each swing, as it drops out of the tile. */
+const DROP = 17
+const SWAY = 3.5
+const SWINGS = 1.25
+const TILT = 24
+
 const f = (n: number) => +n.toFixed(2)
-const pt = ([x, y]: Pt) => `${f(x)} ${f(y)}`
-const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
 const smooth = (t: number) => (1 - Math.cos(Math.PI * clamp(t))) / 2
-
-/**
- * The page folded at distance d from its bottom left corner: the flat part still showing its
- * front, and the curled flap showing its back. Fixed commands so SVG can morph between them.
- */
-function fold(d: number) {
-  const dd = Math.max(d, 0.01)
-  const pb: Pt = [L + dd / UX, B] // where the fold meets the bottom edge
-  const pl: Pt = [L, B + dd / UY] // where the fold meets the left edge
-  const tip: Pt = [L + 2 * dd * UX, B + 2 * dd * UY] // the corner, folded over
-  const mid = lerp(pl, pb, 0.5)
-  // The crease is a bend, not a sharp line: it bulges a little toward the curl.
-  const crease: Pt = [mid[0] + UX * dd * 0.35, mid[1] + UY * dd * 0.35]
-  // The flap's edges sag inward like rolled paper.
-  const c1 = lerp(lerp(pl, tip, 0.5), mid, 0.3)
-  const c2 = lerp(lerp(tip, pb, 0.5), mid, 0.3)
-  const flat = `M${L} ${T}H${R}V${B}H${f(pb[0])}Q${pt(crease)} ${pt(pl)}Z`
-  const flap = `M${pt(pl)}Q${pt(crease)} ${pt(pb)}Q${pt(c2)} ${pt(tip)}Q${pt(c1)} ${pt(pl)}Z`
-  return { flat, flap }
-}
+const rad = (deg: number) => (deg * Math.PI) / 180
 
 /** One frame of the tear, t seconds after it starts. */
 function frame(t: number) {
-  const peel = smooth(t / PEEL)
-  const s = clamp((t - FLY_AT) / FLY)
-  // Thrown up and right: fast off the pad, then it drifts, rising first and curving right.
-  const go = 1 - (1 - s) ** 2.2
-  const lift = 1 - (1 - s) ** 3
-  // While it flies the curl keeps fluttering.
-  const d = CURL * peel * (1 + 0.18 * Math.sin(Math.PI * 2 * s) * (1 - s))
+  const tug = smooth(t / TUG)
+  const s = clamp((t - TUG) / FALL)
+  // Tug: rotate about the top left corner, so the page's centre swings down to the right.
+  const a = rad(TUG_ANGLE * tug)
+  const dx = CX - PIVOT_X
+  const dy = CY - PIVOT_Y
+  const tx = PIVOT_X + dx * Math.cos(a) - dy * Math.sin(a)
+  const ty = PIVOT_Y + dx * Math.sin(a) + dy * Math.cos(a)
+  // Fall: gravity starts it slowly, air keeps it steady; it sways and tilts toward the swing.
+  const phase = 2 * Math.PI * SWINGS * s
+  const sway = SWAY * Math.sin(phase) * Math.min(1, s * 4)
+  const drop = DROP * (s * s * 0.6 + s * 0.4)
+  // Leaves rise a touch at the end of each swing, where they slow down.
+  const float = -0.8 * Math.abs(Math.sin(phase)) * s
+  const tilt = TUG_ANGLE * (1 - Math.min(1, s * 3)) + TILT * Math.cos(phase - Math.PI / 2) * Math.min(1, s * 3)
   return {
-    ...fold(d),
-    move: `${f(CX + 15 * go)} ${f(CY - 17 * lift)}`,
-    spin: f(40 * go + 8 * Math.sin(Math.PI * 3 * s) * (1 - s)),
-    // Turning away in 3D: the page narrows as it tilts, and shrinks as it recedes.
-    squash: `${f(1 - 0.55 * Math.sin((Math.PI / 2) * go))} ${f(1 - 0.25 * go)}`,
+    move: `${f(tx + sway)} ${f(ty + drop + float)}`,
+    spin: f(tilt),
     edge: f(0.7 * clamp(t / 0.1)),
-    fade: f(1 - clamp((s - 0.55) / 0.45)),
+    fade: f(1 - clamp((s - 0.6) / 0.4)),
   }
 }
 
-/** Keyframes for one week: still while the page rests, sampled while it tears. */
+/** Keyframes for one week: still while the page rests, sampled while it tears and falls. */
 const steps = Math.round(TEAR * FPS)
 const times = [0, ...Array.from({ length: steps + 1 }, (_, i) => HOLD + (i / steps) * TEAR)]
 const frames = times.map((t) => frame(Math.max(0, t - HOLD)))
@@ -99,7 +93,7 @@ function Digit({ week }: { week: number }) {
       y={CY + 0.2}
       fill="currentColor"
       stroke="none"
-      fontSize="8.5"
+      fontSize="8"
       fontWeight="700"
       textAnchor="middle"
       dominantBaseline="central"
@@ -110,16 +104,15 @@ function Digit({ week }: { week: number }) {
 }
 
 /**
- * "4 weeks": a tear-off calendar. Each week's page rests, its corner curls up, and it tears
- * free and tumbles off to the top right, showing the next week: 1, 2, 3, 4, then 1 again.
- * Sampled SVG <animate> keyframes so it runs in Safari; pauses while off screen; a still
- * week 1 under prefers-reduced-motion.
+ * "4 weeks": a tear-off calendar. Each week's page, with a perforated zigzag top, tugs loose
+ * and falls like a leaf, swinging side to side, to show the next week underneath: 1, 2, 3, 4,
+ * then 1 again. Sampled SVG <animate> keyframes so it runs in Safari; pauses while off
+ * screen; a still week 1 under prefers-reduced-motion.
  */
 export default function FlipCalendarIcon({ size = 24 }: { size?: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { margin: '-20px' })
   const reduce = useReducedMotion()
-  const clip = `page-${useId().replace(/:/g, '')}`
 
   useEffect(() => {
     const svg = ref.current
@@ -129,7 +122,6 @@ export default function FlipCalendarIcon({ size = 24 }: { size?: number }) {
   }, [inView, reduce])
 
   const weeks = Array.from({ length: WEEKS }, (_, w) => w)
-  const still = fold(0)
 
   return (
     <svg
@@ -151,17 +143,14 @@ export default function FlipCalendarIcon({ size = 24 }: { size?: number }) {
       <path d="M3 10h18" />
 
       {reduce ? (
-        <Digit week={1} />
+        <>
+          <path d={ZIGZAG} strokeWidth={1} strokeOpacity={0.6} />
+          <Digit week={1} />
+        </>
       ) : (
         <>
-          <defs>
-            <clipPath id={clip}>
-              <path d={still.flat}>
-                <animate attributeName="d" values={values('flat')} {...week} />
-              </path>
-            </clipPath>
-          </defs>
           {/* The page underneath is always one week ahead of the page on top. */}
+          <path d={ZIGZAG} strokeWidth={1} strokeOpacity={0.6} />
           {weeks.map((w) => (
             <g key={w} opacity={0}>
               <animate attributeName="opacity" {...showWeek(w, 1)} {...month} />
@@ -174,30 +163,17 @@ export default function FlipCalendarIcon({ size = 24 }: { size?: number }) {
             <animateTransform attributeName="transform" type="translate" values={values('move')} {...week} />
             <g>
               <animateTransform attributeName="transform" type="rotate" values={values('spin')} {...week} />
-              <g>
-                <animateTransform attributeName="transform" type="scale" values={values('squash')} {...week} />
-                <g transform={`translate(${-CX} ${-CY})`} strokeWidth={1} strokeOpacity={0}>
-                  <path d={still.flat} fill={TILE}>
-                    <animate attributeName="d" values={values('flat')} {...week} />
-                    <animate attributeName="stroke-opacity" values={values('edge')} {...week} />
-                  </path>
-                  <g clipPath={`url(#${clip})`}>
-                    {weeks.map((w) => (
-                      <g key={w} opacity={0}>
-                        <animate attributeName="opacity" {...showWeek(w, 0)} {...month} />
-                        <Digit week={w + 1} />
-                      </g>
-                    ))}
+              <g transform={`translate(${-CX} ${-CY})`} strokeWidth={1}>
+                <path d={PAGE} fill={TILE} strokeOpacity={0}>
+                  <animate attributeName="stroke-opacity" values={values('edge')} {...week} />
+                </path>
+                <path d={ZIGZAG} strokeOpacity={0.6} />
+                {weeks.map((w) => (
+                  <g key={w} opacity={0}>
+                    <animate attributeName="opacity" {...showWeek(w, 0)} {...month} />
+                    <Digit week={w + 1} />
                   </g>
-                  {/* The back of the paper: tile colour with a light shade. */}
-                  <path d={still.flap} fill={TILE}>
-                    <animate attributeName="d" values={values('flap')} {...week} />
-                    <animate attributeName="stroke-opacity" values={values('edge')} {...week} />
-                  </path>
-                  <path d={still.flap} fill="currentColor" fillOpacity={0.12} stroke="none">
-                    <animate attributeName="d" values={values('flap')} {...week} />
-                  </path>
-                </g>
+                ))}
               </g>
             </g>
           </g>
