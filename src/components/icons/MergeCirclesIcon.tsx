@@ -1,8 +1,8 @@
 import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 
-/** Delay between each circle starting its move, in seconds. Shiv asked for 5 ms. */
-const STAGGER = 0.005
+/** Delay between each circle starting its move, in seconds: 80 ms reads as a visible ripple. */
+const STAGGER = 0.08
 /** One full cycle: move in, hold as one circle, move back out, hold as four. */
 const DURATION = 3.2
 const CENTER = 12
