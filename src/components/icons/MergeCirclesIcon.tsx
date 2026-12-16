@@ -1,5 +1,5 @@
-import { motion, useInView, useReducedMotion } from 'framer-motion'
-import { useRef } from 'react'
+import { useInView, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 
 /** Delay between each circle starting its move, in seconds: 80 ms reads as a visible ripple. */
 const STAGGER = 0.08
@@ -16,19 +16,30 @@ const CORNERS = [
   [5.5, 18.5],
 ] as const
 // out → in → hold in → out → hold out
-const TIMES = [0, 0.35, 0.5, 0.85, 1]
+const KEY_TIMES = '0;0.35;0.5;0.85;1'
+/** Ease-in-out ("easy ease") on every segment. */
+const SPLINES = Array(4).fill('0.42 0 0.58 1').join(';')
 
 /**
  * "4 → 1 channels unified": four small circles on the corners of a square ease in and
  * merge into one slightly larger circle, then ease back out, on a loop. Drawn with the same
- * stroke style as the Lucide icons beside it. Plays only while on screen; static under
- * prefers-reduced-motion.
+ * stroke style as the Lucide icons beside it.
+ *
+ * Animated with SVG <animate> rather than Framer Motion: Framer animates cx/cy/r as CSS
+ * properties, which Safari (and so every iPhone browser) ignores. Pauses while off screen;
+ * static under prefers-reduced-motion.
  */
 export default function MergeCirclesIcon({ size = 24 }: { size?: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { margin: '-20px' })
   const reduce = useReducedMotion()
-  const play = inView && !reduce
+
+  useEffect(() => {
+    const svg = ref.current
+    if (!svg || reduce) return
+    if (inView) svg.unpauseAnimations()
+    else svg.pauseAnimations()
+  }, [inView, reduce])
 
   return (
     <svg
@@ -44,23 +55,28 @@ export default function MergeCirclesIcon({ size = 24 }: { size?: number }) {
       aria-hidden
     >
       {CORNERS.map(([x, y], i) => (
-        <motion.circle
-          key={i}
-          initial={false}
-          cx={x}
-          cy={y}
-          r={SMALL_R}
-          animate={
-            play
-              ? { cx: [x, CENTER, CENTER, x, x], cy: [y, CENTER, CENTER, y, y], r: [SMALL_R, MERGED_R, MERGED_R, SMALL_R, SMALL_R] }
-              : { cx: x, cy: y, r: SMALL_R }
-          }
-          transition={
-            play
-              ? { duration: DURATION, times: TIMES, ease: 'easeInOut', repeat: Infinity, delay: i * STAGGER }
-              : { duration: 0.4, ease: 'easeInOut' }
-          }
-        />
+        <circle key={i} cx={x} cy={y} r={SMALL_R}>
+          {!reduce &&
+            (
+              [
+                ['cx', `${x};${CENTER};${CENTER};${x};${x}`],
+                ['cy', `${y};${CENTER};${CENTER};${y};${y}`],
+                ['r', `${SMALL_R};${MERGED_R};${MERGED_R};${SMALL_R};${SMALL_R}`],
+              ] as const
+            ).map(([attr, values]) => (
+              <animate
+                key={attr}
+                attributeName={attr}
+                values={values}
+                keyTimes={KEY_TIMES}
+                keySplines={SPLINES}
+                calcMode="spline"
+                dur={`${DURATION}s`}
+                begin={`${i * STAGGER}s`}
+                repeatCount="indefinite"
+              />
+            ))}
+        </circle>
       ))}
     </svg>
   )
