@@ -329,3 +329,15 @@ html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
   0% { transform: rotate(0deg); }
   50%, 100% { transform: rotate(180deg); }
 }
+
+/* Hero "View work" arrow: rests, drops out through the bottom, comes back in from the top. */
+@keyframes arrow-nudge {
+  0%, 50% { transform: translateY(0); animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1); }
+  70% { transform: translateY(130%); }
+  70.01% { transform: translateY(-130%); animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1); }
+  90%, 100% { transform: translateY(0); }
+}
+.arrow-nudge { animation: arrow-nudge 2.2s infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .arrow-nudge { animation: none; }
+}

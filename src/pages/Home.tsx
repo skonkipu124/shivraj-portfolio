@@ -451,7 +451,9 @@ export default function Home() {
           >
             <span className="sm:hidden">View Work</span>
             <span className="hidden sm:inline">Explore Selected Work</span>
-            <ArrowDown size={16} aria-hidden />
+            <span className="inline-flex overflow-hidden" aria-hidden>
+              <ArrowDown size={16} className="arrow-nudge" />
+            </span>
           </button>
           <Link to="/about" className="btn-secondary w-full px-3 sm:w-auto sm:px-5">
             <span className="sm:hidden">About Me</span>
