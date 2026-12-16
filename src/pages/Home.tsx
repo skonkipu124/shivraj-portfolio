@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Clock, Code2, LayoutGrid, Stethoscope, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -15,6 +15,7 @@ import RelaySystemsIcon from '../components/icons/RelaySystemsIcon'
 import CycleIcon from '../components/icons/CycleIcon'
 import IdeaBubbleIcon from '../components/icons/IdeaBubbleIcon'
 import TwoRoundsIcon from '../components/icons/TwoRoundsIcon'
+import FlipCalendarIcon from '../components/icons/FlipCalendarIcon'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -43,7 +44,7 @@ const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
   Daily: CycleIcon,
   '11': IdeaBubbleIcon,
   '2 Rounds': TwoRoundsIcon,
-  '4 Weeks': Clock,
+  '4 Weeks': FlipCalendarIcon,
 }
 
 /** Desktop cards: tighter wording, same meaning, so every name, subtitle and stat label sits on one line. */
