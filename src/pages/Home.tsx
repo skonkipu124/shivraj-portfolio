@@ -7,6 +7,7 @@ import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
 import InViewVideo from '../components/InViewVideo'
+import MountainBackdrop from '../components/MountainBackdrop'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -405,6 +406,7 @@ export default function Home() {
     <Page>
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
+      <MountainBackdrop />
       <section className="page relative grid items-center gap-6 pb-14 pt-6 sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
         <Reveal>
