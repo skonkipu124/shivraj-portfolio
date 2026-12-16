@@ -7,7 +7,7 @@ const MOVE = 0.6
 const HOLD = 0.6
 const COUNT = 5
 /** Gap between arrows once they've stacked, in the 24 × 24 Lucide grid. */
-const GAP = 3.5
+const GAP = 5
 /** Start and end x for each arrow's centre: outside the round tile on both sides. */
 const ENTER_X = -20
 const EXIT_X = 44
@@ -78,7 +78,7 @@ export default function StageArrowsIcon({ size = 24 }: { size?: number }) {
         const t = track(i)
         return (
           <g key={i}>
-            <path d={`M${x - 2.5} 6l5 6-5 6`} />
+            <path d={`M${x - 1.75} 8.25l3.5 3.75-3.5 3.75`} />
             {!reduce && (
               <animateTransform
                 attributeName="transform"
