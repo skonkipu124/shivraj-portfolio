@@ -3,12 +3,14 @@ import { useEffect, useRef } from 'react'
 
 /**
  * Seconds per week: the page rests; it tugs loose along its zigzag edge, right side first;
- * then it falls like a leaf, swinging side to side as it drifts down and fades.
+ * then it drops away like a leaf, swaying as it falls out of the tile.
  */
 const HOLD = 0.5
-const TUG = 0.3
-const FALL = 1.1
-const TEAR = TUG + FALL
+const TUG = 0.25
+const FALL = 0.8
+/** The fall starts before the tug finishes, so tearing and falling are one motion. */
+const FALL_AT = TUG * 0.6
+const TEAR = FALL_AT + FALL
 const WEEK = HOLD + TEAR
 const WEEKS = 4
 const FPS = 50
@@ -35,10 +37,10 @@ const PIVOT_X = L
 const PIVOT_Y = ZIG_LO
 const TUG_ANGLE = 9
 /** The fall: swings left and right, tilting into each swing, as it drops out of the tile. */
-const DROP = 17
-const SWAY = 3.5
-const SWINGS = 1.25
-const TILT = 24
+const DROP = 28
+const SWAY = 2.5
+const SWINGS = 0.9
+const TILT = 20
 
 const f = (n: number) => +n.toFixed(2)
 const clamp = (t: number) => Math.min(1, Math.max(0, t))
@@ -48,7 +50,7 @@ const rad = (deg: number) => (deg * Math.PI) / 180
 /** One frame of the tear, t seconds after it starts. */
 function frame(t: number) {
   const tug = smooth(t / TUG)
-  const s = clamp((t - TUG) / FALL)
+  const s = clamp((t - FALL_AT) / FALL)
   // Tug: rotate about the top left corner, so the page's centre swings down to the right.
   const a = rad(TUG_ANGLE * tug)
   const dx = CX - PIVOT_X
@@ -58,15 +60,14 @@ function frame(t: number) {
   // Fall: gravity starts it slowly, air keeps it steady; it sways and tilts toward the swing.
   const phase = 2 * Math.PI * SWINGS * s
   const sway = SWAY * Math.sin(phase) * Math.min(1, s * 4)
-  const drop = DROP * (s * s * 0.6 + s * 0.4)
-  // Leaves rise a touch at the end of each swing, where they slow down.
-  const float = -0.8 * Math.abs(Math.sin(phase)) * s
+  // Gravity: it starts falling as it tears and keeps speeding up until it is out of the tile.
+  const drop = DROP * (s * s * 0.75 + s * 0.25)
   const tilt = TUG_ANGLE * (1 - Math.min(1, s * 3)) + TILT * Math.cos(phase - Math.PI / 2) * Math.min(1, s * 3)
   return {
-    move: `${f(tx + sway)} ${f(ty + drop + float)}`,
+    move: `${f(tx + sway)} ${f(ty + drop)}`,
     spin: f(tilt),
     edge: f(0.7 * clamp(t / 0.1)),
-    fade: f(1 - clamp((s - 0.6) / 0.4)),
+    fade: f(1 - clamp((s - 0.7) / 0.3)),
   }
 }
 
