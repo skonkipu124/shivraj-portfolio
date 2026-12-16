@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, ClipboardCheck, Clock, Code2, LayoutGrid, MapPin, MessagesSquare, RefreshCw, Stethoscope, Workflow, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, ClipboardCheck, Clock, Code2, LayoutGrid, MessagesSquare, Stethoscope, type LucideIcon } from 'lucide-react'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -10,6 +10,9 @@ import InViewVideo from '../components/InViewVideo'
 import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import StageArrowsIcon from '../components/icons/StageArrowsIcon'
 import SwapUsersIcon from '../components/icons/SwapUsersIcon'
+import HopPinIcon from '../components/icons/HopPinIcon'
+import RelaySystemsIcon from '../components/icons/RelaySystemsIcon'
+import CycleIcon from '../components/icons/CycleIcon'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -33,9 +36,9 @@ const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
   '4 → 1': MergeCirclesIcon,
   '5 Stages': StageArrowsIcon,
   '2 Roles': SwapUsersIcon,
-  '4 Sites': MapPin,
-  '3 Systems': Workflow,
-  Daily: RefreshCw,
+  '4 Sites': HopPinIcon,
+  '3 Systems': RelaySystemsIcon,
+  Daily: CycleIcon,
   '11': MessagesSquare,
   '2 Rounds': ClipboardCheck,
   '4 Weeks': Clock,
