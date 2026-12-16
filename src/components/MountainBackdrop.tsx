@@ -14,7 +14,7 @@ export default function MountainBackdrop() {
   const img = 'absolute bottom-0 left-1/2 w-full min-w-[720px] max-w-none -translate-x-1/2 select-none'
   return (
     <div className="pointer-events-none absolute inset-0 -top-[68px] overflow-hidden" aria-hidden>
-      <motion.div style={{ y }} className="absolute inset-0 opacity-[0.85] will-change-transform">
+      <motion.div style={{ y }} className="absolute inset-0 opacity-50 will-change-transform">
         <img src={mountainsLight} alt="" className={`${img} dark:hidden`} draggable={false} />
         <img src={mountainsDark} alt="" className={`${img} hidden dark:block`} draggable={false} />
       </motion.div>
