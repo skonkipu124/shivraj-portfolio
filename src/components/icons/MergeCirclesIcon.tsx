@@ -5,9 +5,9 @@ import { useEffect, useRef } from 'react'
 const STAGGER = 0.08
 /** Seconds for each phase: merge, hold as one circle, expand, hold as four. */
 const MERGE = 0.6
-const HOLD_MERGED = 3
+const HOLD_MERGED = 0.6
 const EXPAND = 0.6
-const HOLD_APART = 2
+const HOLD_APART = 0.6
 const DURATION = MERGE + HOLD_MERGED + EXPAND + HOLD_APART
 const CENTER = 12
 const SMALL_R = 2.6
