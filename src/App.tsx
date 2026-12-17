@@ -5,6 +5,8 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import CursorGlow from './components/CursorGlow'
 import StarField from './components/StarField'
+import LeafField from './components/LeafField'
+import { useTheme } from './lib/theme'
 import { ResumeProvider } from './components/ResumeModal'
 import Home from './pages/Home'
 
@@ -36,6 +38,12 @@ function AnimatedRoutes() {
   )
 }
 
+/** Night sky with falling stars in dark mode, drifting autumn leaves in light mode. */
+function Backdrop() {
+  const { theme } = useTheme()
+  return theme === 'dark' ? <StarField /> : <LeafField />
+}
+
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -48,7 +56,7 @@ export default function App() {
             Skip to content
           </a>
           <CursorGlow />
-          <StarField />
+          <Backdrop />
           <Nav />
           <AnimatedRoutes />
           <Footer />
