@@ -52,7 +52,7 @@ function DesignArtifacts({ c }: { c: CaseStudy }) {
                   <h4 className="text-[18px] font-semibold text-ink">{p.title}</h4>
                   <p className="text-[15px]">{p.body}</p>
                 </div>
-                <div className="flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
+                <div className="glass-deep flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
                   <img
                     src={p.image}
                     alt={p.alt}
@@ -126,6 +126,7 @@ export default function CaseStudyPage() {
 
   return (
     <Page>
+      <div className="case-glass">
       {/* Hero */}
       <section className="page pb-10 pt-8 sm:pt-12">
         <Reveal>
@@ -147,7 +148,7 @@ export default function CaseStudyPage() {
                 Case Study {c.index}
               </span>
             </nav>
-            <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px] text-body">
+            <p className="inline-flex items-center gap-2 glass-inner rounded-full border border-line bg-surface px-3 py-1.5 text-[12.5px] text-body">
               <ShieldCheck size={14} className="shrink-0 text-teal" aria-hidden />
               {c.disclaimer ?? 'Production workflows and interfaces recreated with anonymized synthetic data in compliance with HIPAA.'}
             </p>
@@ -175,7 +176,7 @@ export default function CaseStudyPage() {
         </Reveal>
       </section>
 
-      <ProofStrip items={c.metrics} />
+      <ProofStrip items={c.metrics} glass />
 
       <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : SECTIONS} />
 
@@ -257,7 +258,7 @@ export default function CaseStudyPage() {
               ))}
             </dl>
           </Reveal>
-          <Reveal delay={0.06} className="rounded-2xl border border-teal-line bg-teal-tint p-6 lg:col-span-5">
+          <Reveal delay={0.06} className="glass-accent rounded-2xl border border-teal-line bg-teal-tint p-6 lg:col-span-5">
             <p className="label text-teal">Next steps</p>
             <ul className="mt-4 space-y-3">
               {c.nextSteps.map((s) => (
@@ -286,6 +287,7 @@ export default function CaseStudyPage() {
           </Link>
         </Reveal>
       </section>
+      </div>
     </Page>
   )
 }
