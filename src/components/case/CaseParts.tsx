@@ -96,7 +96,7 @@ export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'red
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EASE, delay: i * 0.06 }}
-          className={`relative flex flex-col rounded-xl border bg-surface p-4 ${
+          className={`glass-inner relative flex flex-col rounded-xl border bg-surface p-4 ${
             mode === 'legacy' ? 'border-dashed border-line-strong' : 'border-line'
           }`}
         >
@@ -130,7 +130,7 @@ export function BeforeAfter({ c, labels = ['Legacy Fragmented Flow', 'Redesigned
   return (
     <div className="card p-4 sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Workflow view" className="inline-flex rounded-full border border-line bg-subtle p-1">
+        <div role="tablist" aria-label="Workflow view" className="glass-deep inline-flex rounded-full border border-line bg-subtle p-1">
           {(
             [
               ['legacy', labels[0]],
@@ -147,7 +147,7 @@ export function BeforeAfter({ c, labels = ['Legacy Fragmented Flow', 'Redesigned
               }`}
             >
               {mode === id && (
-                <motion.span layoutId="ba-pill" className="absolute inset-0 rounded-full border border-line bg-surface" transition={{ duration: 0.35, ease: EASE }} />
+                <motion.span layoutId="ba-pill" className="absolute inset-0 rounded-full border border-line bg-surface shadow-sm" transition={{ duration: 0.35, ease: EASE }} />
               )}
               <span className="relative">{label}</span>
             </button>
@@ -174,8 +174,8 @@ export function Surface({
   labels?: [string, string, string, string]
 }) {
   return (
-    <Reveal className="mt-6 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
-      <div className="bg-surface p-6">
+    <Reveal className="glass mt-6 grid overflow-hidden rounded-2xl border border-line md:grid-cols-2">
+      <div className="p-6">
         <p className="label flex items-center gap-2 text-ink">
           <ShieldCheck size={14} className="text-teal" aria-hidden /> {labels[0]}
         </p>
@@ -189,7 +189,7 @@ export function Surface({
           ))}
         </ul>
       </div>
-      <div className="border-t border-line bg-subtle p-6 md:border-l md:border-t-0">
+      <div className="glass-deep border-t border-line bg-subtle p-6 md:border-l md:border-t-0">
         <p className="label flex items-center gap-2 text-ink">
           <Lock size={14} className="text-teal" aria-hidden /> {labels[2]}
         </p>

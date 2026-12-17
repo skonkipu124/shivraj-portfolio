@@ -55,9 +55,9 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
           title="The problem & what I heard"
           intro="I started with the people this was for: young adults who need support but find traditional counseling hard to reach."
         />
-        <Reveal className="card grid gap-px overflow-hidden bg-line sm:grid-cols-3">
+        <Reveal className="card grid divide-y divide-line overflow-hidden sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           {RESEARCH.map((r) => (
-            <div key={r.k} className="flex gap-3 bg-surface p-5">
+            <div key={r.k} className="flex gap-3 p-5">
               <r.icon size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden />
               <div>
                 <p className="label">{r.k}</p>
@@ -100,7 +100,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
                 <h3 className="text-[18px] font-semibold text-ink">{p.title}</h3>
                 <p className="text-[15px]">{p.body}</p>
               </div>
-              <div className="flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
+              <div className="glass-deep flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
                 <img
                   src={p.image}
                   alt={p.alt}
