@@ -3,14 +3,14 @@ import { useTheme } from '../lib/theme'
 
 /**
  * Quiet page-wide night sky: a sparse scatter of stars that slowly breathe, and every
- * few seconds a single thin falling star slides straight down and fades out.
+ * few seconds a single thin falling star streaks across at its own angle and fades out.
  *
  * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
  * and draws a still sky (no twinkle, no falling stars) when the user prefers reduced motion.
  */
 
 type Star = { x: number; y: number; r: number; base: number; amp: number; speed: number; phase: number }
-type Meteor = { x: number; y: number; len: number; v: number; age: number; life: number; warm: boolean }
+type Meteor = { x: number; y: number; dx: number; dy: number; len: number; v: number; age: number; life: number; warm: boolean }
 
 const PALETTE = {
   dark: { star: '226, 232, 255', head: '255, 255, 255', tail: '214, 222, 255', warm: '236, 200, 140', starMax: 1, meteorMax: 0.85 },
@@ -79,14 +79,23 @@ export default function StarField() {
     }
 
     const spawn = () => {
-      const len = rand(70, 170)
+      const len = rand(80, 190)
+      // like a real night sky: each one streaks at its own angle, down-left or down-right,
+      // anywhere from a shallow glide (15°) to a steep drop (75°)
+      const angle = (rand(15, 75) * Math.PI) / 180
+      const dir = Math.random() < 0.5 ? -1 : 1
+      const dx = Math.cos(angle) * dir
+      const dy = Math.sin(angle)
       meteors.push({
-        x: rand(w * 0.05, w * 0.95),
-        y: rand(-len, h * 0.35),
+        // start on the side it travels away from so it crosses open sky
+        x: dir > 0 ? rand(w * 0.02, w * 0.7) : rand(w * 0.3, w * 0.98),
+        y: rand(h * 0.02, h * 0.55),
+        dx,
+        dy,
         len,
-        v: rand(260, 420), // px per second
+        v: rand(320, 520), // px per second
         age: 0,
-        life: rand(1.1, 1.8),
+        life: rand(0.9, 1.5),
         warm: Math.random() < 0.35,
       })
     }
@@ -117,9 +126,14 @@ export default function StarField() {
         // ease in quickly, fade out slowly
         const fade = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85
         const alpha = Math.max(0, fade) * p.meteorMax
-        const headY = m.y + m.v * m.age
-        const tailY = headY - m.len
-        const g = ctx.createLinearGradient(m.x, tailY, m.x, headY)
+        const travel = m.v * m.age
+        const headX = m.x + m.dx * travel
+        const headY = m.y + m.dy * travel
+        // tail grows in over the first moments so it doesn't pop in at full length
+        const tail = Math.min(m.len, travel + 10)
+        const tailX = headX - m.dx * tail
+        const tailY = headY - m.dy * tail
+        const g = ctx.createLinearGradient(tailX, tailY, headX, headY)
         g.addColorStop(0, `rgba(${m.warm ? p.warm : p.tail}, 0)`)
         g.addColorStop(0.75, `rgba(${m.warm ? p.warm : p.tail}, ${alpha * 0.45})`)
         g.addColorStop(1, `rgba(${p.head}, ${alpha})`)
@@ -127,8 +141,8 @@ export default function StarField() {
         ctx.lineWidth = 1.4
         ctx.lineCap = 'round'
         ctx.beginPath()
-        ctx.moveTo(m.x, tailY)
-        ctx.lineTo(m.x, headY)
+        ctx.moveTo(tailX, tailY)
+        ctx.lineTo(headX, headY)
         ctx.stroke()
       }
     }
