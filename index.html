@@ -7,8 +7,10 @@
     <meta name="description" content="Shivraj Konkipudi — Healthcare Product Engineer & UX/UI Designer. Calm, error-resistant web systems for healthcare." />
     <script>
       try {
-        var t = localStorage.getItem('sk-theme');
-        if (t === 'dark') document.documentElement.classList.add('dark');
+        var t = null;
+        try { t = localStorage.getItem('sk-theme-choice'); } catch (e) {}
+        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) document.documentElement.classList.add('dark');
       } catch (e) {}
     </script>
     <title>Shivraj Konkipudi · Healthcare Product Engineer</title>
