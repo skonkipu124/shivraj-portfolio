@@ -2,14 +2,26 @@ import { useEffect, useRef } from 'react'
 import { useTheme } from '../lib/theme'
 
 /**
- * Quiet page-wide night sky: a sparse scatter of stars that slowly breathe, and every
- * few seconds a single thin falling star streaks across at its own angle and fades out.
+ * Quiet page-wide night sky: a sparse scatter of stars that twinkle unevenly like real
+ * starlight, and every few seconds a single thin falling star streaks across at its own angle and fades out.
  *
  * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
  * and draws a still sky (no twinkle, no falling stars) when the user prefers reduced motion.
  */
 
-type Star = { x: number; y: number; r: number; base: number; amp: number; speed: number; phase: number }
+type Star = {
+  x: number
+  y: number
+  r: number
+  base: number
+  amp: number
+  /** three unrelated flicker speeds (rad/s) and phases, so no two stars pulse in step */
+  f: [number, number, number]
+  ph: [number, number, number]
+  /** next moment (s) this star catches a brief sparkle, and how long it lasts */
+  glintAt: number
+  glintLen: number
+}
 type Meteor = { x: number; y: number; dx: number; dy: number; len: number; v: number; age: number; life: number; warm: boolean }
 
 const PALETTE = {
@@ -52,9 +64,12 @@ export default function StarField() {
           y: Math.random() * h,
           r: bright ? rand(1.2, 1.8) : rand(0.6, 1.1),
           base: bright ? rand(0.65, 0.9) : rand(0.3, 0.6),
-          amp: rand(0.15, 0.4),
-          speed: rand(0.25, 0.8), // radians per second: slow breathing, not blinking
-          phase: Math.random() * Math.PI * 2,
+          amp: rand(0.25, 0.45),
+          // slow drift + quicker shimmer + fast scintillation, like air turbulence on starlight
+          f: [rand(0.3, 0.7), rand(1.8, 3.2), rand(5.5, 9.5)] as [number, number, number],
+          ph: [rand(0, 6.3), rand(0, 6.3), rand(0, 6.3)] as [number, number, number],
+          glintAt: performance.now() / 1000 + rand(1, 14),
+          glintLen: rand(0.25, 0.45),
         }
       })
     }
@@ -106,7 +121,23 @@ export default function StarField() {
       ctx.clearRect(0, 0, w, h)
 
       for (const s of stars) {
-        const a = reduce ? s.base : s.base + Math.sin(t * s.speed + s.phase) * s.amp
+        let a = s.base
+        let glint = 0
+        if (!reduce) {
+          const n =
+            0.5 * Math.sin(t * s.f[0] + s.ph[0]) +
+            0.3 * Math.sin(t * s.f[1] + s.ph[1]) +
+            0.2 * Math.sin(t * s.f[2] + s.ph[2])
+          a += n * s.amp
+          // every so often a star flares briefly, then settles back
+          if (t > s.glintAt + s.glintLen) {
+            s.glintAt = t + rand(5, 16)
+            s.glintLen = rand(0.25, 0.45)
+          } else if (t > s.glintAt) {
+            glint = Math.sin(((t - s.glintAt) / s.glintLen) * Math.PI)
+            a += glint * 0.45
+          }
+        }
         const alpha = Math.max(0.05, Math.min(1, a)) * p.starMax
         ctx.fillStyle = `rgba(${p.star}, ${alpha})`
         ctx.beginPath()
@@ -118,6 +149,19 @@ export default function StarField() {
           ctx.beginPath()
           ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2)
           ctx.fill()
+        }
+        if (glint > 0.2 && s.r > 1.05) {
+          // tiny four-point glint on the brighter stars at the peak of a flare
+          const g = (glint - 0.2) / 0.8
+          const arm = s.r * (3 + 4 * g)
+          ctx.strokeStyle = `rgba(${p.star}, ${g * 0.55 * p.starMax})`
+          ctx.lineWidth = 0.7
+          ctx.beginPath()
+          ctx.moveTo(s.x - arm, s.y)
+          ctx.lineTo(s.x + arm, s.y)
+          ctx.moveTo(s.x, s.y - arm)
+          ctx.lineTo(s.x, s.y + arm)
+          ctx.stroke()
         }
       }
 
@@ -170,8 +214,8 @@ export default function StarField() {
 
       if (now > nextMeteor) {
         spawn()
-        // occasionally a second one follows close behind, otherwise a calm 4–9s gap
-        nextMeteor = now + (Math.random() < 0.2 ? rand(400, 900) : rand(4000, 9000))
+        // occasionally a second one follows close behind, otherwise a calm 2.5–6s gap
+        nextMeteor = now + (Math.random() < 0.2 ? rand(400, 900) : rand(2500, 6000))
       }
       for (let i = meteors.length - 1; i >= 0; i--) {
         meteors[i].age += dt
