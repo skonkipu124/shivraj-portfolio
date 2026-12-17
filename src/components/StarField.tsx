@@ -1,0 +1,184 @@
+import { useEffect, useRef } from 'react'
+import { useTheme } from '../lib/theme'
+
+/**
+ * Quiet page-wide night sky: a sparse scatter of stars that slowly breathe, and every
+ * few seconds a single thin falling star slides straight down and fades out.
+ *
+ * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
+ * and draws a still sky (no twinkle, no falling stars) when the user prefers reduced motion.
+ */
+
+type Star = { x: number; y: number; r: number; base: number; amp: number; speed: number; phase: number }
+type Meteor = { x: number; y: number; len: number; v: number; age: number; life: number; warm: boolean }
+
+const PALETTE = {
+  dark: { star: '226, 232, 255', head: '255, 255, 255', tail: '214, 222, 255', warm: '236, 200, 140', starMax: 1, meteorMax: 0.85 },
+  light: { star: '71, 85, 125', head: '60, 76, 130', tail: '110, 128, 180', warm: '170, 130, 70', starMax: 0.45, meteorMax: 0.4 },
+}
+
+const rand = (a: number, b: number) => a + Math.random() * (b - a)
+
+export default function StarField() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { theme } = useTheme()
+  const themeRef = useRef(theme)
+  const redrawRef = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    themeRef.current = theme
+    redrawRef.current()
+  }, [theme])
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let w = 0
+    let h = 0
+    let stars: Star[] = []
+    const meteors: Meteor[] = []
+    let nextMeteor = performance.now() + rand(1500, 4000)
+
+    const seed = () => {
+      // ~1 star per 28k px², so a laptop screen gets ~45 and a phone ~15 (never fewer than 14)
+      const count = Math.max(14, Math.round((w * h) / 28000))
+      stars = Array.from({ length: count }, () => {
+        const bright = Math.random() < 0.18
+        return {
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: bright ? rand(1.2, 1.8) : rand(0.6, 1.1),
+          base: bright ? rand(0.65, 0.9) : rand(0.3, 0.6),
+          amp: rand(0.15, 0.4),
+          speed: rand(0.25, 0.8), // radians per second: slow breathing, not blinking
+          phase: Math.random() * Math.PI * 2,
+        }
+      })
+    }
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const nw = window.innerWidth
+      const nh = window.innerHeight
+      // iOS fires resize when the URL bar shows/hides; only reseed on a real size change
+      const reseed = Math.abs(nw - w) > 40 || Math.abs(nh - h) > 160 || !stars.length
+      w = nw
+      h = nh
+      canvas.width = Math.round(w * dpr)
+      canvas.height = Math.round(h * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      if (reseed) seed()
+      draw(performance.now())
+    }
+
+    const spawn = () => {
+      const len = rand(70, 170)
+      meteors.push({
+        x: rand(w * 0.05, w * 0.95),
+        y: rand(-len, h * 0.35),
+        len,
+        v: rand(260, 420), // px per second
+        age: 0,
+        life: rand(1.1, 1.8),
+        warm: Math.random() < 0.35,
+      })
+    }
+
+    const draw = (now: number) => {
+      const p = PALETTE[themeRef.current]
+      const t = now / 1000
+      ctx.clearRect(0, 0, w, h)
+
+      for (const s of stars) {
+        const a = reduce ? s.base : s.base + Math.sin(t * s.speed + s.phase) * s.amp
+        const alpha = Math.max(0.05, Math.min(1, a)) * p.starMax
+        ctx.fillStyle = `rgba(${p.star}, ${alpha})`
+        ctx.beginPath()
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
+        ctx.fill()
+        if (s.r > 1.05 && themeRef.current === 'dark') {
+          // faint halo on the brighter stars only
+          ctx.fillStyle = `rgba(${p.star}, ${alpha * 0.12})`
+          ctx.beginPath()
+          ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2)
+          ctx.fill()
+        }
+      }
+
+      for (const m of meteors) {
+        const k = m.age / m.life
+        // ease in quickly, fade out slowly
+        const fade = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85
+        const alpha = Math.max(0, fade) * p.meteorMax
+        const headY = m.y + m.v * m.age
+        const tailY = headY - m.len
+        const g = ctx.createLinearGradient(m.x, tailY, m.x, headY)
+        g.addColorStop(0, `rgba(${m.warm ? p.warm : p.tail}, 0)`)
+        g.addColorStop(0.75, `rgba(${m.warm ? p.warm : p.tail}, ${alpha * 0.45})`)
+        g.addColorStop(1, `rgba(${p.head}, ${alpha})`)
+        ctx.strokeStyle = g
+        ctx.lineWidth = 1.4
+        ctx.lineCap = 'round'
+        ctx.beginPath()
+        ctx.moveTo(m.x, tailY)
+        ctx.lineTo(m.x, headY)
+        ctx.stroke()
+      }
+    }
+
+    redrawRef.current = () => draw(performance.now())
+    resize()
+    window.addEventListener('resize', resize)
+
+    if (reduce) {
+      return () => {
+        window.removeEventListener('resize', resize)
+        redrawRef.current = () => {}
+      }
+    }
+
+    let raf = 0
+    let last = performance.now()
+    let lastDraw = 0
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop)
+      if (now - lastDraw < 33) return // ~30fps is plenty for slow twinkles
+      const dt = Math.min(0.1, (now - last) / 1000)
+      last = now
+      lastDraw = now
+
+      if (now > nextMeteor) {
+        spawn()
+        // occasionally a second one follows close behind, otherwise a calm 4–9s gap
+        nextMeteor = now + (Math.random() < 0.2 ? rand(400, 900) : rand(4000, 9000))
+      }
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        meteors[i].age += dt
+        if (meteors[i].age >= meteors[i].life) meteors.splice(i, 1)
+      }
+      draw(now)
+    }
+
+    const onVisibility = () => {
+      cancelAnimationFrame(raf)
+      if (document.hidden) return
+      last = performance.now()
+      nextMeteor = last + rand(1500, 4000)
+      raf = requestAnimationFrame(loop)
+    }
+    document.addEventListener('visibilitychange', onVisibility)
+    raf = requestAnimationFrame(loop)
+
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('resize', resize)
+      document.removeEventListener('visibilitychange', onVisibility)
+      redrawRef.current = () => {}
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10 h-full w-full" aria-hidden />
+}
