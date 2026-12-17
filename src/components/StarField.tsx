@@ -60,10 +60,14 @@ export default function StarField() {
     }
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // iOS Safari changes innerHeight while scrolling as the address bar slides away, and
+      // resizing a canvas clears it, which flickered on every scroll. Size the sky to the
+      // large viewport (100lvh in CSS) and only rebuild when that size really changes.
       const nw = window.innerWidth
-      const nh = window.innerHeight
-      // iOS fires resize when the URL bar shows/hides; only reseed on a real size change
+      // the canvas's own CSS height (100lvh) stays fixed as the toolbar moves
+      const nh = canvas.clientHeight || window.innerHeight
+      if (nw === w && nh === h) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const reseed = Math.abs(nw - w) > 40 || Math.abs(nh - h) > 160 || !stars.length
       w = nw
       h = nh
@@ -180,5 +184,14 @@ export default function StarField() {
     }
   }, [])
 
-  return <canvas ref={canvasRef} className="pointer-events-none fixed inset-0 -z-10 h-full w-full" aria-hidden />
+  return (
+    <canvas
+      ref={canvasRef}
+      className="pointer-events-none fixed left-0 top-0 -z-10 h-screen w-full"
+      // large-viewport height, so the canvas never changes size as the iOS toolbar hides and
+      // shows; translateZ keeps it on its own layer so scrolling doesn't repaint it
+      style={{ height: '100lvh', transform: 'translateZ(0)' }}
+      aria-hidden
+    />
+  )
 }
