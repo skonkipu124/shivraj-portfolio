@@ -4,6 +4,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import CursorGlow from './components/CursorGlow'
+import StarField from './components/StarField'
 import { ResumeProvider } from './components/ResumeModal'
 import Home from './pages/Home'
 
@@ -47,6 +48,7 @@ export default function App() {
             Skip to content
           </a>
           <CursorGlow />
+          <StarField />
           <Nav />
           <AnimatedRoutes />
           <Footer />
