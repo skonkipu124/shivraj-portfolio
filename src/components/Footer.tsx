@@ -15,7 +15,7 @@ export default function Footer() {
       </div>
       {/* Hasta constellation and the hand it traces, as a quiet background (dark mode only) */}
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block" aria-hidden>
-        <BirthStar className="absolute bottom-0 right-0 h-[46%] opacity-40 sm:h-[60%] sm:opacity-60 lg:right-[2%] lg:h-[66%] lg:opacity-100" />
+        <BirthStar className="absolute right-0 top-1/2 h-[46%] -translate-y-1/2 opacity-40 sm:h-[60%] sm:opacity-60 lg:right-[2%] lg:h-[70%] lg:opacity-100" />
       </div>
       <div className="page relative py-16 sm:py-20">
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
