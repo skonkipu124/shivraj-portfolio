@@ -1,5 +1,5 @@
 import { Reveal } from '../lib/motion'
-import BirthStar from './BirthStar'
+import CapricornArt from './capricorn/CapricornArt'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
 
 export default function Footer() {
@@ -13,9 +13,9 @@ export default function Footer() {
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
-      {/* Hasta constellation and the hand it traces, as a quiet background (dark mode only) */}
+      {/* Capricorn sea-goat with its constellation, as a quiet background (dark mode only) */}
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block" aria-hidden>
-        <BirthStar className="absolute right-0 top-1/2 h-[34%] -translate-y-1/2 opacity-40 sm:h-[44%] sm:opacity-60 lg:right-[2%] lg:h-[56%] lg:opacity-100" />
+        <CapricornArt className="absolute right-0 top-1/2 h-[44%] -translate-y-1/2 opacity-25 sm:h-[60%] sm:opacity-40 lg:right-[1%] lg:h-[88%] lg:opacity-80" />
       </div>
       <div className="page relative py-16 sm:py-20">
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
