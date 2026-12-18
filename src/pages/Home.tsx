@@ -470,7 +470,9 @@ export default function Home() {
       </section>
       </div>
 
-      <ProofStrip items={KPIS} />
+      <div className="case-glass">
+        <ProofStrip items={KPIS} glass />
+      </div>
 
       <section id="selected-work" className="page pt-12 sm:pt-28">
         <div className="relative isolate py-8 sm:py-14">
