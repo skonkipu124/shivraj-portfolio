@@ -1,4 +1,5 @@
 import { Reveal } from '../lib/motion'
+import BirthStar from './BirthStar'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
 
 export default function Footer() {
@@ -13,6 +14,8 @@ export default function Footer() {
         </div>
       </div>
       <div className="page relative py-16 sm:py-20">
+        {/* Birth star (Hasta) — dark mode only: above the heading on phones, to the right of it on desktop */}
+        <BirthStar className="mx-auto mb-10 hidden w-[150px] dark:block lg:absolute lg:right-[7%] lg:top-10 lg:mb-0 lg:w-[220px] xl:right-[10%]" />
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?
