@@ -93,14 +93,14 @@ const CHEST_LINE: Ctrl[] = [[384, 744], [383, 760], [389, 778], [400, 792]]
 
 /** Foreleg raised over the crag (clockwise from the chest). */
 const LEG_RAISED: Ctrl[] = [
-  [398, 664], [381, 657], [364, 650], [347, 643], [331, 636], [316, 632], [304, 634], [295, 641], [288, 652], [280, 665],
-  [270, 679], [259, 692], [248, 703], [238, 714], [231, 726], [227, 739], [225, 753], [224, 768], [225, 784], [227, 800, 1],
-  [240, 798], [253, 793, 1], [256, 778], [258, 763], [262, 749], [269, 735], [277, 721], [286, 707], [295, 695], [305, 685],
-  [318, 681], [332, 684], [347, 689], [362, 695], [377, 701], [392, 706], [399, 690],
+  [400, 668], [382, 663], [362, 655], [343, 645], [326, 637], [312, 633], [299, 636], [289, 644], [281, 655], [273, 667],
+  [264, 680], [255, 693], [246, 704], [238, 715], [232, 727], [228, 741], [226, 756], [226, 771], [227, 787], [229, 800, 1],
+  [243, 799], [257, 795, 1], [259, 780], [261, 766], [263, 752], [266, 739], [271, 727], [278, 714], [286, 702], [295, 691],
+  [305, 683], [316, 679], [328, 682], [341, 689], [355, 699], [369, 711], [383, 722], [396, 731], [404, 708],
 ]
-const LEG_RAISED_SHADE: Ctrl[] = [[258, 763], [262, 749], [269, 735], [277, 721], [286, 707], [295, 695], [305, 685], [318, 681], [332, 684], [347, 689], [362, 695], [377, 701]]
-const HOOF_RAISED: Ctrl[] = [[224, 777, 1], [238, 771], [256, 774, 1], [258, 786], [253, 797, 1], [237, 801], [220, 803, 1], [221, 790]]
-const HOOF_RAISED_SPLIT: Ctrl[] = [[240, 774], [238, 788], [236, 800]]
+const LEG_RAISED_SHADE: Ctrl[] = [[259, 780], [263, 752], [271, 727], [286, 702], [305, 683], [328, 682], [355, 699], [383, 722]]
+const HOOF_RAISED: Ctrl[] = [[226, 771, 1], [242, 766], [259, 771, 1], [261, 785], [257, 798, 1], [243, 803], [228, 804, 1], [225, 788]]
+const HOOF_RAISED_SPLIT: Ctrl[] = [[243, 769], [242, 786], [241, 802]]
 /** Foreleg tucked under the chest. */
 const LEG_TUCKED: Ctrl[] = [
   [482, 795], [455, 795], [430, 797], [410, 798], [395, 799], [378, 802], [365, 809], [355, 818], [350, 830], [350, 843],
@@ -116,40 +116,43 @@ const HOOF_TUCKED: Ctrl[] = [[431, 925], [443, 922], [451, 927], [456, 936], [45
  * Caudal fin. The upper fan runs from a sickle tip on the left, along a scalloped edge, up to the spike at the top;
  * the lower lobe is a long curved leaf hanging down to its own tip. Rays fan out from the root to every edge.
  */
-const FIN_ROOT: Pt = [526, 1121]
-const FIN_TOP: Ctrl[] = [[310, 1048], [330, 1030], [358, 1015], [390, 1006], [420, 1005], [446, 1012], [465, 1025], [478, 1040, 1], [490, 1024], [504, 1006], [520, 992], [535, 983]]
-const FIN_SPINE: Ctrl[] = [[535, 983], [541, 1000], [545, 1025], [545, 1055], [540, 1085], [533, 1106], [526, 1121]]
-const FIN_UNDER: Ctrl[] = [[526, 1121], [500, 1110], [470, 1097], [440, 1083], [410, 1071], [380, 1061], [352, 1054], [328, 1050], [310, 1048]]
-const FIN_LOWER_OUT: Ctrl[] = [[518, 1128], [492, 1136], [464, 1150], [438, 1170], [417, 1196], [402, 1226], [399, 1254], [407, 1280], [423, 1300], [440, 1312], [458, 1319]]
-const FIN_LOWER_IN: Ctrl[] = [[458, 1319], [451, 1298], [449, 1272], [452, 1246], [460, 1218], [472, 1191], [488, 1165], [506, 1143], [522, 1128]]
+const FIN_ROOT: Pt = [522, 1123]
+const FIN_TOP: Ctrl[] = [[296, 1050], [314, 1031], [338, 1014], [366, 1002], [396, 996], [428, 998], [456, 1008], [478, 1022], [496, 1036, 1], [508, 1016], [520, 997], [532, 980]]
+const FIN_SPINE: Ctrl[] = [[532, 980], [542, 1004], [548, 1032], [548, 1062], [541, 1089], [531, 1109], [522, 1123]]
+const FIN_UNDER: Ctrl[] = [[522, 1123], [496, 1110], [468, 1096], [438, 1082], [408, 1070], [378, 1061], [350, 1055], [322, 1051], [296, 1050]]
+const FIN_LOWER_OUT: Ctrl[] = [[516, 1130], [492, 1136], [464, 1146], [438, 1162], [418, 1184], [405, 1212], [402, 1242], [409, 1268], [423, 1290], [440, 1306], [456, 1317]]
+const FIN_LOWER_IN: Ctrl[] = [[456, 1317], [459, 1294], [463, 1268], [469, 1242], [477, 1215], [488, 1188], [500, 1163], [512, 1143], [521, 1131]]
 
-/** Rock under the raised hoof: a craggy mass, plus the ridges and crevices that model it. */
-const ROCK: Ctrl[] = [
-  [218, 806], [228, 800], [242, 797], [255, 799], [262, 812], [268, 825], [275, 829], [283, 820], [292, 813], [300, 818],
-  [306, 832], [311, 847], [319, 852], [328, 848], [336, 853], [342, 868], [348, 886], [356, 904], [366, 922], [378, 938],
-  [392, 952], [408, 966], [424, 980], [440, 996], [446, 1008], [420, 1015], [380, 1019], [330, 1019], [280, 1017],
-  [230, 1013], [195, 1005], [186, 986], [186, 960], [190, 935], [195, 910], [201, 885], [207, 860], [212, 835],
-]
-/** The visible part of the rock's outline (its foot sinks into the waves). */
-const ROCK_EDGE: Ctrl[] = [
-  [190, 990], [187, 962], [190, 935], [195, 910], [201, 885], [207, 860], [212, 835], [218, 806], [228, 800], [242, 797],
-  [255, 799], [262, 812], [268, 825], [275, 829], [283, 820], [292, 813], [300, 818], [306, 832], [311, 847], [319, 852],
-  [328, 848], [336, 853], [342, 868], [348, 886], [356, 904], [366, 922], [378, 938], [392, 952], [408, 966], [424, 980],
-  [438, 994],
-]
-/** Ridges down the rock's faces: each is lit on its left and falls into shade on its right. */
-const RIDGES: Ctrl[][] = [
-  [[242, 799], [244, 822], [247, 846], [251, 871], [256, 896], [262, 920]],
-  [[228, 802], [224, 826], [220, 850], [215, 875], [210, 899], [207, 922]],
-  [[292, 815], [289, 840], [290, 865], [294, 890], [300, 915], [306, 940]],
-  [[330, 850], [327, 875], [330, 900], [337, 925], [346, 950], [356, 972]],
-  [[194, 950], [212, 931], [230, 919], [244, 914], [258, 920], [272, 933], [288, 948], [304, 963], [320, 978], [336, 992], [350, 1004]],
-  [[334, 956], [352, 953], [370, 960], [390, 971], [410, 985], [428, 999]],
-  [[266, 832], [271, 856], [276, 881], [282, 906]],
-  [[307, 862], [313, 886], [320, 911], [328, 936]],
-  [[262, 940], [266, 962], [272, 984]],
-  [[220, 940], [218, 962], [220, 985]],
-  [[372, 975], [380, 992], [386, 1006]],
+/**
+ * The crag under the raised hoof: peaks standing one in front of another (the first is furthest back). Each has a
+ * jagged left and right edge running down from its apex, and a ridge that splits its lit left face from its shaded
+ * right face. Their feet sink into the waves.
+ */
+type Crag = { left: Ctrl[]; right: Ctrl[]; ridge: Ctrl[] }
+const CRAGS: Crag[] = [
+  {
+    left: [[247, 786], [238, 800], [230, 826], [221, 856], [212, 888], [203, 921], [195, 957], [189, 1008]],
+    right: [
+      [247, 786], [257, 792], [265, 805], [276, 811], [285, 825], [292, 841], [303, 849], [313, 865], [321, 883], [333, 891],
+      [343, 907], [353, 925], [367, 935], [379, 951], [391, 969], [405, 985], [422, 1008],
+    ],
+    ridge: [[248, 790], [251, 826], [255, 866], [261, 908], [268, 950]],
+  },
+  {
+    left: [[300, 876], [291, 900], [283, 930], [277, 962], [273, 1008]],
+    right: [[300, 876], [311, 888], [320, 906], [332, 914], [342, 932], [352, 955], [364, 977], [380, 1008]],
+    ridge: [[301, 880], [305, 916], [310, 955], [316, 996]],
+  },
+  {
+    left: [[226, 902], [216, 924], [207, 952], [199, 982], [193, 1008]],
+    right: [[226, 902], [236, 913], [246, 931], [256, 951], [264, 977], [271, 1008]],
+    ridge: [[227, 905], [232, 942], [238, 982]],
+  },
+  {
+    left: [[352, 949], [343, 967], [336, 989], [332, 1008]],
+    right: [[352, 949], [364, 959], [376, 973], [388, 989], [400, 1008]],
+    ridge: [[353, 952], [358, 977], [362, 1002]],
+  },
 ]
 
 // ── Hair ────────────────────────────────────────────────────────────────────
@@ -185,6 +188,8 @@ const MANE_ROOTS: [number, number, number][] = [
   // locks that begin lower down, so the hair overlaps and stays full
   [640, 520, 130], [620, 500, 150], [600, 470, 170], [580, 480, 170], [560, 470, 175], [536, 500, 170], [512, 540, 150],
   [470, 580, 120], [440, 600, 110], [650, 580, 80], [600, 580, 100], [560, 580, 100], [520, 590, 90],
+  // long locks falling over the throat and down the chest
+  [486, 548, 150], [500, 600, 130], [530, 620, 110], [460, 640, 100], [476, 690, 70],
 ]
 
 /** Feathery fin down the back of the tail: its outermost and innermost rays (the rest are fanned between). */
@@ -293,6 +298,21 @@ function grow(m: Field, r: number) {
   for (let i = 0; i < f.v.length; i++) f.v[i] = f.v[i] > 0.04 ? 1 : 0
   return f
 }
+/** Smooth value noise in 0..1, about one bump per unit (for the rock's crumbly texture). */
+function noise(x: number, y: number) {
+  const i = Math.floor(x)
+  const j = Math.floor(y)
+  const h = (a: number, b: number) => {
+    let n = Math.imul(a, 374761393) + Math.imul(b, 668265263)
+    n = Math.imul(n ^ (n >>> 13), 1274126177)
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296
+  }
+  const u = x - i
+  const v = y - j
+  const su = u * u * (3 - 2 * u)
+  const sv = v * v * (3 - 2 * v)
+  return (h(i, j) * (1 - su) + h(i + 1, j) * su) * (1 - sv) + (h(i, j + 1) * (1 - su) + h(i + 1, j + 1) * su) * sv
+}
 function boxOf(pts: Pt[], pad: number): [number, number, number, number] {
   let x0 = Infinity
   let y0 = Infinity
@@ -369,7 +389,7 @@ export function drawCapricorn(): Float32Array {
   const finLOut = C(FIN_LOWER_OUT)
   const finLIn = C(FIN_LOWER_IN)
   const finL = [FIN_ROOT, ...finLOut, ...finLIn]
-  const rock = C(ROCK, true)
+  const crags = CRAGS.map((c) => C([...c.left.slice().reverse(), ...c.right.slice(1)], true))
 
   // Coverage masks
   const mHead = mask([head])
@@ -382,7 +402,8 @@ export function drawCapricorn(): Float32Array {
   const mFinU = mask([finU])
   const mFinL = mask([finL])
   const mFin = union(mFinU, mFinL)
-  const mRock = mask([rock])
+  const mCrags = crags.map((c) => mask([c]))
+  const mRock = union(...mCrags)
 
   // Clear little discs around the constellation stars so they shine on clean paper.
   const clear = new Field(2)
@@ -410,17 +431,21 @@ export function drawCapricorn(): Float32Array {
   // ── Face ──
   ink.hide = union(clear, mHornF, mEar)
   {
-    const t = shading(mHead, { rim: 0.18, rimW: 5, shade: 0.36, depth: 28, base: 0.12 })
+    const t = shading(mHead, { rim: 0.1, rimW: 4, shade: 0.26, depth: 30, base: 0.3 })
     const acc = new Field(2)
     // cheek and jaw turn away from the light; brow and eye socket sit in soft shade
     acc.stroke(C(CHEEK), 14, 0.08)
-    acc.stroke(C([[500, 392], [518, 422], [522, 458]]), 16, 0.1)
-    acc.stroke(C([[414, 402], [432, 397], [455, 401], [470, 410]]), 8, 0.16)
-    acc.stroke(C([[438, 428], [452, 442], [458, 460]]), 10, 0.07)
-    acc.stroke(C([[352, 470], [366, 476], [388, 476]]), 6, 0.08)
-    acc.stroke(C([[362, 438], [380, 452], [394, 470]]), 14, 0.05)
-    ink.stipple((x, y) => t.at(x, y) + acc.at(x, y) * mHead.at(x, y), [336, 340, 540, 530], { cell: 2.25 })
-    ink.line(C(PROFILE), { ...pen, gap: 1.9, taper: [0.08, 0.05] })
+    acc.stroke(C([[500, 392], [518, 422], [522, 458]]), 16, 0.06)
+    acc.stroke(C([[414, 402], [432, 397], [455, 401], [470, 410]]), 8, 0.2)
+    acc.stroke(C([[438, 428], [452, 442], [458, 460]]), 10, 0.1)
+    acc.stroke(C([[352, 470], [366, 476], [388, 476]]), 6, 0.12)
+    acc.stroke(C([[362, 438], [380, 452], [394, 470]]), 14, 0.08)
+    // the forehead, the bridge of the nose and the top of the muzzle catch the light
+    acc.stroke(C([[408, 384], [430, 376], [458, 372], [484, 378]]), 12, -0.14)
+    acc.stroke(C([[366, 430], [382, 416], [398, 403]]), 9, -0.12)
+    acc.stroke(C([[352, 458], [362, 450]]), 7, -0.08)
+    ink.stipple((x, y) => t.at(x, y) + acc.at(x, y) * mHead.at(x, y), [336, 340, 540, 530], { cell: 1.85, r: [0.5, 0.88], max: 0.8 })
+    ink.line(C(PROFILE), { ...pen, gap: 2.1, a: 0.72, taper: [0.08, 0.05] })
     ink.line(C(CHIN), { ...pen, gap: 2.1, taper: 0.3 })
     ink.line(C(MOUTH), { ...pen, gap: 1.6, r: 0.9, taper: [0.1, 0.55] })
     ink.line(C(NOSTRIL), { ...pen, gap: 1.3, r: 1.1, taper: 0.3 })
@@ -455,7 +480,7 @@ export function drawCapricorn(): Float32Array {
 
   // ── Beard (in front of the throat) ──
   ink.hide = clear
-  for (const l of BEARD) lock(l, 0.78)
+  for (const l of BEARD) lock(l, 0.44)
 
   // ── Raised foreleg and its hoof ──
   ink.hide = clear
@@ -483,25 +508,29 @@ export function drawCapricorn(): Float32Array {
   ink.hide = front
   const scaleTone = scales()
   {
-    const t = shading(mTorso, { rim: 0.12, rimW: 8, shade: 0.36, depth: 46, base: 0.15 })
+    const t = shading(mTorso, { rim: 0.14, rimW: 6, shade: 0.34, depth: 50, base: 0.28 })
     const acc = new Field(2)
-    // the belly and the inner curve of the tail are darkest; the flank stays light so the scales read
-    acc.stroke(C([[470, 842], [540, 870], [600, 886], [628, 902]]), 14, 0.18)
-    acc.stroke(C([[641, 910], [646, 960], [643, 1010], [630, 1050], [608, 1084], [578, 1108], [548, 1122]]), 13, 0.11)
-    acc.stroke(C([[600, 1128], [640, 1134], [680, 1124], [715, 1104]]), 10, 0.08)
-    acc.stroke(C([[706, 700], [730, 745], [752, 795]]), 14, 0.14)
-    acc.stroke(C([[402, 700], [394, 740], [404, 788]]), 12, 0.12)
-    acc.stroke(C([[420, 760], [460, 790], [500, 830]]), 16, 0.1)
+    // the belly and the inner curve of the tail are darkest; the shoulder and haunch catch the light
+    acc.stroke(C([[470, 842], [540, 870], [600, 886], [628, 902]]), 16, 0.2)
+    acc.stroke(C([[641, 910], [646, 960], [643, 1010], [630, 1050], [608, 1084], [578, 1108], [548, 1122]]), 13, 0.06)
+    acc.stroke(C([[600, 1128], [640, 1134], [680, 1124], [715, 1104]]), 10, 0.04)
+    acc.stroke(C([[706, 700], [730, 745], [752, 795]]), 14, 0.07)
+    acc.stroke(C([[402, 700], [394, 740], [404, 788]]), 12, 0.14)
+    acc.stroke(C([[420, 760], [460, 790], [500, 830]]), 16, 0.12)
+    // the curve under the shoulder, and where the barrel turns into the tail
+    acc.stroke(C([[540, 770], [572, 800], [610, 820], [650, 826]]), 14, 0.1)
+    acc.stroke(C([[668, 820], [690, 846], [700, 880]]), 14, 0.08)
+    acc.dab(690, 770, 40, -0.04)
 
     const tone = (x: number, y: number) => {
       const m = mTorso.at(x, y)
       if (!m) return 0
-      // the mane covers the neck: keep its skin light so the strands read
-      const under = Math.max(0, 1 - maneTone.at(x, y) * 1.5)
-      const tail = y > 900 ? 0.6 : 1
-      return (t.at(x, y) * under * tail + acc.at(x, y) + scaleTone.at(x, y)) * m
+      // the mane covers the neck: keep its skin lighter so the strands read
+      const under = Math.max(0.45, 1 - maneTone.at(x, y) * 1.1)
+      const tail = y > 900 ? 0.58 : 1
+      return Math.max(0, t.at(x, y) * under * tail + acc.at(x, y) + scaleTone.at(x, y)) * m
     }
-    ink.stipple(tone, [370, 395, 780, 1155], { cell: 2.35 })
+    ink.stipple(tone, [370, 395, 780, 1155], { cell: 1.95, r: [0.5, 0.92], max: 0.8 })
     ink.line(C(BACK_LINE), { ...pen, taper: [0.12, 0.04] })
     ink.line(C(BELLY_LINE), { ...pen, taper: [0.02, 0.15] })
     ink.line(C(CHEST_LINE), { ...fine, taper: 0.3 })
@@ -518,7 +547,7 @@ export function drawCapricorn(): Float32Array {
   ink.hide = union(clear, mTorso)
   fin()
 
-  // ── Waves: a stippled sea with white tubes curling through it, the front ones over the back ones ──
+  // ── Waves: curling crests in dotted contours, stippled inside along their undersides, the front ones over the back ──
   const mWaves = new Field(2)
   {
     const mass = union(...WAVE_MASS.map((m) => mask([C(m, true)]))).blur(18)
@@ -534,31 +563,56 @@ export function drawCapricorn(): Float32Array {
       const s = sea.at(x, y)
       const sh = shade.at(x, y)
       if (!m && !s && !sh) return 0
-      return (Math.pow(m, 1.5) * 0.36 + s * s * 0.05 + sh) * (1 - cut.at(x, y))
-    }, [180, 880, 850, 1310], { cell: 2.1, r: [0.6, 0.95] })
+      // between the crests the sea stays pale: only a light spray, thickest close in under the figure
+      return (Math.pow(m, 1.6) * 0.13 + s * s * 0.03) * (1 - cut.at(x, y)) + sh
+    }, [180, 880, 850, 1310], { cell: 1.9, r: [0.5, 0.88] })
     mWaves.max(mass).max(cover)
     for (let i = 0; i < mWaves.v.length; i++) mWaves.v[i] = mWaves.v[i] > 0.45 ? 1 : 0
     ink.hide = union(figure, mRock, cut)
     foam(union(sea, mass))
   }
 
-  // ── Rock: a craggy mass, its faces lit on the left and falling into shade on the right ──
-  ink.hide = union(clear, mLegR, mLegT, mWaves)
+  // ── Rock: peaks one in front of another, each lit on its left face and falling into shade on its right ──
   {
-    const t = shading(mRock, { rim: 0.14, rimW: 5, shade: 0.44, depth: 22, base: 0.3 })
-    const acc = new Field(2)
-    for (const r of RIDGES) {
-      const line = C(r)
-      acc.stroke(shift(line, () => 5), 8, 0.2)
-      acc.stroke(shift(line, () => -4), 6, -0.1)
+    const base = union(clear, mLegR, mLegT, mWaves)
+    // its foot sinks into the waves
+    const fade = (y: number) => Math.min(1, Math.max(0, (1014 - y) / 70))
+    // crumbly, weathered texture: blotches of two sizes
+    const grain = (x: number, y: number) => 0.55 + 0.6 * noise(x / 9, y / 6) + 0.35 * (noise(x / 3.2 + 40, y / 3.2) - 0.5)
+    for (let i = 0; i < CRAGS.length; i++) {
+      const c = CRAGS[i]
+      const m = mCrags[i]
+      ink.hide = [base, ...mCrags.slice(i + 1)]
+      const ridge = C(c.ridge)
+      const [rx0, ry0] = ridge[0]
+      const [rx1, ry1] = ridge[ridge.length - 1]
+      // where the ridge runs at height y (extended straight on past its ends)
+      const ridgeX = (y: number) => {
+        if (y <= ry0) return rx0
+        for (let k = 1; k < ridge.length; k++) {
+          const [ax, ay] = ridge[k - 1]
+          const [bx, by] = ridge[k]
+          if (y <= by) return ax + ((bx - ax) * (y - ay)) / Math.max(1e-6, by - ay)
+        }
+        return rx1 + ((rx1 - rx0) / Math.max(1e-6, ry1 - ry0)) * (y - ry1)
+      }
+      const acc = new Field(2)
+      // a shadow tucked under each ledge of the right-hand edge, and a dark seam down the ridge
+      const right = C(c.right)
+      acc.stroke(shift(right, () => -5), 7, 0.2)
+      acc.stroke(shift(ridge, () => 3), 5, 0.16)
+      const tone = (x: number, y: number) => {
+        const k = m.at(x, y)
+        if (!k) return 0
+        const d = x - ridgeX(y)
+        // lit face: pale; shaded face: dark at the ridge, lifting a little toward the far edge (reflected light)
+        const face = d < 0 ? 0.3 + 0.12 * Math.max(0, 1 + d / 12) : 0.86 - Math.min(0.22, d * 0.004)
+        return (face * grain(x, y) + acc.at(x, y)) * k * fade(y)
+      }
+      ink.stipple(tone, boxOf(crags[i], 2), { cell: 1.85, r: [0.5, 0.9], max: 0.85 })
+      ink.line(C(c.left), { gap: 2.7, r: 0.8, a: 0.5, jit: 0.45, taper: [0.02, 0.3] })
+      ink.line(right, { gap: 2.4, r: 0.84, a: 0.62, jit: 0.4, taper: [0.02, 0.3] })
     }
-    // weathered texture: soft vertical streaks broken up along their length
-    const grain = (x: number, y: number) => 0.5 + 0.5 * Math.sin(x * 0.21 + Math.sin(y * 0.045) * 2.4) * Math.sin(y * 0.11 + x * 0.03)
-    const fade = (y: number) => Math.min(1, Math.max(0, (1018 - y) / 75))
-    ink.stipple((x, y) => (t.at(x, y) * (0.75 + 0.5 * grain(x, y)) + acc.at(x, y) * mRock.at(x, y)) * fade(y), [180, 790, 450, 1022], { cell: 2.2 })
-    const edge = C(ROCK_EDGE)
-    ink.line(edge, { gap: 2.6, r: 0.85, a: 0.58, jit: 0.55, press: (t) => Math.min(1, t * 6) })
-    for (const r of RIDGES) ink.line(C(r), { gap: 2.9, r: 0.8, a: 0.38, jit: 0.5, taper: [0.1, 0.45] })
   }
 
   // ── Halo, axes and far stars (behind everything) ──
@@ -580,7 +634,7 @@ export function drawCapricorn(): Float32Array {
 
   /** Ridged horn: light stipple, fine rings across it, and dense contours that meet at the tip. */
   function horn(out: Pt[], inn: Pt[], m: Field, rings: number) {
-    const t = shading(m, { rim: 0.2, rimW: 2.5, shade: 0.42, depth: 10, base: 0.13 })
+    const t = shading(m, { rim: 0.2, rimW: 2.5, shade: 0.4, depth: 10, base: 0.1 })
     const grooves = new Field(2)
     const N = 80
     const O = evenly(out, N)
@@ -603,7 +657,7 @@ export function drawCapricorn(): Float32Array {
       grooves.stroke(shift(ring, () => -2.2), 4.5, 0.14)
     }
     ink.stipple((x, y) => t.at(x, y) + grooves.at(x, y) * m.at(x, y), boxOf([...out, ...inn], 4), { cell: 2.05 })
-    for (const r of ringLines) ink.line(r, { gap: 1.9, r: 0.78, a: 0.78, jit: 0.22, taper: 0.1 })
+    for (const r of ringLines) ink.line(r, { gap: 1.9, r: 0.78, a: 0.68, jit: 0.22, taper: 0.1 })
     ink.line(out, { gap: 1.8, r: 0.95, a: 0.92, jit: 0.18, taper: [0.04, 0] })
     ink.line(inn, { gap: 1.8, r: 0.95, a: 0.92, jit: 0.18, taper: [0.08, 0] })
     ink.line(shift(inn, () => 1.4), { gap: 2.2, r: 0.8, a: 0.6, jit: 0.2, taper: [0.1, 0.2] })
@@ -682,7 +736,7 @@ export function drawCapricorn(): Float32Array {
         strand = strand.slice(s0, s1)
         if (strand.length < 6) continue
         if (curlEnd && R() < 0.8) strand = withCurl(strand, curlEnd, 3 + R() * 4 + Math.abs(u) * 1.2)
-        ink.line(strand, { gap: 2.5 + R() * 0.5, r: 0.74 + R() * 0.12, a: 0.5 + R() * 0.24, jit: 0.3, taper: [0.2, 0.3] })
+        ink.line(strand, { gap: 2.5 + R() * 0.5, r: 0.72 + R() * 0.12, a: 0.4 + R() * 0.2, jit: 0.3, taper: [0.2, 0.3] })
       }
     }
     // shade between the locks: a light stipple that gathers where the hair is thickest
@@ -691,15 +745,24 @@ export function drawCapricorn(): Float32Array {
     return lie
   }
 
-  /** A leg: stipple shading (darker along its underside), a contour, and a dark hoof. */
+  /**
+   * A leg: a full stipple body (darker along its underside, lit along its top), a soft contour, and a hoof that
+   * darkens toward its sole, with a pale band at the coronet where it meets the leg.
+   */
   function limb(outline: Pt[], m: Field, hoof: Pt[], under: Pt[], box: [number, number, number, number]) {
-    const t = shading(m, { rim: 0.13, rimW: 5, shade: 0.34, depth: 14, base: 0.14 })
+    const t = shading(m, { rim: 0.16, rimW: 5, shade: 0.36, depth: 16, base: 0.3 })
     const acc = new Field(2)
-    acc.stroke(shift(under, () => -5), 9, 0.08)
+    acc.stroke(shift(under, () => -5), 10, 0.16)
+    acc.stroke(shift(under, () => -14), 8, -0.06)
     const mh = mask([hoof])
-    ink.stipple((x, y) => t.at(x, y) + (acc.at(x, y) + mh.at(x, y) * 0.55) * m.at(x, y), box, { cell: 2.2 })
-    ink.line(outline, { gap: 2.4, r: 0.86, a: 0.7, jit: 0.22, taper: [0.03, 0.05] })
-    ink.line(hoof, { gap: 1.9, r: 0.92, a: 0.86, jit: 0.2 })
+    const [, hy0, , hy1] = boxOf(hoof, 0)
+    const sole = (y: number) => 0.16 + 0.44 * Math.min(1, Math.max(0, (y - hy0) / (hy1 - hy0)))
+    ink.stipple((x, y) => {
+      const h = mh.at(x, y)
+      return (t.at(x, y) * (1 - h * 0.5) + (acc.at(x, y) + h * sole(y)) * m.at(x, y))
+    }, box, { cell: 1.9, r: [0.5, 0.92], max: 0.8 })
+    ink.line(outline, { gap: 2.4, r: 0.84, a: 0.62, jit: 0.24, taper: [0.03, 0.05] })
+    ink.line(hoof, { gap: 2.0, r: 0.9, a: 0.8, jit: 0.2 })
   }
 
   /** Scales on the fish tail: arcs laid around a curving tube, each with a shaded rim. Returns their tone. */
@@ -744,7 +807,7 @@ export function drawCapricorn(): Float32Array {
         // the inner side of the tail is in deep shade, so its scales sink into the stipple there
         const lit = th > 0 ? 1 - 0.55 * Math.sin(th) : 1 - 0.25 * Math.sin(-th)
         ink.line(arc, { gap: 2.25, r: 0.78, a: 0.6 * lit * fadeIn, jit: 0.3, taper: 0.2, keep })
-        tone.stroke(shift(arc, () => -2.5), 3.5, 0.085 * fadeIn)
+        tone.stroke(shift(arc, () => -2.5), 3.5, 0.11 * fadeIn)
       }
       t += dT
       row++
@@ -756,12 +819,15 @@ export function drawCapricorn(): Float32Array {
   function fin() {
     const [rx, ry] = FIN_ROOT
     const acc = new Field(2)
-    acc.dab(rx - 4, ry, 30, 0.6)
-    acc.dab(rx - 30, ry - 16, 40, 0.14)
-    acc.dab(rx - 18, ry + 30, 36, 0.14)
-    acc.stroke(shift(finUnder, () => -6), 10, 0.05)
-    const t = shading(mFin, { rim: 0.06, rimW: 4, shade: 0.12, depth: 18, base: 0.03 })
-    ink.stipple((x, y) => t.at(x, y) + acc.at(x, y) * mFin.at(x, y), [300, 975, 560, 1325], { cell: 2.3 })
+    // darkest where the rays gather at the root, and along the sickle edge and the lower lobe's outer edge
+    acc.dab(rx - 6, ry, 34, 0.4)
+    acc.dab(rx - 40, ry - 20, 50, 0.12)
+    acc.dab(rx - 30, ry + 40, 44, 0.12)
+    acc.stroke(shift(finUnder, () => -6), 10, 0.08)
+    acc.stroke(shift(finTop.slice(0, Math.floor(finTop.length * 0.6)), () => 5), 8, 0.12)
+    acc.stroke(shift(finLOut, () => 6), 10, 0.14, (t) => Math.min(1, t * 3))
+    const t = shading(mFin, { rim: 0.1, rimW: 4, shade: 0.3, depth: 22, base: 0.28 })
+    ink.stipple((x, y) => t.at(x, y) + acc.at(x, y) * mFin.at(x, y), [290, 975, 560, 1325], { cell: 2.0, r: [0.5, 0.88], max: 0.9 })
 
     /**
      * Rays from the root to points along a free edge. Each one bends between the fan's first and last rays
@@ -776,19 +842,28 @@ export function drawCapricorn(): Float32Array {
         const u = k / (n - 1)
         const ex = A[M - 1][0] * (1 - u) + B[M - 1][0] * u
         const ey = A[M - 1][1] * (1 - u) + B[M - 1][1] * u
+        // each ray bows a little differently, as if drawn by hand
+        const bow = (R() - 0.5) * 2.4
         const pts: Pt[] = []
         for (let i = 0; i < M; i++) {
           const v = i / (M - 1)
           const w = v * v
-          pts.push([A[i][0] * (1 - u) + B[i][0] * u + (E[k][0] - ex) * w, A[i][1] * (1 - u) + B[i][1] * u + (E[k][1] - ey) * w])
+          const b = Math.sin(Math.PI * v) * bow
+          const x = A[i][0] * (1 - u) + B[i][0] * u + (E[k][0] - ex) * w
+          const y = A[i][1] * (1 - u) + B[i][1] * u + (E[k][1] - ey) * w
+          const tx = (B[i][0] - A[i][0]) * 0.02
+          const ty = (B[i][1] - A[i][1]) * 0.02
+          pts.push([x + tx * b, y + ty * b])
         }
-        const a = 0.74 * (0.75 + 0.25 * Math.sin(k * 2.4) ** 2)
-        ink.line(pts, { gap: 2.3, r: 0.8, a, jit: 0.2, taper: [0.06, 0.35], press: (t) => 1 - 0.35 * t, keep: (x, y) => keep.at(x, y) > 0.5 })
+        // only every third ray runs right into the root, so the rays don't clot there
+        const start = k % 3 ? Math.floor(M * (0.1 + R() * 0.12)) : 0
+        const a = 0.66 * (0.72 + 0.28 * Math.sin(k * 2.4) ** 2)
+        ink.line(pts.slice(start), { gap: 2.5, r: 0.8, a, jit: 0.24, taper: [0.08, 0.3], press: (t) => 1 - 0.3 * t, keep: (x, y) => keep.at(x, y) > 0.5 })
       }
     }
-    fan(finTop, finUnder.slice().reverse(), finSpine.slice().reverse(), 31, mFinU)
+    fan(finTop, finUnder.slice().reverse(), finSpine.slice().reverse(), 26, mFinU)
     const lowerEdge = finLOut.slice(Math.floor(finLOut.length * 0.1))
-    fan(lowerEdge, C([FIN_ROOT, lowerEdge[0]]), finLIn.slice().reverse(), 23, mFinL)
+    fan(lowerEdge, C([FIN_ROOT, lowerEdge[0]]), finLIn.slice().reverse(), 21, mFinL)
 
     // the sickle edge of the upper fan is crisp; the rest of the outline is soft
     const k = Math.floor(finTop.length * 0.55)
@@ -821,8 +896,10 @@ export function drawCapricorn(): Float32Array {
 
   /**
    * One wave tube: its dotted outline sweeps along the tail, curls into the spiral (whose radius falls by `drop` a turn)
-   * and closes in a rounded tip. It is cut out of the sea's stipple, with its side toward the eye and the hollow inside
-   * the curl in shade. Cut and shade are added only where nothing in front (`front`) hides them. Returns its coverage.
+   * and closes in a rounded tip. Inside, stipple hugs the outer edge and thins toward the inner one, heaviest on the
+   * underside of the curl, so each crest reads as a rolling, shaded band. Its coverage goes into `cut` (keeping the
+   * sea's spray out of it) and its tone into `shade`, only where nothing in front (`front`) hides them. Returns its
+   * coverage.
    */
   function tube(wv: Wave, tail: Pt[], drop: number, shade: Field, cut: Field, front: Field[]) {
     const side = wv.dir
@@ -856,25 +933,31 @@ export function drawCapricorn(): Float32Array {
       cap.push([e.x + (e.ty * side * u + e.tx * v) * hw, e.y + (-e.tx * side * u + e.ty * v) * hw])
     }
     const outline = [...outer, ...cap, ...inner.slice().reverse()]
-    const fade = (tEnd * 0.35 * outer.length) / outline.length
-    ink.line(outline, { gap: 2.05, r: 0.78, a: 0.84, jit: 0.14, taper: [fade, fade] })
-    // the tube is rounded: its side toward the curl's eye falls into shade
-    const band = mask([[...inner, ...shift(line, (t) => side * width(t) * 0.1).reverse()]]).blur(2)
+    const fade = (tEnd * 0.35 * outer.length) / (outer.length + cap.length)
+    ink.line([...outer, ...cap], { gap: 2.7, r: 0.88, a: 0.76, jit: 0.24, taper: [fade, 0] })
+    ink.line(inner, { gap: 3.0, r: 0.78, a: 0.46, jit: 0.26, taper: [tEnd * 0.4, 0.06] })
 
+    // Inside the tube: a crescent of stipple along the outer edge, densest where that edge faces down (and a little
+    // left), away from the light, then a lighter second band, leaving the inner edge of the tube pale.
+    const band = new Field(2)
+    const under = (t: number) => {
+      const f = frameAt(line, t)
+      const ox = -side * f.nx
+      const oy = -side * f.ny
+      const fall = Math.max(0, ox * -0.34 + oy * 0.94)
+      return (0.22 + 0.78 * fall) * Math.min(1, t / Math.max(0.05, tEnd * 0.8))
+    }
+    band.stroke(shift(line, (t) => -side * (width(t) * 0.5 - 2.8)), 5.2, 0.36, under)
+    band.stroke(shift(line, (t) => -side * (width(t) * 0.5 - 7.5)), 7, 0.15, under)
     const local = new Field(2)
     const hollow: Pt[] = []
     const rh = Math.max(3, wv.r - wv.w * 0.4)
     for (let q = 0; q < 40; q++) hollow.push([cx + Math.cos((q / 40) * Math.PI * 2) * rh, cy + Math.sin((q / 40) * Math.PI * 2) * rh])
     const mh = mask([hollow]).blur(3)
-    for (let k = 0; k < mh.v.length; k++) mh.v[k] *= 0.3
+    for (let k = 0; k < mh.v.length; k++) mh.v[k] *= 0.07
     local.max(mh)
-    // stipple crowds in just outside the tube too, so neighbouring waves stand apart
-    local.stroke(shift(line, (t) => -side * (width(t) * 0.5 + 4)), 4, 0.035, (t) => Math.min(1, t * 2.5))
     const ribbon = mask([outline])
-    for (let k = 0; k < ribbon.v.length; k++) {
-      ribbon.v[k] = Math.max(0, ribbon.v[k] - band.v[k] * 0.72)
-      band.v[k] *= 0.2
-    }
+    for (let k = 0; k < ribbon.v.length; k++) band.v[k] *= ribbon.v[k]
     local.max(band)
     for (const f of [local, ribbon]) {
       if (!f.box) continue
@@ -900,12 +983,12 @@ export function drawCapricorn(): Float32Array {
 
   /** Spray and foam: loose dots scattered through the sea, thinning out toward its edge. */
   function foam(sea: Field) {
-    for (let k = 0; k < 2600; k++) {
+    for (let k = 0; k < 2200; k++) {
       const x = 180 + R() * 670
       const y = 900 + R() * 410
       const s = sea.at(x, y)
-      if (R() > s * 0.42) continue
-      ink.dot(x, y, 0.6 + R() * 0.3, 0.3 + R() * 0.35)
+      if (R() > s * 0.36) continue
+      ink.dot(x, y, 0.55 + R() * 0.3, 0.28 + R() * 0.32)
     }
   }
 }
