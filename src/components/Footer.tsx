@@ -13,9 +13,11 @@ export default function Footer() {
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
+      {/* Hasta constellation and the hand it traces, as a quiet background (dark mode only) */}
+      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block" aria-hidden>
+        <BirthStar className="absolute left-1/2 top-6 h-[78%] -translate-x-1/2 opacity-30 sm:opacity-50 lg:left-auto lg:right-[8%] lg:top-8 lg:h-[72%] lg:translate-x-0 lg:opacity-100" />
+      </div>
       <div className="page relative py-16 sm:py-20">
-        {/* Birth star (Hasta) — dark mode only: above the heading on phones, to the right of it on desktop */}
-        <BirthStar className="mx-auto mb-10 hidden w-[150px] dark:block lg:absolute lg:right-[7%] lg:top-10 lg:mb-0 lg:w-[220px] xl:right-[10%]" />
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?

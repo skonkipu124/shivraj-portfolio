@@ -6,7 +6,8 @@ import { EASE } from '../lib/motion'
  * Born 2 Jan 1997, 11:00 IST, the Moon sat at about 169.8° sidereal (Lahiri), inside Hasta's 160°–173°20′ span.
  * Hasta's stars are the five bright stars of Corvus, drawn here from their real J2000 positions.
  *
- * Dark mode only. Lines trace in once the footer scrolls into view, then the stars keep a slow, uneven twinkle.
+ * Used as a quiet footer background in dark mode: the faint outline of the hand traces in first,
+ * then the constellation lines, then the stars keep a slow, uneven twinkle.
  */
 
 type Star = { id: string; name: string; ra: number; dec: number; mag: number }
@@ -35,6 +36,8 @@ const DEC0 = -20.62
 const SCALE = 27
 const W = 240
 const H = 280
+// The hand reaches above and to the left of the stars, so the drawing area is wider than the star field.
+const VIEW = '-30 -120 290 425'
 const pos = Object.fromEntries(
   STARS.map((s) => {
     const x = W / 2 - (s.ra - RA0) * 15 * Math.cos((DEC0 * Math.PI) / 180) * SCALE
@@ -49,14 +52,20 @@ const DUST = [
   [200, 262, 0.7], [40, 268, 0.5], [118, 14, 0.5], [70, 108, 0.4], [176, 176, 0.45], [232, 220, 0.5],
 ] as const
 
+// An open hand, fingers up: the four bright stars sit in the palm, Alchiba near the wrist.
+const HAND =
+  'M 62 292 C 55 250, 38 215, 24 180 C 10 150, -8 120, -14 98 Q -16 80, -1 82 Q 10 84, 20 104 L 44 140 ' +
+  'L 48 -56 Q 66 -84, 84 -56 L 88 14 L 92 -76 Q 112 -104, 132 -76 L 134 16 L 140 -62 Q 158 -86, 174 -60 ' +
+  'L 172 30 L 180 -16 Q 196 -38, 212 -14 L 208 120 C 208 180, 212 230, 206 292'
+
 const radius = (mag: number) => 1.2 + (4.2 - mag) * 1.1
 
 export default function BirthStar({ className = '' }: { className?: string }) {
   return (
-    <figure className={`pointer-events-auto select-none ${className}`} aria-label="Hasta, my birth star, drawn as the five stars of Corvus">
+    <div className={className} aria-hidden>
       <motion.svg
-        viewBox={`0 0 ${W} ${H}`}
-        className="h-auto w-full overflow-visible"
+        viewBox={VIEW}
+        className="h-full w-auto overflow-visible"
         initial="hidden"
         whileInView="shown"
         viewport={{ once: true, margin: '-40px' }}
@@ -74,6 +83,18 @@ export default function BirthStar({ className = '' }: { className?: string }) {
           ))}
         </g>
 
+        <motion.path
+          d={HAND}
+          fill="none"
+          stroke="rgb(var(--c-teal))"
+          strokeWidth={1}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeOpacity={0.22}
+          variants={{ hidden: { pathLength: 0, opacity: 0 }, shown: { pathLength: 1, opacity: 1 } }}
+          transition={{ duration: 3.2, ease: 'easeInOut', delay: 0.2 }}
+        />
+
         {LINES.map(([a, b], i) => (
           <motion.line
             key={`${a}-${b}`}
@@ -86,7 +107,7 @@ export default function BirthStar({ className = '' }: { className?: string }) {
             strokeLinecap="round"
             strokeOpacity={0.55}
             variants={{ hidden: { pathLength: 0, opacity: 0 }, shown: { pathLength: 1, opacity: 1 } }}
-            transition={{ duration: 0.9, ease: EASE, delay: 0.5 + i * 0.55 }}
+            transition={{ duration: 0.9, ease: EASE, delay: 1.6 + i * 0.5 }}
           />
         ))}
 
@@ -97,28 +118,15 @@ export default function BirthStar({ className = '' }: { className?: string }) {
             <motion.g
               key={s.id}
               variants={{ hidden: { opacity: 0, scale: 0.4 }, shown: { opacity: 1, scale: 1 } }}
-              transition={{ duration: 0.6, ease: EASE, delay: 0.2 + i * 0.5 }}
+              transition={{ duration: 0.6, ease: EASE, delay: 1.2 + i * 0.45 }}
               style={{ transformOrigin: `${x}px ${y}px`, transformBox: 'view-box' }}
             >
-              <title>{s.name}</title>
               <circle cx={x} cy={y} r={r * 5} fill="url(#birthstar-halo)" className="birthstar-twinkle" style={{ animationDelay: `${i * 1.3}s`, animationDuration: `${3.4 + i * 0.7}s` }} />
               <circle cx={x} cy={y} r={r} fill="#F4F6FF" />
-              {/* invisible hit area so the star name shows on hover */}
-              <circle cx={x} cy={y} r={12} fill="transparent" />
             </motion.g>
           )
         })}
       </motion.svg>
-      <motion.figcaption
-        className="-mx-16 mt-2 whitespace-nowrap text-center font-mono text-[11px] uppercase tracking-label text-muted"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 3.4 }}
-      >
-        <span className="text-ink">Hasta</span> · my birth star
-        <span className="mt-1 block normal-case tracking-normal opacity-70">the hand, traced in Corvus</span>
-      </motion.figcaption>
-    </figure>
+    </div>
   )
 }
