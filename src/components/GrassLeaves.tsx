@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { COLORS, leafPath, type Shape } from '../lib/leaves'
+import { drawPlant, makePlant, place, plantBox, ROSE, stepPlant, type Plant } from '../lib/rose'
 
 /**
  * Light-mode footer: a strip of grass along the bottom with fallen autumn leaves resting on it.
  * Sweeping the pointer (or a finger) through the leaves kicks them up; they flutter back down and
  * settle again, and the grass bends away from the pointer. A click or tap near the grass sends
- * a small puff of leaves into the air.
+ * a small puff of leaves into the air. On wide screens a climbing rose grows on the right; brushing
+ * past it makes it sway (and a quick sweep shakes loose a petal or two).
  *
  * One <canvas> pinned to the bottom of the footer. It only animates while the footer is on screen
  * and the tab is visible, and draws a still scene when the user prefers reduced motion.
@@ -29,6 +31,7 @@ type Leaf = {
   color: string
   alpha: number
   sway: number
+  petal?: boolean
 }
 
 const GRASS = ['118, 150, 84', '96, 134, 72', '140, 166, 96', '124, 158, 104', '108, 140, 80']
@@ -52,18 +55,23 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
     let h = 0
     let blades: Blade[] = []
     let leaves: Leaf[] = []
+    let plant: Plant | null = null
+    // rose position: rooted just outside the content column on the right, arching left
+    let baseX = 0
+    let baseY = 0
+    let k = 1
 
-    const restY = () => h - rand(6, 26)
+    const restY = () => h - rand(8, 34)
 
     const seed = () => {
       const small = w < 640
       blades = []
-      const gap = small ? 4.5 : 3.6
+      const gap = small ? 4 : 3.2
       for (let x = -4; x < w + 4; x += gap * rand(0.6, 1.4)) {
         const front = Math.random() < 0.22
         blades.push({
           x,
-          h: front ? rand(10, 22) : rand(14, small ? 30 : 38),
+          h: front ? rand(14, small ? 24 : 32) : rand(20, small ? 42 : 58),
           lean: rand(-5, 5),
           color: pick(GRASS),
           phase: rand(0, 6.3),
@@ -72,6 +80,15 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
         })
       }
       const count = Math.round(Math.min(46, Math.max(14, w / (small ? 26 : 34))))
+      if (w >= 1024) {
+        const contentRight = (w + Math.min(w, 1120)) / 2 - 32
+        k = w < 1280 ? 0.92 : 1.12
+        baseX = Math.min(w - 66 * k, contentRight + 64 * k)
+        baseY = h - 6
+        plant = plant ?? makePlant()
+      } else {
+        plant = null
+      }
       leaves = Array.from({ length: count }, () => {
         const shape: Shape = Math.random() < 0.4 ? 'maple' : Math.random() < 0.5 ? 'oval' : 'birch'
         const ry = restY()
@@ -99,7 +116,7 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
       const tipX = b.x + b.lean + wind + b.bend
       // a bent blade gets a little shorter
       const tipY = h - b.h + Math.abs(b.bend) * 0.25
-      const bw = b.front ? 1.6 : 1.3
+      const bw = b.front ? 1.8 : 1.5
       ctx.fillStyle = `rgba(${b.color}, ${b.front ? 0.85 : 0.6})`
       ctx.beginPath()
       ctx.moveTo(b.x - bw, h)
@@ -122,6 +139,10 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
       ctx.fillStyle = `rgba(${l.color}, ${a})`
       leafPath(ctx, l.shape, l.size)
       ctx.fill()
+      if (l.petal) {
+        ctx.restore()
+        return
+      }
       ctx.strokeStyle = `rgba(110, 62, 30, ${a * 0.5})`
       ctx.lineWidth = 0.8 / Math.max(squash, 0.5)
       ctx.beginPath()
@@ -134,16 +155,47 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
     const draw = (t: number, still = false) => {
       ctx.clearRect(0, 0, w, h)
       // soft ground tint under the grass
-      const g = ctx.createLinearGradient(0, h - 30, 0, h)
+      const g = ctx.createLinearGradient(0, h - 44, 0, h)
       g.addColorStop(0, 'rgba(140, 170, 100, 0)')
-      g.addColorStop(1, 'rgba(140, 170, 100, 0.22)')
+      g.addColorStop(1, 'rgba(140, 170, 100, 0.24)')
       ctx.fillStyle = g
-      ctx.fillRect(0, h - 30, w, 30)
+      ctx.fillRect(0, h - 44, w, 44)
       for (const b of blades) if (!b.front) drawBlade(b, t, still)
+      if (plant) drawPlant(ctx, plant, baseX, baseY, k, still ? 0 : breeze(t))
       // leaves deeper in the grass first, so nearer ones overlap them
       leaves.sort((a, b) => a.ry - b.ry)
       for (const l of leaves) drawLeaf(l)
       for (const b of blades) if (b.front) drawBlade(b, t, still)
+    }
+
+    const breeze = (t: number) => Math.sin(t * 0.8) * 3 + Math.sin(t * 1.9 + 1) * 1.2
+
+    const dropPetal = () => {
+      if (!plant) return
+      const open = plant.blooms.filter((b) => !b.bud)
+      const b = pick(open)
+      const [x, y] = place(plant, baseX, baseY, k, b.at)
+      const ry = restY()
+      leaves.push({
+        x: x + rand(-6, 6),
+        y,
+        ry,
+        vx: rand(-40, 10),
+        vy: -rand(10, 40),
+        rot: rand(0, 6.3),
+        vr: rand(-2, 2),
+        flip: 0,
+        vflip: rand(3, 7),
+        size: rand(4.5, 6),
+        shape: 'birch',
+        color: Math.random() < 0.5 ? ROSE.mid : ROSE.light,
+        alpha: 0.9,
+        sway: rand(0, 6.3),
+        petal: true,
+      })
+      // keep only the most recent petals on the ground
+      const petals = leaves.filter((l) => l.petal)
+      if (petals.length > 14) leaves.splice(leaves.indexOf(petals[0]), 1)
     }
 
     const resize = () => {
@@ -206,7 +258,16 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
 
     const onDown = (e: PointerEvent) => {
       const [x, y] = toLocal(e)
-      if (y < h - 60 || y > h + 10 || x < 0 || x > w) return
+      if (plant) {
+        const bx = plantBox(baseX, baseY, k)
+        if (x > bx.x0 && x < bx.x1 && y > bx.y0 && y < bx.y1) {
+          plant.bendV += (x < baseX - 60 * k ? -1 : 1) * 160
+          dropPetal()
+          if (Math.random() < 0.5) dropPetal()
+          return
+        }
+      }
+      if (y < h - 80 || y > h + 10 || x < 0 || x > w) return
       for (const l of leaves) {
         const dx = l.x - x
         const d = Math.abs(dx) + Math.abs(l.y - y) * 0.5
@@ -281,13 +342,28 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
         }
       }
 
+      if (plant) {
+        if (active) {
+          const bx = plantBox(baseX, baseY, k)
+          if (px > bx.x0 && px < bx.x1 && py > bx.y0 && py < bx.y1) {
+            plant.bendV += pvx * 0.1
+            for (const b of plant.blooms) {
+              const [x, y] = place(plant, baseX, baseY, k, b.at)
+              if (Math.hypot(px - x, py - y) < 45 * k) b.nv += pvx * 0.0035
+            }
+            if (speed > 700 && Math.random() < 0.3) dropPetal()
+          }
+        }
+        stepPlant(plant, dt, t)
+      }
+
       // grass bends away from a nearby pointer and springs back
-      const near = py > h - 70 && py < h + 20
+      const near = py > h - 90 && py < h + 20
       for (const b of blades) {
         let target = 0
         if (near) {
           const dx = b.x - px
-          if (Math.abs(dx) < 60) target = Math.sign(dx || 1) * (1 - Math.abs(dx) / 60) * 12
+          if (Math.abs(dx) < 64) target = Math.sign(dx || 1) * (1 - Math.abs(dx) / 64) * 18
         }
         b.bend += (target - b.bend) * Math.min(1, dt * (target ? 14 : 5))
       }

@@ -23,10 +23,10 @@ export default function Footer() {
       {/* grass with fallen leaves you can kick up with the pointer (light mode only) */}
       {theme === 'light' && (
         <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" aria-hidden>
-          <GrassLeaves className="h-[150px] sm:h-[180px]" />
+          <GrassLeaves className="h-[190px] sm:h-[220px] lg:h-[440px]" />
         </div>
       )}
-      <div className="page relative pb-24 pt-16 sm:pb-28 sm:pt-20 dark:pb-16 sm:dark:pb-20">
+      <div className="page relative pb-28 pt-16 sm:pb-32 sm:pt-20 dark:pb-16 sm:dark:pb-20">
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?
