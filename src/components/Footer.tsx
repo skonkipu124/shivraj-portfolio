@@ -1,8 +1,11 @@
 import { Reveal } from '../lib/motion'
 import CapricornArt from './capricorn/CapricornArt'
+import GrassLeaves from './GrassLeaves'
+import { useTheme } from '../lib/theme'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
 
 export default function Footer() {
+  const { theme } = useTheme()
   return (
     <footer id="contact" className="relative mt-24 border-t border-line bg-surface">
       {/* top hairline + soft glow that drift slowly left to right (dark mode only) */}
@@ -17,7 +20,13 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block" aria-hidden>
         <CapricornArt className="absolute right-0 top-1/2 h-[44%] -translate-y-1/2 opacity-25 sm:h-[60%] sm:opacity-40 lg:right-[1%] lg:h-[88%] lg:opacity-80" />
       </div>
-      <div className="page relative py-16 sm:py-20">
+      {/* grass with fallen leaves you can kick up with the pointer (light mode only) */}
+      {theme === 'light' && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" aria-hidden>
+          <GrassLeaves className="h-[190px] sm:h-[220px] lg:h-[440px]" />
+        </div>
+      )}
+      <div className="page relative pb-28 pt-16 sm:pb-32 sm:pt-20 dark:pb-16 sm:dark:pb-20">
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?
