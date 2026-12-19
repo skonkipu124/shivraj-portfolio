@@ -61,7 +61,7 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
     let baseY = 0
     let k = 1
 
-    const restY = () => h - rand(8, 34)
+    const restY = () => h - rand(8, 40)
 
     const seed = () => {
       const small = w < 640
@@ -71,7 +71,8 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
         const front = Math.random() < 0.22
         blades.push({
           x,
-          h: front ? rand(14, small ? 24 : 32) : rand(20, small ? 42 : 58),
+          // tall grass that reaches up to just under the copyright line; most blades sit a bit lower
+          h: front ? rand(18, small ? 38 : 48) : 30 + (small ? 62 : 84) * Math.random() ** 0.75,
           lean: rand(-5, 5),
           color: pick(GRASS),
           phase: rand(0, 6.3),
@@ -112,11 +113,12 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
     }
 
     const drawBlade = (b: Blade, t: number, still: boolean) => {
-      const wind = still ? 0 : Math.sin(t * 1.3 + b.phase + b.x * 0.012) * 2.2
+      // taller blades sway further
+      const wind = still ? 0 : Math.sin(t * 1.3 + b.phase + b.x * 0.012) * 2.2 * (b.h / 40)
       const tipX = b.x + b.lean + wind + b.bend
       // a bent blade gets a little shorter
       const tipY = h - b.h + Math.abs(b.bend) * 0.25
-      const bw = b.front ? 1.8 : 1.5
+      const bw = (b.front ? 1.8 : 1.5) * Math.min(1.4, 0.8 + b.h / 120)
       ctx.fillStyle = `rgba(${b.color}, ${b.front ? 0.85 : 0.6})`
       ctx.beginPath()
       ctx.moveTo(b.x - bw, h)
@@ -155,11 +157,11 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
     const draw = (t: number, still = false) => {
       ctx.clearRect(0, 0, w, h)
       // soft ground tint under the grass
-      const g = ctx.createLinearGradient(0, h - 44, 0, h)
+      const g = ctx.createLinearGradient(0, h - 60, 0, h)
       g.addColorStop(0, 'rgba(140, 170, 100, 0)')
       g.addColorStop(1, 'rgba(140, 170, 100, 0.24)')
       ctx.fillStyle = g
-      ctx.fillRect(0, h - 44, w, 44)
+      ctx.fillRect(0, h - 60, w, 60)
       for (const b of blades) if (!b.front) drawBlade(b, t, still)
       if (plant) drawPlant(ctx, plant, baseX, baseY, k, still ? 0 : breeze(t))
       // leaves deeper in the grass first, so nearer ones overlap them
@@ -267,7 +269,7 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
           return
         }
       }
-      if (y < h - 80 || y > h + 10 || x < 0 || x > w) return
+      if (y < h - 120 || y > h + 10 || x < 0 || x > w) return
       for (const l of leaves) {
         const dx = l.x - x
         const d = Math.abs(dx) + Math.abs(l.y - y) * 0.5
@@ -358,7 +360,7 @@ export default function GrassLeaves({ className = '' }: { className?: string }) 
       }
 
       // grass bends away from a nearby pointer and springs back
-      const near = py > h - 90 && py < h + 20
+      const near = py > h - 130 && py < h + 20
       for (const b of blades) {
         let target = 0
         if (near) {
