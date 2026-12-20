@@ -1,5 +1,5 @@
 import { Reveal } from '../lib/motion'
-import CapricornArt from './capricorn/CapricornArt'
+import CapricornLine from './CapricornLine'
 import HilltopScene from './HilltopScene'
 import { useTheme } from '../lib/theme'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
@@ -17,12 +17,9 @@ export default function Footer() {
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
-      {/* Capricorn sea-goat with its constellation, as a quiet background (dark mode only) */}
-      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block" aria-hidden>
-        <CapricornArt className="absolute right-0 top-1/2 h-[44%] -translate-y-1/2 opacity-25 sm:h-[60%] sm:opacity-40 lg:right-[1%] lg:h-[88%] lg:opacity-80" />
-      </div>
       <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-16 sm:pb-20'}`}>
-        <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
+        <div className="flex flex-col items-center lg:flex-row lg:gap-12">
+        <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:flex-1 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?
           </h2>
@@ -35,6 +32,13 @@ export default function Footer() {
             <ResumeDownload />
           </div>
         </Reveal>
+        {/* Capricorn line drawing with its constellation, centred in the space beside the text (dark mode only) */}
+        {!light && (
+          <div className="pointer-events-none order-first mb-8 flex w-full justify-center lg:order-none lg:mb-0 lg:w-[34%] lg:shrink-0" aria-hidden>
+            <CapricornLine className="h-[190px] w-auto sm:h-[230px] lg:h-[300px] xl:h-[340px]" />
+          </div>
+        )}
+        </div>
         {!light && <BottomBar className="mt-16 border-t border-line pb-0 text-muted" />}
       </div>
       {light && (
