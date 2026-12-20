@@ -1,11 +1,12 @@
 import { Reveal } from '../lib/motion'
 import CapricornArt from './capricorn/CapricornArt'
-import GrassLeaves from './GrassLeaves'
+import HilltopScene from './HilltopScene'
 import { useTheme } from '../lib/theme'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
 
 export default function Footer() {
   const { theme } = useTheme()
+  const light = theme === 'light'
   return (
     <footer id="contact" className="relative mt-24 border-t border-line bg-surface">
       {/* top hairline + soft glow that drift slowly left to right (dark mode only) */}
@@ -20,13 +21,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute inset-0 hidden overflow-hidden dark:block" aria-hidden>
         <CapricornArt className="absolute right-0 top-1/2 h-[44%] -translate-y-1/2 opacity-25 sm:h-[60%] sm:opacity-40 lg:right-[1%] lg:h-[88%] lg:opacity-80" />
       </div>
-      {/* grass with fallen leaves you can kick up with the pointer (light mode only) */}
-      {theme === 'light' && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 overflow-hidden" aria-hidden>
-          <GrassLeaves className="h-[190px] sm:h-[220px] lg:h-[440px]" />
-        </div>
-      )}
-      <div className="page relative pb-28 pt-16 sm:pb-32 sm:pt-20 dark:pb-16 sm:dark:pb-20">
+      <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-16 sm:pb-20'}`}>
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
             Hiring for a Healthcare Product Engineer or UX/UI Designer?
@@ -40,11 +35,26 @@ export default function Footer() {
             <ResumeDownload />
           </div>
         </Reveal>
-        <div className="mt-16 flex flex-col items-center gap-3 border-t border-line pt-6 text-center text-sm text-muted lg:flex-row lg:flex-wrap lg:justify-between lg:text-left">
-          <p>© 2026 Shivraj Konkipudi · Designed &amp; Engineered with Care</p>
-          <p className="font-mono text-[12px] uppercase tracking-label">React · TypeScript · Tailwind CSS · AI Workflow</p>
-        </div>
+        {!light && <BottomBar className="mt-16 border-t border-line pb-0 text-muted" />}
       </div>
+      {light && (
+        <>
+          {/* samurai on a hilltop over a misty village; leaves and birds react to the pointer */}
+          <HilltopScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]" />
+          <div className="bg-[#1d2326]">
+            <BottomBar className="page text-white/60" />
+          </div>
+        </>
+      )}
     </footer>
+  )
+}
+
+function BottomBar({ className = '' }: { className?: string }) {
+  return (
+    <div className={`flex flex-col items-center gap-3 py-6 text-center text-sm lg:flex-row lg:flex-wrap lg:justify-between lg:text-left ${className}`}>
+      <p>© 2026 Shivraj Konkipudi · Designed &amp; Engineered with Care</p>
+      <p className="font-mono text-[12px] uppercase tracking-label">React · TypeScript · Tailwind CSS · AI Workflow</p>
+    </div>
   )
 }
