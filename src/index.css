@@ -211,16 +211,6 @@ html.dark.theme-enlighten .glow-line { box-shadow: 0 0 12px rgba(201, 167, 255, 
 }
 html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
 
-/* Footer birth star (Hasta): slow, uneven twinkle on the halos and background stars */
-@keyframes birthstar-twinkle {
-  0%, 100% { opacity: 1; }
-  40% { opacity: 0.45; }
-  55% { opacity: 0.8; }
-  70% { opacity: 0.35; }
-}
-.birthstar-twinkle { animation: birthstar-twinkle 4s ease-in-out infinite; }
-@media (prefers-reduced-motion: reduce) { .birthstar-twinkle { animation: none; } }
-
 /* ── Selected Work: glow (bottom) → frosted glass (middle) → content (top) ──
    The glows are radial gradients that fade to nothing inside their own box, so they
    need no filter: blur() and never show a clipped edge. The glass is a plain tinted
