@@ -221,6 +221,24 @@ html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
 .birthstar-twinkle { animation: birthstar-twinkle 4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .birthstar-twinkle { animation: none; } }
 
+/* Capricorn line art (dark footer): each stroke draws itself in once the footer is on screen.
+   Paths carry pathLength=1, so a dash of 1 is the whole line. */
+.cap-art .cap-line { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+.cap-art.is-on .cap-line { animation: cap-draw var(--dur, 1s) cubic-bezier(0.33, 0.1, 0.25, 1) var(--delay, 0s) forwards; }
+@keyframes cap-draw {
+  0% { stroke-dashoffset: 1; opacity: 0; }
+  3% { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}
+.cap-art .cap-fade { opacity: 0; transition: opacity 0.9s ease-out var(--delay, 0s); }
+.cap-art.is-on .cap-fade { opacity: 1; }
+.cap-art .cap-pop { transform-box: view-box; transform: scale(0.3); transition: opacity 0.6s ease-out var(--delay, 0s), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s); }
+.cap-art.is-on .cap-pop { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) {
+  .cap-art .cap-line { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; animation: none !important; }
+  .cap-art .cap-fade, .cap-art .cap-pop { opacity: 1; transform: none; transition: none; }
+}
+
 /* ── Selected Work: glow (bottom) → frosted glass (middle) → content (top) ──
    The glows are radial gradients that fade to nothing inside their own box, so they
    need no filter: blur() and never show a clipped edge. The glass is a plain tinted

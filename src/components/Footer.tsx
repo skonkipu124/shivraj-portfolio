@@ -35,7 +35,7 @@ export default function Footer() {
         {/* Capricorn line drawing with its constellation, centred in the space beside the text (dark mode only) */}
         {!light && (
           <div className="pointer-events-none order-first mb-8 flex w-full justify-center lg:order-none lg:mb-0 lg:w-[34%] lg:shrink-0" aria-hidden>
-            <CapricornLine className="h-[190px] w-auto sm:h-[230px] lg:h-[300px] xl:h-[340px]" />
+            <CapricornLine className="h-[220px] w-auto sm:h-[260px] lg:h-[320px] xl:h-[360px]" />
           </div>
         )}
         </div>
