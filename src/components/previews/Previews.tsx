@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { AlertTriangle, FileText, ShieldCheck, Truck, Voicemail, Workflow } from 'lucide-react'
+import { Code2, FileText, Mail, Merge, Server, ShieldCheck, Table2, Voicemail, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { EASE } from '../../lib/motion'
 import BrowserFrame from '../BrowserFrame'
@@ -77,61 +77,39 @@ export function AuthcarePreview() {
   )
 }
 
+const PIPELINE: { title: string; time: string; steps: { Icon: LucideIcon; name: string }[] }[] = [
+  { title: 'Nimble to Falcon', time: '2:00 PM', steps: [{ Icon: FileText, name: 'Receipt' }, { Icon: Code2, name: 'Pick out' }, { Icon: Table2, name: 'Sheet' }, { Icon: Mail, name: 'Courier' }] },
+  { title: 'Tracking numbers', time: '4:05 PM', steps: [{ Icon: Mail, name: 'Report' }, { Icon: FileText, name: 'Read' }, { Icon: Table2, name: 'Match' }] },
+  { title: 'Nimble completion', time: '6:30 PM', steps: [{ Icon: Table2, name: 'New rows' }, { Icon: Merge, name: 'Combine' }, { Icon: Server, name: 'Complete' }] },
+]
+
 export function PharmacyPreview() {
-  const stages = [
-    { Icon: FileText, name: 'Nimble', n: '142' },
-    { Icon: Workflow, name: 'n8n', n: '138 ✓' },
-    { Icon: Truck, name: 'Falcon', n: '138' },
-  ]
-  const rows = [
-    { id: 'DLV-20417', issue: 'Address / ZIP mismatch', conf: '62%', sev: 'bg-danger' },
-    { id: 'DLV-20422', issue: 'Missing Rx number', conf: '0%', sev: 'bg-danger' },
-    { id: 'DLV-20431', issue: 'Low-confidence unit #', conf: '71%', sev: 'bg-warn' },
-  ]
   return (
-    <BrowserFrame title="Ops Console · Delivery & Supply Pipeline">
-      <div className="h-[280px] space-y-3 bg-well p-4 sm:h-[320px]">
-        <div className="flex items-center gap-2">
-          {stages.map((s, i) => (
-            <div key={s.name} className="flex flex-1 items-center gap-2">
-              <div className="flex flex-1 items-center gap-2 rounded-lg border border-line bg-surface px-2.5 py-2">
-                <s.Icon size={14} className="shrink-0 text-teal" aria-hidden />
-                <span className="min-w-0">
-                  <span className="block truncate text-[11.5px] font-semibold text-ink">{s.name}</span>
-                  <span className="block font-mono text-[10px] text-teal">{s.n}</span>
-                </span>
-              </div>
-              {i < 2 && <span className="h-px w-3 shrink-0 bg-line-strong" aria-hidden />}
+    <BrowserFrame title="n8n · Delivery automation">
+      {/* n8n's dark canvas in both themes */}
+      <div
+        className="flex h-[280px] flex-col justify-between bg-[#17181D] px-4 py-3 sm:h-[320px]"
+        style={{ backgroundImage: 'radial-gradient(#2C2E37 1px, transparent 1px)', backgroundSize: '16px 16px' }}
+      >
+        {PIPELINE.map((lane) => (
+          <div key={lane.title}>
+            <p className="flex items-center gap-2 text-[11px]">
+              <span className="rounded bg-[#7A4210] px-1.5 py-0.5 font-semibold text-white">{lane.title}</span>
+              <span className="font-mono text-[10.5px] text-[#B4B8C5]">{lane.time}</span>
+            </p>
+            <div className="mt-1 grid grid-cols-4 sm:mt-2">
+              {lane.steps.map((s, i) => (
+                <div key={s.name} className="relative flex flex-col items-center gap-0.5 sm:gap-1">
+                  {i < lane.steps.length - 1 && <span className="absolute left-1/2 top-4 h-px w-full bg-[#5B5F6D]" aria-hidden />}
+                  <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-[#4A4D59] bg-[#2A2C34] text-[#A9B8FF]">
+                    <s.Icon size={16} aria-hidden />
+                  </span>
+                  <span className="text-[11px] leading-tight text-[#E4E6ED]">{s.name}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        <div className="rounded-lg border border-line bg-surface">
-          <div className="flex items-center justify-between border-b border-line px-3 py-2">
-            <span className="flex items-center gap-1.5 text-[11.5px] font-semibold text-ink">
-              <AlertTriangle size={12} className="text-warn" aria-hidden /> Exceptions for review
-            </span>
-            <span className="font-mono text-[9.5px] uppercase tracking-label text-muted">Threshold 90%</span>
           </div>
-          <ul>
-            {rows.map((r) => (
-              <li key={r.id} className="flex items-center gap-2.5 border-b border-line px-3 py-2 last:border-0 transition-colors hover:bg-teal-tint">
-                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${r.sev}`} aria-hidden />
-                <span className="font-mono text-[10.5px] text-ink">{r.id}</span>
-                <span className="min-w-0 flex-1 truncate text-[11.5px] text-body">{r.issue}</span>
-                <span className="font-mono text-[10.5px] text-danger">{r.conf}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="flex items-center justify-between rounded-lg border border-line bg-surface px-3 py-2">
-          <span className="text-[11.5px] text-ink">Pen needles 32G · Gaithersburg</span>
-          <span className="flex items-center gap-2">
-            <span className="relative h-1.5 w-16 rounded-full bg-subtle">
-              <span className="absolute inset-y-0 left-0 w-[15%] rounded-full bg-warn" />
-            </span>
-            <span className="font-mono text-[10px] font-semibold text-warn">REORDER</span>
-          </span>
-        </div>
+        ))}
       </div>
     </BrowserFrame>
   )

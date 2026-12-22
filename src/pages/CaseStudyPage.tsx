@@ -6,7 +6,7 @@ import ProofStrip from '../components/ProofStrip'
 import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
 import FigmaPrototype from '../components/sandboxes/FigmaPrototype'
 import EnlightenBody, { ENLIGHTEN_SECTIONS } from '../components/enlighten/EnlightenBody'
-import PipelineExplorer from '../components/sandboxes/PipelineExplorer'
+import AutomationBody, { AUTOMATION_SECTIONS } from '../components/automation/AutomationBody'
 import { CASES, type CaseStudy, type Slug } from '../data/cases'
 import { CASE_MEDIA, CASE_PROCESS } from '../data/media'
 import enPoster from '../assets/enlighten-me/01-homepage.webp'
@@ -20,9 +20,9 @@ const SECTIONS = [
   { id: 'impact', n: '04', label: 'Impact & Takeaways' },
 ]
 
-const SANDBOX: Record<Slug, (c: CaseStudy) => ReactNode> = {
+/** Case studies with their own page body don't need an entry here. */
+const SANDBOX: Partial<Record<Slug, (c: CaseStudy) => ReactNode>> = {
   authcare: () => <AuthcareSandbox />,
-  'pharmacy-automation': () => <PipelineExplorer />,
   'enlighten-me': (c) => <FigmaPrototype url={c.prototypeUrl!} title={c.title} poster={enPoster} />,
 }
 
@@ -123,6 +123,7 @@ export default function CaseStudyPage() {
   if (!c) return <Navigate to="/" replace />
   const next = CASES[c.next]
   const isEn = c.slug === 'enlighten-me'
+  const isAuto = c.slug === 'pharmacy-automation'
 
   return (
     <Page>
@@ -178,10 +179,12 @@ export default function CaseStudyPage() {
 
       <ProofStrip items={c.metrics} glass />
 
-      <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : SECTIONS} />
+      <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : isAuto ? AUTOMATION_SECTIONS : SECTIONS} />
 
       {isEn ? (
         <EnlightenBody c={c} />
+      ) : isAuto ? (
+        <AutomationBody c={c} />
       ) : (
         <>
           {/* 01 */}
@@ -220,7 +223,7 @@ export default function CaseStudyPage() {
           {/* 03 */}
           <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
             <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
-            <Reveal>{SANDBOX[c.slug](c)}</Reveal>
+            <Reveal>{SANDBOX[c.slug]?.(c)}</Reveal>
             <DesignArtifacts c={c} />
             <div className="mt-6 grid gap-4 md:grid-cols-3">
               {c.executionNotes.map((n, i) => (
@@ -236,7 +239,7 @@ export default function CaseStudyPage() {
 
       {/* 04 */}
       <section id="impact" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n={isEn ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : 'Outcomes, trade-offs & next steps'} />
+        <SectionHead n={isEn || isAuto ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : c.nextSteps.length ? 'Outcomes, trade-offs & next steps' : 'Outcomes & trade-offs'} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
@@ -247,9 +250,9 @@ export default function CaseStudyPage() {
           ))}
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-12">
-          <Reveal className="card p-6 lg:col-span-7">
+          <Reveal className={`card p-6 ${c.nextSteps.length ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
             <p className="label">{isEn ? 'Design trade-offs' : 'Technical trade-offs'}</p>
-            <dl className="mt-4 space-y-4">
+            <dl className={`mt-4 ${c.nextSteps.length ? 'space-y-4' : 'grid gap-6 md:grid-cols-2'}`}>
               {c.tradeoffs.map((t) => (
                 <div key={t.title}>
                   <dt className="font-semibold text-ink">{t.title}</dt>
@@ -258,17 +261,19 @@ export default function CaseStudyPage() {
               ))}
             </dl>
           </Reveal>
-          <Reveal delay={0.06} className="glass-accent rounded-2xl border border-teal-line bg-teal-tint p-6 lg:col-span-5">
-            <p className="label text-teal">Next steps</p>
-            <ul className="mt-4 space-y-3">
-              {c.nextSteps.map((s) => (
-                <li key={s} className="flex gap-2.5 text-[15px] text-ink">
-                  <ArrowRight size={16} className="mt-1 shrink-0 text-teal" aria-hidden />
-                  {s}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          {c.nextSteps.length > 0 && (
+            <Reveal delay={0.06} className="glass-accent rounded-2xl border border-teal-line bg-teal-tint p-6 lg:col-span-5">
+              <p className="label text-teal">Next steps</p>
+              <ul className="mt-4 space-y-3">
+                {c.nextSteps.map((s) => (
+                  <li key={s} className="flex gap-2.5 text-[15px] text-ink">
+                    <ArrowRight size={16} className="mt-1 shrink-0 text-teal" aria-hidden />
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          )}
         </div>
 
         <Reveal className="mt-16">

@@ -47,10 +47,7 @@ const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
   '4 Weeks': FlipCalendarIcon,
 }
 
-/** Desktop cards: tighter wording, same meaning, so every name, subtitle and stat label sits on one line. */
-const DESK_TITLE: Partial<Record<Slug, string>> = {
-  'pharmacy-automation': 'Pharmacy Supply Chain AI Automation',
-}
+/** Desktop cards: tighter wording, same meaning, so every subtitle and stat label sits on one line. */
 const DESK_SUBTITLE: Partial<Record<Slug, string>> = {
   'enlighten-me': 'AI Companion for Mental & Emotional Wellbeing',
 }
@@ -58,9 +55,6 @@ const DESK_METRIC: Record<string, string> = {
   'Intake channels unified': 'Channels unified',
   'Visible PA lifecycle': 'PA lifecycle shown',
   'Techs & pharmacists': 'Techs & RPhs',
-  'Served by one pipeline': 'One pipeline',
-  'Integrated end to end': 'Linked end to end',
-  'Fulfillment cycles automated': 'Cycles automated',
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
@@ -106,7 +100,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         </div>
         <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
           <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
-          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{DESK_TITLE[c.slug] ?? c.title}</h3>
+          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
           <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
             <span className="sr-only">Role: </span>
             {c.card.role}
@@ -184,14 +178,13 @@ function useDesktopStack() {
 /** Shorter name and role for the phone cards, so each fits on one line. */
 const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
   authcare: { title: 'Authcare', role: 'Product Engineer & UX' },
-  'pharmacy-automation': { title: 'Pharmacy AI Automation', role: 'UX & Product Engineer' },
+  'pharmacy-automation': { title: 'Pharmacy Automation', role: 'UX & Product Engineer' },
   'enlighten-me': { title: 'EnlightenME', role: 'Lead UX/UI Designer' },
 }
 
 /** Shorter metric captions on phones so every tile fits in two lines. */
 const MOBILE_METRIC: Record<string, string> = {
   'Intake channels unified': 'Channels unified',
-  'Fulfillment cycles automated': 'Cycles automated',
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
