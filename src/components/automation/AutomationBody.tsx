@@ -78,7 +78,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <Reveal className="mt-12">
           <h3 className="text-[22px] font-bold leading-tight">Try it yourself</h3>
           <p className="mb-5 mt-2 max-w-read text-[15.5px]">
-            Choose local courier or mail for each receipt, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
+            Choose courier or USPS for each receipt, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
           </p>
           <CourierButtonDemo />
         </Reveal>

@@ -31,7 +31,7 @@ export const STAGES: Stage[] = [
       { id: 'a3', kind: 'address', label: 'Sort the address', detail: 'Splits the address into street, apartment, city, state and ZIP.', sample: '200 Sample Drive · Apt 408' },
       { id: 'a4', kind: 'filter', label: 'Keep new deliveries', detail: 'Skips pickup orders and any order that was already sent.', sample: 'New delivery, continue' },
       { id: 'a5', kind: 'sheet', label: 'Fill the spreadsheet', detail: 'Adds the order to a sheet, using the columns the courier asked for.', sample: 'Row added' },
-      { id: 'a6', kind: 'mail', label: 'Email the courier', detail: 'Sends the finished sheet to the courier, who makes the delivery slips from it.', sample: 'Sent to the local courier' },
+      { id: 'a6', kind: 'mail', label: 'Email the courier', detail: 'Sends the finished sheet to the courier, who makes the delivery slips from it.', sample: 'Sent to the courier' },
     ],
   },
   {
@@ -69,13 +69,13 @@ export const RECEIPT_FIELDS: { id: ReceiptField; column: string; value: string }
   { id: 'order', column: 'Processed log', value: 'SAMPLE-0142' },
 ]
 
-export const COURIERS = ['Local courier', 'Mail'] as const
+export const COURIERS = ['Courier', 'USPS'] as const
 export type Courier = (typeof COURIERS)[number]
 
 /** Paid orders in the staff demo. One receipt can't be read, to show how failures are caught. */
 export const PAID_ORDERS = [
   { id: 'SAMPLE-0142', patient: 'Jordan Sample', service: 'Courier 1–2 days', readable: true },
-  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'By mail', readable: true },
+  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'USPS', readable: true },
   { id: 'SAMPLE-0144', patient: 'Robin Placeholder', service: 'Courier 1–2 days', readable: false },
   { id: 'SAMPLE-0145', patient: 'Avery Testcase', service: 'Courier 1–2 days', readable: true },
 ]

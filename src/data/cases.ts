@@ -177,12 +177,12 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Google Sheets',
     ],
     lede:
-      'At each of this pharmacy’s four locations, two people copied addresses from receipts into a courier’s website, one order at a time. I built an automation that reads the receipts for them, using n8n, a tool that connects apps and runs steps automatically. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
+      'At each of this pharmacy’s four locations, two people copied addresses from receipts into the website of a courier, a delivery company like UPS or FedEx, one order at a time. I built an automation that reads the receipts for them, using n8n, a tool that connects apps and runs steps automatically. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
       { k: 'Stack', v: 'n8n · JavaScript · Python (Flask) · Google Sheets, Drive & Gmail' },
-      { k: 'Works with', v: 'Nimble (pharmacy orders), Falcon (local courier), Stamps (mail)' },
+      { k: 'Works with', v: 'Nimble (pharmacy orders), Falcon (courier), Stamps (USPS postage)' },
       { k: 'Locations', v: 'Germantown, Baltimore, Annapolis, Columbia' },
     ],
     metrics: [
@@ -219,7 +219,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'Find and bag', detail: 'Match each slip to its medication', pain: 'Last-minute rush' },
     ],
     redesigned: [
-      { title: 'Save the receipt', detail: 'Click a button and choose courier or mail' },
+      { title: 'Save the receipt', detail: 'Click a button and choose courier or USPS' },
       { title: 'Press Run', detail: 'One click handles every saved receipt' },
       { title: 'The code reads them', detail: 'It fills in the courier’s spreadsheet' },
       { title: 'Slips come back', detail: 'About 5 minutes for 100 receipts' },

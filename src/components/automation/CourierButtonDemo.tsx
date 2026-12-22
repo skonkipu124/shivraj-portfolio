@@ -98,7 +98,7 @@ export default function CourierButtonDemo() {
                     ))}
                   </div>
                 ) : (
-                  phase === 'filing' && <p className="flex-1 text-right text-[13.5px] text-muted">Courier or mail?</p>
+                  phase === 'filing' && <p className="flex-1 text-right text-[13.5px] text-muted">Courier or USPS?</p>
                 )}
                 <button
                   type="button"
@@ -138,7 +138,7 @@ export default function CourierButtonDemo() {
             <div className="mt-3 flex-1 rounded-lg border border-line bg-surface p-4" aria-live="polite">
               {phase !== 'done' ? (
                 <p className="text-[14.5px]">
-                  {saved.length === 0 ? 'Press the round button and choose courier or mail. The receipt is saved to that folder.' : `${saved.length} of ${PAID_ORDERS.length} receipts saved.`}
+                  {saved.length === 0 ? 'Press the round button and choose courier or USPS. The receipt is saved to that folder.' : `${saved.length} of ${PAID_ORDERS.length} receipts saved.`}
                 </p>
               ) : (
                 <div className="space-y-2.5 text-[14.5px]">
