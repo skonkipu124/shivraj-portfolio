@@ -239,11 +239,11 @@ export default function CaseStudyPage() {
 
       {/* 04 */}
       <section id="impact" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n={isAuto ? '06' : isEn ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : c.nextSteps.length ? 'Outcomes, trade-offs & next steps' : 'Outcomes & trade-offs'} />
+        <SectionHead n={isAuto ? '06' : isEn ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : isAuto ? 'Results and trade-offs' : c.nextSteps.length ? 'Outcomes, trade-offs & next steps' : 'Outcomes & trade-offs'} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
-              <p className="font-mono text-[11px] font-semibold text-teal">OUTCOME {String(i + 1).padStart(2, '0')}</p>
+              <p className="font-mono text-[11px] font-semibold text-teal">{isAuto ? 'RESULT' : 'OUTCOME'} {String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-2 text-[18px] font-semibold">{o.title}</h3>
               <p className="mt-2 text-[15px]">{o.body}</p>
             </Reveal>
@@ -251,7 +251,7 @@ export default function CaseStudyPage() {
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-12">
           <Reveal className={`card p-6 ${c.nextSteps.length ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
-            <p className="label">{isEn ? 'Design trade-offs' : 'Technical trade-offs'}</p>
+            <p className="label">{isEn ? 'Design trade-offs' : isAuto ? 'What I gave up' : 'Technical trade-offs'}</p>
             <dl className={`mt-4 ${c.nextSteps.length ? 'space-y-4' : 'grid gap-6 md:grid-cols-2'}`}>
               {c.tradeoffs.map((t) => (
                 <div key={t.title}>

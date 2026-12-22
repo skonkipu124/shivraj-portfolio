@@ -84,7 +84,7 @@ export default function ReceiptParser() {
 
         {live ? (
           <div>
-            <p className="font-semibold text-ink">What the workflow writes</p>
+            <p className="font-semibold text-ink">What the code pulls out</p>
             <ul className="mt-2 divide-y divide-line border-y border-line">
               {RECEIPT_FIELDS.map((f) => (
                 <li key={f.id}>
@@ -109,7 +109,7 @@ export default function ReceiptParser() {
           <div className="flex flex-col justify-center">
             <p className="font-display text-[20px] font-semibold tracking-tightest text-ink">Skipped</p>
             <p className="mt-2 max-w-[44ch] text-[15px]">
-              The patient is collecting this order, so nothing is sent to the courier. The workflow moves on to the next receipt.
+              The patient is picking this order up, so it doesn’t need a courier. The code moves on to the next receipt.
             </p>
           </div>
         )}
