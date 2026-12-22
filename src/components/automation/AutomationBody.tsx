@@ -39,7 +39,7 @@ function BranchSketch({ title, split = false }: { title: string; split?: boolean
       <figcaption className="text-[14.5px] font-semibold text-ink">{title}</figcaption>
       <div className="relative mt-3 grid grid-cols-[1fr_1fr_1fr] items-center gap-x-8 gap-y-3">
         <svg className="absolute inset-0 h-full w-full text-line-strong" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden>
-          <path vectorEffect="non-scaling-stroke" strokeWidth={1.5} d="M28 50 C34 50 32 22 38 22 M28 50 C34 50 32 78 38 78 M62 22 C68 22 66 50 72 50" />
+          <path vectorEffect="non-scaling-stroke" strokeWidth={1.5} d="M20 50 H28 C34 50 32 22 38 22 M28 50 C34 50 32 78 38 78 M62 22 C68 22 66 50 72 50 H80" />
           {split && <path vectorEffect="non-scaling-stroke" strokeWidth={1.5} d="M62 78 C68 78 66 50 72 50" />}
         </svg>
         <span className={`${on} row-span-2`}>Orders</span>
