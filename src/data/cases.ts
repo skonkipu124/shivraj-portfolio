@@ -181,7 +181,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
-      { k: 'Stack', v: 'n8n · JavaScript · Google Sheets, Drive & Gmail' },
+      { k: 'Stack', v: 'n8n · JavaScript · Flask · Google Sheets, Drive & Gmail' },
       { k: 'Connects', v: 'Nimble · Falcon · Stamps · RX2Go' },
       { k: 'Scope', v: 'Four pharmacy locations' },
     ],

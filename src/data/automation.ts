@@ -38,7 +38,7 @@ export const LANES: Lane[] = [
     rows: 2,
     nodes: [
       { id: 'b1', kind: 'clock', label: 'Start daily run', col: 0, row: 0, detail: 'Starts when staff press Run. If nobody does, it starts by itself at 2:00 PM, Monday to Saturday. It clears the previous batch from the working sheet.', sample: 'Batch started' },
-      { id: 'b2', kind: 'drive', label: 'Find receipts', col: 1, row: 0, detail: 'Looks in the Google Drive folder where staff save receipts from Nimble and removes any repeated files.', sample: 'sample-receipt.pdf' },
+      { id: 'b2', kind: 'drive', label: 'Find receipts', col: 1, row: 0, detail: 'Looks in a Google Drive folder that syncs with the desktop folder where staff save receipts and removes any repeated files.', sample: 'sample-receipt.pdf' },
       { id: 'b3', kind: 'file', label: 'Read PDF', col: 2, row: 0, detail: 'Checks that the file really is a PDF, then turns it into plain text.', sample: 'Plain text, one receipt' },
       { id: 'b4', kind: 'code', label: 'Pick out order', col: 3, row: 0, detail: 'JavaScript finds the order number, patient, contact details, Rx numbers and delivery instructions. No AI model is involved.', sample: 'Order SAMPLE-0142 · Rx 700123' },
       { id: 'b5', kind: 'code', label: 'Split address', col: 4, row: 0, detail: 'Separates street, unit, city, state and ZIP. It also catches unit numbers written without “Apt”, such as “Drive 408”.', sample: '200 SAMPLE DRIVE · APT 408' },
@@ -81,7 +81,7 @@ export const LANES: Lane[] = [
       { id: 'c6', kind: 'code', label: 'Keep new', col: 3, row: 1, detail: 'Applies the same check to the Stamps shipments.', sample: 'Nothing to add' },
       { id: 'c7', kind: 'merge', label: 'Combine', col: 4, row: 0.5, detail: 'Joins both carriers into one list.', sample: '1 task to complete' },
       { id: 'c8', kind: 'branch', label: 'Anything new?', col: 5, row: 0.5, detail: 'If there is nothing new today, the run ends here.', sample: 'Yes, continue' },
-      { id: 'c9', kind: 'server', label: 'Complete task', col: 6, row: 0.5, detail: 'Sends the list to a small server that completes the matching tasks in Nimble, each with its tracking note.', sample: 'Task completed with TRK-000142' },
+      { id: 'c9', kind: 'server', label: 'Complete task', col: 6, row: 0.5, detail: 'Sends the list to a small server on a pharmacy computer. A script there opens the Nimble task list, finds each delivery and completes it with its tracking note.', sample: 'Task completed with TRK-000142' },
       { id: 'c10', kind: 'wait', label: 'Wait 10 min', col: 7, row: 0.5, detail: 'Gives the server time to work through the list.', sample: 'Waiting' },
       { id: 'c11', kind: 'server', label: 'Check status', col: 8, row: 0.5, detail: 'Asks the server for its status.', sample: 'Status received' },
       { id: 'c12', kind: 'code', label: 'Save position', col: 9, row: 0.5, detail: 'Saves the last row handled for each carrier, ready for tomorrow.', sample: 'Loop closed' },
@@ -127,8 +127,8 @@ export type Courier = (typeof COURIERS)[number]
 
 /** Paid orders in the staff demo. One receipt can't be read, to show how failures are caught. */
 export const PAID_ORDERS = [
-  { id: 'SAMPLE-0142', area: 'Local delivery', readable: true },
-  { id: 'SAMPLE-0143', area: 'Out of state', readable: true },
-  { id: 'SAMPLE-0144', area: 'Local delivery', readable: false },
-  { id: 'SAMPLE-0145', area: 'Local delivery', readable: true },
+  { id: 'SAMPLE-0142', patient: 'Jordan Sample', service: 'Courier 1–2 days', readable: true },
+  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'By mail', readable: true },
+  { id: 'SAMPLE-0144', patient: 'Robin Placeholder', service: 'Courier 1–2 days', readable: false },
+  { id: 'SAMPLE-0145', patient: 'Avery Testcase', service: 'Courier 1–2 days', readable: true },
 ]

@@ -23,6 +23,34 @@ const AI_TO_CODE = [
   { Icon: PackageCheck, title: 'Go live without AI', body: 'I replaced the AI step with that code before any real order went through. No patient data goes to an AI model.' },
 ]
 
+/** Shortened from the live address step. */
+const ADDRESS_RULE = `const labeled = /\\b(?:APT|SUITE|STE|UNIT)\\s+([A-Z0-9-]+)/i
+const afterStreet = /(?:STREET|DRIVE|AVE|ROAD)\\s+(\\d+[A-Z]?)\\b/i
+
+const match = line.match(labeled) ?? line.match(afterStreet)
+// "200 SAMPLE DRIVE 408" → unit "408"`
+
+/** Small line drawing of how pickups and deliveries move through a version of the workflow. */
+function BranchSketch({ title, split = false }: { title: string; split?: boolean }) {
+  const chip = 'relative rounded-lg border px-2.5 py-2 text-center text-[13px] font-medium'
+  const on = `${chip} border-line-strong bg-surface text-ink`
+  return (
+    <figure>
+      <figcaption className="text-[14.5px] font-semibold text-ink">{title}</figcaption>
+      <div className="relative mt-3 grid grid-cols-[1fr_1fr_1fr] items-center gap-x-8 gap-y-3">
+        <svg className="absolute inset-0 h-full w-full text-line-strong" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="currentColor" aria-hidden>
+          <path vectorEffect="non-scaling-stroke" strokeWidth={1.5} d="M28 50 C34 50 32 22 38 22 M28 50 C34 50 32 78 38 78 M62 22 C68 22 66 50 72 50" />
+          {split && <path vectorEffect="non-scaling-stroke" strokeWidth={1.5} d="M62 78 C68 78 66 50 72 50" />}
+        </svg>
+        <span className={`${on} row-span-2`}>Orders</span>
+        <span className={on}>Deliveries</span>
+        <span className={`${on} row-span-2`}>{split ? 'Merge' : 'Courier'}</span>
+        <span className={split ? on : `${chip} border-dashed border-line-strong bg-surface text-muted`}>{split ? 'Pickups' : 'Pickups stop'}</span>
+      </div>
+    </figure>
+  )
+}
+
 /** Pharmacy delivery automation: problem, the canvas, the parsing step, then the decisions behind it. */
 export default function AutomationBody({ c }: { c: CaseStudy }) {
   return (
@@ -54,7 +82,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <SectionHead
           n="02"
           title="Two clicks for the staff"
-          intro="A floating button in Chrome sits on top of Nimble. Staff choose the courier for each paid order, and one Run button handles all of them. If nobody presses it, the batch runs by itself at 2:00 PM."
+          intro="A floating button from a Chrome extension sits on top of Nimble. Staff choose the courier for each paid order, and one Run button handles all of them. If nobody presses it, the batch runs by itself at 2:00 PM."
         />
         <Reveal>
           <CourierButtonDemo />
@@ -82,6 +110,17 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         />
         <Reveal>
           <ReceiptParser />
+        </Reveal>
+        <Reveal className="card mt-4 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div>
+            <h3 className="text-[20px] font-bold leading-tight">The rule that catches “Drive 408”</h3>
+            <p className="mt-2 text-[15px]">
+              It looks for “Apt”, “Suite” or “Unit” first. If there isn’t one, a number right after the street type is treated as the unit.
+            </p>
+          </div>
+          <pre className="overflow-x-auto rounded-xl bg-[#17181D] p-4 font-mono text-[12.5px] leading-relaxed text-[#E4E6ED]" tabIndex={0} aria-label="Simplified JavaScript from the address step">
+            <code>{ADDRESS_RULE}</code>
+          </pre>
         </Reveal>
       </section>
 
@@ -118,6 +157,17 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
               </li>
             ))}
           </ul>
+        </Reveal>
+
+        <Reveal className="card mt-4 p-6 sm:p-8">
+          <h3 className="text-[22px] font-bold leading-tight">Pickups leave early</h3>
+          <p className="mt-2 max-w-read text-[15.5px]">
+            In another version of the workflow, pickups and deliveries each had their own branch and met again at the end. In the live one, a pickup stops as soon as it’s recognized, so only deliveries reach the courier.
+          </p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            <BranchSketch title="Two branches" split />
+            <BranchSketch title="Live version" />
+          </div>
         </Reveal>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">

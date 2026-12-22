@@ -1,14 +1,25 @@
-import { Check, Folder, FolderX, Play, Printer, RotateCcw, Send } from 'lucide-react'
+import { Check, CircleDotDashed, FileText, Folder, FolderX, Play, Printer, RotateCcw, Truck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { COURIERS, PAID_ORDERS, type Courier } from '../../data/automation'
 import BrowserFrame from '../BrowserFrame'
 
 type Phase = 'filing' | 'running' | 'done'
 
+function OrderStatus({ courier, done, readable }: { courier?: Courier; done: boolean; readable: boolean }) {
+  if (done && courier && !readable) return <span className="text-right text-[13px] font-medium text-danger">Not processed</span>
+  if (courier) return <span className="text-right text-[13px] font-medium text-teal">{done ? 'Slip ready' : `Saved to ${courier}`}</span>
+  return (
+    <span className="inline-flex items-center justify-end gap-1.5 text-[13px] text-body">
+      <CircleDotDashed size={14} className="text-warn" aria-hidden /> In progress
+    </span>
+  )
+}
+
 /** Recreates the staff side: file each paid receipt under a courier, then run every folder at once. Orders are invented. */
 export default function CourierButtonDemo() {
   const [filed, setFiled] = useState<Record<string, Courier>>({})
   const [selected, setSelected] = useState(PAID_ORDERS[0].id)
+  const [menu, setMenu] = useState(false)
   const [phase, setPhase] = useState<Phase>('filing')
 
   useEffect(() => {
@@ -31,67 +42,74 @@ export default function CourierButtonDemo() {
   const reset = () => {
     setFiled({})
     setSelected(PAID_ORDERS[0].id)
+    setMenu(false)
     setPhase('filing')
-  }
-
-  const orderStatus = (id: string, readable: boolean) => {
-    if (!filed[id]) return 'Paid'
-    if (phase !== 'done') return `Saved to ${filed[id]}`
-    return readable ? 'Slip ready' : 'Not processed'
   }
 
   return (
     <div className="card p-3 sm:p-5">
-      <BrowserFrame title="Nimble · Paid orders" badge="Sample orders">
+      <BrowserFrame title="Nimble · Tasks" badge="Sample orders">
         <div className="grid gap-4 bg-well p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-          <div>
+          <div className="flex flex-col">
             <h3 className="text-[16.5px] font-semibold">1. Pick a courier for each order</h3>
-            <ul className="mt-3 space-y-2">
-              {PAID_ORDERS.map((o) => {
-                const on = phase === 'filing' && selected === o.id
-                return (
-                  <li key={o.id}>
-                    <button
-                      type="button"
-                      disabled={phase !== 'filing'}
-                      aria-pressed={on}
-                      onClick={() => setSelected(o.id)}
-                      className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-lg border bg-surface px-3.5 text-left transition-colors ${
-                        on ? 'border-teal ring-1 ring-teal' : 'border-line enabled:hover:border-teal'
-                      }`}
-                    >
-                      <span>
-                        <span className="block text-[14px] font-medium leading-tight text-ink">{o.id}</span>
-                        <span className="text-[13px] text-muted">{o.area}</span>
-                      </span>
-                      <span
-                        className={`text-right text-[13px] font-medium ${
-                          phase === 'done' && filed[o.id] && !o.readable ? 'text-danger' : filed[o.id] ? 'text-teal' : 'text-muted'
+            <div className="mt-3 flex flex-1 flex-col rounded-lg border border-line bg-surface">
+              <ul className="divide-y divide-line">
+                {PAID_ORDERS.map((o) => {
+                  const on = phase === 'filing' && selected === o.id
+                  return (
+                    <li key={o.id}>
+                      <button
+                        type="button"
+                        disabled={phase !== 'filing'}
+                        aria-pressed={on}
+                        onClick={() => setSelected(o.id)}
+                        className={`grid min-h-[64px] w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-2 text-left transition-colors sm:grid-cols-[minmax(0,1fr)_118px_128px] ${
+                          on ? 'bg-teal-tint' : 'enabled:hover:bg-subtle'
                         }`}
                       >
-                        {orderStatus(o.id, o.readable)}
-                      </span>
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-            <div className="mt-3 rounded-lg border border-teal-line bg-teal-tint p-3.5" role="group" aria-label={`Courier for ${sel.id}`}>
-              <p className="flex items-center gap-2 text-[14px] font-medium text-ink">
-                <Send size={15} className="text-teal" aria-hidden /> Send {sel.id} with
-              </p>
-              <div className="mt-2.5 grid grid-cols-3 gap-2">
-                {COURIERS.map((c) => (
-                  <button
-                    key={c}
-                    type="button"
-                    disabled={phase !== 'filing'}
-                    onClick={() => file(c)}
-                    className="min-h-[44px] rounded-lg border border-line bg-surface text-[14px] font-semibold text-ink transition-colors enabled:hover:border-teal enabled:hover:text-teal disabled:opacity-50"
-                  >
-                    {c}
-                  </button>
-                ))}
+                        <span className="min-w-0">
+                          <span className="block text-[14px] font-medium leading-tight text-ink">{o.patient}</span>
+                          <span className="text-[13px] text-muted">{o.id}</span>
+                        </span>
+                        <span className="hidden sm:block">
+                          <span className="inline-flex items-center gap-1 rounded bg-[#FCE4EC] px-1.5 py-0.5 text-[12px] font-medium text-[#9D1C4F] dark:bg-[#3D1626] dark:text-[#FF9DBF]">
+                            <Truck size={12} aria-hidden /> Delivery
+                          </span>
+                          <span className="block text-[12px] text-muted">{o.service}</span>
+                        </span>
+                        <OrderStatus courier={filed[o.id]} done={phase === 'done'} readable={o.readable} />
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+              <div className="mt-auto flex min-h-[72px] items-center justify-end gap-2.5 border-t border-line p-3">
+                {menu && phase === 'filing' ? (
+                  <div role="group" aria-label={`Courier for ${sel.patient}`} className="grid flex-1 grid-cols-3 gap-1.5">
+                    {COURIERS.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        onClick={() => file(c)}
+                        className="min-h-[44px] rounded-lg border border-line bg-surface text-[14px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
+                      >
+                        {c}
+                      </button>
+                    ))}
+                  </div>
+                ) : (
+                  phase === 'filing' && <p className="flex-1 text-right text-[13.5px] text-muted">Choose a courier</p>
+                )}
+                <button
+                  type="button"
+                  disabled={phase !== 'filing'}
+                  aria-expanded={menu}
+                  aria-label="Courier menu"
+                  onClick={() => setMenu(!menu)}
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#5F6573] text-white shadow-md transition-colors enabled:hover:bg-[#4B505C] disabled:opacity-50"
+                >
+                  <FileText size={20} aria-hidden />
+                </button>
               </div>
             </div>
           </div>
@@ -120,7 +138,7 @@ export default function CourierButtonDemo() {
             <div className="mt-3 flex-1 rounded-lg border border-line bg-surface p-4" aria-live="polite">
               {phase !== 'done' ? (
                 <p className="text-[14.5px]">
-                  {saved.length === 0 ? 'Choose a courier and the receipt is saved to that folder.' : `${saved.length} of ${PAID_ORDERS.length} receipts saved.`}
+                  {saved.length === 0 ? 'Press the round button, choose a courier, and the receipt is saved to that folder.' : `${saved.length} of ${PAID_ORDERS.length} receipts saved.`}
                 </p>
               ) : (
                 <div className="space-y-2.5 text-[14.5px]">
@@ -130,7 +148,7 @@ export default function CourierButtonDemo() {
                   {failed.length > 0 ? (
                     <p className="flex items-start gap-2 text-ink">
                       <FolderX size={16} className="mt-1 shrink-0 text-danger" aria-hidden />
-                      <span>The counts don’t match, so one receipt needs a person. {failed[0].id} is waiting in the “not processed” folder.</span>
+                      <span>The counts don’t match, so one receipt needs a person. {failed[0].patient}’s receipt is waiting in the “not processed” folder.</span>
                     </p>
                   ) : (
                     <p className="flex items-center gap-2 text-ink">
