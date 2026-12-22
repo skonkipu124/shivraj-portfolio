@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Bot, ChevronRight, Clock, Code2, Keyboard, KeyRound, PackageCheck, Users } from 'lucide-react'
+import realCanvas from '../../assets/pharmacy/n8n-real.webp'
 import { LOCATIONS } from '../../data/automation'
 import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
@@ -93,7 +94,30 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <Reveal>
           <WorkflowCanvas />
         </Reveal>
-        <p className="mt-3 text-[13.5px] text-muted">Shortened to the 12 main steps. The full version has 47, including a weekly email to a clinic. The order is made up.</p>
+        <p className="mt-3 text-[13.5px] text-muted">Shortened to the 12 main steps. The order is made up.</p>
+        <Reveal className="mt-12">
+          <h3 className="text-[22px] font-bold leading-tight">The real workflow in n8n</h3>
+          <p className="mb-5 mt-2 max-w-read text-[15.5px]">
+            This is the full version, with all 47 steps. From top to bottom, the rows send orders to the courier, finish the task, save tracking numbers, and send a weekly email to a clinic. In the labels, Nimble is the pharmacy’s order system, Falcon is the courier, and Stamps is USPS.
+          </p>
+          {/* Phones: keep the wide canvas readable and let it scroll sideways inside its frame. */}
+          <div className="overflow-x-auto rounded-2xl border border-[#34363F] bg-[#171717]">
+            <a href={realCanvas} target="_blank" rel="noreferrer" aria-label="Open full size: the real n8n workflow" className="block w-[1100px] p-3 lg:w-auto">
+              <img
+                src={realCanvas}
+                alt="Screenshot of the n8n canvas: four rows of connected steps, with 28 steps in the first row, 13 in the second, 4 in the third and 2 in the last."
+                width={1848}
+                height={456}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </a>
+          </div>
+          <p className="mt-3 text-[13.5px] text-muted">
+            <span className="lg:hidden">Swipe sideways to see it all. </span>A real screenshot with no patient data. Private details are covered. Select it to open it full size.
+          </p>
+        </Reveal>
       </section>
 
       <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 130 }}>
