@@ -11,6 +11,7 @@ import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import StageArrowsIcon from '../components/icons/StageArrowsIcon'
 import SwapUsersIcon from '../components/icons/SwapUsersIcon'
 import HopPinIcon from '../components/icons/HopPinIcon'
+import TwoToOneIcon from '../components/icons/TwoToOneIcon'
 import CycleIcon from '../components/icons/CycleIcon'
 import IdeaBubbleIcon from '../components/icons/IdeaBubbleIcon'
 import TwoRoundsIcon from '../components/icons/TwoRoundsIcon'
@@ -56,7 +57,7 @@ const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
   '4 → 1': MergeCirclesIcon,
   '5 Stages': StageArrowsIcon,
   '2 Roles': SwapUsersIcon,
-  '2 → 1': SwapUsersIcon,
+  '2 → 1': TwoToOneIcon,
   '1.5–3 hrs': CycleIcon,
   '4 Sites': HopPinIcon,
   '11': IdeaBubbleIcon,
