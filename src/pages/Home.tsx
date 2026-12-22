@@ -1,11 +1,11 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope, type LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
-import { AuthcarePreview, EnlightenPreview, PharmacyPreview } from '../components/previews/Previews'
+import { AuthcarePreview } from '../components/previews/Previews'
 import InViewVideo from '../components/InViewVideo'
 import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import StageArrowsIcon from '../components/icons/StageArrowsIcon'
@@ -18,6 +18,8 @@ import TwoRoundsIcon from '../components/icons/TwoRoundsIcon'
 import FlipCalendarIcon from '../components/icons/FlipCalendarIcon'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
+import rxVideo from '../assets/pharmacy/delivery-loop.mp4'
+import rxVideoPoster from '../assets/pharmacy/delivery-loop-poster.jpg'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 
@@ -28,10 +30,20 @@ const KPIS = [
   { value: 'End-to-End', label: 'UX Research, Figma Systems & React UI' },
 ]
 
-const PREVIEW: Record<Slug, () => ReactNode> = {
-  authcare: () => <AuthcarePreview />,
-  'pharmacy-automation': () => <PharmacyPreview />,
-  'enlighten-me': () => <EnlightenPreview />,
+/** Cards that show a looping video; the others show a live preview. */
+const CARD_VIDEO: Partial<Record<Slug, { src: string; poster: string; bg: string; label: string }>> = {
+  'pharmacy-automation': {
+    src: rxVideo,
+    poster: rxVideoPoster,
+    bg: 'bg-[#17181D]',
+    label: 'Animation of the delivery process: receipts are saved, the workflow runs, code reads the details, slips go on the bags, and the courier leaves',
+  },
+  'enlighten-me': {
+    src: enVideo,
+    poster: enVideoPoster,
+    bg: 'bg-[#120A24]',
+    label: 'EnlightenME brand video showing the homepage, AI buddy customization, and chat',
+  },
 }
 
 /** Icon shown above each metric on the work cards, keyed by the metric value. */
@@ -47,10 +59,7 @@ const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
   '4 Weeks': FlipCalendarIcon,
 }
 
-/** Desktop cards: tighter wording, same meaning, so every name, subtitle and stat label sits on one line. */
-const DESK_TITLE: Partial<Record<Slug, string>> = {
-  'pharmacy-automation': 'Pharmacy Supply Chain AI Automation',
-}
+/** Desktop cards: tighter wording, same meaning, so every subtitle and stat label sits on one line. */
 const DESK_SUBTITLE: Partial<Record<Slug, string>> = {
   'enlighten-me': 'AI Companion for Mental & Emotional Wellbeing',
 }
@@ -58,14 +67,12 @@ const DESK_METRIC: Record<string, string> = {
   'Intake channels unified': 'Channels unified',
   'Visible PA lifecycle': 'PA lifecycle shown',
   'Techs & pharmacists': 'Techs & RPhs',
-  'Served by one pipeline': 'One pipeline',
-  'Integrated end to end': 'Linked end to end',
-  'Fulfillment cycles automated': 'Cycles automated',
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
 function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
   const c = CASES[slug]
+  const video = CARD_VIDEO[slug]
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
@@ -80,19 +87,19 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
       style={{ scale, transformOrigin: 'top center' }}
       className="glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12"
     >
-      {slug === 'enlighten-me' ? (
-        <div className="relative aspect-video overflow-hidden border-b border-line bg-[#120A24] lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r">
+      {video ? (
+        <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r ${video.bg}`}>
           <InViewVideo
-            src={enVideo}
-            poster={enVideoPoster}
+            src={video.src}
+            poster={video.poster}
             className="absolute inset-0 h-full w-full object-cover"
-            label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
+            label={video.label}
           />
         </div>
       ) : (
         <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-5 lg:col-span-7 lg:border-b-0 lg:border-r">
           <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(47,86,214,0.4)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(122,162,255,0.35)] rounded-xl">
-            {PREVIEW[slug]()}
+            <AuthcarePreview />
           </div>
         </div>
       )}
@@ -106,7 +113,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         </div>
         <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
           <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
-          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{DESK_TITLE[c.slug] ?? c.title}</h3>
+          <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
           <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
             <span className="sr-only">Role: </span>
             {c.card.role}
@@ -184,14 +191,13 @@ function useDesktopStack() {
 /** Shorter name and role for the phone cards, so each fits on one line. */
 const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
   authcare: { title: 'Authcare', role: 'Product Engineer & UX' },
-  'pharmacy-automation': { title: 'Pharmacy AI Automation', role: 'UX & Product Engineer' },
+  'pharmacy-automation': { title: 'Pharmacy Automation', role: 'UX & Product Engineer' },
   'enlighten-me': { title: 'EnlightenME', role: 'Lead UX/UI Designer' },
 }
 
 /** Shorter metric captions on phones so every tile fits in two lines. */
 const MOBILE_METRIC: Record<string, string> = {
   'Intake channels unified': 'Channels unified',
-  'Fulfillment cycles automated': 'Cycles automated',
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
@@ -199,20 +205,21 @@ const MOBILE_METRIC: Record<string, string> = {
 function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
   const short = MOBILE_SHORT[slug]
+  const video = CARD_VIDEO[slug]
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]">
-      {slug === 'enlighten-me' ? (
-        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-[#120A24]">
+      {video ? (
+        <div className={`relative min-h-[84px] flex-1 overflow-hidden border-b border-line ${video.bg}`}>
           <InViewVideo
-            src={enVideo}
-            poster={enVideoPoster}
+            src={video.src}
+            poster={video.poster}
             className="absolute inset-0 h-full w-full object-cover"
-            label="EnlightenME brand video showing the homepage, AI buddy customization, and chat"
+            label={video.label}
           />
         </div>
       ) : (
         <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-subtle p-3">
-          <div className="pointer-events-none origin-top">{PREVIEW[slug]()}</div>
+          <div className="pointer-events-none origin-top"><AuthcarePreview /></div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-subtle to-transparent" aria-hidden />
         </div>
       )}

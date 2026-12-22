@@ -1,0 +1,158 @@
+import { Bot, ChevronRight, Code2, KeyRound, Layers, PackageCheck, Repeat2, ShieldAlert } from 'lucide-react'
+import { LOCATIONS } from '../../data/automation'
+import type { CaseStudy } from '../../data/cases'
+import { Reveal } from '../../lib/motion'
+import { BeforeAfter, SectionHead } from '../case/CaseParts'
+import CourierButtonDemo from './CourierButtonDemo'
+import ReceiptParser from './ReceiptParser'
+import StaffScreens from './StaffScreens'
+import WorkflowCanvas from './WorkflowCanvas'
+
+export const AUTOMATION_SECTIONS = [
+  { id: 'problem', n: '01', label: 'Problem' },
+  { id: 'staff', n: '02', label: 'What Staff Do' },
+  { id: 'workflow', n: '03', label: 'How It Works' },
+  { id: 'receipt', n: '04', label: 'Reading Receipts' },
+  { id: 'decisions', n: '05', label: 'My Decisions' },
+  { id: 'impact', n: '06', label: 'Results' },
+]
+
+const PROBLEM_ICON = { 'Cognitive Load': Repeat2, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
+
+const AI_TO_CODE = [
+  { Icon: Bot, title: 'Start with AI', body: 'I put an AI step in the workflow and tested it with made-up orders until everything worked.' },
+  { Icon: Code2, title: 'Turn it into code', body: 'I asked the AI to write JavaScript that does the same job: read the receipt and pull out the details.' },
+  { Icon: PackageCheck, title: 'Take the AI out', body: 'I replaced the AI step with that code before using real orders. No patient data goes to an AI model.' },
+]
+
+/** Shortened from the live address step. */
+const ADDRESS_RULE = `const labeled = /\\b(?:APT|SUITE|STE|UNIT)\\s+([A-Z0-9-]+)/i
+const afterStreet = /(?:STREET|DRIVE|AVE|ROAD)\\s+(\\d+[A-Z]?)\\b/i
+
+const match = line.match(labeled) ?? line.match(afterStreet)
+// "200 SAMPLE DRIVE 408" → unit "408"`
+
+/** Pharmacy delivery automation: problem, the canvas, the parsing step, then the decisions behind it. */
+export default function AutomationBody({ c }: { c: CaseStudy }) {
+  return (
+    <>
+      <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="01"
+          title="Two people at each location typed every slip"
+          intro="Every delivery needs a slip with the patient’s name and address. Those were already on the receipt from Nimble, the pharmacy’s order system, but staff had to type them again on the courier’s website."
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {c.problems.map((p, i) => {
+            const Icon = PROBLEM_ICON[p.kind]
+            return (
+              <Reveal key={p.kind} delay={i * 0.06} className="card p-6">
+                <Icon size={22} className="text-teal" aria-hidden />
+                <h3 className="mt-4 text-[18px] font-semibold leading-snug">{p.title}</h3>
+                <p className="mt-2 text-[15px]">{p.body}</p>
+              </Reveal>
+            )
+          })}
+        </div>
+        <Reveal className="mt-4">
+          <BeforeAfter c={c} labels={['Before', 'Now']} notes={['Five steps for every order', 'One run for the whole day']} />
+        </Reveal>
+      </section>
+
+      <section id="staff" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="02"
+          title="What the staff do now"
+          intro="I added a button to Nimble with a Chrome extension. Staff click it to save each receipt, then press Run when they want the slips. If everyone is busy and forgets, it runs by itself at 2 p.m."
+        />
+        <StaffScreens />
+        <Reveal className="mt-12">
+          <h3 className="text-[22px] font-bold leading-tight">Try it yourself</h3>
+          <p className="mb-5 mt-2 max-w-read text-[15.5px]">
+            Save each receipt to a courier, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
+          </p>
+          <CourierButtonDemo />
+        </Reveal>
+      </section>
+
+      <section id="workflow" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="03"
+          title="How the automation works"
+          intro="It has three parts: send the orders, get the tracking numbers, and finish the task in Nimble. Press Execute to watch one order go through, or select a step to see what it does."
+        />
+        <Reveal>
+          <WorkflowCanvas />
+        </Reveal>
+        <p className="mt-3 text-[13.5px] text-muted">Shortened to the 12 main steps. The full version in n8n has 47, including a weekly email to a clinic. The order is made up.</p>
+      </section>
+
+      <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="04"
+          title="The hardest part: reading the address"
+          intro="People write addresses in different ways. Some had mistakes, and some had the suite number on the wrong line. AI could work those out, but code needs a rule for each one, so I kept testing and adding rules. In this example, “408” is an apartment number, but nothing on the receipt says so."
+        />
+        <Reveal>
+          <ReceiptParser />
+        </Reveal>
+        <Reveal className="card mt-4 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+          <div>
+            <h3 className="text-[20px] font-bold leading-tight">Finding the apartment number</h3>
+            <p className="mt-2 text-[15px]">
+              The code looks for “Apt”, “Suite” or “Unit” first. If it finds none, it checks for a number right after a word like “Drive” or “Street”.
+            </p>
+          </div>
+          <pre className="overflow-x-auto rounded-xl bg-[#17181D] p-4 font-mono text-[12.5px] leading-relaxed text-[#E4E6ED]" tabIndex={0} aria-label="Simplified JavaScript from the address step">
+            <code>{ADDRESS_RULE}</code>
+          </pre>
+        </Reveal>
+      </section>
+
+      <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead n="05" title="Why I took the AI out" intro="AI helped me build this faster, but I didn’t want patient information going through it." />
+        <Reveal className="card p-6 sm:p-8">
+          <ol className="grid gap-8 md:grid-cols-3">
+            {AI_TO_CODE.map((s, i) => (
+              <li key={s.title} className="relative">
+                <s.Icon size={24} className="text-teal" aria-hidden />
+                <h3 className="mt-3 text-[18px] font-semibold">{s.title}</h3>
+                <p className="mt-1.5 text-[15px]">{s.body}</p>
+                {i < AI_TO_CODE.length - 1 && <ChevronRight size={20} className="absolute -right-6 top-0.5 hidden text-muted md:block" aria-hidden />}
+              </li>
+            ))}
+          </ol>
+        </Reveal>
+
+        <Reveal className="card mt-4 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-2">
+          <div>
+            <h3 className="text-[22px] font-bold leading-tight">One copy for each location</h3>
+            <p className="mt-2 text-[15.5px]">
+              All four locations use the same automation, but each has its own copy and its own logins. I could have combined them into one, but I didn’t want to mix the logins.
+            </p>
+          </div>
+          <ul className="grid grid-cols-2 gap-2">
+            {LOCATIONS.map((name) => (
+              <li key={name} className="glass-inner flex items-center gap-3 rounded-xl border border-line bg-surface p-3.5">
+                <KeyRound size={18} className="shrink-0 text-teal" aria-hidden />
+                <span className="text-[14.5px] font-medium leading-tight text-ink">
+                  {name}
+                  <span className="block text-[13px] font-normal text-muted">Own logins</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {c.executionNotes.map((n, i) => (
+            <Reveal key={n.title} delay={i * 0.06}>
+              <h3 className="text-[16.5px] font-semibold">{n.title}</h3>
+              <p className="mt-1.5 text-[15px]">{n.body}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}

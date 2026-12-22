@@ -125,7 +125,7 @@ export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'red
   )
 }
 
-export function BeforeAfter({ c, labels = ['Legacy Fragmented Flow', 'Redesigned Unified System'] }: { c: CaseStudy; labels?: [string, string] }) {
+export function BeforeAfter({ c, labels = ['Legacy Fragmented Flow', 'Redesigned Unified System'], notes }: { c: CaseStudy; labels?: [string, string]; notes?: [string, string] }) {
   const [mode, setMode] = useState<'legacy' | 'redesigned'>('redesigned')
   return (
     <div className="card p-4 sm:p-6">
@@ -154,7 +154,7 @@ export function BeforeAfter({ c, labels = ['Legacy Fragmented Flow', 'Redesigned
           ))}
         </div>
         <p className="text-[13px] text-muted">
-          {mode === 'legacy' ? `${c.legacy.filter((s) => s.pain).length} friction points across 5 steps` : 'Same job, one connected system'}
+          {mode === 'legacy' ? (notes?.[0] ?? `${c.legacy.filter((s) => s.pain).length} friction points across 5 steps`) : (notes?.[1] ?? 'Same job, one connected system')}
         </p>
       </div>
       <AnimatePresence mode="wait">
