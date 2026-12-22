@@ -1,4 +1,4 @@
-import { Check, CircleDotDashed, FileText, Folder, FolderX, Play, Printer, RotateCcw, Truck } from 'lucide-react'
+import { Check, CircleDotDashed, File, Folder, FolderX, Play, Printer, RotateCcw, Truck } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { COURIERS, PAID_ORDERS, type Courier } from '../../data/automation'
 import BrowserFrame from '../BrowserFrame'
@@ -106,9 +106,9 @@ export default function CourierButtonDemo() {
                   aria-expanded={menu}
                   aria-label="Courier menu"
                   onClick={() => setMenu(!menu)}
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#5F6573] text-white shadow-md transition-colors enabled:hover:bg-[#4B505C] disabled:opacity-50"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#7A838A] text-white shadow-md transition-colors enabled:hover:bg-[#656D74] disabled:opacity-50"
                 >
-                  <FileText size={20} aria-hidden />
+                  <File size={20} aria-hidden />
                 </button>
               </div>
             </div>
