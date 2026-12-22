@@ -85,7 +85,7 @@ export default function CourierButtonDemo() {
               </ul>
               <div className="mt-auto flex min-h-[72px] items-center justify-end gap-2.5 border-t border-line p-3">
                 {menu && phase === 'filing' ? (
-                  <div role="group" aria-label={`Courier for ${sel.patient}`} className="grid flex-1 grid-cols-3 gap-1.5">
+                  <div role="group" aria-label={`Courier for ${sel.patient}`} className="grid flex-1 grid-cols-2 gap-1.5">
                     {COURIERS.map((c) => (
                       <button
                         key={c}
@@ -116,7 +116,7 @@ export default function CourierButtonDemo() {
 
           <div className="flex flex-col">
             <h3 className="text-[16.5px] font-semibold">2. Run every folder at once</h3>
-            <ul className="mt-3 grid grid-cols-3 gap-2">
+            <ul className="mt-3 grid grid-cols-2 gap-2">
               {COURIERS.map((c) => (
                 <li key={c} className="rounded-lg border border-line bg-surface p-3">
                   <Folder size={18} className="text-teal" aria-hidden />
