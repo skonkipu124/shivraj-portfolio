@@ -11,7 +11,6 @@ import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import StageArrowsIcon from '../components/icons/StageArrowsIcon'
 import SwapUsersIcon from '../components/icons/SwapUsersIcon'
 import HopPinIcon from '../components/icons/HopPinIcon'
-import RelaySystemsIcon from '../components/icons/RelaySystemsIcon'
 import CycleIcon from '../components/icons/CycleIcon'
 import IdeaBubbleIcon from '../components/icons/IdeaBubbleIcon'
 import TwoRoundsIcon from '../components/icons/TwoRoundsIcon'
@@ -46,14 +45,20 @@ const CARD_VIDEO: Partial<Record<Slug, { src: string; poster: string; bg: string
   },
 }
 
+/** Each card wears its case study's color; Authcare keeps the site blue. */
+const CARD_ACCENT: Partial<Record<Slug, string>> = {
+  'pharmacy-automation': 'accent-automation',
+  'enlighten-me': 'accent-enlighten',
+}
+
 /** Icon shown above each metric on the work cards, keyed by the metric value. */
 const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
   '4 → 1': MergeCirclesIcon,
   '5 Stages': StageArrowsIcon,
   '2 Roles': SwapUsersIcon,
+  '2 → 1': SwapUsersIcon,
+  '1.5–3 hrs': CycleIcon,
   '4 Sites': HopPinIcon,
-  '3 Systems': RelaySystemsIcon,
-  Daily: CycleIcon,
   '11': IdeaBubbleIcon,
   '2 Rounds': TwoRoundsIcon,
   '4 Weeks': FlipCalendarIcon,
@@ -85,7 +90,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
       transition={{ duration: 0.45, ease: EASE }}
       whileHover={{ y: -4 }}
       style={{ scale, transformOrigin: 'top center' }}
-      className="glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12"
+      className={`${CARD_ACCENT[slug] ?? ''} glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
     >
       {video ? (
         <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r ${video.bg}`}>
@@ -119,7 +124,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
             {c.card.role}
           </p>
         </div>
-        {c.slug !== 'pharmacy-automation' && <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>}
+        <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>
         <p className="mt-2 text-[15px] leading-relaxed">{c.teaser}</p>
         <dl className="mt-5 grid grid-cols-3 gap-2.5" aria-label="Key numbers">
           {c.card.metrics.map((m) => {
@@ -148,7 +153,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
         <div className="mt-auto pt-5">
           <Link
             to={`/work/${c.slug}`}
-            className="btn-shine flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(47_86_214_/_0.5)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
+            className="btn-shine flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(var(--c-teal)_/_0.5)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
             aria-label={`Read case study: ${c.title}`}
           >
             Read Case Study
@@ -207,7 +212,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   const short = MOBILE_SHORT[slug]
   const video = CARD_VIDEO[slug]
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]">
+    <article className={`${CARD_ACCENT[slug] ?? ''} flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]`}>
       {video ? (
         <div className={`relative min-h-[84px] flex-1 overflow-hidden border-b border-line ${video.bg}`}>
           <InViewVideo
@@ -258,7 +263,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
         </dl>
         <Link
           to={`/work/${c.slug}`}
-          className="btn-shine mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(47_86_214_/_0.5)] active:opacity-90"
+          className="btn-shine mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(var(--c-teal)_/_0.5)] active:opacity-90"
           aria-label={`Read case study: ${c.title}`}
         >
           Read Case Study
@@ -495,10 +500,10 @@ export default function Home() {
           <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
             <div>
               <p className="label text-teal">Selected Work</p>
-              <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three clinical systems, built end to end</h2>
+              <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three healthcare products, designed end to end</h2>
             </div>
             <p className="max-w-[44ch] text-[15px] text-muted">
-              Every preview is a working React component populated with synthetic healthcare data.<span className="hidden lg:inline"> Hover or interact to explore.</span>
+              Two product concepts and one automation in daily use at four pharmacy locations. All patient details shown are made up.
             </p>
           </Reveal>
           {desktopStack ? <StackedWork animate /> : <MobileStack />}

@@ -7,7 +7,7 @@ type Phase = 'filing' | 'running' | 'done'
 
 function OrderStatus({ courier, done, readable }: { courier?: Courier; done: boolean; readable: boolean }) {
   if (done && courier && !readable) return <span className="text-right text-[13px] font-medium text-danger">Not processed</span>
-  if (courier) return <span className="text-right text-[13px] font-medium text-teal">{done ? 'Slip ready' : `Saved to ${courier}`}</span>
+  if (courier) return <span className={`text-right text-[13px] font-medium ${done ? 'text-ok' : 'text-teal'}`}>{done ? 'Slip ready' : `Saved to ${courier}`}</span>
   return (
     <span className="inline-flex items-center justify-end gap-1.5 text-[13px] text-body">
       <CircleDotDashed size={14} className="text-warn" aria-hidden /> In progress
@@ -152,7 +152,7 @@ export default function CourierButtonDemo() {
                     </p>
                   ) : (
                     <p className="flex items-center gap-2 text-ink">
-                      <Check size={16} className="shrink-0 text-teal" aria-hidden /> The counts match. Nothing is missing.
+                      <Check size={16} className="shrink-0 text-ok" aria-hidden /> The counts match. Nothing is missing.
                     </p>
                   )}
                 </div>

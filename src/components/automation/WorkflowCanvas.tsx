@@ -49,7 +49,7 @@ function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; s
     status === 'running'
       ? 'border-[#FF8A6B] shadow-[0_0_0_4px_rgba(255,109,90,0.25)]'
       : active
-        ? 'border-[#7AA2FF] shadow-[0_0_0_3px_rgba(122,162,255,0.28)]'
+        ? 'border-[#E4E6ED] shadow-[0_0_0_3px_rgba(228,230,237,0.2)]'
         : status === 'done'
           ? 'border-[#4CCB7F]'
           : 'border-[#4A4D59] group-hover:border-[#8A8FA0]'

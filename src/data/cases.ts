@@ -154,15 +154,15 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'pharmacy-automation',
     index: '02',
     title: 'Pharmacy Delivery Automation',
-    teaser: 'Reads order receipts and gets the delivery slips ready. It saves each location about 1.5 to 3 hours of typing a day, and one person now does a job that took two.',
+    teaser: 'Reads each order receipt and gets the delivery slip ready, so pharmacy staff no longer type every address by hand.',
     highlights: ['n8n workflows', 'AI-assisted build', '4 locations'],
     card: {
       role: 'UI/UX Designer & Product Engineer',
       stack: ['n8n', 'JavaScript', 'Google Sheets', 'Gmail'],
       metrics: [
+        { value: '2 → 1', label: 'People per site' },
+        { value: '1.5–3 hrs', label: 'Saved a day (est.)' },
         { value: '4 Sites', label: 'Separate logins' },
-        { value: '3 Systems', label: 'Linked end to end' },
-        { value: 'Daily', label: '60–100 per site' },
       ],
     },
     subtitle: 'Delivery slips without the typing',
@@ -183,7 +183,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
       { k: 'Stack', v: 'n8n · JavaScript · Flask · Google Sheets, Drive & Gmail' },
       { k: 'Connects', v: 'Nimble · Falcon · Stamps' },
-      { k: 'Locations', v: 'Germantown, Baltimore, Annapolis and Columbia' },
+      { k: 'Locations', v: 'Germantown · Baltimore · Annapolis · Columbia' },
     ],
     metrics: [
       { value: '2 → 1', label: 'People making slips, per location' },
@@ -194,16 +194,19 @@ export const CASES: Record<Slug, CaseStudy> = {
     problems: [
       {
         kind: 'Cognitive Load',
-        title: 'It was a two-person job',
-        body: 'Each location sends out 60 to 100 deliveries a day. At each one, two people sat at two computers just to make the slips.',
+        label: 'Staff time',
+        title: 'Each slip took up to 2 minutes',
+        body: 'Each location sends out 60 to 100 deliveries a day. Typing the slips kept two people at two computers.',
       },
       {
         kind: 'Compliance / Error Risk',
+        label: 'Accuracy',
         title: 'Typing led to mistakes',
         body: 'Patients gave the right address, but it was sometimes typed wrong. The same happened with Rx numbers.',
       },
       {
         kind: 'System Fragmentation',
+        label: 'Afternoon rush',
         title: 'Everything piled up at 3 p.m.',
         body: 'The courier comes around 3 or 4 p.m. Staff were still typing, printing and bagging when they arrived, and rushing led to more mistakes.',
       },
@@ -232,9 +235,9 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'The same order isn’t sent twice', body: 'The automation keeps a list of order numbers it has already handled and skips them the next time it runs.' },
     ],
     outcomes: [
-      { title: 'One person instead of two', body: 'That’s at each location, so across all four it went from eight people to four. The same person prints the slips and bags the orders, so everyone else can do other work the pharmacy needs.' },
+      { title: 'One person instead of two', body: 'Making slips used to take eight people across the four locations. Now it takes four. The same person also bags the orders, so everyone else can do other work the pharmacy needs.' },
       { title: 'About 1.5 to 3 hours saved a day', body: 'This is my estimate for each location: 60 to 100 slips a day, at 1.5 to 2 minutes each by hand. Now 100 receipts take about 5 minutes, and the slips are ready before the courier arrives.' },
-      { title: 'No more retyping', body: 'Addresses and Rx numbers go straight from the receipt to the courier’s spreadsheet.' },
+      { title: 'No more retyping', body: 'Names, addresses and Rx numbers go straight from the receipt to the courier’s spreadsheet, so nobody has to copy them by hand.' },
     ],
     tradeoffs: [
       { title: 'Code instead of AI', body: 'Code follows the same rules every time, and patient data stays out of AI models. The downside is that if Nimble changes its receipt, I have to update the code.' },
