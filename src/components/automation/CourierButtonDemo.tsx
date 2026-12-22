@@ -7,7 +7,7 @@ type Phase = 'filing' | 'running' | 'done'
 
 function OrderStatus({ courier, done, readable }: { courier?: Courier; done: boolean; readable: boolean }) {
   if (done && courier && !readable) return <span className="text-right text-[13px] font-medium text-danger">Not processed</span>
-  if (courier) return <span className={`text-right text-[13px] font-medium ${done ? 'text-ok' : 'text-teal'}`}>{done ? 'Slip ready' : `Saved to ${courier}`}</span>
+  if (courier) return <span className={`text-right text-[13px] font-medium ${done ? 'text-ok' : 'text-teal'}`}>{done ? 'Slip ready' : `Saved · ${courier}`}</span>
   return (
     <span className="inline-flex items-center justify-end gap-1.5 text-[13px] text-body">
       <CircleDotDashed size={14} className="text-warn" aria-hidden /> In progress
@@ -48,10 +48,10 @@ export default function CourierButtonDemo() {
 
   return (
     <div className="card p-3 sm:p-5">
-      <BrowserFrame title="Nimble · Tasks" badge="Sample orders">
+      <BrowserFrame title="Pharmacy orders · Tasks" badge="Sample orders">
         <div className="grid gap-4 bg-well p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex flex-col">
-            <h3 className="text-[16.5px] font-semibold">1. Pick a courier for each order</h3>
+            <h3 className="text-[16.5px] font-semibold">1. Choose how to send each order</h3>
             <div className="mt-3 flex flex-1 flex-col rounded-lg border border-line bg-surface">
               <ul className="divide-y divide-line">
                 {PAID_ORDERS.map((o) => {
@@ -63,7 +63,7 @@ export default function CourierButtonDemo() {
                         disabled={phase !== 'filing'}
                         aria-pressed={on}
                         onClick={() => setSelected(o.id)}
-                        className={`grid min-h-[64px] w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-2 text-left transition-colors sm:grid-cols-[minmax(0,1fr)_118px_128px] ${
+                        className={`grid min-h-[64px] w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-2 text-left transition-colors sm:grid-cols-[minmax(0,1fr)_110px_136px] ${
                           on ? 'bg-teal-tint' : 'enabled:hover:bg-subtle'
                         }`}
                       >
@@ -85,7 +85,7 @@ export default function CourierButtonDemo() {
               </ul>
               <div className="mt-auto flex min-h-[72px] items-center justify-end gap-2.5 border-t border-line p-3">
                 {menu && phase === 'filing' ? (
-                  <div role="group" aria-label={`Courier for ${sel.patient}`} className="grid flex-1 grid-cols-2 gap-1.5">
+                  <div role="group" aria-label={`How to send ${sel.patient}’s order`} className="grid flex-1 grid-cols-2 gap-1.5">
                     {COURIERS.map((c) => (
                       <button
                         key={c}
@@ -98,13 +98,13 @@ export default function CourierButtonDemo() {
                     ))}
                   </div>
                 ) : (
-                  phase === 'filing' && <p className="flex-1 text-right text-[13.5px] text-muted">Choose a courier</p>
+                  phase === 'filing' && <p className="flex-1 text-right text-[13.5px] text-muted">Courier or mail?</p>
                 )}
                 <button
                   type="button"
                   disabled={phase !== 'filing'}
                   aria-expanded={menu}
-                  aria-label="Courier menu"
+                  aria-label="Delivery options"
                   onClick={() => setMenu(!menu)}
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#7A838A] text-white shadow-md transition-colors enabled:hover:bg-[#656D74] disabled:opacity-50"
                 >
@@ -138,7 +138,7 @@ export default function CourierButtonDemo() {
             <div className="mt-3 flex-1 rounded-lg border border-line bg-surface p-4" aria-live="polite">
               {phase !== 'done' ? (
                 <p className="text-[14.5px]">
-                  {saved.length === 0 ? 'Press the round button, choose a courier, and the receipt is saved to that folder.' : `${saved.length} of ${PAID_ORDERS.length} receipts saved.`}
+                  {saved.length === 0 ? 'Press the round button and choose courier or mail. The receipt is saved to that folder.' : `${saved.length} of ${PAID_ORDERS.length} receipts saved.`}
                 </p>
               ) : (
                 <div className="space-y-2.5 text-[14.5px]">

@@ -8,26 +8,26 @@ const SCREENS = [
   {
     src: nimble,
     title: 'Save the receipt',
-    body: 'In Nimble, click the round button and pick a courier.',
-    alt: 'Nimble task list with five sample deliveries. The round button’s menu is open and the pointer is on Falcon.',
+    body: 'In the pharmacy’s order system, click the round button and choose local courier or mail.',
+    alt: 'Pharmacy order system task list with five sample deliveries. The round button’s menu is open and the pointer is on Local courier.',
   },
   {
     src: folder,
     title: 'Receipts collect in a folder',
-    body: 'Each courier has its own folder on the desktop.',
-    alt: 'Desktop folder named Falcon holding 15 sample PDF receipts, beside folders for Stamps and Not processed.',
+    body: 'Local courier and mail each have a folder on the desktop.',
+    alt: 'Desktop folder named Local courier holding 15 sample PDF receipts, beside folders for Mail and Not processed.',
   },
   {
     src: n8n,
     title: 'Run the automation',
-    body: 'n8n reads every receipt and sends the list to the courier.',
-    alt: 'n8n workflow after a finished run, with a green check on each of its six steps and the message 15 receipts read.',
+    body: 'It reads every receipt and sends the list to the courier.',
+    alt: 'Automation after a finished run, with a green check on each of its six steps and the message 15 receipts read.',
   },
   {
     src: slip,
     title: 'Put the slip on the bag',
     body: 'Find the order, attach its slip, and it’s ready for the courier.',
-    alt: 'Two paper pharmacy bags, one with a Falcon delivery slip and one with a Stamps label, both made out to sample patients.',
+    alt: 'Two paper pharmacy bags, one with a local courier slip and one with a mail label, both made out to sample patients.',
   },
 ]
 

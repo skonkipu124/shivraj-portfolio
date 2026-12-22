@@ -67,7 +67,7 @@ export default function ReceiptParser() {
             </div>
           </div>
           <div className="mt-5 grid grid-cols-[auto_1fr_auto] gap-x-5 border-y border-line py-2.5">
-            <span className="font-semibold text-ink">Rx #</span>
+            <span className="font-semibold text-ink">Prescription #</span>
             <span className="font-semibold text-ink">Dispensed medication</span>
             <span className="font-semibold text-ink">Fill #</span>
             <span>{mark('rx', '700123')}</span>

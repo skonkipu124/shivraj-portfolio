@@ -158,7 +158,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     highlights: ['n8n workflows', 'AI-assisted build', '4 locations'],
     card: {
       role: 'UI/UX Designer & Product Engineer',
-      stack: ['n8n', 'JavaScript', 'Google Sheets', 'Gmail'],
+      stack: ['n8n automation', 'JavaScript', 'Google Sheets'],
       metrics: [
         { value: '2 → 1', label: 'People per site' },
         { value: '1.5–3 hrs', label: 'Saved a day (est.)' },
@@ -169,21 +169,21 @@ export const CASES: Record<Slug, CaseStudy> = {
     label: 'Live Production Workflow & Internal Tool',
     tag: 'HEALTHCARE OPS · WORKFLOW AUTOMATION · LIVE PRODUCTION',
     summary:
-      'An n8n automation that reads pharmacy order receipts, gets the delivery slips made, and marks the deliveries complete. It runs at four pharmacy locations.',
+      'An automation, built in n8n, that reads pharmacy order receipts, gets the delivery slips made, and marks the deliveries complete. It runs at four pharmacy locations.',
     bullets: [
-      'Reads the patient’s name, address and Rx number from each PDF receipt, so nobody has to type them',
+      'Reads the patient’s name, address and prescription number from each PDF receipt, so nobody has to type them',
       'Built with help from AI on made-up orders, then switched to plain JavaScript before using real ones',
       'Saves about 1.5 to 3 hours of typing a day at each location (estimate), with one person making the slips instead of two',
-      'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Nimble, Falcon, Google Sheets',
+      'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Google Sheets',
     ],
     lede:
-      'At each of this pharmacy’s four locations, two people copied addresses from receipts into a courier’s website, one order at a time. I built an automation that reads the receipts for them. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
+      'At each of this pharmacy’s four locations, two people copied addresses from receipts into a courier’s website, one order at a time. I built an automation that reads the receipts for them, using n8n, a tool that connects apps and runs steps automatically. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
-      { k: 'Stack', v: 'n8n · JavaScript · Flask · Google Sheets, Drive & Gmail' },
-      { k: 'Connects', v: 'Nimble · Falcon · Stamps' },
-      { k: 'Locations', v: 'Germantown · Baltimore · Annapolis · Columbia' },
+      { k: 'Stack', v: 'n8n · JavaScript · Python (Flask) · Google Sheets, Drive & Gmail' },
+      { k: 'Works with', v: 'Nimble (pharmacy orders), Falcon (local courier), Stamps (mail)' },
+      { k: 'Locations', v: 'Germantown, Baltimore, Annapolis, Columbia' },
     ],
     metrics: [
       { value: '2 → 1', label: 'People making slips, per location' },
@@ -202,7 +202,7 @@ export const CASES: Record<Slug, CaseStudy> = {
         kind: 'Compliance / Error Risk',
         label: 'Accuracy',
         title: 'Typing led to mistakes',
-        body: 'Patients gave the right address, but it was sometimes typed wrong. The same happened with Rx numbers.',
+        body: 'Patients gave the right address, but it was sometimes typed wrong. The same happened with prescription numbers.',
       },
       {
         kind: 'System Fragmentation',
@@ -212,14 +212,14 @@ export const CASES: Record<Slug, CaseStudy> = {
       },
     ],
     legacy: [
-      { title: 'Print the receipt', detail: 'Download each one from Nimble and print it' },
-      { title: 'Open the courier’s site', detail: 'Falcon or another courier' },
+      { title: 'Print the receipt', detail: 'Download each one from the order system' },
+      { title: 'Open the courier’s site', detail: 'Each courier has its own website' },
       { title: 'Type the details', detail: 'About 1.5 to 2 minutes for each slip', pain: 'Typing mistakes' },
       { title: 'Print the slip', detail: 'Then start again with the next receipt', pain: 'Two people busy' },
       { title: 'Find and bag', detail: 'Match each slip to its medication', pain: 'Last-minute rush' },
     ],
     redesigned: [
-      { title: 'Save the receipt', detail: 'Click a button in Nimble and pick the courier' },
+      { title: 'Save the receipt', detail: 'Click a button and choose courier or mail' },
       { title: 'Press Run', detail: 'One click handles every saved receipt' },
       { title: 'The code reads them', detail: 'It fills in the courier’s spreadsheet' },
       { title: 'Slips come back', detail: 'About 5 minutes for 100 receipts' },
@@ -237,10 +237,10 @@ export const CASES: Record<Slug, CaseStudy> = {
     outcomes: [
       { title: 'One person instead of two', body: 'Making slips used to take eight people across the four locations. Now it takes four. The same person also bags the orders, so everyone else can do other work the pharmacy needs.' },
       { title: 'About 1.5 to 3 hours saved a day', body: 'This is my estimate for each location: 60 to 100 slips a day, at 1.5 to 2 minutes each by hand. Now 100 receipts take about 5 minutes, and the slips are ready before the courier arrives.' },
-      { title: 'No more retyping', body: 'Names, addresses and Rx numbers go straight from the receipt to the courier’s spreadsheet, so nobody has to copy them by hand.' },
+      { title: 'No more retyping', body: 'Names, addresses and prescription numbers go straight from the receipt to the courier’s spreadsheet, so nobody has to copy them by hand.' },
     ],
     tradeoffs: [
-      { title: 'Code instead of AI', body: 'Code follows the same rules every time, and patient data stays out of AI models. The downside is that if Nimble changes its receipt, I have to update the code.' },
+      { title: 'Code instead of AI', body: 'Code follows the same rules every time, and patient data stays out of AI models. The downside is that if the receipt layout changes, I have to update the code.' },
       { title: 'Four copies instead of one', body: 'Each location’s logins stay separate. The downside is that I have to make every change four times.' },
     ],
     nextSteps: [],
