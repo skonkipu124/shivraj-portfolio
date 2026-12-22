@@ -1,112 +1,59 @@
 /**
- * The n8n delivery automation, simplified from the 47 nodes on the live canvas.
+ * The n8n delivery automation, cut from the 47 nodes on the live canvas to the 12 steps that explain it.
  * Every patient, order, address and tracking value here is invented.
  */
-export type NodeKind = 'clock' | 'drive' | 'file' | 'code' | 'filter' | 'branch' | 'sheet' | 'mail' | 'merge' | 'server' | 'wait'
+export type NodeKind = 'folder' | 'read' | 'address' | 'filter' | 'sheet' | 'mail' | 'tracking' | 'match' | 'search' | 'task' | 'complete'
 
 export interface FlowNode {
   id: string
   kind: NodeKind
   label: string
-  /** Column and row inside the lane. Rows can be fractional for split branches. */
-  col: number
-  row: number
   detail: string
   /** What the sample order looks like once this step has run. */
   sample: string
 }
 
-export interface Lane {
+export interface Stage {
   id: string
   title: string
   time: string
-  /** Node count on the real canvas. */
-  count: number
-  rows: number
   nodes: FlowNode[]
-  edges: [string, string][]
 }
 
-export const CANVAS_COLS = 11
-
-export const LANES: Lane[] = [
+export const STAGES: Stage[] = [
   {
-    id: 'batch',
-    title: 'Nimble to Falcon',
-    time: 'On demand · Mon–Sat 2:00 PM as backup',
-    count: 28,
-    rows: 2,
+    id: 'send',
+    title: '1. Send orders to the courier',
+    time: 'When staff press Run',
     nodes: [
-      { id: 'b1', kind: 'clock', label: 'Start daily run', col: 0, row: 0, detail: 'Starts when staff press Run. If nobody does, it starts by itself at 2:00 PM, Monday to Saturday. It clears the previous batch from the working sheet.', sample: 'Batch started' },
-      { id: 'b2', kind: 'drive', label: 'Find receipts', col: 1, row: 0, detail: 'Looks in the folder where staff save receipts. It syncs from their desktop to Google Drive. Repeated files are removed.', sample: 'sample-receipt.pdf' },
-      { id: 'b3', kind: 'file', label: 'Read PDF', col: 2, row: 0, detail: 'Checks that the file really is a PDF, then turns it into plain text.', sample: 'Plain text, one receipt' },
-      { id: 'b4', kind: 'code', label: 'Pick out order', col: 3, row: 0, detail: 'JavaScript finds the order number, name, phone, Rx numbers and delivery instructions. No AI is used here.', sample: 'Order SAMPLE-0142 · Rx 700123' },
-      { id: 'b5', kind: 'code', label: 'Split address', col: 4, row: 0, detail: 'Splits the address into street, apartment, city, state and ZIP. It also catches apartment numbers with no “Apt” in front, like “Drive 408”.', sample: '200 SAMPLE DRIVE · APT 408' },
-      { id: 'b6', kind: 'filter', label: 'Skip repeats', col: 5, row: 0, detail: 'Checks the order number against a list of orders already handled, and skips it if it’s there.', sample: 'New order, continue' },
-      { id: 'b7', kind: 'branch', label: 'Delivery only', col: 6, row: 0, detail: 'Pickup orders stop here. Only deliveries go on to the courier.', sample: 'Delivery, continue' },
-      { id: 'b8', kind: 'sheet', label: 'Courier row', col: 7, row: 0, detail: 'Adds the order to a Google Sheet, using the columns Falcon asked for.', sample: 'Courier row added' },
-      { id: 'b8b', kind: 'sheet', label: 'Add to tracking', col: 8, row: 1, detail: 'Adds the same order to a tracking sheet, which the next two workflows use.', sample: 'Tracking row added, number pending' },
-      { id: 'b9', kind: 'sheet', label: 'Log order', col: 8, row: 0, detail: 'Saves the order number so the next run knows to skip it.', sample: 'SAMPLE-0142 logged' },
-      { id: 'b10', kind: 'file', label: 'Build CSV', col: 9, row: 0, detail: 'Saves the finished sheet as a CSV file with today’s date.', sample: 'delivery_batch.csv' },
-      { id: 'b11', kind: 'mail', label: 'Email courier', col: 10, row: 0, detail: 'Emails the file to the courier, who makes the delivery labels from it.', sample: 'Batch sent to courier' },
+      { id: 'a1', kind: 'folder', label: 'Collect receipts', detail: 'Picks up every receipt staff saved in the courier’s folder.', sample: 'sample-receipt.pdf' },
+      { id: 'a2', kind: 'read', label: 'Read the details', detail: 'JavaScript finds the name, phone, address, Rx number and delivery note. No AI is used here.', sample: 'Jordan Sample · Rx 700123' },
+      { id: 'a3', kind: 'address', label: 'Sort the address', detail: 'Splits the address into street, apartment, city, state and ZIP.', sample: '200 Sample Drive · Apt 408' },
+      { id: 'a4', kind: 'filter', label: 'Keep new deliveries', detail: 'Skips pickup orders and any order that was already sent.', sample: 'New delivery, continue' },
+      { id: 'a5', kind: 'sheet', label: 'Fill the spreadsheet', detail: 'Adds the order to a sheet, using the columns the courier asked for.', sample: 'Row added' },
+      { id: 'a6', kind: 'mail', label: 'Email the courier', detail: 'Sends the finished sheet to the courier, who makes the delivery slips from it.', sample: 'Sent to Falcon' },
     ],
-    edges: [['b1', 'b2'], ['b2', 'b3'], ['b3', 'b4'], ['b4', 'b5'], ['b5', 'b6'], ['b6', 'b7'], ['b7', 'b8'], ['b8', 'b9'], ['b8', 'b8b'], ['b9', 'b10'], ['b10', 'b11']],
   },
   {
-    id: 'tracking',
-    title: 'Tracking numbers',
-    time: 'Daily · 4:05 PM',
-    count: 4,
-    rows: 1,
+    id: 'track',
+    title: '2. Get tracking numbers',
+    time: 'Daily, 4:05 PM',
     nodes: [
-      { id: 't1', kind: 'mail', label: 'Courier email', col: 0, row: 0, detail: 'Checks Gmail for the courier’s daily order report.', sample: 'Report received' },
-      { id: 't2', kind: 'branch', label: 'Report attached?', col: 1, row: 0, detail: 'Makes sure the email has the daily report attached before going on.', sample: 'Yes, continue' },
-      { id: 't3', kind: 'file', label: 'Read report', col: 2, row: 0, detail: 'Reads each shipment and its tracking number from the report.', sample: 'Tracking TRK-000142' },
-      { id: 't4', kind: 'sheet', label: 'Save tracking', col: 3, row: 0, detail: 'Adds the tracking number to the matching row in the tracking sheet.', sample: 'TRK-000142 saved to the order' },
+      { id: 'b1', kind: 'mail', label: 'Open courier’s email', detail: 'Finds the daily report the courier sends back.', sample: 'Report received' },
+      { id: 'b2', kind: 'tracking', label: 'Read tracking numbers', detail: 'Reads the tracking number for each delivery in the report.', sample: 'TRK-000142' },
+      { id: 'b3', kind: 'match', label: 'Match to orders', detail: 'Saves each tracking number next to the right order.', sample: 'Jordan Sample · TRK-000142' },
     ],
-    edges: [['t1', 't2'], ['t2', 't3'], ['t3', 't4']],
   },
   {
-    id: 'closeout',
-    title: 'Nimble completion',
-    time: 'Daily · 6:30 PM',
-    count: 13,
-    rows: 2,
+    id: 'finish',
+    title: '3. Finish in Nimble',
+    time: 'Daily, 6:30 PM',
     nodes: [
-      { id: 'c1', kind: 'clock', label: 'Start evening run', col: 0, row: 0.5, detail: 'Starts after the courier’s tracking numbers have come in.', sample: 'Evening run started' },
-      { id: 'c2', kind: 'code', label: 'Find last row', col: 1, row: 0.5, detail: 'Remembers where it stopped last time, so it only looks at new shipments.', sample: 'Continue from the last saved row' },
-      { id: 'c3', kind: 'sheet', label: 'Falcon rows', col: 2, row: 0, detail: 'Reads shipments that went out with Falcon.', sample: '1 Falcon shipment' },
-      { id: 'c4', kind: 'sheet', label: 'Stamps rows', col: 2, row: 1, detail: 'Reads shipments that went out by mail through Stamps.', sample: 'No Stamps shipments' },
-      { id: 'c5', kind: 'code', label: 'Keep new', col: 3, row: 0, detail: 'Keeps new rows that have a tracking number and puts the dates in one format.', sample: 'TRK-000142/Falcon' },
-      { id: 'c6', kind: 'code', label: 'Keep new', col: 3, row: 1, detail: 'Applies the same check to the Stamps shipments.', sample: 'Nothing to add' },
-      { id: 'c7', kind: 'merge', label: 'Combine', col: 4, row: 0.5, detail: 'Puts both lists together.', sample: '1 task to complete' },
-      { id: 'c8', kind: 'branch', label: 'Anything new?', col: 5, row: 0.5, detail: 'If there is nothing new today, the run ends here.', sample: 'Yes, continue' },
-      { id: 'c9', kind: 'server', label: 'Complete task', col: 6, row: 0.5, detail: 'Sends the list to a small server on a pharmacy computer. A script there opens the Nimble task list, finds each delivery and completes it with its tracking note.', sample: 'Task completed with TRK-000142' },
-      { id: 'c10', kind: 'wait', label: 'Wait 10 min', col: 7, row: 0.5, detail: 'Gives the script time to finish the list.', sample: 'Waiting' },
-      { id: 'c11', kind: 'server', label: 'Check status', col: 8, row: 0.5, detail: 'Checks on the server.', sample: 'Status received' },
-      { id: 'c12', kind: 'code', label: 'Save position', col: 9, row: 0.5, detail: 'Saves where it stopped, ready for tomorrow.', sample: 'Done' },
+      { id: 'c1', kind: 'search', label: 'Find new shipments', detail: 'Lists the deliveries that got a tracking number since the last run.', sample: '1 new shipment' },
+      { id: 'c2', kind: 'task', label: 'Open the task', detail: 'A script on a pharmacy computer opens Nimble and finds the delivery task.', sample: 'Task found' },
+      { id: 'c3', kind: 'complete', label: 'Mark it complete', detail: 'Adds the tracking number as a note and completes the task, so staff don’t have to.', sample: 'Done' },
     ],
-    edges: [['c1', 'c2'], ['c2', 'c3'], ['c2', 'c4'], ['c3', 'c5'], ['c4', 'c6'], ['c5', 'c7'], ['c6', 'c7'], ['c7', 'c8'], ['c8', 'c9'], ['c9', 'c10'], ['c10', 'c11'], ['c11', 'c12']],
   },
-  {
-    id: 'clinic',
-    title: 'Clinic reminder',
-    time: 'Mondays · 9:30 AM',
-    count: 2,
-    rows: 1,
-    nodes: [
-      { id: 'r1', kind: 'clock', label: 'Start of week', col: 0, row: 0, detail: 'Runs once a week, on Monday morning.', sample: 'Not part of a delivery order' },
-      { id: 'r2', kind: 'mail', label: 'Email clinic', col: 1, row: 0, detail: 'Asks a clinic for the week’s injection list and delivery times, so the pharmacy can prepare.', sample: 'Not part of a delivery order' },
-    ],
-    edges: [['r1', 'r2']],
-  },
-]
-
-/** The path one sample order takes across the three daily workflows. */
-export const ORDER_PATH = [
-  'b1', 'b2', 'b3', 'b4', 'b5', 'b6', 'b7', 'b8', 'b8b', 'b9', 'b10', 'b11',
-  't1', 't2', 't3', 't4',
-  'c1', 'c2', 'c3', 'c5', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12',
 ]
 
 export type ReceiptField = 'order' | 'name' | 'phone' | 'street' | 'unit' | 'city' | 'rx' | 'note'

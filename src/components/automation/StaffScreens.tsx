@@ -21,7 +21,7 @@ const SCREENS = [
     src: n8n,
     title: 'Run the automation',
     body: 'n8n reads every receipt and sends the list to the courier.',
-    alt: 'n8n workflow after a finished run, with a green check on each of its ten steps and the message 15 receipts read.',
+    alt: 'n8n workflow after a finished run, with a green check on each of its six steps and the message 15 receipts read.',
   },
   {
     src: slip,

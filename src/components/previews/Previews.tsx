@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Code2, FileText, Mail, Merge, Server, ShieldCheck, Table2, Voicemail, type LucideIcon } from 'lucide-react'
+import { Code2, FileText, Mail, ListTodo, Server, ShieldCheck, Table2, Voicemail, type LucideIcon } from 'lucide-react'
 import { useState } from 'react'
 import { EASE } from '../../lib/motion'
 import BrowserFrame from '../BrowserFrame'
@@ -78,9 +78,9 @@ export function AuthcarePreview() {
 }
 
 const PIPELINE: { title: string; time: string; steps: { Icon: LucideIcon; name: string }[] }[] = [
-  { title: 'Nimble to Falcon', time: 'One click', steps: [{ Icon: FileText, name: 'Receipt' }, { Icon: Code2, name: 'Pick out' }, { Icon: Table2, name: 'Sheet' }, { Icon: Mail, name: 'Courier' }] },
-  { title: 'Tracking numbers', time: '4:05 PM', steps: [{ Icon: Mail, name: 'Report' }, { Icon: FileText, name: 'Read' }, { Icon: Table2, name: 'Match' }] },
-  { title: 'Nimble completion', time: '6:30 PM', steps: [{ Icon: Table2, name: 'New rows' }, { Icon: Merge, name: 'Combine' }, { Icon: Server, name: 'Complete' }] },
+  { title: 'Send orders', time: 'One click', steps: [{ Icon: FileText, name: 'Receipts' }, { Icon: Code2, name: 'Read' }, { Icon: Table2, name: 'Sheet' }, { Icon: Mail, name: 'Courier' }] },
+  { title: 'Get tracking numbers', time: '4:05 PM', steps: [{ Icon: Mail, name: 'Email' }, { Icon: FileText, name: 'Read' }, { Icon: Table2, name: 'Match' }] },
+  { title: 'Finish in Nimble', time: '6:30 PM', steps: [{ Icon: Table2, name: 'Shipments' }, { Icon: ListTodo, name: 'Task' }, { Icon: Server, name: 'Complete' }] },
 ]
 
 export function PharmacyPreview() {

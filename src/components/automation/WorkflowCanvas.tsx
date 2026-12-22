@@ -1,126 +1,168 @@
 import {
-  CalendarClock,
-  Code2,
-  FileText,
+  Check,
+  CircleCheckBig,
+  FileSearch,
   Filter,
   FolderOpen,
-  GitBranch,
-  Hourglass,
+  Link2,
+  ListTodo,
   Mail,
-  Merge,
+  MapPin,
+  PackageSearch,
   Pause,
   Play,
-  Server,
+  RefreshCw,
+  RotateCcw,
   Table2,
+  Truck,
   type LucideIcon,
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { CANVAS_COLS, LANES, ORDER_PATH, type FlowNode, type Lane, type NodeKind } from '../../data/automation'
+import { STAGES, type FlowNode, type NodeKind, type Stage } from '../../data/automation'
 
 /* The canvas keeps n8n's dark look in both themes, so its colors are fixed. */
 const KIND: Record<NodeKind, { Icon: LucideIcon; color: string }> = {
-  clock: { Icon: CalendarClock, color: 'text-[#D4D7E0]' },
-  drive: { Icon: FolderOpen, color: 'text-[#F5C451]' },
-  file: { Icon: FileText, color: 'text-[#A9B8FF]' },
-  code: { Icon: Code2, color: 'text-[#FFB067]' },
+  folder: { Icon: FolderOpen, color: 'text-[#F5C451]' },
+  read: { Icon: FileSearch, color: 'text-[#A9B8FF]' },
+  address: { Icon: MapPin, color: 'text-[#FFB067]' },
   filter: { Icon: Filter, color: 'text-[#7FB2FF]' },
-  branch: { Icon: GitBranch, color: 'text-[#5FD39A]' },
   sheet: { Icon: Table2, color: 'text-[#4CCB7F]' },
   mail: { Icon: Mail, color: 'text-[#FF8A80]' },
-  merge: { Icon: Merge, color: 'text-[#6FD6E8]' },
-  server: { Icon: Server, color: 'text-[#8FA8FF]' },
-  wait: { Icon: Hourglass, color: 'text-[#F29BB5]' },
+  tracking: { Icon: Truck, color: 'text-[#6FD6E8]' },
+  match: { Icon: Link2, color: 'text-[#4CCB7F]' },
+  search: { Icon: PackageSearch, color: 'text-[#F5C451]' },
+  task: { Icon: ListTodo, color: 'text-[#A9B8FF]' },
+  complete: { Icon: CircleCheckBig, color: 'text-[#4CCB7F]' },
 }
 
-const ROW_H = 92
-const ICON = 48
-const STEP_MS = 1500
+const STEPS: FlowNode[] = STAGES.flatMap((s) => s.nodes)
+const STEP_MS = 1900
 
-const xOf = (n: FlowNode) => ((n.col + 0.5) / CANVAS_COLS) * 100
-const yOf = (n: FlowNode) => n.row * ROW_H + ICON / 2 + 4
+type Status = 'idle' | 'running' | 'paused' | 'done'
+type ViewProps = { active: number; statusOf: (i: number) => Status; onPick: (i: number) => void }
 
-function edgePath(a: FlowNode, b: FlowNode) {
-  const [x1, y1, x2, y2] = [xOf(a), yOf(a), xOf(b), yOf(b)]
-  const mid = (x1 + x2) / 2
-  return `M${x1} ${y1} C${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`
-}
+const lineColor = (reached: boolean) => (reached ? '#4CCB7F' : '#858A9A')
 
-type LaneProps = { lane: Lane; active: string; done: Set<string>; onPick: (id: string) => void }
-
-function NodeIcon({ node, active, done }: { node: FlowNode; active: boolean; done: boolean }) {
+function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; status: Status }) {
   const { Icon, color } = KIND[node.kind]
+  const border =
+    status === 'running'
+      ? 'border-[#FF8A6B] shadow-[0_0_0_4px_rgba(255,109,90,0.25)]'
+      : active
+        ? 'border-[#7AA2FF] shadow-[0_0_0_3px_rgba(122,162,255,0.28)]'
+        : status === 'done'
+          ? 'border-[#4CCB7F]'
+          : 'border-[#4A4D59] group-hover:border-[#8A8FA0]'
   return (
-    <span
-      className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border bg-[#2A2C34] transition-[border-color,box-shadow] duration-300 ${
-        active ? 'border-[#7AA2FF] shadow-[0_0_0_3px_rgba(122,162,255,0.28)]' : done ? 'border-[#4CCB7F]' : 'border-[#4A4D59] group-hover:border-[#8A8FA0]'
-      }`}
-    >
-      <Icon size={20} className={color} aria-hidden />
+    <span className={`relative flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-xl border-2 bg-[#2A2C34] transition-[border-color,box-shadow] duration-300 ${border}`}>
+      <Icon size={24} className={color} aria-hidden />
+      {(status === 'running' || status === 'paused') && (
+        <span className="absolute -right-3 -top-3 flex h-7 w-7 items-center justify-center rounded-full bg-[#FF6D5A] text-[#1B0906]">
+          {status === 'running' ? <RefreshCw size={16} strokeWidth={2.5} className="flow-spin" aria-hidden /> : <Pause size={14} strokeWidth={2.5} aria-hidden />}
+        </span>
+      )}
+      {status === 'done' && (
+        <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#4CCB7F] text-[#0C2116]">
+          <Check size={13} strokeWidth={3} aria-hidden />
+        </span>
+      )}
     </span>
   )
 }
 
-function LaneHead({ lane }: { lane: Lane }) {
+function StageHead({ stage }: { stage: Stage }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <h4 className="rounded bg-[#7A4210] px-2 py-1 !font-sans text-[12.5px] font-semibold !tracking-normal !text-white">{lane.title}</h4>
-      <span className="font-mono text-[11.5px] text-[#B4B8C5]">{lane.time}</span>
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+      <h4 className="!font-sans text-[14.5px] font-semibold !tracking-normal !text-white">{stage.title}</h4>
+      <span className="text-[13px] text-[#B4B8C5]">{stage.time}</span>
     </div>
   )
 }
 
-/** Wide screens: one lane laid out left to right, like the real canvas. */
-function WideLane({ lane, active, done, onPick }: LaneProps) {
-  const byId = Object.fromEntries(lane.nodes.map((n) => [n.id, n]))
-  const height = lane.rows * ROW_H
+/* Wide layout: six steps on the first row, then three and three on the second, joined as one path. */
+const COLS = 6
+const ROW_H = 160
+const GAP = 40
+const NODE_Y = 82
+const HEIGHT = ROW_H * 2 + GAP
+
+const xOf = (i: number) => (((i % COLS) + 0.5) / COLS) * 100
+const yOf = (i: number) => Math.floor(i / COLS) * (ROW_H + GAP) + NODE_Y
+
+function edgePath(i: number) {
+  const [x1, y1, x2, y2] = [xOf(i), yOf(i), xOf(i + 1), yOf(i + 1)]
+  if (y1 === y2) return `M${x1} ${y1} H${x2}`
+  const mid = ROW_H + GAP / 2
+  return `M${x1} ${y1} H97.4 Q98.6 ${y1} 98.6 ${y1 + 12} V${mid - 12} Q98.6 ${mid} 97.4 ${mid} H2.6 Q1.4 ${mid} 1.4 ${mid + 12} V${y2 - 12} Q1.4 ${y2} 2.6 ${y2} H${x2}`
+}
+
+function WideFlow({ active, statusOf, onPick }: ViewProps) {
   return (
-    <div className="relative mt-3" style={{ height }}>
-      <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden>
-        {lane.edges.map(([a, b]) => {
-          const lit = done.has(a) && (done.has(b) || active === b)
-          return (
-            <path
-              key={a + b}
-              d={edgePath(byId[a], byId[b])}
-              fill="none"
-              stroke={lit ? '#4CCB7F' : '#5B5F6D'}
-              strokeWidth={1.5}
-              vectorEffect="non-scaling-stroke"
-              className="transition-[stroke] duration-300"
-            />
-          )
-        })}
+    <div className="relative" style={{ height: HEIGHT }}>
+      {STAGES.map((s, i) => (
+        <div
+          key={s.id}
+          className="absolute rounded-xl border border-[#34363F] bg-[#1F2027]/80 py-3 pl-7 pr-4"
+          style={i === 0 ? { left: 0, right: 0, top: 0, height: ROW_H } : { left: i === 1 ? 0 : 'calc(50% + 6px)', width: 'calc(50% - 6px)', top: ROW_H + GAP, height: ROW_H }}
+        >
+          <StageHead stage={s} />
+        </div>
+      ))}
+      <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" fill="none" aria-hidden>
+        {STEPS.slice(0, -1).map((n, i) => (
+          <path key={n.id} d={edgePath(i)} stroke={lineColor(statusOf(i) === 'done')} strokeWidth={3} vectorEffect="non-scaling-stroke" className="flow-line" />
+        ))}
       </svg>
-      {lane.nodes.map((n) => (
+      {STEPS.map((n, i) => (
         <button
           key={n.id}
           type="button"
-          onClick={() => onPick(n.id)}
-          aria-pressed={active === n.id}
-          className="group absolute flex -translate-x-1/2 flex-col items-center gap-1.5 pt-1"
-          style={{ left: `${xOf(n)}%`, top: n.row * ROW_H, width: `${100 / CANVAS_COLS}%` }}
+          onClick={() => onPick(i)}
+          aria-pressed={active === i}
+          className="group absolute flex -translate-x-1/2 flex-col items-center gap-2"
+          style={{ left: `${xOf(i)}%`, top: yOf(i) - 30, width: `${100 / COLS - 1}%` }}
         >
-          <NodeIcon node={n} active={active === n.id} done={done.has(n.id)} />
-          <span className="px-0.5 text-center text-[11.5px] font-medium leading-tight text-[#E4E6ED]">{n.label}</span>
+          <NodeIcon node={n} active={active === i} status={statusOf(i)} />
+          <span className="text-center text-[13.5px] font-medium leading-tight text-[#E4E6ED]">{n.label}</span>
         </button>
       ))}
     </div>
   )
 }
 
-/** Phones and tablets: the same lane as a wrapped grid of steps. */
-function CompactLane({ lane, active, done, onPick }: LaneProps) {
+/** Phones and tablets: the same path running straight down. */
+function CompactFlow({ active, statusOf, onPick }: ViewProps) {
   return (
-    <ol className="mt-3 grid grid-cols-3 gap-x-1 gap-y-3 sm:grid-cols-6">
-      {lane.nodes.map((n) => (
-        <li key={n.id}>
-          <button type="button" onClick={() => onPick(n.id)} aria-pressed={active === n.id} className="group flex w-full flex-col items-center gap-1.5">
-            <NodeIcon node={n} active={active === n.id} done={done.has(n.id)} />
-            <span className="text-center text-[12px] font-medium leading-tight text-[#E4E6ED]">{n.label}</span>
-          </button>
-        </li>
+    <div className="space-y-4">
+      {STAGES.map((s, j) => (
+        <div key={s.id} className="relative rounded-xl border border-[#34363F] bg-[#1F2027]/80 p-4">
+          {j < STAGES.length - 1 && (
+            <svg className="absolute left-[44px] top-[calc(100%-15px)] h-8 w-1" fill="none" aria-hidden>
+              <line x1="2" y1="2" x2="2" y2="100%" stroke={lineColor(statusOf(STEPS.indexOf(s.nodes[s.nodes.length - 1])) === 'done')} strokeWidth={3} className="flow-line" />
+            </svg>
+          )}
+          <StageHead stage={s} />
+          <ol className="mt-4">
+            {s.nodes.map((n, k) => {
+              const i = STEPS.indexOf(n)
+              return (
+                <li key={n.id} className={`relative ${k < s.nodes.length - 1 ? 'pb-8' : ''}`}>
+                  {k < s.nodes.length - 1 && (
+                    <svg className="absolute left-[28px] top-[60px] h-[calc(100%-60px)] w-1" fill="none" aria-hidden>
+                      <line x1="2" y1="2" x2="2" y2="100%" stroke={lineColor(statusOf(i) === 'done')} strokeWidth={3} className="flow-line" />
+                    </svg>
+                  )}
+                  <button type="button" data-step={i} onClick={() => onPick(i)} aria-pressed={active === i} className="group flex w-full items-center gap-5 text-left">
+                    <NodeIcon node={n} active={active === i} status={statusOf(i)} />
+                    <span className="text-[15px] font-medium leading-tight text-[#E4E6ED]">{n.label}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+        </div>
       ))}
-    </ol>
+    </div>
   )
 }
 
@@ -138,88 +180,107 @@ function useWide() {
 
 export default function WorkflowCanvas() {
   const wide = useWide()
-  const [active, setActive] = useState('b4')
-  // Position on the sample order's path, or null when the reader is browsing steps.
+  const [active, setActive] = useState(0)
+  // The step the sample order has reached, or null before the first run. STEPS.length means finished.
   const [step, setStep] = useState<number | null>(null)
   const [playing, setPlaying] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  // Follow the running step down the page on small screens until the reader scrolls for themselves.
+  const follow = useRef(false)
+
+  const finished = step === STEPS.length
 
   useEffect(() => {
     if (!playing || step === null) return
     const timer = window.setTimeout(() => {
-      if (step >= ORDER_PATH.length - 1) {
-        setPlaying(false)
-        return
-      }
-      setStep(step + 1)
-      setActive(ORDER_PATH[step + 1])
+      const next = step + 1
+      setStep(next)
+      if (next === STEPS.length) setPlaying(false)
+      else setActive(next)
     }, STEP_MS)
     return () => window.clearTimeout(timer)
   }, [playing, step])
 
-  // Compact layout: the lanes stack taller than the screen, so bring each one into view as the order reaches it.
-  const activeLane = LANES.find((l) => l.nodes.some((n) => n.id === active))!.id
   useEffect(() => {
-    if (!playing || wide) return
-    root.current?.querySelector(`[data-lane="${activeLane}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-  }, [playing, wide, activeLane])
+    if (!playing) return
+    const stop = () => {
+      follow.current = false
+    }
+    window.addEventListener('wheel', stop, { passive: true })
+    window.addEventListener('touchmove', stop, { passive: true })
+    return () => {
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchmove', stop)
+    }
+  }, [playing])
 
-  const finished = step === ORDER_PATH.length - 1 && !playing
-  const done = new Set(step === null ? [] : ORDER_PATH.slice(0, finished ? step + 1 : step))
+  useEffect(() => {
+    if (!playing || wide || !follow.current) return
+    const box = root.current?.querySelector(`[data-step="${active}"]`)?.getBoundingClientRect()
+    if (!box) return
+    // 150 clears the sticky site header and section nav.
+    const bottom = window.innerHeight - (panel.current?.offsetHeight ?? 0) - 24
+    if (box.top < 150 || box.bottom > bottom) {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      window.scrollBy({ top: box.top - 210, behavior: calm ? 'auto' : 'smooth' })
+    }
+  }, [playing, wide, active])
+
+  const statusOf = (i: number): Status => {
+    if (step === null || i > step) return 'idle'
+    if (i < step) return 'done'
+    return playing ? 'running' : 'paused'
+  }
 
   const toggle = () => {
     if (playing) return setPlaying(false)
-    if (step === null || finished) {
-      setStep(0)
-      setActive(ORDER_PATH[0])
-    } else {
-      setActive(ORDER_PATH[step])
-    }
+    const from = step === null || finished ? 0 : step
+    follow.current = true
+    setStep(from)
+    setActive(from)
     setPlaying(true)
   }
-  const pick = (id: string) => {
+  const pick = (i: number) => {
     setPlaying(false)
-    setActive(id)
+    setActive(i)
   }
 
-  const lane = LANES.find((l) => l.nodes.some((n) => n.id === active))!
-  const node = lane.nodes.find((n) => n.id === active)!
-  const LaneView = wide ? WideLane : CompactLane
+  const node = STEPS[active]
+  const View = wide ? WideFlow : CompactFlow
+  const ButtonIcon = playing ? Pause : finished ? RotateCcw : Play
 
   return (
     <div ref={root} className="overflow-clip rounded-2xl border border-[#34363F] bg-[#17181D]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34363F] px-4 py-3 sm:px-5">
-        <p className="text-[14px] font-medium text-[#E4E6ED]">Delivery automation, one location</p>
+        <p className="text-[14px] font-medium text-[#E4E6ED]" role="status">
+          {finished ? `Finished. All ${STEPS.length} steps done.` : step === null ? 'Ready to run' : `${playing ? 'Running' : 'Paused at'} step ${step + 1} of ${STEPS.length}`}
+        </p>
         <button
           type="button"
           onClick={toggle}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#7AA2FF] px-4 text-[14px] font-semibold text-[#080D24] transition-colors hover:bg-[#A2BFFF]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#FF6D5A] px-5 text-[14.5px] font-semibold text-[#1B0906] transition-colors hover:bg-[#FF8A7A]"
         >
-          {playing ? <Pause size={15} aria-hidden /> : <Play size={15} aria-hidden />}
-          {playing ? 'Pause' : finished ? 'Replay the sample order' : step === null ? 'Follow a sample order' : 'Continue'}
+          <ButtonIcon size={16} aria-hidden />
+          {playing ? 'Pause' : finished ? 'Run again' : step === null ? 'Execute workflow' : 'Continue'}
         </button>
       </div>
 
-      <div
-        className="space-y-7 px-4 py-5 sm:px-5"
-        style={{ backgroundImage: 'radial-gradient(#2C2E37 1px, transparent 1px)', backgroundSize: '18px 18px' }}
-      >
-        {LANES.map((l) => (
-          <div key={l.id} data-lane={l.id} className="scroll-mt-[132px]">
-            <LaneHead lane={l} />
-            <LaneView lane={l} active={active} done={done} onPick={pick} />
-          </div>
-        ))}
+      <div className="p-4 sm:p-5" style={{ backgroundImage: 'radial-gradient(#2C2E37 1px, transparent 1px)', backgroundSize: '18px 18px' }}>
+        <View active={active} statusOf={statusOf} onPick={pick} />
       </div>
 
-      <div className="sticky bottom-0 grid gap-x-8 gap-y-3 border-t border-[#34363F] bg-[#1F2027] px-4 py-4 sm:px-5 lg:static lg:min-h-[112px] lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div
+        ref={panel}
+        className="sticky bottom-0 grid gap-x-8 gap-y-2 border-t border-[#34363F] bg-[#1F2027] px-4 py-4 sm:px-5 lg:static lg:min-h-[104px] lg:grid-cols-[minmax(0,1fr)_300px]"
+      >
         <div>
-          <p className="text-[15.5px] font-semibold text-white">{node.label}</p>
+          <p className="text-[16px] font-semibold text-white">{node.label}</p>
           <p className="mt-1 max-w-[62ch] text-[14.5px] leading-relaxed text-[#C3C7D3]">{node.detail}</p>
         </div>
         <div>
-          <p className="text-[12.5px] text-[#9DA2B2]">Sample order</p>
-          <p className="mt-1 font-mono text-[13px] text-[#8FE0B0]">{node.sample}</p>
+          <p className="text-[13px] text-[#9DA2B2]">Sample order</p>
+          <p className="mt-0.5 text-[14.5px] font-medium text-[#8FE0B0]">{node.sample}</p>
         </div>
       </div>
     </div>

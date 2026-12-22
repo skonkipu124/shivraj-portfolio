@@ -79,12 +79,12 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <SectionHead
           n="03"
           title="How the automation works"
-          intro="It’s made of four n8n workflows. One sends the orders to the courier, one collects tracking numbers, one marks the deliveries complete in Nimble, and one emails a clinic each week. Follow a sample order, or select a step to see what it does."
+          intro="It has three parts: send the orders, get the tracking numbers, and finish the task in Nimble. Press Execute to watch one order go through, or select a step to see what it does."
         />
         <Reveal>
           <WorkflowCanvas />
         </Reveal>
-        <p className="mt-3 text-[13.5px] text-muted">A simpler drawing of the real workflow, which has 47 steps. The order is made up.</p>
+        <p className="mt-3 text-[13.5px] text-muted">Shortened to the 12 main steps. The full version in n8n has 47, including a weekly email to a clinic. The order is made up.</p>
       </section>
 
       <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 130 }}>
