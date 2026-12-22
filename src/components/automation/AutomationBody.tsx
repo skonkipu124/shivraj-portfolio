@@ -39,7 +39,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
       <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="01"
-          title="Two people spent the day typing"
+          title="Two people at each location spent the day typing"
           intro="Every delivery needs a slip with the patient’s name and address. Those were already on the receipt from Nimble, the pharmacy’s order system, but staff had to type them again on the courier’s website."
         />
         <div className="grid gap-4 md:grid-cols-3">

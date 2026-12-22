@@ -154,7 +154,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'pharmacy-automation',
     index: '02',
     title: 'Pharmacy Delivery Automation',
-    teaser: 'Reads 100 order receipts and gets the delivery slips ready in about 5 minutes. One person now does a job that took two.',
+    teaser: 'Reads 100 order receipts and gets the delivery slips ready in about 5 minutes. Each location now needs one person for this instead of two.',
     highlights: ['n8n workflows', 'AI-assisted build', '4 locations'],
     card: {
       role: 'UI/UX Designer & Product Engineer',
@@ -162,7 +162,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       metrics: [
         { value: '4 Sites', label: 'Separate logins' },
         { value: '3 Systems', label: 'Linked end to end' },
-        { value: 'Daily', label: '60–100 deliveries' },
+        { value: 'Daily', label: '60–100 per site' },
       ],
     },
     subtitle: 'Delivery slips without the typing',
@@ -173,11 +173,11 @@ export const CASES: Record<Slug, CaseStudy> = {
     bullets: [
       'Reads the patient’s name, address and Rx number from each PDF receipt, so nobody has to type them',
       'Built with help from AI on made-up orders, then switched to plain JavaScript before using real ones',
-      'One person now makes the delivery slips instead of two, in about 5 minutes for 100 receipts',
+      'Each location now needs one person to make the slips instead of two, in about 5 minutes for 100 receipts',
       'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Nimble, Falcon, Google Sheets',
     ],
     lede:
-      'At this pharmacy, two people spent the day copying addresses from receipts into a courier’s website. I built an automation that reads the receipts for them. Now one person handles the slips, and the rest of the team can find and bag the orders.',
+      'At each of this pharmacy’s four locations, two people spent the day copying addresses from receipts into a courier’s website. I built an automation that reads the receipts for them. Now one person at each location handles the slips, and the rest of the team can find and bag the orders.',
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
@@ -186,7 +186,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { k: 'Locations', v: 'Germantown, Baltimore, Annapolis and Columbia' },
     ],
     metrics: [
-      { value: '2 → 1', label: 'People making delivery slips' },
+      { value: '2 → 1', label: 'People making slips, per location' },
       { value: '~5 min', label: 'For 100 receipts' },
       { value: '60–100', label: 'Deliveries a day, per location' },
       { value: '4 Locations', label: 'Each with its own logins' },
@@ -194,8 +194,8 @@ export const CASES: Record<Slug, CaseStudy> = {
     problems: [
       {
         kind: 'Cognitive Load',
-        title: 'It took two people',
-        body: 'Each location sends out 60 to 100 deliveries a day. Two people sat at two computers just to make the slips.',
+        title: 'It was a two-person job',
+        body: 'Each location sends out 60 to 100 deliveries a day. At each one, two people sat at two computers just to make the slips.',
       },
       {
         kind: 'Compliance / Error Risk',
@@ -232,7 +232,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'The same order isn’t sent twice', body: 'The automation keeps a list of order numbers it has already handled and skips them the next time it runs.' },
     ],
     outcomes: [
-      { title: 'One person instead of two', body: 'One person saves the receipts during the day. The others help find the bags instead of sitting at a screen.' },
+      { title: 'One person instead of two', body: 'That’s at each location, so across all four it went from eight people to four. The others can help find the bags instead of sitting at a screen.' },
       { title: '100 receipts in about 5 minutes', body: 'The slips are ready before the courier arrives, so there is time to pack.' },
       { title: 'No more retyping', body: 'Addresses and Rx numbers go straight from the receipt to the courier’s spreadsheet.' },
     ],
