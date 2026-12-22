@@ -33,12 +33,12 @@ export const LANES: Lane[] = [
   {
     id: 'batch',
     title: 'Nimble to Falcon',
-    time: 'Mon–Sat · 2:00 PM',
+    time: 'On demand · Mon–Sat 2:00 PM as backup',
     count: 28,
     rows: 2,
     nodes: [
-      { id: 'b1', kind: 'clock', label: 'Start daily run', col: 0, row: 0, detail: 'Starts the batch every afternoon, Monday to Saturday, and clears the previous batch from the working sheet.', sample: 'Batch started' },
-      { id: 'b2', kind: 'drive', label: 'Find receipts', col: 1, row: 0, detail: 'Looks in a Google Drive folder for the order receipts saved from Nimble and removes any repeated files.', sample: 'sample-receipt.pdf' },
+      { id: 'b1', kind: 'clock', label: 'Start daily run', col: 0, row: 0, detail: 'Starts when staff press Run. If nobody does, it starts by itself at 2:00 PM, Monday to Saturday. It clears the previous batch from the working sheet.', sample: 'Batch started' },
+      { id: 'b2', kind: 'drive', label: 'Find receipts', col: 1, row: 0, detail: 'Looks in the Google Drive folder where staff save receipts from Nimble and removes any repeated files.', sample: 'sample-receipt.pdf' },
       { id: 'b3', kind: 'file', label: 'Read PDF', col: 2, row: 0, detail: 'Checks that the file really is a PDF, then turns it into plain text.', sample: 'Plain text, one receipt' },
       { id: 'b4', kind: 'code', label: 'Pick out order', col: 3, row: 0, detail: 'JavaScript finds the order number, patient, contact details, Rx numbers and delivery instructions. No AI model is involved.', sample: 'Order SAMPLE-0142 · Rx 700123' },
       { id: 'b5', kind: 'code', label: 'Split address', col: 4, row: 0, detail: 'Separates street, unit, city, state and ZIP. It also catches unit numbers written without “Apt”, such as “Drive 408”.', sample: '200 SAMPLE DRIVE · APT 408' },
@@ -120,4 +120,15 @@ export const RECEIPT_FIELDS: { id: ReceiptField; column: string; value: string }
   { id: 'rx', column: 'Reference', value: '700123' },
   { id: 'note', column: 'Comments', value: 'Leave with front desk' },
   { id: 'order', column: 'Processed log', value: 'SAMPLE-0142' },
+]
+
+export const COURIERS = ['Falcon', 'Stamps', 'RX2Go'] as const
+export type Courier = (typeof COURIERS)[number]
+
+/** Paid orders in the staff demo. One receipt can't be read, to show how failures are caught. */
+export const PAID_ORDERS = [
+  { id: 'SAMPLE-0142', area: 'Local delivery', readable: true },
+  { id: 'SAMPLE-0143', area: 'Out of state', readable: true },
+  { id: 'SAMPLE-0144', area: 'Local delivery', readable: false },
+  { id: 'SAMPLE-0145', area: 'Local delivery', readable: true },
 ]

@@ -1,16 +1,18 @@
 import { Bot, ChevronRight, Code2, KeyRound, Layers, PackageCheck, Repeat2, ShieldAlert } from 'lucide-react'
 import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
-import { SectionHead } from '../case/CaseParts'
+import { BeforeAfter, SectionHead } from '../case/CaseParts'
+import CourierButtonDemo from './CourierButtonDemo'
 import ReceiptParser from './ReceiptParser'
 import WorkflowCanvas from './WorkflowCanvas'
 
 export const AUTOMATION_SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
-  { id: 'workflow', n: '02', label: 'The Workflow' },
-  { id: 'receipt', n: '03', label: 'Receipt to Shipment' },
-  { id: 'decisions', n: '04', label: 'Key Decisions' },
-  { id: 'impact', n: '05', label: 'Impact & Takeaways' },
+  { id: 'staff', n: '02', label: 'For the Staff' },
+  { id: 'workflow', n: '03', label: 'The Workflow' },
+  { id: 'receipt', n: '04', label: 'Reading Receipts' },
+  { id: 'decisions', n: '05', label: 'Key Decisions' },
+  { id: 'impact', n: '06', label: 'Impact & Takeaways' },
 ]
 
 const PROBLEM_ICON = { 'Cognitive Load': Repeat2, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
@@ -28,8 +30,8 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
       <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="01"
-          title="One delivery, spread across separate tools"
-          intro="A delivery starts in Nimble, ships with a courier, and has to be closed back in Nimble once it has a tracking number."
+          title="Every delivery was typed by hand"
+          intro="The details were already on the Nimble receipt. Getting a delivery slip meant typing them again into a courier’s website, one order at a time."
         />
         <div className="grid gap-4 md:grid-cols-3">
           {c.problems.map((p, i) => {
@@ -43,11 +45,26 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
             )
           })}
         </div>
+        <Reveal className="mt-4">
+          <BeforeAfter c={c} labels={['Before', 'Now']} />
+        </Reveal>
+      </section>
+
+      <section id="staff" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="02"
+          title="Two clicks for the staff"
+          intro="A floating button in Chrome sits on top of Nimble. Staff choose the courier for each paid order, and one Run button handles all of them. If nobody presses it, the batch runs by itself at 2:00 PM."
+        />
+        <Reveal>
+          <CourierButtonDemo />
+        </Reveal>
+        <p className="mt-3 text-[13.5px] text-muted">A simplified recreation. One of these receipts can’t be read, so you can see how that gets caught.</p>
       </section>
 
       <section id="workflow" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
-          n="02"
+          n="03"
           title="Four workflows, one closed loop"
           intro="Follow a sample order from receipt to completed task, or select any step to see what it does."
         />
@@ -59,9 +76,9 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
 
       <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
-          n="03"
-          title="From receipt to courier row"
-          intro="The code picks out each detail and puts it in the column the courier expects. Addresses vary, so it handles cases like this one, where “408” is a unit number with no “Apt” in front of it."
+          n="04"
+          title="The hardest part: teaching code to read"
+          intro="AI could read a messy receipt with little prompting. Code had to be taught each case, like a mistyped address or a suite number on the wrong line, over many rounds. Here, “408” is a unit number with no “Apt” in front of it."
         />
         <Reveal>
           <ReceiptParser />
@@ -69,7 +86,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
       </section>
 
       <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n="04" title="AI to design it, code to run it" intro="AI made the workflow quick to work out. It didn’t need to see a real patient to do that." />
+        <SectionHead n="05" title="AI to design it, code to run it" intro="AI made the workflow quick to work out. It didn’t need to see a real patient to do that." />
         <Reveal className="card p-6 sm:p-8">
           <ol className="grid gap-8 md:grid-cols-3">
             {AI_TO_CODE.map((s, i) => (

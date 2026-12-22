@@ -78,7 +78,7 @@ export function AuthcarePreview() {
 }
 
 const PIPELINE: { title: string; time: string; steps: { Icon: LucideIcon; name: string }[] }[] = [
-  { title: 'Nimble to Falcon', time: '2:00 PM', steps: [{ Icon: FileText, name: 'Receipt' }, { Icon: Code2, name: 'Pick out' }, { Icon: Table2, name: 'Sheet' }, { Icon: Mail, name: 'Courier' }] },
+  { title: 'Nimble to Falcon', time: 'One click', steps: [{ Icon: FileText, name: 'Receipt' }, { Icon: Code2, name: 'Pick out' }, { Icon: Table2, name: 'Sheet' }, { Icon: Mail, name: 'Courier' }] },
   { title: 'Tracking numbers', time: '4:05 PM', steps: [{ Icon: Mail, name: 'Report' }, { Icon: FileText, name: 'Read' }, { Icon: Table2, name: 'Match' }] },
   { title: 'Nimble completion', time: '6:30 PM', steps: [{ Icon: Table2, name: 'New rows' }, { Icon: Merge, name: 'Combine' }, { Icon: Server, name: 'Complete' }] },
 ]

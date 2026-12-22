@@ -239,7 +239,7 @@ export default function CaseStudyPage() {
 
       {/* 04 */}
       <section id="impact" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n={isEn || isAuto ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : c.nextSteps.length ? 'Outcomes, trade-offs & next steps' : 'Outcomes & trade-offs'} />
+        <SectionHead n={isAuto ? '06' : isEn ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : c.nextSteps.length ? 'Outcomes, trade-offs & next steps' : 'Outcomes & trade-offs'} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
