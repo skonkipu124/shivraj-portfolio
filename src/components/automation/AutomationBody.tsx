@@ -1,4 +1,5 @@
-import { Bot, ChevronRight, Code2, KeyRound, Layers, PackageCheck, Repeat2, ShieldAlert } from 'lucide-react'
+import { useEffect } from 'react'
+import { Bot, ChevronRight, Clock, Code2, Keyboard, KeyRound, PackageCheck, Users } from 'lucide-react'
 import { LOCATIONS } from '../../data/automation'
 import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
@@ -14,10 +15,10 @@ export const AUTOMATION_SECTIONS = [
   { id: 'workflow', n: '03', label: 'How It Works' },
   { id: 'receipt', n: '04', label: 'Reading Receipts' },
   { id: 'decisions', n: '05', label: 'My Decisions' },
-  { id: 'impact', n: '06', label: 'Results' },
+  { id: 'impact', n: '06', label: 'Results & Trade-offs' },
 ]
 
-const PROBLEM_ICON = { 'Cognitive Load': Repeat2, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
+const PROBLEM_ICON = { 'Cognitive Load': Users, 'System Fragmentation': Clock, 'Compliance / Error Risk': Keyboard }
 
 const AI_TO_CODE = [
   { Icon: Bot, title: 'Start with AI', body: 'I put an AI step in the workflow and tested it with made-up orders until everything worked.' },
@@ -34,21 +35,29 @@ const match = line.match(labeled) ?? line.match(afterStreet)
 
 /** Pharmacy delivery automation: problem, the canvas, the parsing step, then the decisions behind it. */
 export default function AutomationBody({ c }: { c: CaseStudy }) {
+  // Page-level coral palette (see index.css); removed when leaving the case study.
+  useEffect(() => {
+    document.documentElement.classList.add('theme-automation')
+    return () => document.documentElement.classList.remove('theme-automation')
+  }, [])
   return (
     <>
       <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="01"
           title="Two people at each location typed every slip"
-          intro="Every delivery needs a slip with the patient’s name and address. Those were already on the receipt from Nimble, the pharmacy’s order system, but staff had to type them again on the courier’s website."
+          intro="Every delivery needs a slip with the patient’s name and address. Those were already on the receipt from the pharmacy’s order system, but staff had to type them again on the courier’s website."
         />
         <div className="grid gap-4 md:grid-cols-3">
           {c.problems.map((p, i) => {
             const Icon = PROBLEM_ICON[p.kind]
             return (
               <Reveal key={p.kind} delay={i * 0.06} className="card p-6">
-                <Icon size={22} className="text-teal" aria-hidden />
-                <h3 className="mt-4 text-[18px] font-semibold leading-snug">{p.title}</h3>
+                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
+                  <Icon size={18} aria-hidden />
+                </span>
+                <p className="label mt-5">{p.label ?? p.kind}</p>
+                <h3 className="mt-1.5 text-[18px] font-semibold leading-snug">{p.title}</h3>
                 <p className="mt-2 text-[15px]">{p.body}</p>
               </Reveal>
             )
@@ -63,13 +72,13 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <SectionHead
           n="02"
           title="What the staff do now"
-          intro="I added a button to Nimble with a Chrome extension. Staff click it to save each receipt, then press Run when they want the slips. If everyone is busy and forgets, it runs by itself at 2 p.m."
+          intro="I added a button to the pharmacy’s order system with a Chrome extension. Staff click it to save each receipt, then press Run when they want the slips. If everyone is busy and forgets, it runs by itself at 2 p.m."
         />
         <StaffScreens />
         <Reveal className="mt-12">
           <h3 className="text-[22px] font-bold leading-tight">Try it yourself</h3>
           <p className="mb-5 mt-2 max-w-read text-[15.5px]">
-            Save each receipt to a courier, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
+            Choose courier or USPS for each receipt, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
           </p>
           <CourierButtonDemo />
         </Reveal>
@@ -79,12 +88,12 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <SectionHead
           n="03"
           title="How the automation works"
-          intro="It has three parts: send the orders, get the tracking numbers, and finish the task in Nimble. Press Execute to watch one order go through, or select a step to see what it does."
+          intro="It has three parts: send the orders, get the tracking numbers, and finish the task in the pharmacy’s order system. Press Execute to watch one order go through, or select a step to see what it does."
         />
         <Reveal>
           <WorkflowCanvas />
         </Reveal>
-        <p className="mt-3 text-[13.5px] text-muted">Shortened to the 12 main steps. The full version in n8n has 47, including a weekly email to a clinic. The order is made up.</p>
+        <p className="mt-3 text-[13.5px] text-muted">Shortened to the 12 main steps. The full version has 47, including a weekly email to a clinic. The order is made up.</p>
       </section>
 
       <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 130 }}>
@@ -144,9 +153,9 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
           </ul>
         </Reveal>
 
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
           {c.executionNotes.map((n, i) => (
-            <Reveal key={n.title} delay={i * 0.06}>
+            <Reveal key={n.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
               <h3 className="text-[16.5px] font-semibold">{n.title}</h3>
               <p className="mt-1.5 text-[15px]">{n.body}</p>
             </Reveal>

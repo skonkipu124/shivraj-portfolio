@@ -15,6 +15,7 @@ export default {
         muted: 'rgb(var(--c-muted) / <alpha-value>)',
         'on-teal': 'rgb(var(--c-on-teal) / <alpha-value>)',
         teal: { DEFAULT: 'rgb(var(--c-teal) / <alpha-value>)', hover: 'rgb(var(--c-teal-hover) / <alpha-value>)', tint: 'rgb(var(--c-teal-tint) / <alpha-value>)', line: 'rgb(var(--c-teal-line) / <alpha-value>)' },
+        ok: 'rgb(var(--c-ok) / <alpha-value>)',
         danger: { DEFAULT: 'rgb(var(--c-danger) / <alpha-value>)', tint: 'rgb(var(--c-danger-tint) / <alpha-value>)', line: 'rgb(var(--c-danger-line) / <alpha-value>)' },
         warn: { DEFAULT: 'rgb(var(--c-warn) / <alpha-value>)', tint: 'rgb(var(--c-warn-tint) / <alpha-value>)', line: 'rgb(var(--c-warn-line) / <alpha-value>)' },
       },

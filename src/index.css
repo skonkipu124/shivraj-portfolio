@@ -18,6 +18,7 @@
   --c-teal-tint: 239 243 255;   /* #EFF3FF */
   --c-teal-line: 214 225 255;   /* #D6E1FF */
   --c-on-teal: 255 255 255;
+  --c-ok: 21 128 61;           /* #15803D */
   --c-danger: 185 28 28;
   --c-danger-tint: 254 242 242;
   --c-danger-line: 254 202 202;
@@ -43,6 +44,7 @@
   --c-teal-tint: 21 29 58;      /* #151D3A */
   --c-teal-line: 40 58 122;     /* #283A7A */
   --c-on-teal: 8 13 36;         /* #080D24 */
+  --c-ok: 76 203 127;           /* #4CCB7F */
   --c-danger: 248 113 113;
   --c-danger-tint: 40 16 20;
   --c-danger-line: 85 30 36;
@@ -62,6 +64,7 @@
     overflow-x: clip;
   }
   h1, h2, h3, h4 { @apply font-display text-ink tracking-tightest; text-wrap: balance; }
+  p, dd, li { text-wrap: pretty; }
   ::selection { background: rgb(var(--c-teal-line)); color: rgb(var(--c-ink)); }
   :focus-visible { outline: 2px solid rgb(var(--c-teal)); outline-offset: 2px; border-radius: 6px; }
   [id] { scroll-margin-top: 92px; }
@@ -95,7 +98,7 @@
 }
 .dark .glow-hover { transition: box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms cubic-bezier(0.22, 1, 0.36, 1); }
 .dark .glow-hover:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(122, 162, 255, 0.25), 0 18px 60px -20px rgba(122, 162, 255, 0.35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgb(var(--c-teal) / 0.25), 0 18px 60px -20px rgb(var(--c-teal) / 0.35);
 }
 .dark .btn-primary {
   /* resting: quiet outline + colored text; hover: lights up to the solid glowing fill */
@@ -109,10 +112,10 @@
 .dark .btn-primary:focus-visible {
   background-color: rgb(var(--c-teal));
   color: rgb(var(--c-on-teal));
-  box-shadow: inset 0 0 0 1px rgba(162, 191, 255, 0.6), 0 10px 36px -4px rgba(122, 162, 255, 0.7);
+  box-shadow: inset 0 0 0 1px rgb(var(--c-teal-hover) / 0.6), 0 10px 36px -4px rgb(var(--c-teal) / 0.7);
 }
-.grid-reveal { --grid-line: 47 86 214 / 0.14; }  /* light: soft blue lines */
-.dark .grid-reveal { --grid-line: 162 191 255 / 0.13; }
+.grid-reveal { --grid-line: var(--c-teal) / 0.14; }
+.dark .grid-reveal { --grid-line: var(--c-teal-hover) / 0.13; }
 .grid-reveal {
   background-image:
     linear-gradient(rgb(var(--grid-line)) 1px, transparent 1px),
@@ -126,8 +129,8 @@
    the pointer is over that section instead of letting crisp lines show through it. */
 .grid-reveal { transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1); }
 body:has(#selected-work:hover) .grid-reveal { opacity: 0; }
-.dark .glow-dot { box-shadow: 0 0 10px 2px rgba(122, 162, 255, 0.7); }
-.dark .glow-line { box-shadow: 0 0 12px rgba(122, 162, 255, 0.8); }
+.dark .glow-dot { box-shadow: 0 0 10px 2px rgb(var(--c-teal) / 0.7); }
+.dark .glow-line { box-shadow: 0 0 12px rgb(var(--c-teal) / 0.8); }
 
 
 @layer components {
@@ -163,11 +166,6 @@ html.theme-enlighten {
   --c-ink: 30 18 48;            /* #1E1230 deep plum */
   --c-body: 79 67 99;           /* #4F4363 */
   --c-muted: 117 104 138;       /* #75688A */
-  --c-teal: 123 63 196;         /* #7B3FC4 EnlightenME purple */
-  --c-teal-hover: 101 47 168;   /* #652FA8 */
-  --c-teal-tint: 245 237 255;   /* #F5EDFF */
-  --c-teal-line: 226 208 251;   /* #E2D0FB */
-  --c-on-teal: 255 255 255;
 }
 html.dark.theme-enlighten {
   --c-canvas: 15 7 22;          /* #0F0716 plum black */
@@ -179,26 +177,13 @@ html.dark.theme-enlighten {
   --c-ink: 243 236 250;         /* #F3ECFA */
   --c-body: 195 182 210;        /* #C3B6D2 */
   --c-muted: 149 133 168;       /* #9585A8 */
-  --c-teal: 201 167 255;        /* #C9A7FF lavender */
-  --c-teal-hover: 224 200 255;  /* #E0C8FF */
-  --c-teal-tint: 42 23 64;      /* #2A1740 */
-  --c-teal-line: 78 44 115;     /* #4E2C73 */
-  --c-on-teal: 26 11 46;        /* #1A0B2E */
   --glow-a: rgba(110, 30, 110, 0.5);   /* magenta plum glow from the video */
   --glow-b: rgba(60, 20, 90, 0.26);
 }
 html.theme-enlighten.dark body {
   background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(110, 30, 110, 0.22), transparent 75%);
 }
-html.theme-enlighten .grid-reveal { --grid-line: 123 63 196 / 0.14; }
 html.dark.theme-enlighten .grid-reveal { --grid-line: 214 170 240 / 0.12; }
-html.dark.theme-enlighten .glow-hover:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(201, 167, 255, 0.25), 0 18px 60px -20px rgba(201, 167, 255, 0.35);
-}
-html.dark.theme-enlighten .btn-primary:hover,
-html.dark.theme-enlighten .btn-primary:focus-visible { box-shadow: inset 0 0 0 1px rgba(224, 200, 255, 0.6), 0 10px 36px -4px rgba(201, 167, 255, 0.7); }
-html.dark.theme-enlighten .glow-dot { box-shadow: 0 0 10px 2px rgba(201, 167, 255, 0.7); }
-html.dark.theme-enlighten .glow-line { box-shadow: 0 0 12px rgba(201, 167, 255, 0.8); }
 
 /* Footer glow drifting left to right, entering and leaving off-screen so the loop is seamless */
 @keyframes footer-sweep {
@@ -210,6 +195,73 @@ html.dark.theme-enlighten .glow-line { box-shadow: 0 0 12px rgba(201, 167, 255, 
   .footer-sweep { animation: none; transform: translateX(-20vw); }
 }
 html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
+
+/* ── Pharmacy automation case study theme ─────────────────────
+   Coral from the n8n run button, over warm paper-bag neutrals.
+   Applied to <html> only while the pharmacy case study is open. */
+html.theme-automation {
+  --c-canvas: 253 250 248;      /* #FDFAF8 warm paper */
+  --c-well: 252 247 244;
+  --c-line: 238 228 222;        /* #EEE4DE */
+  --c-line-strong: 222 206 197;
+  --c-subtle: 248 240 235;      /* #F8F0EB */
+  --c-ink: 38 24 19;            /* #261813 */
+  --c-body: 90 73 66;           /* #5A4942 */
+  --c-muted: 120 99 90;         /* #78635A */
+  --c-danger: 159 18 57;        /* rose, so errors stay apart from the coral */
+}
+html.dark.theme-automation {
+  --c-canvas: 15 10 9;          /* #0F0A09 */
+  --c-surface: 27 20 18;        /* #1B1412 */
+  --c-well: 21 15 13;
+  --c-line: 49 37 33;           /* #312521 */
+  --c-line-strong: 75 57 50;
+  --c-subtle: 36 27 24;         /* #241B18 */
+  --c-ink: 248 239 235;         /* #F8EFEB */
+  --c-body: 205 188 181;        /* #CDBCB5 */
+  --c-muted: 160 140 132;       /* #A08C84 */
+  --c-danger: 251 113 133;
+  --glow-a: rgba(140, 52, 30, 0.45);
+  --glow-b: rgba(84, 32, 20, 0.26);
+  --footer-glow: rgba(150, 60, 35, 0.26);
+}
+html.theme-automation.dark body {
+  background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(140, 52, 30, 0.2), transparent 75%);
+}
+
+/* Accents alone: shared by each case study page and its card on the home page. */
+html.theme-enlighten,
+.accent-enlighten {
+  --c-teal: 123 63 196;         /* #7B3FC4 EnlightenME purple */
+  --c-teal-hover: 101 47 168;   /* #652FA8 */
+  --c-teal-tint: 245 237 255;   /* #F5EDFF */
+  --c-teal-line: 226 208 251;   /* #E2D0FB */
+  --c-on-teal: 255 255 255;
+}
+html.dark.theme-enlighten,
+.dark .accent-enlighten {
+  --c-teal: 201 167 255;        /* #C9A7FF lavender */
+  --c-teal-hover: 224 200 255;  /* #E0C8FF */
+  --c-teal-tint: 42 23 64;      /* #2A1740 */
+  --c-teal-line: 78 44 115;     /* #4E2C73 */
+  --c-on-teal: 26 11 46;        /* #1A0B2E */
+}
+html.theme-automation,
+.accent-automation {
+  --c-teal: 190 62 28;          /* #BE3E1C burnt coral */
+  --c-teal-hover: 156 48 20;    /* #9C3014 */
+  --c-teal-tint: 255 241 236;   /* #FFF1EC */
+  --c-teal-line: 255 216 203;   /* #FFD8CB */
+  --c-on-teal: 255 255 255;
+}
+html.dark.theme-automation,
+.dark .accent-automation {
+  --c-teal: 255 148 120;        /* #FF9478 coral */
+  --c-teal-hover: 255 182 161;  /* #FFB6A1 */
+  --c-teal-tint: 58 27 19;      /* #3A1B13 */
+  --c-teal-line: 112 51 35;     /* #703323 */
+  --c-on-teal: 43 12 4;         /* #2B0C04 */
+}
 
 /* ── Selected Work: glow (bottom) → frosted glass (middle) → content (top) ──
    The glows are radial gradients that fade to nothing inside their own box, so they

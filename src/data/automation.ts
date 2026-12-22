@@ -27,11 +27,11 @@ export const STAGES: Stage[] = [
     time: 'When staff press Run',
     nodes: [
       { id: 'a1', kind: 'folder', label: 'Collect receipts', detail: 'Picks up every receipt staff saved in the courier’s folder.', sample: 'sample-receipt.pdf' },
-      { id: 'a2', kind: 'read', label: 'Read the details', detail: 'JavaScript finds the name, phone, address, Rx number and delivery note. No AI is used here.', sample: 'Jordan Sample · Rx 700123' },
+      { id: 'a2', kind: 'read', label: 'Read the details', detail: 'JavaScript finds the name, phone, address, prescription number and delivery note. No AI is used here.', sample: 'Jordan Sample · Prescription 700123' },
       { id: 'a3', kind: 'address', label: 'Sort the address', detail: 'Splits the address into street, apartment, city, state and ZIP.', sample: '200 Sample Drive · Apt 408' },
       { id: 'a4', kind: 'filter', label: 'Keep new deliveries', detail: 'Skips pickup orders and any order that was already sent.', sample: 'New delivery, continue' },
       { id: 'a5', kind: 'sheet', label: 'Fill the spreadsheet', detail: 'Adds the order to a sheet, using the columns the courier asked for.', sample: 'Row added' },
-      { id: 'a6', kind: 'mail', label: 'Email the courier', detail: 'Sends the finished sheet to the courier, who makes the delivery slips from it.', sample: 'Sent to Falcon' },
+      { id: 'a6', kind: 'mail', label: 'Email the courier', detail: 'Sends the finished sheet to the courier, who makes the delivery slips from it.', sample: 'Sent to the courier' },
     ],
   },
   {
@@ -46,11 +46,11 @@ export const STAGES: Stage[] = [
   },
   {
     id: 'finish',
-    title: '3. Finish in Nimble',
+    title: '3. Finish the task',
     time: 'Daily, 6:30 PM',
     nodes: [
       { id: 'c1', kind: 'search', label: 'Find new shipments', detail: 'Lists the deliveries that got a tracking number since the last run.', sample: '1 new shipment' },
-      { id: 'c2', kind: 'task', label: 'Open the task', detail: 'A script on a pharmacy computer opens Nimble and finds the delivery task.', sample: 'Task found' },
+      { id: 'c2', kind: 'task', label: 'Open the task', detail: 'A script on a pharmacy computer opens the pharmacy’s order system and finds the delivery task.', sample: 'Task found' },
       { id: 'c3', kind: 'complete', label: 'Mark it complete', detail: 'Adds the tracking number as a note and completes the task, so staff don’t have to.', sample: 'Done' },
     ],
   },
@@ -69,13 +69,13 @@ export const RECEIPT_FIELDS: { id: ReceiptField; column: string; value: string }
   { id: 'order', column: 'Processed log', value: 'SAMPLE-0142' },
 ]
 
-export const COURIERS = ['Falcon', 'Stamps'] as const
+export const COURIERS = ['Courier', 'USPS'] as const
 export type Courier = (typeof COURIERS)[number]
 
 /** Paid orders in the staff demo. One receipt can't be read, to show how failures are caught. */
 export const PAID_ORDERS = [
   { id: 'SAMPLE-0142', patient: 'Jordan Sample', service: 'Courier 1–2 days', readable: true },
-  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'By mail', readable: true },
+  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'USPS', readable: true },
   { id: 'SAMPLE-0144', patient: 'Robin Placeholder', service: 'Courier 1–2 days', readable: false },
   { id: 'SAMPLE-0145', patient: 'Avery Testcase', service: 'Courier 1–2 days', readable: true },
 ]
