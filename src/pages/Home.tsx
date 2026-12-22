@@ -497,12 +497,12 @@ export default function Home() {
           {/* middle layer: frosted glass panel */}
           <div className="work-glass pointer-events-none absolute -inset-x-3 inset-y-0 -z-10 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" aria-hidden />
           {/* top layer: heading and cards */}
-          <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-4 sm:mb-10">
+          <Reveal className="mb-8 flex flex-col items-center gap-3 text-center sm:mb-10">
             <div>
               <p className="label text-teal">Selected Work</p>
               <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three healthcare products, designed end to end</h2>
             </div>
-            <p className="max-w-[44ch] text-[15px] text-muted">
+            <p className="max-w-[60ch] text-[15px] text-muted">
               Two product concepts and one automation in daily use at four pharmacy locations. All patient details shown are made up.
             </p>
           </Reveal>
