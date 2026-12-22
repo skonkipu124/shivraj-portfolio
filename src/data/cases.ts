@@ -154,7 +154,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'pharmacy-automation',
     index: '02',
     title: 'Pharmacy Delivery Automation',
-    teaser: 'Reads 100 order receipts and gets the delivery slips ready in about 5 minutes. Each location now needs one person for this instead of two.',
+    teaser: 'Reads order receipts and gets the delivery slips ready. It saves each location about 1.5 to 3 hours of typing a day, and one person now does a job that took two.',
     highlights: ['n8n workflows', 'AI-assisted build', '4 locations'],
     card: {
       role: 'UI/UX Designer & Product Engineer',
@@ -173,11 +173,11 @@ export const CASES: Record<Slug, CaseStudy> = {
     bullets: [
       'Reads the patient’s name, address and Rx number from each PDF receipt, so nobody has to type them',
       'Built with help from AI on made-up orders, then switched to plain JavaScript before using real ones',
-      'Each location now needs one person to make the slips instead of two, in about 5 minutes for 100 receipts',
+      'Saves about 1.5 to 3 hours of typing a day at each location (estimate), with one person making the slips instead of two',
       'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Nimble, Falcon, Google Sheets',
     ],
     lede:
-      'At each of this pharmacy’s four locations, two people spent the day copying addresses from receipts into a courier’s website. I built an automation that reads the receipts for them. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
+      'At each of this pharmacy’s four locations, two people copied addresses from receipts into a courier’s website, one order at a time. I built an automation that reads the receipts for them. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
@@ -187,7 +187,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     metrics: [
       { value: '2 → 1', label: 'People making slips, per location' },
-      { value: '~5 min', label: 'For 100 receipts' },
+      { value: '1.5–3 hrs', label: 'Typing saved a day, per location (estimate)' },
       { value: '60–100', label: 'Deliveries a day, per location' },
       { value: '4 Locations', label: 'Each with its own logins' },
     ],
@@ -211,7 +211,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     legacy: [
       { title: 'Print the receipt', detail: 'Download each one from Nimble and print it' },
       { title: 'Open the courier’s site', detail: 'Falcon or another courier' },
-      { title: 'Type the details', detail: 'Name, address and Rx number', pain: 'Typing mistakes' },
+      { title: 'Type the details', detail: 'About 1.5 to 2 minutes for each slip', pain: 'Typing mistakes' },
       { title: 'Print the slip', detail: 'Then start again with the next receipt', pain: 'Two people busy' },
       { title: 'Find and bag', detail: 'Match each slip to its medication', pain: 'Last-minute rush' },
     ],
@@ -233,7 +233,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     outcomes: [
       { title: 'One person instead of two', body: 'That’s at each location, so across all four it went from eight people to four. The same person prints the slips and bags the orders, so everyone else can do other work the pharmacy needs.' },
-      { title: '100 receipts in about 5 minutes', body: 'The slips are ready before the courier arrives, so there is time to pack.' },
+      { title: 'About 1.5 to 3 hours saved a day', body: 'This is my estimate for each location: 60 to 100 slips a day, at 1.5 to 2 minutes each by hand. Now 100 receipts take about 5 minutes, and the slips are ready before the courier arrives.' },
       { title: 'No more retyping', body: 'Addresses and Rx numbers go straight from the receipt to the courier’s spreadsheet.' },
     ],
     tradeoffs: [
