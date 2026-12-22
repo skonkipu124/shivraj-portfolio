@@ -177,7 +177,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Nimble, Falcon, Google Sheets',
     ],
     lede:
-      'At each of this pharmacy’s four locations, two people spent the day copying addresses from receipts into a courier’s website. I built an automation that reads the receipts for them. Now one person at each location handles the slips, and the rest of the team can find and bag the orders.',
+      'At each of this pharmacy’s four locations, two people spent the day copying addresses from receipts into a courier’s website. I built an automation that reads the receipts for them. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
@@ -220,7 +220,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'Press Run', detail: 'One click handles every saved receipt' },
       { title: 'The code reads them', detail: 'It fills in the courier’s spreadsheet' },
       { title: 'Slips come back', detail: 'About 5 minutes for 100 receipts' },
-      { title: 'Find and bag', detail: 'All the slips are ready to go' },
+      { title: 'Find and bag', detail: 'The same person packs the orders' },
     ],
     above: [],
     below: [],
@@ -232,7 +232,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'The same order isn’t sent twice', body: 'The automation keeps a list of order numbers it has already handled and skips them the next time it runs.' },
     ],
     outcomes: [
-      { title: 'One person instead of two', body: 'That’s at each location, so across all four it went from eight people to four. The others can help find the bags instead of sitting at a screen.' },
+      { title: 'One person instead of two', body: 'That’s at each location, so across all four it went from eight people to four. The same person prints the slips and bags the orders, so everyone else can do other work the pharmacy needs.' },
       { title: '100 receipts in about 5 minutes', body: 'The slips are ready before the courier arrives, so there is time to pack.' },
       { title: 'No more retyping', body: 'Addresses and Rx numbers go straight from the receipt to the courier’s spreadsheet.' },
     ],
