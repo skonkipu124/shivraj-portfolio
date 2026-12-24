@@ -44,7 +44,7 @@ export function AuthcarePreview() {
         >
           <div className="flex items-center justify-between border-b border-line px-3 py-2">
             <span className="flex items-center gap-1.5">
-              <span className="flex h-5 w-5 items-center justify-center rounded bg-teal font-display text-[10px] font-bold text-on-teal">A</span>
+              <span className="flex h-5 w-5 items-center justify-center rounded bg-teal font-display text-[10px] font-bold text-on-teal" aria-hidden>A</span>
               <span className="font-display text-[12.5px] font-bold text-ink">Authcare</span>
             </span>
             <button
