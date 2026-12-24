@@ -1,6 +1,7 @@
 import { Reveal } from '../lib/motion'
 import CapricornLine from './CapricornLine'
 import AutumnScene from './AutumnScene'
+import NightLakeScene from './NightLakeScene'
 import { useTheme } from '../lib/theme'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
 
@@ -17,7 +18,7 @@ export default function Footer() {
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
-      <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-16 sm:pb-20'}`}>
+      <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-4'}`}>
         <div className="flex flex-col items-center lg:flex-row lg:gap-12">
         <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:flex-1 lg:text-left">
           <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
@@ -39,15 +40,23 @@ export default function Footer() {
           </div>
         )}
         </div>
-        {!light && <BottomBar className="mt-16 border-t border-line pb-0 text-muted" />}
       </div>
-      {light && (
+      {light ? (
         <>
           {/* autumn meadow: leaves blow past the pointer, and the trees' leaves lean away from it */}
           <AutumnScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]" />
           {/* the scene's front band of grass, continued (same green as GROUND in AutumnScene) */}
           <div className="bg-[#3B7A24]">
             <BottomBar className="page text-white/90" />
+          </div>
+        </>
+      ) : (
+        <>
+          {/* night lake under the Capricorn: the water ripples where the pointer moves over it */}
+          <NightLakeScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]" />
+          {/* the scene's near shore, continued (same colour as SHORE in NightLakeScene) */}
+          <div className="bg-[#05090F]">
+            <BottomBar className="page text-muted" />
           </div>
         </>
       )}
