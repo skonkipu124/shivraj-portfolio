@@ -69,13 +69,13 @@ export const RECEIPT_FIELDS: { id: ReceiptField; column: string; value: string }
   { id: 'order', column: 'Processed log', value: 'SAMPLE-0142' },
 ]
 
-export const COURIERS = ['Courier', 'USPS'] as const
+export const COURIERS = ['Courier', 'UPS'] as const
 export type Courier = (typeof COURIERS)[number]
 
 /** Paid orders in the staff demo. One receipt can't be read, to show how failures are caught. */
 export const PAID_ORDERS = [
   { id: 'SAMPLE-0142', patient: 'Jordan Sample', service: 'Courier 1–2 days', readable: true },
-  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'USPS', readable: true },
+  { id: 'SAMPLE-0143', patient: 'Casey Example', service: 'UPS', readable: true },
   { id: 'SAMPLE-0144', patient: 'Robin Placeholder', service: 'Courier 1–2 days', readable: false },
   { id: 'SAMPLE-0145', patient: 'Avery Testcase', service: 'Courier 1–2 days', readable: true },
 ]

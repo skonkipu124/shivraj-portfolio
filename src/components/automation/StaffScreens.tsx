@@ -8,14 +8,14 @@ const SCREENS = [
   {
     src: nimble,
     title: 'Save the receipt',
-    body: 'In the pharmacy’s order system, click the round button and choose courier or USPS.',
+    body: 'In the pharmacy’s order system, click the round button and choose courier or UPS.',
     alt: 'Pharmacy order system task list with five sample deliveries. The round button’s menu is open and the pointer is on Courier.',
   },
   {
     src: folder,
     title: 'Receipts collect in a folder',
-    body: 'Courier and USPS orders each have a folder on the desktop.',
-    alt: 'Desktop folder named Courier holding 15 sample PDF receipts, beside folders for USPS and Not processed.',
+    body: 'Courier and UPS orders each have a folder on the desktop.',
+    alt: 'Desktop folder named Courier holding 15 sample PDF receipts, beside folders for UPS and Not processed.',
   },
   {
     src: n8n,
@@ -27,7 +27,7 @@ const SCREENS = [
     src: slip,
     title: 'Put the slip on the bag',
     body: 'Find the order, attach its slip, and it’s ready for the courier.',
-    alt: 'Two paper pharmacy bags, one with a courier slip and one with a USPS label, both made out to sample patients.',
+    alt: 'Two paper pharmacy bags, one with a courier slip and one with a UPS label, both made out to sample patients.',
   },
 ]
 
