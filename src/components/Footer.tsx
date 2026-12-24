@@ -1,6 +1,6 @@
 import { Reveal } from '../lib/motion'
 import CapricornLine from './CapricornLine'
-import HilltopScene from './HilltopScene'
+import AutumnScene from './AutumnScene'
 import { useTheme } from '../lib/theme'
 import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
 
@@ -43,10 +43,11 @@ export default function Footer() {
       </div>
       {light && (
         <>
-          {/* samurai on a hilltop over a misty village; leaves and birds react to the pointer */}
-          <HilltopScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]" />
-          <div className="bg-[#1d2326]">
-            <BottomBar className="page text-white/60" />
+          {/* autumn meadow: leaves blow past the pointer, and the trees' leaves lean away from it */}
+          <AutumnScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]" />
+          {/* the scene's front band of grass, continued (same green as GROUND in AutumnScene) */}
+          <div className="bg-[#3B7A24]">
+            <BottomBar className="page text-white/90" />
           </div>
         </>
       )}
