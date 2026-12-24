@@ -1,6 +1,8 @@
 import { Briefcase, GraduationCap, MapPin, Pill, ShieldCheck } from 'lucide-react'
-import { CopyEmailButton, LinkedInLink, ResumeDownload } from '../components/ContactActions'
+import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
+import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
+import LocationLine from '../components/LocationLine'
 import MotionShowcase from '../components/MotionShowcase'
 import Page from '../components/Page'
 import { EXPERIENCE, STACK } from '../data/profile'
@@ -34,7 +36,7 @@ const META = [
     v: 'Authorized to work in the U.S.',
     sub: 'F-1 STEM OPT · E-Verify Employer Eligible · Form I-983 Ready',
   },
-  { Icon: MapPin, k: 'Location', v: 'Gaithersburg / Washington, D.C. Metro', sub: 'Open to Relocation & Hybrid/On-Site' },
+  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference },
 ]
 
 function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
@@ -56,6 +58,7 @@ export default function About() {
             <h1 className="mt-4 text-[36px] font-bold leading-[1.08] sm:text-[48px]">
               Bridging the gap between the pharmacy counter and the codebase.
             </h1>
+            <LocationLine className="mt-4" />
           </Reveal>
           <Reveal delay={0.06} className="mt-8 max-w-read space-y-5 text-[17px]">
             <p>
@@ -165,6 +168,7 @@ export default function About() {
               <div className="flex flex-col gap-2 [&>*]:w-full [&>span>button]:w-full">
                 <CopyEmailButton variant="solid" label="Copy Email" />
                 <LinkedInLink className="btn-secondary w-full" />
+                <GitHubLink className="btn-secondary w-full" />
                 <ResumeDownload className="btn-secondary w-full" />
               </div>
             </div>

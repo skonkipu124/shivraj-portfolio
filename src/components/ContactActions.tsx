@@ -54,6 +54,16 @@ export function LinkedInLink({ className = 'btn-secondary' }: { className?: stri
   )
 }
 
+/** Renders nothing until a GitHub profile is set in src/config.ts. */
+export function GitHubLink({ className = 'btn-secondary' }: { className?: string }) {
+  if (!SITE.githubUrl) return null
+  return (
+    <a href={SITE.githubUrl} target="_blank" rel="noreferrer" className={className}>
+      GitHub <ArrowUpRight size={16} aria-hidden />
+    </a>
+  )
+}
+
 /** Downloads the PDF when configured; otherwise opens the printable resume view. */
 export function ResumeDownload({ className = 'btn-secondary' }: { className?: string }) {
   const { openResume } = useResume()

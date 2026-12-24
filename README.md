@@ -10,6 +10,8 @@ npm run build:preview  # single-file index.html in dist-preview/ (used for the h
 
 ## Before deploying — fill in src/config.ts
 - linkedinUrl   — LinkedIn profile URL (LinkedIn buttons show as "not configured" until set)
+- githubUrl     — GitHub profile URL (GitHub links are hidden when empty)
+- location, workPreference — shown in the hero, contact menu, footer, About page and resume
 - resumeUrl     — resume PDF, e.g. put Shivraj-Konkipudi-Resume.pdf in /public and use '/Shivraj-Konkipudi-Resume.pdf'
                   (until set, "Download Resume" opens the printable resume view)
 - reelVideoUrl  — 15-second UI motion reel (MP4/WebM) for the About page slot

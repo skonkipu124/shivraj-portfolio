@@ -3,7 +3,8 @@ import CapricornLine from './CapricornLine'
 import AutumnScene from './AutumnScene'
 import NightLakeScene from './NightLakeScene'
 import { useTheme } from '../lib/theme'
-import { CopyEmailButton, LinkedInLink, ResumeDownload } from './ContactActions'
+import LocationLine from './LocationLine'
+import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from './ContactActions'
 
 export default function Footer() {
   const { theme } = useTheme()
@@ -27,9 +28,11 @@ export default function Footer() {
           <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
             Authorized to work in the U.S. under F-1 STEM OPT (E-Verify eligible). Let's build high-trust clinical software.
           </p>
+          <LocationLine className="mt-3" />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <CopyEmailButton />
             <LinkedInLink />
+            <GitHubLink />
             <ResumeDownload />
           </div>
         </Reveal>

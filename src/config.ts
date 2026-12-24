@@ -12,6 +12,14 @@ export const SITE = {
   /** TODO: full LinkedIn profile URL, e.g. https://www.linkedin.com/in/your-handle/ */
   linkedinUrl: 'https://www.linkedin.com/in/shivraj-konkipudi/',
 
+  /** GitHub profile URL. Leave empty to hide the GitHub links. */
+  githubUrl: 'https://github.com/skonkipu124',
+
+  /** Shown in the hero, contact menu, footer, About page and resume. */
+  location: 'Gaithersburg, Maryland · DC metro',
+  /** Leave empty to show the location on its own. */
+  workPreference: 'Open to remote, hybrid or relocation',
+
   /** TODO: path or URL to the resume PDF. Drop the file in /public and use '/Shivraj-Konkipudi-Resume.pdf' */
   resumeUrl: '',
 

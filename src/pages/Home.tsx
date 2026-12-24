@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Code2, LayoutGrid, Stethoscope, type LucideIcon } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowRight, Code2, Flag, LayoutGrid, LifeBuoy, Link2, MapPin, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
@@ -8,18 +8,17 @@ import ProofStrip from '../components/ProofStrip'
 import { AuthcarePreview } from '../components/previews/Previews'
 import InViewVideo from '../components/InViewVideo'
 import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
-import StageArrowsIcon from '../components/icons/StageArrowsIcon'
-import SwapUsersIcon from '../components/icons/SwapUsersIcon'
-import HopPinIcon from '../components/icons/HopPinIcon'
+import NudgeIcon from '../components/icons/NudgeIcon'
 import TwoToOneIcon from '../components/icons/TwoToOneIcon'
 import CycleIcon from '../components/icons/CycleIcon'
-import IdeaBubbleIcon from '../components/icons/IdeaBubbleIcon'
 import TwoRoundsIcon from '../components/icons/TwoRoundsIcon'
 import FlipCalendarIcon from '../components/icons/FlipCalendarIcon'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import rxVideo from '../assets/pharmacy/delivery-loop.mp4'
 import rxVideoPoster from '../assets/pharmacy/delivery-loop-poster.jpg'
+import { GitHubLink } from '../components/ContactActions'
+import { SITE } from '../config'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 
@@ -53,15 +52,17 @@ const CARD_ACCENT: Partial<Record<Slug, string>> = {
 }
 
 /** Icon shown above each metric on the work cards, keyed by the metric value. */
-const METRIC_ICON: Record<string, LucideIcon | typeof MergeCirclesIcon> = {
+type MetricIcon = (props: { size?: number }) => ReactNode
+const nudge = (Icon: LucideIcon): MetricIcon => ({ size }) => <NudgeIcon Icon={Icon} size={size} />
+const METRIC_ICON: Record<string, MetricIcon> = {
   '4 → 1': MergeCirclesIcon,
-  '5 Stages': StageArrowsIcon,
-  '2 Roles': SwapUsersIcon,
-  '2 → 1': TwoToOneIcon,
+  Flagged: nudge(Flag),
+  Matched: nudge(Link2),
   '1.5–3 hrs': CycleIcon,
-  '4 Sites': HopPinIcon,
-  '11': IdeaBubbleIcon,
-  '2 Rounds': TwoRoundsIcon,
+  '5 min': nudge(Timer),
+  '2 → 1': TwoToOneIcon,
+  '1 Tap': nudge(LifeBuoy),
+  Clearer: TwoRoundsIcon,
   '4 Weeks': FlipCalendarIcon,
 }
 
@@ -70,10 +71,28 @@ const DESK_SUBTITLE: Partial<Record<Slug, string>> = {
   'enlighten-me': 'AI Companion for Mental & Emotional Wellbeing',
 }
 const DESK_METRIC: Record<string, string> = {
-  'Intake channels unified': 'Channels unified',
-  'Visible PA lifecycle': 'PA lifecycle shown',
-  'Techs & pharmacists': 'Techs & RPhs',
+  'Stalled prior auths': 'Stalled PAs',
   'Research to hi-fi': 'Research to hi\u2011fi',
+}
+
+/** How a project is put together, as a short chain of steps. */
+function BuildFlow({ steps, className = '' }: { steps: string[]; className?: string }) {
+  return (
+    <p className={className}>
+      <span className="sr-only">How it’s built: </span>
+      {steps.map((s, i) => (
+        <Fragment key={s}>
+          {i > 0 && (
+            <>
+              <ArrowRight size={11} className="mx-1 inline-block align-[-1px] text-teal" aria-hidden />
+              <span className="sr-only">, then </span>
+            </>
+          )}
+          <span className="whitespace-nowrap">{s}</span>
+        </Fragment>
+      ))}
+    </p>
+  )
 }
 
 function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
@@ -111,9 +130,10 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
       )}
       <div className="flex flex-col p-6 sm:p-7 lg:col-span-5">
         {/* Big number on the left; name with the status pill on the right, role below. */}
-        {/* Status sits on the top line, right aligned; number, name and role share one left edge below it. */}
-        <div className="flex justify-end">
-          <span className="rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
+        {/* Field and status sit on the top line; number, name and role share one left edge below it. */}
+        <div className="flex items-center justify-between gap-3">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-label text-muted">{c.card.domain}</span>
+          <span className="shrink-0 rounded-full bg-teal-tint px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label text-teal">
             {c.label === 'Live Production Workflow & Internal Tool' ? 'Live production' : 'Concept & prototype'}
           </span>
         </div>
@@ -144,7 +164,8 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
             )
           })}
         </dl>
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Tools">
+        <BuildFlow steps={c.card.build} className="mt-4 text-[12.5px] font-medium leading-snug text-ink/80" />
+        <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Tools">
           {c.card.stack.map((h) => (
             <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] font-medium text-body">
               {h}
@@ -203,7 +224,6 @@ const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
 
 /** Shorter metric captions on phones so every tile fits in two lines. */
 const MOBILE_METRIC: Record<string, string> = {
-  'Intake channels unified': 'Channels unified',
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
@@ -245,7 +265,8 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
             </span>
           </p>
         </div>
-        <dl className="mt-4 grid grid-cols-3 gap-2" aria-label="Key numbers">
+        <p className="mt-3 text-left text-[13.5px] leading-snug [@media(max-height:700px)]:mt-2.5 [@media(max-width:359px)]:text-[12.5px]">{c.card.brief}</p>
+        <dl className="mt-3 grid grid-cols-3 gap-2" aria-label="Key numbers">
           {c.card.metrics.map((m) => {
             const Icon = METRIC_ICON[m.value]
             return (
@@ -262,9 +283,10 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
             )
           })}
         </dl>
+        <BuildFlow steps={c.card.build} className="mt-3 text-[11.5px] font-medium leading-snug text-muted [@media(max-height:600px)]:hidden" />
         <Link
           to={`/work/${c.slug}`}
-          className="btn-shine mt-3.5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(var(--c-teal)_/_0.5)] active:opacity-90"
+          className="btn-shine mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(var(--c-teal)_/_0.5)] active:opacity-90"
           aria-label={`Read case study: ${c.title}`}
         >
           Read Case Study
@@ -473,10 +495,26 @@ export default function Home() {
             <span className="hidden sm:inline">About My Background</span>
             <ArrowRight size={16} aria-hidden />
           </Link>
+          <GitHubLink className="btn-secondary hidden sm:inline-flex" />
+        </Reveal>
+        <Reveal delay={0.22} className="mt-3 flex items-start justify-between gap-3 text-[13px] text-muted sm:mt-6 sm:text-[15px]">
+          <p className="flex items-start gap-1.5">
+            <MapPin size={15} className="mt-[3px] shrink-0 text-teal" aria-hidden />
+            <span>
+              <span className="font-medium text-ink">{SITE.location}</span>
+              {SITE.workPreference && (
+                <>
+                  <span className="hidden sm:inline"> · </span>
+                  <span className="block sm:inline">{SITE.workPreference}</span>
+                </>
+              )}
+            </span>
+          </p>
+          <GitHubLink className="-my-1 inline-flex min-h-[44px] shrink-0 items-center gap-1 font-semibold text-teal sm:hidden" />
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-440px),230px)] shrink-0 sm:w-full sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
+        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-492px),230px)] shrink-0 sm:w-full sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
           <HeroPortrait />
         </Reveal>
         <HeroTagRow />
