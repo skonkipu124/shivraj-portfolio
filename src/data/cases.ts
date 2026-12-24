@@ -17,8 +17,18 @@ export interface CaseStudy {
   /** One-line pitch and three short tags for the home page card. */
   teaser: string
   highlights: string[]
-  /** Role, stack and three headline numbers shown on the home page card. */
-  card: { role: string; stack: string[]; metrics: { value: string; label: string }[] }
+  /**
+   * Shown on the home page card. `domain` and `brief` say who it is for and what it does (the brief
+   * replaces the teaser on phones), `build` is how it is put together, `metrics` are three outcomes.
+   */
+  card: {
+    role: string
+    domain: string
+    brief: string
+    build: string[]
+    stack: string[]
+    metrics: { value: string; label: string }[]
+  }
   bullets: string[]
   lede: string
   meta: { k: string; v: string }[]
@@ -50,11 +60,14 @@ export const CASES: Record<Slug, CaseStudy> = {
     highlights: ['Prior authorization', 'Clinical intake', 'Interactive sandbox'],
     card: {
       role: 'Product Engineer & UX Designer',
+      domain: 'Retail pharmacy',
+      brief: 'Puts the faxes, voicemails and prior auths for each prescription in one panel.',
+      build: ['Fax, voicemail, PA', 'One card per Rx', 'React panel'],
       stack: ['Figma', 'React', 'TypeScript', 'Tailwind'],
       metrics: [
-        { value: '4 → 1', label: 'Intake channels unified' },
-        { value: '5 Stages', label: 'Visible PA lifecycle' },
-        { value: '2 Roles', label: 'Techs & pharmacists' },
+        { value: '4 → 1', label: 'Places to check' },
+        { value: 'Flagged', label: 'Stalled prior auths' },
+        { value: 'Matched', label: 'Faxes to each Rx' },
       ],
     },
     subtitle: 'Prior Authorization & Clinical Intake Companion',
@@ -154,15 +167,18 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'pharmacy-automation',
     index: '02',
     title: 'Pharmacy Delivery Automation',
-    teaser: 'Reads each order receipt and gets the delivery slip ready, so pharmacy staff no longer type every address by hand.',
+    teaser: 'Reads each order receipt and gets the delivery slip ready, so staff at four pharmacies no longer type every address by hand.',
     highlights: ['n8n workflows', 'AI-assisted build', '4 locations'],
     card: {
       role: 'UI/UX Designer & Product Engineer',
-      stack: ['n8n automation', 'JavaScript', 'Google Sheets'],
+      domain: 'Pharmacy operations',
+      brief: 'Reads order receipts, so staff at four pharmacies don’t type delivery slips by hand.',
+      build: ['PDF receipts', 'n8n + JavaScript', 'Courier sheet'],
+      stack: ['n8n', 'JavaScript', 'Python (Flask)', 'Google Sheets'],
       metrics: [
-        { value: '2 → 1', label: 'People per site' },
         { value: '1.5–3 hrs', label: 'Saved a day (est.)' },
-        { value: '4 Sites', label: 'Separate logins' },
+        { value: '5 min', label: 'Per 100 receipts' },
+        { value: '2 → 1', label: 'People per site' },
       ],
     },
     subtitle: 'Delivery slips without the typing',
@@ -251,14 +267,17 @@ export const CASES: Record<Slug, CaseStudy> = {
     slug: 'enlighten-me',
     index: '03',
     title: 'EnlightenME',
-    teaser: 'A web platform where young adults build an AI buddy, talk things through, and reach real people when it matters.',
+    teaser: 'For young adults who find counseling hard to reach: an AI buddy to talk to, plus mentors, peers and emergency help.',
     highlights: ['AI companion', 'Figma prototype', '11 interviews'],
     card: {
       role: 'Lead UX/UI Designer (solo, end to end)',
-      stack: ['Figma', 'Illustrator', 'After Effects'],
+      domain: 'Mental health',
+      brief: 'Young adults talk to an AI buddy and can reach mentors or emergency help.',
+      build: ['11 interviews', 'Figma prototype', 'React screen'],
+      stack: ['Figma', 'React', 'Illustrator', 'After Effects'],
       metrics: [
-        { value: '11', label: 'User interviews' },
-        { value: '2 Rounds', label: 'Usability testing' },
+        { value: '1 Tap', label: 'Chat to urgent help' },
+        { value: 'Clearer', label: 'In 2nd user test' },
         { value: '4 Weeks', label: 'Research to hi-fi' },
       ],
     },

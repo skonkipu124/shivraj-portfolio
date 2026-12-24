@@ -1,5 +1,6 @@
 import { Briefcase, GraduationCap, MapPin, Pill, ShieldCheck } from 'lucide-react'
-import { CopyEmailButton, LinkedInLink, ResumeDownload } from '../components/ContactActions'
+import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
+import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import MotionShowcase from '../components/MotionShowcase'
 import Page from '../components/Page'
@@ -34,7 +35,7 @@ const META = [
     v: 'Authorized to work in the U.S.',
     sub: 'F-1 STEM OPT · E-Verify Employer Eligible · Form I-983 Ready',
   },
-  { Icon: MapPin, k: 'Location', v: 'Gaithersburg / Washington, D.C. Metro', sub: 'Open to Relocation & Hybrid/On-Site' },
+  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference },
 ]
 
 function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
@@ -165,6 +166,7 @@ export default function About() {
               <div className="flex flex-col gap-2 [&>*]:w-full [&>span>button]:w-full">
                 <CopyEmailButton variant="solid" label="Copy Email" />
                 <LinkedInLink className="btn-secondary w-full" />
+                <GitHubLink className="btn-secondary w-full" />
                 <ResumeDownload className="btn-secondary w-full" />
               </div>
             </div>

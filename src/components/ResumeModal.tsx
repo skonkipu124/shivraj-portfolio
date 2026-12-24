@@ -95,7 +95,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
           <h2 id="resume-title" className="text-[28px] font-bold leading-tight">Shivraj Konkipudi</h2>
           <p className="mt-1 font-medium text-ink">Healthcare Product Engineer · UX/UI Designer</p>
           <p className="mt-2 text-sm text-muted">
-            {SITE.email} · Gaithersburg / Washington, D.C. Metro · Authorized to work in the U.S. (F-1 STEM OPT)
+            {SITE.email} · {SITE.location} · Authorized to work in the U.S. (F-1 STEM OPT)
           </p>
         </header>
 

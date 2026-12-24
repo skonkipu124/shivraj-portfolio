@@ -100,6 +100,7 @@ function ContactPopover({ onClose }: { onClose: () => void }) {
       <p className="mt-3 text-xs text-muted" role="status">
         {copied ? 'Copied to clipboard ✓' : 'For full-time W-2 roles.'}
       </p>
+      <p className="mt-1 text-xs text-muted">{[SITE.location, SITE.workPreference].filter(Boolean).join(' · ')}</p>
     </motion.div>
   )
 }
