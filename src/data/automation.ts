@@ -47,7 +47,7 @@ export const STAGES: Stage[] = [
   {
     id: 'finish',
     title: '3. Finish the task',
-    time: 'Daily, 6:30 PM',
+    time: 'Daily, 5:00 PM',
     nodes: [
       { id: 'c1', kind: 'search', label: 'Find new shipments', detail: 'Lists the deliveries that got a tracking number since the last run.', sample: '1 new shipment' },
       { id: 'c2', kind: 'task', label: 'Open the task', detail: 'A script on a pharmacy computer opens the pharmacy’s order system and finds the delivery task.', sample: 'Task found' },
