@@ -189,7 +189,7 @@ function ItemRow({ item, onOpen, stage }: { item: InboxItem; onOpen: () => void;
         <span className="min-w-0 flex-1">
           <span className="flex items-center justify-between gap-2">
             <span className="truncate text-[13px] font-semibold text-ink">{p.name}</span>
-            <span className="sr-only">{label}</span>
+            {!item.title.startsWith(label) && <span className="sr-only">{label}</span>}
             {item.urgent && stage === 3 && (
               <span className="shrink-0 font-mono text-[9.5px] font-semibold uppercase tracking-label text-warn">Due today</span>
             )}
@@ -298,7 +298,7 @@ export default function AuthcareSandbox() {
               >
                 <motion.div layout="position" className="flex items-center justify-between border-b border-line px-3 py-2.5">
                   <span className="flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-teal font-display text-[11px] font-bold text-on-teal">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-md bg-teal font-display text-[11px] font-bold text-on-teal" aria-hidden>
                       A
                     </span>
                     <span className="font-display text-[14px] font-bold text-ink">Authcare</span>

@@ -139,7 +139,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
                 )}
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-[15px] font-bold leading-tight text-teal sm:text-[17px]">{m.value}</dd>
-                <dd className="mt-0.5 whitespace-nowrap text-[12px] leading-snug text-muted">{DESK_METRIC[m.label] ?? m.label}</dd>
+                <dd className="mt-0.5 whitespace-nowrap text-[12px] leading-snug text-muted" aria-hidden>{DESK_METRIC[m.label] ?? m.label}</dd>
               </div>
             )
           })}
@@ -257,7 +257,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
                 )}
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-[15px] font-bold leading-tight text-teal">{m.value}</dd>
-                <dd className="mt-0.5 text-[11px] leading-snug text-muted">{MOBILE_METRIC[m.label] ?? m.label}</dd>
+                <dd className="mt-0.5 text-[11px] leading-snug text-muted" aria-hidden>{MOBILE_METRIC[m.label] ?? m.label}</dd>
               </div>
             )
           })}
