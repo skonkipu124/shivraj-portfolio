@@ -79,7 +79,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <Reveal className="mt-12">
           <h3 className="text-[22px] font-bold leading-tight">Try it yourself</h3>
           <p className="mb-5 mt-2 max-w-read text-[15.5px]">
-            Choose courier or USPS for each receipt, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
+            Choose courier or UPS for each receipt, then press Run. One of them can’t be read, so you can see what happens when something goes wrong.
           </p>
           <CourierButtonDemo />
         </Reveal>
@@ -98,7 +98,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         <Reveal className="mt-12">
           <h3 className="text-[22px] font-bold leading-tight">The real workflow in n8n</h3>
           <p className="mb-5 mt-2 max-w-read text-[15.5px]">
-            This is the full version, with all 47 steps. From top to bottom, the rows send orders to the courier, finish the task, save tracking numbers, and send a weekly email to a clinic. In the labels, Nimble is the pharmacy’s order system, Falcon is the courier, and Stamps is USPS.
+            This is the full version, with all 47 steps. From top to bottom, the rows send orders to the courier, finish the task, save tracking numbers, and send a weekly email to a clinic. In the labels, Nimble is the pharmacy’s order system, Falcon is the courier, and Stamps is UPS.
           </p>
           {/* Phones: keep the wide canvas readable and let it scroll sideways inside its frame. */}
           <div className="overflow-x-auto rounded-2xl border border-[#34363F] bg-[#171717]">
