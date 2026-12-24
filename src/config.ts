@@ -16,7 +16,7 @@ export const SITE = {
   githubUrl: 'https://github.com/skonkipu124',
 
   /** Shown in the hero, contact menu, footer, About page and resume. */
-  location: 'Gaithersburg, Maryland',
+  location: 'Gaithersburg, Maryland · DC metro',
   /** Leave empty to show the location on its own. */
   workPreference: 'Open to remote, hybrid or relocation',
 

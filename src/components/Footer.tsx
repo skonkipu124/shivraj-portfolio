@@ -1,10 +1,9 @@
-import { MapPin } from 'lucide-react'
 import { Reveal } from '../lib/motion'
 import CapricornLine from './CapricornLine'
 import AutumnScene from './AutumnScene'
 import NightLakeScene from './NightLakeScene'
 import { useTheme } from '../lib/theme'
-import { SITE } from '../config'
+import LocationLine from './LocationLine'
 import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from './ContactActions'
 
 export default function Footer() {
@@ -29,16 +28,7 @@ export default function Footer() {
           <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
             Authorized to work in the U.S. under F-1 STEM OPT (E-Verify eligible). Let's build high-trust clinical software.
           </p>
-          <p className="mt-3 text-[15px] text-muted">
-            <MapPin size={16} className="mr-1.5 inline-block align-[-2px] text-teal" aria-hidden />
-            {SITE.location}
-            {SITE.workPreference && (
-              <>
-                <span className="hidden sm:inline"> · </span>
-                <span className="block sm:inline">{SITE.workPreference}</span>
-              </>
-            )}
-          </p>
+          <LocationLine className="mt-3" />
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <CopyEmailButton />
             <LinkedInLink />
