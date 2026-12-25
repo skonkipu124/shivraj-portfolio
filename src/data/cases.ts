@@ -62,8 +62,8 @@ export const CASES: Record<Slug, CaseStudy> = {
       role: 'Product Engineer & UX Designer',
       domain: 'Hospital prior authorization',
       brief: 'Shows hospital staff what an insurer still needs, and which patient to help first.',
-      build: ['Product brief', '9 versions', 'Live React app'],
-      stack: ['React', 'Tailwind', 'Claude Code', 'Playwright'],
+      build: ['Product brief', '11 options', 'Live React app'],
+      stack: ['React', 'Tailwind', 'Agentic AI', 'Playwright'],
       metrics: [
         { value: '4 → 1', label: 'Places to check' },
         { value: 'Once', label: 'Provider is asked' },
@@ -87,13 +87,13 @@ export const CASES: Record<Slug, CaseStudy> = {
       { k: 'Role', v: 'Product Engineer & UX Designer' },
       { k: 'Type', v: 'Product Concept & Interactive Prototype' },
       { k: 'Stack', v: 'React · Tailwind CSS · Playwright' },
-      { k: 'Built with', v: 'Claude Code, directed by me' },
+      { k: 'Process', v: 'Agentic AI workflow, human-in-the-loop design' },
       { k: 'Users', v: 'Prior authorization specialists & ordering providers' },
     ],
     metrics: [
       { value: '4 → 1', label: 'Rules, chart, refills & faxes in one place' },
       { value: 'Once', label: 'Provider asked, when the rest is ready' },
-      { value: '15 Requests', label: 'Made-up cases, from draft to appeal' },
+      { value: '15 Requests', label: 'Sample cases, from draft to appeal' },
       { value: '107 Tests', label: 'Run against the rules and screens' },
     ],
     problems: [
@@ -143,7 +143,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     tradeoffs: [
       { title: 'Depth over real connections', body: 'I spent the time on the workflow. Faxes, scanning and insurer replies are simulated, so connecting to real systems is still ahead.' },
       { title: 'Its own app, not an add-on', body: 'The first version wrapped around a team’s existing software. A full workspace tells a clearer story, but a hospital would have to adopt one more tool.' },
-      { title: 'Made-up rules', body: 'Most of the insurer criteria are invented for the demo. Real ones differ by plan and change often, so they’d need a source that stays current.' },
+      { title: 'Sample rules', body: 'Most of the insurer criteria are invented for the demo. Real ones differ by plan and change often, so they’d need a source that stays current.' },
     ],
     nextSteps: [
       'Watch prior authorization specialists use it. No one in that job has tested it yet',

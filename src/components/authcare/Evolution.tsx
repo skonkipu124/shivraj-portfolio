@@ -7,12 +7,10 @@ import { EASE } from '../../lib/motion'
 const VERDICT: Record<Stage['verdict'], string> = {
   Start: 'border-line bg-subtle text-body',
   Kept: 'border-ok/30 bg-ok/10 text-ok',
-  'Partly kept': 'border-warn-line bg-warn-tint text-warn',
-  Dropped: 'border-danger-line bg-danger-tint text-danger',
   Final: 'border-teal-line bg-teal-tint text-teal',
 }
 
-/** Nine builds of the app. Pick one from the strip, or step through them in order. */
+/** The builds that led to the final app. Pick one from the strip, or step through them in order. */
 export default function Evolution() {
   const [at, setAt] = useState(0)
   const strip = useRef<HTMLDivElement>(null)

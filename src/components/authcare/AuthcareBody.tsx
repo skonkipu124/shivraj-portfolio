@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Bot, FileText, Files, ListChecks, PenLine, UserRound } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Eye, FileText, Files, Lightbulb, ListChecks, PenLine, UserRound } from 'lucide-react'
 import cropDenied from '../../assets/authcare/crop-denied.webp'
 import cropLevels from '../../assets/authcare/crop-levels.webp'
 import { AUTHCARE_DEMO, SHOT, STAGES, WALKTHROUGH, WORDING } from '../../data/authcare'
@@ -8,15 +8,19 @@ import { BeforeAfter, SectionHead } from '../case/CaseParts'
 import CompareSlider from './CompareSlider'
 import EvidenceCheck from './EvidenceCheck'
 import Evolution from './Evolution'
+import Ideation from './Ideation'
 import LiveDemo from './LiveDemo'
+import Wireframes from './Wireframes'
 
 export const AUTHCARE_SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
-  { id: 'evolution', n: '02', label: 'How It Evolved' },
-  { id: 'app', n: '03', label: 'The Final App' },
-  { id: 'decisions', n: '04', label: 'My Decisions' },
-  { id: 'rules', n: '05', label: 'Rules & Build' },
-  { id: 'impact', n: '06', label: 'Outcomes' },
+  { id: 'approach', n: '02', label: 'Approach' },
+  { id: 'ideation', n: '03', label: 'Ideation' },
+  { id: 'iteration', n: '04', label: 'Iteration' },
+  { id: 'app', n: '05', label: 'Final App' },
+  { id: 'decisions', n: '06', label: 'Decisions' },
+  { id: 'rules', n: '07', label: 'Rules' },
+  { id: 'impact', n: '08', label: 'Outcomes' },
 ]
 
 const AMA_SURVEY = 'https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians'
@@ -38,10 +42,32 @@ const RULES = [
   'Every change is added to a log that can’t be edited.',
 ]
 
-const BUILD = [
-  { Icon: PenLine, title: 'I set the direction', body: 'I gave the brief, the sketches, the colors and the feedback on each version, and decided what to keep, change or drop.' },
-  { Icon: Bot, title: 'AI wrote the code', body: 'Claude Code built it in React from that direction, wrote most of the interface text, and reviewed the app when I asked.' },
-  { Icon: ListChecks, title: 'Tests guard the rules', body: '56 unit tests and 51 browser tests cover the rules and the main paths, so a new version can’t quietly break an old one.' },
+const USERS = [
+  {
+    role: 'Prior authorization specialist',
+    tag: 'Main user',
+    job: 'Gathers proof, submits requests, answers insurers and appeals denials, for many patients at once.',
+    needs: ['Which patient to help first', 'What each request is still missing', 'Where the proof came from'],
+  },
+  {
+    role: 'Ordering provider',
+    tag: 'Second user',
+    job: 'Reviews the evidence and signs for the clinical reason, in between seeing patients.',
+    needs: ['One finished request, not a string of questions', 'The evidence on the same page', 'A way to send it back'],
+  },
+]
+
+const JOBS = [
+  { name: 'Cook County Health', href: 'https://cookcountyhealth.org/wp-content/uploads/9983-PriorAuthorizationSpecialist-Finance-RevenueCycle-1.12.2024-public.pdf' },
+  { name: 'UW Health', href: 'https://www.uwhealth.org/files-directory/position-descriptions/billing-insurance-medical.coding/clinical.authorization.spec.440033.pdf' },
+]
+const CMS_DEADLINES = 'https://www.cms.gov/medicare/appeals-grievances/prescription-drug/coverage-determinations'
+
+const PROCESS = [
+  { Icon: PenLine, title: 'Brief', body: 'I set the goal, the users and the things the app must never do.' },
+  { Icon: Lightbulb, title: 'Explore', body: 'I compared ideas as working screens, so I could click through each one.' },
+  { Icon: Eye, title: 'Review', body: 'I went through every version and decided what to keep, change or drop.' },
+  { Icon: ListChecks, title: 'Test', body: '56 unit tests and 51 browser tests check the rules and main paths.' },
 ]
 
 function SubHead({ title, intro }: { title: string; intro?: string }) {
@@ -53,7 +79,7 @@ function SubHead({ title, intro }: { title: string; intro?: string }) {
   )
 }
 
-/** AuthCare: the problem, nine real builds of the app, the final flow, then the decisions and rules behind it. */
+/** AuthCare: problem, users and process, explored directions, iterations, the final flow, then the decisions and safeguards behind it. */
 export default function AuthcareBody({ c }: { c: CaseStudy }) {
   return (
     <>
@@ -63,7 +89,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             <img src={FINAL.image} alt={FINAL.alt} {...SHOT} decoding="async" className="block h-auto w-full" />
           </a>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[14px] text-muted">The finished app. Every patient, insurer and document in it is made up.</p>
+            <p className="text-[14px] text-muted">The final app, opening on who needs help first.</p>
             <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-primary">
               Open the live demo <ArrowUpRight size={16} aria-hidden />
             </a>
@@ -113,17 +139,100 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
-      <section id="evolution" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="approach" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="02"
+          title="Two people, one request"
+          intro="The first brief was for pharmacy and clinic staff in general. I narrowed it to the people a request really passes between in a hospital."
+        />
+        <div className="grid gap-4 md:grid-cols-2">
+          {USERS.map((u, i) => (
+            <Reveal key={u.role} delay={i * 0.06} className="card p-6 sm:p-8">
+              <p className="label text-teal">{u.tag}</p>
+              <h3 className="mt-1.5 text-[20px] font-bold leading-tight">{u.role}</h3>
+              <p className="mt-2 text-[15.5px]">{u.job}</p>
+              <p className="mt-5 text-[14px] font-semibold text-ink">Needs to see</p>
+              <ul className="mt-2 space-y-2">
+                {u.needs.map((n) => (
+                  <li key={n} className="flex gap-3 text-[15.5px] text-ink">
+                    <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden />
+                    {n}
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ))}
+        </div>
+        <p className="mt-4 max-w-read text-[14px] text-muted">
+          Based on desk research: job descriptions from{' '}
+          {JOBS.map((j, i) => (
+            <span key={j.name}>
+              {i > 0 && ' and '}
+              <a href={j.href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
+                {j.name}
+              </a>
+            </span>
+          ))}
+          , and{' '}
+          <a href={CMS_DEADLINES} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
+            Medicare’s decision deadlines
+          </a>
+          . Interviews with specialists come next.
+        </p>
+        <Reveal className="card mt-8 p-6 sm:p-8">
+          <p className="label">The design question</p>
+          <p className="mt-2 max-w-[34ch] font-display text-[22px] font-bold leading-snug tracking-tight text-ink sm:text-[26px]">
+            How might we show the one thing each request is missing, so nobody has to go looking for it?
+          </p>
+        </Reveal>
+        <div className="mt-14">
+          <SubHead
+            title="A human-in-the-loop process"
+            intro="I built AuthCare with an agentic AI workflow. Agents wrote the code and drafted the text for each version, and every design decision came back to me."
+          />
+          <ol className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {PROCESS.map((b, i) => (
+              <li key={b.title}>
+                <Reveal delay={i * 0.06} className="border-t-2 border-teal pt-4">
+                  <b.Icon size={22} className="text-teal" aria-hidden />
+                  <h4 className="mt-2.5 text-[17px] font-semibold">
+                    {i + 1}. {b.title}
+                  </h4>
+                  <p className="mt-1.5 text-[15px]">{b.body}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="ideation" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="03"
+          title="Working out the shape"
+          intro="First, the screens the product brief called for. Then the directions I compared, including the ones I turned down."
+        />
+        <SubHead title="Low-fidelity wireframes" intro="Based on the original product requirements, with color and detail left out to focus on what goes where." />
+        <Wireframes />
+        <div className="mt-20">
+          <SubHead title="Three questions, eleven options" intro="Each picture is a real screen from the app as I tried it that way." />
+          <div className="mt-10">
+            <Ideation />
+          </div>
+        </div>
+      </section>
+
+      <section id="iteration" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+        <SectionHead
+          n="04"
           title="From everything at once to what’s next"
-          intro="The first build showed all it knew. The final one opens on who needs you first. These are real screens, rebuilt from the project’s code history."
+          intro="The first build showed all it knew. The final one opens on who needs you first."
         />
         <Reveal>
           <CompareSlider />
         </Reveal>
         <div className="mt-14">
-          <SubHead title="Nine versions, including the ones I dropped" intro="Pick a version to see what I tried and what it taught me." />
+          <SubHead title="How it got there" intro="Pick a version to see what I tried and what it taught me." />
           <Reveal>
             <Evolution />
           </Reveal>
@@ -132,9 +241,9 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
 
       <section id="app" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
-          n="03"
+          n="05"
           title="Follow one request"
-          intro="Maya Alvarez, a made-up patient with type 2 diabetes, is prescribed Mounjaro. Her insurer wants four things first, and one of them is out of date."
+          intro="Maya Alvarez, a sample patient with type 2 diabetes, is prescribed Mounjaro. Her insurer wants four things first, and one of them is out of date."
         />
         <ol className="grid gap-x-5 gap-y-10 md:grid-cols-2">
           {WALKTHROUGH.map((s, i) => (
@@ -163,7 +272,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
       </section>
 
       <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n="04" title="Three decisions that shaped it" />
+        <SectionHead n="06" title="Three decisions that shaped it" />
         <Reveal className="card p-5 sm:p-8">
           <h3 className="text-[22px] font-bold leading-tight">I simplified the words, then changed them back</h3>
           <p className="mt-2 max-w-read text-[15.5px]">
@@ -237,7 +346,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
 
       <section id="rules" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
-          n="05"
+          n="07"
           title="What the app refuses to do"
           intro="A wrong attachment can cost a patient weeks, so the app checks each one. This runs the same checks AuthCare uses on Maya’s faxed lab. Change the fax to see what gets through."
         />
@@ -255,18 +364,6 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             ))}
           </ul>
         </Reveal>
-        <div className="mt-14">
-          <SubHead title="How I built it" />
-          <div className="grid gap-4 md:grid-cols-3">
-            {BUILD.map((b, i) => (
-              <Reveal key={b.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
-                <b.Icon size={22} className="text-teal" aria-hidden />
-                <h4 className="mt-2.5 text-[17px] font-semibold">{b.title}</h4>
-                <p className="mt-1.5 text-[15px]">{b.body}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </section>
     </>
   )
