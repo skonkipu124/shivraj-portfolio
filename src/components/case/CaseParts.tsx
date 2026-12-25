@@ -100,14 +100,14 @@ export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'red
             mode === 'legacy' ? 'border-dashed border-line-strong' : 'border-line'
           }`}
         >
-          <span className={`font-mono text-[11px] font-semibold ${mode === 'legacy' ? 'text-muted' : 'text-teal'}`}>
+          <span className={`font-mono text-[12px] font-semibold ${mode === 'legacy' ? 'text-muted' : 'text-teal'}`}>
             {String(i + 1).padStart(2, '0')}
           </span>
           <p className="mt-1 text-[14.5px] font-semibold leading-snug text-ink">{s.title}</p>
           <p className="mt-1 text-[13.5px] leading-snug text-body">{s.detail}</p>
           {s.pain && (
             <p className="mt-auto pt-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[11.5px] font-medium text-danger">
+              <span className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[12px] font-medium text-danger">
                 <TriangleAlert size={11} aria-hidden /> {s.pain}
               </span>
             </p>

@@ -1,20 +1,27 @@
+import { useInView } from 'framer-motion'
+import { lazy, useRef } from 'react'
 import { Reveal } from '../lib/motion'
-import CapricornLine from './CapricornLine'
-import AutumnScene from './AutumnScene'
-import NightLakeScene from './NightLakeScene'
+import LazyScene from './LazyScene'
 import { useTheme } from '../lib/theme'
 import LocationLine from './LocationLine'
 import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from './ContactActions'
 
+// The drawings are a good share of the site's code and sit at the very bottom, so they load on the way down.
+const CapricornLine = lazy(() => import('./CapricornLine'))
+const AutumnScene = lazy(() => import('./AutumnScene'))
+const NightLakeScene = lazy(() => import('./NightLakeScene'))
+
 export default function Footer() {
+  const ref = useRef<HTMLElement>(null)
+  const inView = useInView(ref)
   const { theme } = useTheme()
   const light = theme === 'light'
   return (
-    <footer id="contact" className="relative mt-24 border-t border-line bg-surface">
+    <footer ref={ref} id="contact" className="relative mt-24 border-t border-line bg-surface">
       {/* top hairline + soft glow that drift slowly left to right (dark mode only) */}
       <div className="pointer-events-none absolute inset-x-0 -top-px hidden h-[320px] overflow-hidden dark:block" aria-hidden>
         <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-teal) / 0.25), transparent)' }} />
-        <div className="footer-sweep absolute left-0 top-0 h-[300px] w-[1280px]">
+        <div className="footer-sweep absolute left-0 top-0 h-[300px] w-[1280px]" style={{ animationPlayState: inView ? 'running' : 'paused' }}>
           <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-teal) / 0.8), transparent)' }} />
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
@@ -39,7 +46,9 @@ export default function Footer() {
         {/* Capricorn line drawing with its constellation, centred in the space beside the text (dark mode only) */}
         {!light && (
           <div className="pointer-events-none order-first mb-8 flex w-full justify-center lg:order-none lg:mb-0 lg:w-[34%] lg:shrink-0" aria-hidden>
-            <CapricornLine className="h-[220px] w-auto sm:h-[260px] lg:h-[320px] xl:h-[360px]" />
+            <LazyScene className="h-[220px] sm:h-[260px] lg:h-[320px] xl:h-[360px]">
+              <CapricornLine className="h-full w-auto" />
+            </LazyScene>
           </div>
         )}
         </div>
@@ -47,7 +56,9 @@ export default function Footer() {
       {light ? (
         <>
           {/* autumn meadow: leaves blow past the pointer, and the trees' leaves lean away from it */}
-          <AutumnScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]" />
+          <LazyScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]">
+            <AutumnScene className="h-full" />
+          </LazyScene>
           {/* the scene's front band of grass, continued (same green as GROUND in AutumnScene) */}
           <div className="bg-[#3B7A24]">
             <BottomBar className="page text-white/90" />
@@ -56,7 +67,9 @@ export default function Footer() {
       ) : (
         <>
           {/* night lake under the Capricorn: the water ripples where the pointer moves over it */}
-          <NightLakeScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]" />
+          <LazyScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]">
+            <NightLakeScene className="h-full" />
+          </LazyScene>
           {/* the scene's near shore, continued (same colour as SHORE in NightLakeScene) */}
           <div className="bg-[#05090F]">
             <BottomBar className="page text-muted" />

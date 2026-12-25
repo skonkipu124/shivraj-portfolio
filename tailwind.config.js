@@ -22,9 +22,9 @@ export default {
         warn: { DEFAULT: 'rgb(var(--c-warn) / <alpha-value>)', tint: 'rgb(var(--c-warn-tint) / <alpha-value>)', line: 'rgb(var(--c-warn-line) / <alpha-value>)' },
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: ['"Plus Jakarta Sans Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter Variable"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       letterSpacing: { tightest: '-0.025em', label: '0.06em' },
       maxWidth: { page: '1120px', read: '65ch' },

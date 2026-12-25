@@ -122,7 +122,7 @@ export function AuthcarePreview() {
               </ul>
               <p
                 className={`mx-2.5 mb-2.5 mt-auto rounded-md py-1.5 text-center text-[10.5px] font-semibold transition-colors duration-500 ${
-                  signed ? 'bg-[#144066] text-white' : 'border border-[#B9D3C9] text-[#5F756C]'
+                  signed ? 'bg-[#144066] text-white' : 'border border-[#B9D3C9] text-[#566B62]'
                 }`}
               >
                 Submit to payer

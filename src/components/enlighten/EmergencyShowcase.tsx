@@ -13,11 +13,11 @@ export default function EmergencyShowcase() {
       <Reveal>
         <EmergencyScreen />
       </Reveal>
-      <p className="mt-3 font-mono text-[11px] uppercase tracking-label text-muted">New screen designed in 2026 · not part of the original 2023 prototype · nothing is dialed</p>
+      <p className="mt-3 font-mono text-[12px] uppercase tracking-label text-muted">New screen designed in 2026 · not part of the original 2023 prototype · nothing is dialed</p>
       <div className="mt-6 grid gap-4 md:grid-cols-3">
         {DECISIONS.map((d, i) => (
           <Reveal key={d.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
-            <h4 className="text-[16.5px] font-semibold">{d.title}</h4>
+            <h3 className="text-[16.5px] font-semibold">{d.title}</h3>
             <p className="mt-1.5 text-[15px]">{d.body}</p>
           </Reveal>
         ))}

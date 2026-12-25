@@ -69,7 +69,7 @@ export default function EmergencyScreen() {
                 </motion.p>
               ))}
             </div>
-            <div className="mt-4 flex h-11 items-center rounded-full bg-white/10 px-4 text-[13px] text-white/40">Reply…</div>
+            <div className="mt-4 flex h-11 items-center rounded-full bg-white/10 px-4 text-[13px] text-white/60">Reply…</div>
           </div>
           {/* Buddy column with pinned Emergency */}
           <div className="order-first flex flex-row items-center justify-between gap-3 border-b border-white/10 p-4 sm:order-none sm:flex-col sm:justify-start sm:border-b-0 sm:border-l" style={{ background: PANEL }}>

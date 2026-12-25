@@ -22,6 +22,7 @@ import { SITE } from '../config'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 import { useMedia } from '../lib/useMedia'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const KPIS = [
   { value: 'M.Sc. UX/UI', label: 'Interaction Design & HCI Graduate' },
@@ -267,12 +268,12 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
                 )}
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-[15px] font-bold leading-tight text-teal">{m.value}</dd>
-                <dd className="mt-0.5 text-[11px] leading-snug text-muted" aria-hidden>{MOBILE_METRIC[m.label] ?? m.label}</dd>
+                <dd className="mt-0.5 text-[12px] leading-snug text-muted" aria-hidden>{MOBILE_METRIC[m.label] ?? m.label}</dd>
               </div>
             )
           })}
         </dl>
-        <BuildFlow steps={c.card.build} className="mt-3 text-[11.5px] font-medium leading-snug text-muted [@media(max-height:600px)]:hidden" />
+        <BuildFlow steps={c.card.build} className="mt-3 text-[12px] font-medium leading-snug text-muted [@media(max-height:600px)]:hidden" />
         <Link
           to={`/work/${c.slug}`}
           className="btn-shine mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(var(--c-teal)_/_0.5)] active:opacity-90"
@@ -433,6 +434,7 @@ function HeroTagRow() {
 }
 
 export default function Home() {
+  usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
   return (
     <Page>

@@ -4,6 +4,7 @@ import type { CaseStudy } from '../../data/cases'
 import { CASE_MEDIA, CASE_PROCESS } from '../../data/media'
 import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead, Surface } from '../case/CaseParts'
+import KeyDecisions from '../case/KeyDecisions'
 import FigmaPrototype from '../sandboxes/FigmaPrototype'
 import EmergencyShowcase from './EmergencyShowcase'
 import EnlightenFlow from './EnlightenFlow'
@@ -48,6 +49,12 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
   const media = CASE_MEDIA[c.slug] ?? []
   return (
     <>
+      <div className="page pt-10">
+        <Reveal className="card p-6 sm:p-8">
+          <KeyDecisions c={c} />
+        </Reveal>
+      </div>
+
       {/* 01 Problem & research */}
       <section id="problem" className="page pt-16" style={{ scrollMarginTop: 68 }}>
         <SectionHead
@@ -96,7 +103,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
           {process.map((p, i) => (
             <Reveal key={p.title} role="listitem" className="card grid overflow-hidden md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
               <div className="flex flex-col justify-center gap-2 p-5 sm:p-6">
-                <p className="font-mono text-[11px] uppercase tracking-label text-teal">Step {i + 1}</p>
+                <p className="font-mono text-[12px] uppercase tracking-label text-teal">Step {i + 1}</p>
                 <h3 className="text-[18px] font-semibold text-ink">{p.title}</h3>
                 <p className="text-[15px]">{p.body}</p>
               </div>
@@ -104,8 +111,12 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
                 <img
                   src={p.image}
                   alt={p.alt}
+                  width={p.width}
+                  height={p.height}
                   loading="lazy"
-                  className={`w-full rounded-lg object-contain ${p.tall ? 'max-h-[460px] w-auto' : 'max-h-[380px]'}`}
+                  className={`h-auto w-full rounded-lg object-contain ${p.tall ? '' : 'max-h-[380px]'}`}
+                  // at most 460px tall; set as a width so the space is right before the picture loads
+                  style={p.tall ? { maxWidth: Math.round((460 * p.width) / p.height) } : undefined}
                 />
               </div>
             </Reveal>
@@ -143,7 +154,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
             <div className="grid gap-4 sm:grid-cols-2">
               {media.map((m) => (
                 <Reveal key={m.src} className="card overflow-hidden">
-                  <img src={m.src} alt={m.caption} className="w-full" loading="lazy" />
+                  <img src={m.src} alt={m.caption} width={m.width} height={m.height} className="h-auto w-full" loading="lazy" />
                   <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{m.caption}</p>
                 </Reveal>
               ))}

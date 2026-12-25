@@ -110,7 +110,8 @@ export default function LeafField() {
       const nw = window.innerWidth
       const nh = canvas.clientHeight || window.innerHeight
       if (nw === w && nh === h) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // phones: 1.5x looks the same for shapes this small and soft, with about half the pixels to fill
+      const dpr = Math.min(window.devicePixelRatio || 1, nw < 640 ? 1.5 : 2)
       const reseed = Math.abs(nw - w) > 40 || Math.abs(nh - h) > 160 || !leaves.length
       w = nw
       h = nh

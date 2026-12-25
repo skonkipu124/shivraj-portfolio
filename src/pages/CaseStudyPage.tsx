@@ -9,6 +9,7 @@ import { SectionHead, SubNav, type NavSection } from '../components/case/CasePar
 import EnlightenBody, { ENLIGHTEN_SECTIONS } from '../components/enlighten/EnlightenBody'
 import { CASES, type CaseStudy, type Slug } from '../data/cases'
 import { Reveal } from '../lib/motion'
+import { usePageMeta } from '../lib/usePageMeta'
 
 /** Each case study tells its story its own way; the hero, outcomes and footer link are shared. */
 const STORY: Record<Slug, { sections: NavSection[]; Body: ComponentType<{ c: CaseStudy }>; impactTitle: string }> = {
@@ -19,7 +20,8 @@ const STORY: Record<Slug, { sections: NavSection[]; Body: ComponentType<{ c: Cas
 
 export default function CaseStudyPage() {
   const { slug } = useParams()
-  const c = CASES[slug as Slug]
+  const c: CaseStudy | undefined = CASES[slug as Slug]
+  usePageMeta(c && `${c.title} case study`, c?.summary ?? '')
   if (!c) return <Navigate to="/" replace />
   const others = Object.values(CASES).filter((o) => o.slug !== c.slug)
   const { sections, Body, impactTitle } = STORY[c.slug]
@@ -90,7 +92,7 @@ export default function CaseStudyPage() {
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
-              <p className="font-mono text-[11px] font-semibold text-teal">{isAuto ? 'RESULT' : 'OUTCOME'} {String(i + 1).padStart(2, '0')}</p>
+              <p className="font-mono text-[12px] font-semibold text-teal">{isAuto ? 'RESULT' : 'OUTCOME'} {String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-2 text-[18px] font-semibold">{o.title}</h3>
               <p className="mt-2 text-[15px]">{o.body}</p>
             </Reveal>

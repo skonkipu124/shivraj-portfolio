@@ -1,12 +1,15 @@
 import { Briefcase, GraduationCap, MapPin, Pill, ShieldCheck } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
 import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
 import MotionShowcase from '../components/MotionShowcase'
 import Page from '../components/Page'
+import { CASES } from '../data/cases'
 import { EXPERIENCE, STACK } from '../data/profile'
 import { Reveal } from '../lib/motion'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const PILLARS = [
   {
@@ -49,6 +52,7 @@ function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
 }
 
 export default function About() {
+  usePageMeta('About', 'Shivraj Konkipudi designs and builds healthcare software, with an M.Sc. in UX/UI & Interaction Design and a Pharmacy Technician certification.')
   return (
     <Page>
       <div className="page grid gap-12 pb-8 pt-12 sm:pt-20 lg:grid-cols-12 lg:gap-14">
@@ -123,7 +127,7 @@ export default function About() {
             </Reveal>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
               {STACK.map((s, i) => (
-                <Reveal key={s.title} delay={i * 0.05} className="card p-5">
+                <Reveal key={s.title} delay={i * 0.05} className="card flex flex-col p-5">
                   <h3 className="text-[16px] font-semibold">{s.title}</h3>
                   <ul className="mt-3 space-y-1.5">
                     {s.items.map((it) => (
@@ -132,6 +136,14 @@ export default function About() {
                       </li>
                     ))}
                   </ul>
+                  <div className="mt-auto pt-5">
+                    <p className="border-t border-line pt-3 text-[13px] text-muted">See it in</p>
+                    {s.seenIn.map((slug) => (
+                      <Link key={slug} to={`/work/${slug}`} className="flex min-h-[44px] items-center text-[14.5px] font-semibold leading-snug text-teal underline-offset-4 hover:underline sm:min-h-[36px]">
+                        {CASES[slug].title}
+                      </Link>
+                    ))}
+                  </div>
                 </Reveal>
               ))}
             </div>
@@ -162,13 +174,13 @@ export default function About() {
             <p className="label">At a glance</p>
             <dl className="mt-4 space-y-4">
               {META.map((m) => (
-                <div key={m.k} className="flex gap-3">
-                  <m.Icon size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden />
-                  <div>
-                    <dt className="label !text-[11px]">{m.k}</dt>
-                    <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
-                    {m.sub && <dd className="mt-1 font-mono text-[11.5px] leading-relaxed text-muted">{m.sub}</dd>}
-                  </div>
+                <div key={m.k} className="relative pl-[30px]">
+                  <dt className="label">
+                    <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
+                    {m.k}
+                  </dt>
+                  <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
+                  {m.sub && <dd className="mt-1 font-mono text-[12px] leading-relaxed text-muted">{m.sub}</dd>}
                 </div>
               ))}
             </dl>

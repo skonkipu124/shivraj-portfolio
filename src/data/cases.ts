@@ -31,6 +31,8 @@ export interface CaseStudy {
   }
   bullets: string[]
   lede: string
+  /** Shown near the top of the case study. `to` is the id of the part of the page that explains it. */
+  decisions: { title: string; body: string; to: string }[]
   meta: { k: string; v: string }[]
   metrics: { value: string; label: string }[]
   problems: { kind: 'Cognitive Load' | 'System Fragmentation' | 'Compliance / Error Risk'; label?: string; title: string; body: string }[]
@@ -82,6 +84,11 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     lede:
       'A working app for the hospital staff who chase insurance approvals. It shows what each request is missing, where the proof is, and which patient to help first.',
+    decisions: [
+      { title: 'Keep the clinical terms', body: 'I tried everyday words, then changed them back. Specialists already know “payer criteria”, and the simpler version was vaguer.', to: 'decision-words' },
+      { title: 'Color says how urgent', body: 'Each level of work has one color, always with words beside it. Red means an insurer needs an answer today.', to: 'decision-color' },
+      { title: 'A denial starts the next task', body: 'It names the rule the insurer turned down, the reason, and the last day to appeal.', to: 'decision-denial' },
+    ],
     meta: [
       { k: 'Role', v: 'Product Engineer & UX Designer' },
       { k: 'Type', v: 'Product Concept & Interactive Prototype' },
@@ -164,6 +171,11 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     lede:
       'At each of this pharmacy’s four locations, two people copied addresses from receipts into the website of a courier, a delivery company like FedEx, one order at a time. I built an automation that reads the receipts for them, using n8n, a tool that connects apps and runs steps automatically. Now one person at each location prints the slips and bags the orders, and the rest of the team can get on with running the pharmacy.',
+    decisions: [
+      { title: 'Code reads receipts, not AI', body: 'No patient data goes to an AI model. The trade-off is that I update the code if the receipt layout changes.', to: 'decisions' },
+      { title: 'One copy for each location', body: 'Every location keeps its own logins. The trade-off is that I make each change four times.', to: 'decision-copies' },
+      { title: 'Ask the couriers first', body: 'They make the labels, so I built around the spreadsheet format they already accept.', to: 'decision-couriers' },
+    ],
     meta: [
       { k: 'Role', v: 'UI/UX Designer & Product Engineer' },
       { k: 'Type', v: 'Live Production Workflow & Internal Tool' },
@@ -263,6 +275,11 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     lede:
       'EnlightenME is a concept web platform for mental and emotional wellbeing. Instead of a clinical intake, people meet an AI buddy they design themselves, talk to it in a private chat, and can step into a community of mentors and peers when they want human support. I led it from research through high-fidelity prototyping, designing for trust, comfort, and a clear path to help.',
+    decisions: [
+      { title: 'A buddy you shape yourself', body: 'No single chatbot personality fits everyone. A real version would limit how far the traits can go, so the buddy stays supportive.', to: 'solution' },
+      { title: 'A new look after testing', body: 'Round one surfaced tone and layout issues, so I replaced the black and cyan style and added a Community page.', to: 'process' },
+      { title: 'Emergency in every chat', body: 'The first prototype only had the button. For this case study I designed what happens after someone taps it.', to: 'safety' },
+    ],
     meta: [
       { k: 'Role', v: 'Lead UX/UI Designer (solo, end to end)' },
       { k: 'Context', v: 'UX/UI curriculum · Touro University · 2023' },
