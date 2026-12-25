@@ -1,0 +1,125 @@
+import { startTransition, Suspense, useEffect, useState } from 'react'
+import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { CASE_ACCENT, CASES, type Slug } from '../data/cases'
+import { finishOpening } from '../lib/opening'
+import Home from '../pages/Home'
+import { LAZY_PAGES, preloadAllPages, preloadPage } from '../routes'
+
+/** How long the panel takes to cover the page, and to leave (ms). Keep in step with .curtain in index.css. */
+const COVER = 320
+const LIFT = 420
+
+type Curtain = { path: string; phase: 'cover' | 'lift' }
+
+/** What the panel says while the next page gets ready. */
+function describe(path: string) {
+  const c = CASES[path.split('/')[2] as Slug]
+  if (c) return { label: `Case study ${c.index}`, title: c.title, accent: CASE_ACCENT[c.slug] ?? 'accent-site' }
+  return { label: 'Shivraj Konkipudi', title: path.startsWith('/about') ? 'About' : 'Home', accent: 'accent-site' }
+}
+
+function CurtainPanel({ path, phase }: Curtain) {
+  const { label, title, accent } = describe(path)
+  return (
+    <div className={`curtain curtain-${phase} ${accent}`} aria-hidden>
+      <div className="curtain-text page">
+        <p className="label text-teal">{label}</p>
+        <p className="mt-2 font-display text-[30px] font-bold leading-tight tracking-tightest text-ink sm:text-[44px]">{title}</p>
+        <span className="load-line mt-5" />
+      </div>
+    </div>
+  )
+}
+
+/** Runs once the first page is on screen: lifts the opening screen, then fetches the other pages quietly. */
+function FirstPageReady() {
+  useEffect(() => {
+    finishOpening()
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+    if (saveData) return
+    const timer = window.setTimeout(preloadAllPages, 2500)
+    return () => window.clearTimeout(timer)
+  }, [])
+  return null
+}
+
+/**
+ * Shows the current page. Following a link slides a panel over the old page, swaps in the new one once its
+ * code is here, and slides away, so nothing is seen half loaded. Back and forward swap at once.
+ */
+export default function PageTransition() {
+  const location = useLocation()
+  const type = useNavigationType()
+  const [shown, setShown] = useState(location)
+  const [target, setTarget] = useState(location)
+  const [curtain, setCurtain] = useState<Curtain | null>(null)
+  const covers = type === 'PUSH' && location.pathname !== shown.pathname
+
+  if (location !== target) {
+    setTarget(location)
+    if (covers) setCurtain({ path: location.pathname, phase: 'cover' })
+  }
+
+  useEffect(() => {
+    if (location === shown) return
+    const swap = () => startTransition(() => setShown(location))
+    if (!covers) {
+      swap()
+      return
+    }
+    let current = true
+    const covered = new Promise((done) => window.setTimeout(done, COVER))
+    Promise.all([covered, preloadPage(location.pathname)]).then(
+      () => current && swap(),
+      // the file is gone, most likely because the site was updated since this tab was opened
+      () => current && window.location.assign(location.pathname),
+    )
+    return () => {
+      current = false
+    }
+  }, [location, shown, covers])
+
+  // The new page is in place: give it a frame to paint, then lift the panel.
+  const ready = curtain?.phase === 'cover' && location === shown
+  useEffect(() => {
+    if (!ready) return
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => setCurtain((c) => c && { ...c, phase: 'lift' }))
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [ready])
+
+  const lifting = curtain?.phase === 'lift'
+  useEffect(() => {
+    if (!lifting) return
+    const timer = window.setTimeout(() => setCurtain(null), LIFT)
+    return () => window.clearTimeout(timer)
+  }, [lifting])
+
+  // Start fetching a page as soon as someone points at, touches or tabs to its link.
+  useEffect(() => {
+    const onIntent = (e: Event) => {
+      const link = (e.target as Element).closest?.<HTMLAnchorElement>('a[href^="/"]')
+      if (link) preloadPage(link.pathname).catch(() => {})
+    }
+    const events = ['pointerover', 'touchstart', 'focusin'] as const
+    events.forEach((name) => document.addEventListener(name, onIntent, { passive: true }))
+    return () => events.forEach((name) => document.removeEventListener(name, onIntent))
+  }, [])
+
+  return (
+    <>
+      <Suspense fallback={<div className="min-h-screen" />}>
+        <Routes key={shown.pathname} location={shown}>
+          <Route path="/" element={<Home />} />
+          {LAZY_PAGES.map(({ path, Page }) => (
+            <Route key={path} path={path} element={<Page />} />
+          ))}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+        <FirstPageReady />
+      </Suspense>
+      {curtain && <CurtainPanel {...curtain} />}
+    </>
+  )
+}

@@ -6,7 +6,7 @@ import { leafPath, type Shape } from '../lib/leaves'
  * few bushes, a round tree on the left and a big leaning maple on the right. There is no sky, only faint clouds
  * that drift with the breeze, and leaves that blow across from right to left whenever it picks up.
  *
- * The pointer (or a finger) is part of the scene, no clicking needed:
+ * A mouse pointer is part of the scene, no clicking needed (touch is ignored, so phones just watch the breeze):
  * - leaves in the air flow around it like water around a stone, so it blocks their way and they slide off to
  *   either side of it;
  * - leaves on the trees shy away from it, but they are attached, so they only lean out of its way, tremble and
@@ -633,7 +633,6 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
     let pvx = 0
     let pvy = 0
     let pt = 0
-    let releaseAt = 0 // when a lifted finger stops counting as the pointer
     const setPointer = (cx: number, cy: number, ts: number) => {
       const rect = canvas.getBoundingClientRect()
       const x = cx - rect.left
@@ -659,16 +658,6 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch') return
       setPointer(e.clientX, e.clientY, e.timeStamp || performance.now())
-    }
-    // on touch screens a finger resting on or sliding over the scene does the same
-    const onTouch = (e: TouchEvent) => {
-      const tch = e.touches[0]
-      if (!tch) return
-      setPointer(tch.clientX, tch.clientY, e.timeStamp || performance.now())
-      releaseAt = 0
-    }
-    const onTouchEnd = () => {
-      releaseAt = performance.now() + 350
     }
 
     // ---------- leaves in the air ----------
@@ -736,10 +725,6 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
     const step = (dt: number, t: number) => {
       const gust = gustAt(t)
       const wind = windAt(gust)
-      if (releaseAt && performance.now() > releaseAt) {
-        clearPointer()
-        releaseAt = 0
-      }
       const active = px > -40 && px < w + 40 && py > -40 && py < h + 40
       const speed = Math.hypot(pvx, pvy)
       // the pointer's own motion, softened, so a quick swipe nudges rather than flings
@@ -961,9 +946,6 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
 
     window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', clearPointer)
-    window.addEventListener('touchstart', onTouch, { passive: true })
-    window.addEventListener('touchmove', onTouch, { passive: true })
-    window.addEventListener('touchend', onTouchEnd, { passive: true })
 
     let raf = 0
     let last = 0
@@ -997,9 +979,6 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', clearPointer)
-      window.removeEventListener('touchstart', onTouch)
-      window.removeEventListener('touchmove', onTouch)
-      window.removeEventListener('touchend', onTouchEnd)
       document.removeEventListener('visibilitychange', start)
     }
   }, [])

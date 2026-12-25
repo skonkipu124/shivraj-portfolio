@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, m, useInView, useReducedMotion } from 'framer-motion'
 import { Check, ClipboardCheck, Printer, TriangleAlert } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../lib/motion'
@@ -67,7 +67,7 @@ export function AuthcarePreview() {
               <div className="relative flex-1 p-2.5">
                 <AnimatePresence initial={false}>
                   {at > 0 && (
-                    <motion.div
+                    <m.div
                       key="lab"
                       initial={{ opacity: 0, y: -18 }}
                       animate={{ opacity: 1, y: 0 }}
@@ -81,7 +81,7 @@ export function AuthcarePreview() {
                       <p className="mt-1.5 truncate text-[9.5px] text-[#5A6068]">6 days old</p>
                       <span className="mt-2 block h-1 w-4/5 rounded bg-[#E2DFD3]" />
                       <span className="mt-1.5 block h-1 w-3/5 rounded bg-[#E2DFD3]" />
-                    </motion.div>
+                    </m.div>
                   )}
                 </AnimatePresence>
                 {at === 0 && <p className="text-[10px] leading-snug text-[#4A5A68]">Request sent. Waiting for the lab.</p>}
@@ -122,7 +122,7 @@ export function AuthcarePreview() {
               </ul>
               <p
                 className={`mx-2.5 mb-2.5 mt-auto rounded-md py-1.5 text-center text-[10.5px] font-semibold transition-colors duration-500 ${
-                  signed ? 'bg-[#144066] text-white' : 'border border-[#B9D3C9] text-[#5F756C]'
+                  signed ? 'bg-[#144066] text-white' : 'border border-[#B9D3C9] text-[#566B62]'
                 }`}
               >
                 Submit to payer

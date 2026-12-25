@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ArrowDownToLine, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { SITE } from '../config'
 import { EASE } from '../lib/motion'
@@ -19,7 +19,7 @@ export function CopyEmailButton({ variant = 'solid', label }: { variant?: 'solid
       </button>
       <AnimatePresence>
         {copied && (
-          <motion.span
+          <m.span
             role="status"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
@@ -28,7 +28,7 @@ export function CopyEmailButton({ variant = 'solid', label }: { variant?: 'solid
             className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-canvas"
           >
             Copied to clipboard ✓
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
     </span>

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 
 /**
  * Muted looping video that starts from the beginning the first time it is half on screen,
- * pauses while scrolled away, and resumes when it comes back. The file only starts downloading
- * once the video is close to the screen, so it does not slow down the first page load.
+ * pauses while scrolled away, and resumes when it comes back. The video and its poster only start
+ * downloading once it is close to the screen, so it does not slow down the first page load.
  *
  * iPhone Safari notes:
  * - Autoplay is only allowed when the element is muted, so `muted` is set on the element itself
@@ -18,6 +18,7 @@ export default function InViewVideo({ src, poster, label, className = '' }: { sr
   const ref = useRef<HTMLVideoElement>(null)
   const reduce = useReducedMotion()
   const [blocked, setBlocked] = useState(false)
+  const [near, setNear] = useState(false)
 
   useEffect(() => {
     const v = ref.current
@@ -63,16 +64,17 @@ export default function InViewVideo({ src, poster, label, className = '' }: { sr
       )
     }
 
-    const near = new IntersectionObserver(
+    const nearby = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return
+        setNear(true)
         ensureLoaded()
-        near.disconnect()
+        nearby.disconnect()
       },
       { rootMargin: '600px 0px' },
     )
-    near.observe(v)
-    if (reduce) return () => near.disconnect()
+    nearby.observe(v)
+    if (reduce) return () => nearby.disconnect()
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting
@@ -83,7 +85,7 @@ export default function InViewVideo({ src, poster, label, className = '' }: { sr
     )
     io.observe(v)
     return () => {
-      near.disconnect()
+      nearby.disconnect()
       io.disconnect()
       removeGesture()
     }
@@ -91,7 +93,7 @@ export default function InViewVideo({ src, poster, label, className = '' }: { sr
 
   return (
     <>
-      <video ref={ref} src={src} poster={poster} className={className} muted loop playsInline preload="none" aria-label={label} />
+      <video ref={ref} src={src} poster={near ? poster : undefined} className={className} muted loop playsInline preload="none" aria-label={label} />
       {blocked && (
         <button
           type="button"

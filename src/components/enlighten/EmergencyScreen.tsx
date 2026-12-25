@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { HeartPulse, MapPin, MessageSquareHeart, Phone, ShieldCheck, Siren, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../lib/motion'
@@ -57,19 +57,19 @@ export default function EmergencyScreen() {
           <div className="flex flex-col p-4 sm:p-5">
             <p className="text-[12px] text-white/50">Issue with breathing · Today</p>
             <div className="mt-3 flex-1 space-y-2.5" aria-live="polite">
-              {msgs.map((m, i) => (
-                <motion.p
+              {msgs.map((msg, i) => (
+                <m.p
                   key={i}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, ease: EASE }}
-                  className={`w-fit max-w-[85%] rounded-xl px-3 py-2 text-[13.5px] leading-snug ${m.from === 'me' ? 'ml-auto bg-white text-[#0E1322]' : 'bg-[#4F46E5]'}`}
+                  className={`w-fit max-w-[85%] rounded-xl px-3 py-2 text-[13.5px] leading-snug ${msg.from === 'me' ? 'ml-auto bg-white text-[#0E1322]' : 'bg-[#4F46E5]'}`}
                 >
-                  {m.text}
-                </motion.p>
+                  {msg.text}
+                </m.p>
               ))}
             </div>
-            <div className="mt-4 flex h-11 items-center rounded-full bg-white/10 px-4 text-[13px] text-white/40">Reply…</div>
+            <div className="mt-4 flex h-11 items-center rounded-full bg-white/10 px-4 text-[13px] text-white/60">Reply…</div>
           </div>
           {/* Buddy column with pinned Emergency */}
           <div className="order-first flex flex-row items-center justify-between gap-3 border-b border-white/10 p-4 sm:order-none sm:flex-col sm:justify-start sm:border-b-0 sm:border-l" style={{ background: PANEL }}>
@@ -94,14 +94,14 @@ export default function EmergencyScreen() {
 
         <AnimatePresence>
           {open && (
-            <motion.div
+            <m.div
               className="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-3 short:!p-2 sm:items-center sm:p-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onKeyDown={(e) => e.key === 'Escape' && close(false)}
             >
-              <motion.div
+              <m.div
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="em-title"
@@ -153,7 +153,7 @@ export default function EmergencyScreen() {
 
                 <AnimatePresence>
                   {chosen && (
-                    <motion.p
+                    <m.p
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
@@ -162,15 +162,15 @@ export default function EmergencyScreen() {
                       <ShieldCheck size={15} className="mt-[1px] shrink-0 text-[#C4A5FF]" aria-hidden />
                       In the live product this would {chosen.action.toLowerCase()}
                       {shareLoc ? ' and share your location' : ''}. This is a portfolio demo, so nothing is sent.
-                    </motion.p>
+                    </m.p>
                   )}
                 </AnimatePresence>
 
                 <button onClick={() => close(true)} className="mt-4 min-h-[44px] w-full short:!mt-2 rounded-full border border-white/20 text-[14px] font-semibold hover:bg-white/10">
                   I’m safe now, back to chat
                 </button>
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           )}
         </AnimatePresence>
       </div>

@@ -6,9 +6,9 @@ import { useEffect, useRef } from 'react'
  * (well away from the Capricorn), a lake that carries its glittering reflection, and grass and a leafy tree in
  * silhouette in front. A few faint stars, thin clouds and a rare shooting star tie it to the sky above.
  *
- * The water is alive: it sways gently, lines of light drift across it, and the moon's reflection shimmers. The pointer
- * (or a finger) sets off ripples wherever it moves over the lake; they spread, wobble the reflections they pass
- * through and fade, and a pointer resting on the water keeps dimpling it.
+ * The water is alive: it sways gently, lines of light drift across it, and the moon's reflection shimmers. A mouse
+ * pointer sets off ripples wherever it moves over the lake; they spread, wobble the reflections they pass through
+ * and fade, and a pointer resting on the water keeps dimpling it. Touch is ignored, so phones just watch the water.
  *
  * One canvas. The sky glow, moon, hills, water and tree are painted once per resize; only the stars, clouds, water,
  * tree and grass move, at about 30 fps while the footer is on screen and the tab is visible. Reduced motion shows a
@@ -456,7 +456,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     let lastX = -1e4 // where the last ripple it made was
     let lastY = -1e4
     let restFor = 0
-    let releaseAt = 0 // when a lifted finger stops counting
     const locate = () => {
       if (cx < -1e3) {
         px = -1e4
@@ -500,34 +499,11 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     const onOut = (e: PointerEvent) => {
       if (!e.relatedTarget && e.pointerType !== 'touch') cx = cy = -1e4
     }
-    const onTouch = (e: TouchEvent) => {
-      const t = e.touches[0]
-      if (!t) return
-      cx = t.clientX
-      cy = t.clientY
-      releaseAt = 0
-      if (e.type === 'touchstart') {
-        // a tap on the water always makes a ripple
-        locate()
-        if (onWater()) {
-          drop(px, py, 1)
-          lastX = px
-          lastY = py
-        }
-      }
-    }
-    const onTouchEnd = () => {
-      releaseAt = performance.now() + 300
-    }
 
     // ---------- simulation ----------
     let nextDrip = 4
     let nextMeteor = rand(8, 16)
     const step = (dt: number) => {
-      if (releaseAt && performance.now() > releaseAt) {
-        cx = cy = -1e4
-        releaseAt = 0
-      }
       locate()
       stir(dt)
       // now and then something touches the water on its own
@@ -736,9 +712,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
 
     window.addEventListener('pointermove', onMove, { passive: true })
     window.addEventListener('pointerout', onOut, { passive: true })
-    window.addEventListener('touchstart', onTouch, { passive: true })
-    window.addEventListener('touchmove', onTouch, { passive: true })
-    window.addEventListener('touchend', onTouchEnd, { passive: true })
 
     let raf = 0
     let last = 0
@@ -772,9 +745,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       io.disconnect()
       window.removeEventListener('pointermove', onMove)
       window.removeEventListener('pointerout', onOut)
-      window.removeEventListener('touchstart', onTouch)
-      window.removeEventListener('touchmove', onTouch)
-      window.removeEventListener('touchend', onTouchEnd)
       document.removeEventListener('visibilitychange', start)
     }
   }, [])

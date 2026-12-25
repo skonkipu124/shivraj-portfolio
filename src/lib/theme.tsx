@@ -26,7 +26,7 @@ function apply(next: Theme) {
 }
 
 /** Shared theme store: the class on <html> is the source of truth (set before paint by index.html). */
-export function setTheme(next: Theme) {
+function setTheme(next: Theme) {
   try {
     // Picking what the device already uses goes back to following the device.
     if (next === systemTheme()) localStorage.removeItem(KEY)

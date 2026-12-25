@@ -1,8 +1,9 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { AlertTriangle, Check, Eye, Film, ShieldCheck } from 'lucide-react'
 import { useState } from 'react'
 import { SITE } from '../config'
 import { EASE } from '../lib/motion'
+import SlidingMark from './SlidingMark'
 
 type Demo = 'peek' | 'filter' | 'alert' | 'reel'
 const TABS: { id: Demo; label: string }[] = [
@@ -24,7 +25,7 @@ function PeekDemo() {
           <span className="block h-2 w-2/3 rounded-full bg-line" />
         </div>
         <p className="mt-3 text-[12px] font-medium text-danger">Rejected · 75 — PA Required</p>
-        <motion.div
+        <m.div
           animate={{ opacity: on ? 0.25 : 1 }}
           transition={{ duration: 0.3, ease: EASE }}
           className="absolute bottom-2 right-2 top-2 w-[48%] rounded-md border border-line bg-surface p-2 shadow-[0_10px_24px_-14px_rgba(17,24,39,0.35)]"
@@ -32,7 +33,7 @@ function PeekDemo() {
           <p className="font-display text-[12px] font-bold text-ink">Side panel</p>
           <p className="mt-1 rounded bg-warn-tint px-1.5 py-1 text-[10.5px] text-warn">PA · Info requested</p>
           <p className="mt-1 rounded bg-teal-tint px-1.5 py-1 text-[10.5px] text-teal">Voicemail · Dr. Patel</p>
-        </motion.div>
+        </m.div>
       </div>
       <button
         onMouseDown={() => setOn(true)}
@@ -77,10 +78,10 @@ function FilterDemo() {
             </button>
           ))}
         </div>
-        <motion.ul layout className="space-y-1.5">
+        <m.ul layout className="space-y-1.5">
           <AnimatePresence initial={false} mode="popLayout">
             {list.map((p) => (
-              <motion.li
+              <m.li
                 layout
                 key={p.name}
                 initial={{ opacity: 0, y: 6 }}
@@ -99,10 +100,10 @@ function FilterDemo() {
                 >
                   {p.s}
                 </span>
-              </motion.li>
+              </m.li>
             ))}
           </AnimatePresence>
-        </motion.ul>
+        </m.ul>
       </div>
     </div>
   )
@@ -130,7 +131,7 @@ function AlertDemo() {
           />
         </label>
         <AnimatePresence mode="wait" initial={false}>
-          <motion.p
+          <m.p
             id="ds-msg"
             key={invalid ? 'bad' : 'ok'}
             role="status"
@@ -142,7 +143,7 @@ function AlertDemo() {
           >
             {invalid ? <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden /> : <Check size={14} className="mt-0.5 shrink-0" aria-hidden />}
             {invalid ? '2 pens every other week covers 28 days. Claim would reject for days-supply mismatch.' : 'Days supply matches quantity and sig.'}
-          </motion.p>
+          </m.p>
         </AnimatePresence>
         <p className="mt-3 text-[12px] text-muted">Try 28 to clear the alert.</p>
       </div>
@@ -192,7 +193,7 @@ export default function MotionShowcase() {
             }`}
           >
             {tab === t.id && (
-              <motion.span layoutId="ms-tab" className="absolute inset-0 rounded-full border border-teal-line bg-teal-tint" transition={{ duration: 0.35, ease: EASE }} />
+              <SlidingMark id="ms-tab" className="absolute inset-0 rounded-full border border-teal-line bg-teal-tint" />
             )}
             <span className="relative">{t.label}</span>
           </button>
@@ -200,7 +201,7 @@ export default function MotionShowcase() {
       </div>
       <div className="relative aspect-video max-h-[max(300px,calc(100svh-340px))] min-h-[300px] w-full bg-well">
         <AnimatePresence mode="wait">
-          <motion.div
+          <m.div
             key={tab}
             role="tabpanel"
             initial={{ opacity: 0, y: 6 }}
@@ -213,7 +214,7 @@ export default function MotionShowcase() {
             {tab === 'filter' && <FilterDemo />}
             {tab === 'alert' && <AlertDemo />}
             {tab === 'reel' && <ReelSlot />}
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
       <figcaption className="border-t border-line px-5 py-4 text-[14px] italic text-muted">

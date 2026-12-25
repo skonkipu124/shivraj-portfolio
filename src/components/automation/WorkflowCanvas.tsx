@@ -17,6 +17,7 @@ import {
   Truck,
   type LucideIcon,
 } from 'lucide-react'
+import { useInView } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import { STAGES, type FlowNode, type NodeKind, type Stage } from '../../data/automation'
 import { SHORT, useMedia } from '../../lib/useMedia'
@@ -44,7 +45,7 @@ type ViewProps = { active: number; statusOf: (i: number) => Status; onPick: (i: 
 
 const lineColor = (reached: boolean) => (reached ? '#4CCB7F' : '#858A9A')
 
-function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; status: Status }) {
+export function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; status: Status }) {
   const { Icon, color } = KIND[node.kind]
   const border =
     status === 'running'
@@ -74,7 +75,7 @@ function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; s
 function StageHead({ stage }: { stage: Stage }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-      <h4 className="!font-sans text-[14.5px] font-semibold !tracking-normal !text-white">{stage.title}</h4>
+      <h3 className="!font-sans text-[14.5px] font-semibold !tracking-normal !text-white">{stage.title}</h3>
       <span className="text-[13px] text-[#B4B8C5]">{stage.time}</span>
     </div>
   )
@@ -180,6 +181,7 @@ export default function WorkflowCanvas() {
   const [step, setStep] = useState<number | null>(null)
   const [playing, setPlaying] = useState(false)
   const root = useRef<HTMLDivElement>(null)
+  const inView = useInView(root)
   const panel = useRef<HTMLDivElement>(null)
   // Follow the running step down the page on small screens until the reader scrolls for themselves.
   const follow = useRef(false)
@@ -246,7 +248,7 @@ export default function WorkflowCanvas() {
   const ButtonIcon = playing ? Pause : finished ? RotateCcw : Play
 
   return (
-    <div ref={root} className="overflow-clip rounded-2xl border border-[#34363F] bg-[#17181D]">
+    <div ref={root} data-offscreen={!inView || undefined} className="overflow-clip rounded-2xl border border-[#34363F] bg-[#17181D]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34363F] px-4 py-3 short:!py-1.5 sm:px-5">
         <p className="text-[14px] font-medium text-[#E4E6ED]" role="status">
           {finished ? `Finished. All ${STEPS.length} steps done.` : step === null ? 'Ready to run' : `${playing ? 'Running' : 'Paused at'} step ${step + 1} of ${STEPS.length}`}

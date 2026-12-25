@@ -1,9 +1,10 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ArrowLeft, ArrowUp, ChevronRight, Lock, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useEffect, useRef, useState } from 'react'
 import type { CaseStudy, FlowStep } from '../../data/cases'
 import { EASE, Reveal } from '../../lib/motion'
+import SlidingMark from '../SlidingMark'
 
 export function SectionHead({ n, title, intro }: { n: string; title: string; intro?: string }) {
   return (
@@ -60,7 +61,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
               e.preventDefault()
               document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })
             }}
-            className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-2 px-3 text-[14px] font-medium transition-colors duration-200 ${
+            className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-1.5 px-2.5 text-[14px] font-medium transition-colors duration-200 ${
               active === s.id ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
             aria-current={active === s.id ? 'location' : undefined}
@@ -68,7 +69,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
             <span className="font-mono text-[11px] text-teal">{s.n}</span>
             {s.label}
             {active === s.id && (
-              <motion.span layoutId="subnav" className="glow-line absolute inset-x-3 bottom-0 h-[2px] bg-teal" transition={{ duration: 0.35, ease: EASE }} />
+              <SlidingMark id="subnav" className="glow-line absolute inset-x-2.5 bottom-0 h-[2px] bg-teal" />
             )}
           </a>
         ))}
@@ -87,11 +88,11 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
   )
 }
 
-export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'redesigned' }) {
+function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'redesigned' }) {
   return (
     <ol className="grid gap-3 md:grid-cols-5">
       {steps.map((s, i) => (
-        <motion.li
+        <m.li
           key={s.title}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -100,14 +101,14 @@ export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'red
             mode === 'legacy' ? 'border-dashed border-line-strong' : 'border-line'
           }`}
         >
-          <span className={`font-mono text-[11px] font-semibold ${mode === 'legacy' ? 'text-muted' : 'text-teal'}`}>
+          <span className={`font-mono text-[12px] font-semibold ${mode === 'legacy' ? 'text-muted' : 'text-teal'}`}>
             {String(i + 1).padStart(2, '0')}
           </span>
           <p className="mt-1 text-[14.5px] font-semibold leading-snug text-ink">{s.title}</p>
           <p className="mt-1 text-[13.5px] leading-snug text-body">{s.detail}</p>
           {s.pain && (
             <p className="mt-auto pt-3">
-              <span className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[11.5px] font-medium text-danger">
+              <span className="inline-flex items-center gap-1 rounded-full bg-danger-tint px-2 py-0.5 text-[12px] font-medium text-danger">
                 <TriangleAlert size={11} aria-hidden /> {s.pain}
               </span>
             </p>
@@ -119,7 +120,7 @@ export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'red
               aria-hidden
             />
           )}
-        </motion.li>
+        </m.li>
       ))}
     </ol>
   )
@@ -157,7 +158,7 @@ export function BeforeAfter({
               }`}
             >
               {mode === id && (
-                <motion.span layoutId="ba-pill" className="absolute inset-0 rounded-full border border-line bg-surface shadow-sm" transition={{ duration: 0.35, ease: EASE }} />
+                <SlidingMark id="ba-pill" className="absolute inset-0 rounded-full border border-line bg-surface shadow-sm" />
               )}
               <span className="relative">{label}</span>
             </button>
@@ -168,9 +169,9 @@ export function BeforeAfter({
         </p>
       </div>
       <AnimatePresence mode="wait">
-        <motion.div key={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: EASE }}>
+        <m.div key={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: EASE }}>
           <Flow steps={mode === 'legacy' ? c.legacy : c.redesigned} mode={mode} />
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   )

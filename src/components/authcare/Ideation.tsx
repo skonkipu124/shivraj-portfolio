@@ -1,18 +1,16 @@
 import { Check, X } from 'lucide-react'
 import { IDEAS, type Idea } from '../../data/authcare'
 import { Reveal } from '../../lib/motion'
+import Fold from '../case/Fold'
 import SwipeRow, { SWIPE_ITEM } from './SwipeRow'
 
-/** Design questions, each answered by comparing real screens. The chosen option is outlined. */
+/** Design questions, each answered by comparing real screens. The first shows its options; the others show the choice and fold the rest. */
 export default function Ideation() {
   return (
     <ol className="space-y-12">
-      {IDEAS.map((q) => (
-        <li key={q.question}>
-          <Reveal className="mb-5 max-w-[720px]">
-            <h4 className="text-[19px] font-bold leading-tight sm:text-[20px]">{q.question}</h4>
-            <p className="mt-2 text-[15.5px]">{q.answer}</p>
-          </Reveal>
+      {IDEAS.map((q, n) => {
+        const chosen = q.options.find((o) => o.chosen)
+        const options = (
           <SwipeRow label={q.question} cols={q.options.length === 3 ? 'sm:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-4'}>
             {q.options.map((o, i) => (
               <li key={o.name} className={`${SWIPE_ITEM} ${o.chosen ? 'max-sm:order-first' : ''}`}>
@@ -22,8 +20,22 @@ export default function Ideation() {
               </li>
             ))}
           </SwipeRow>
-        </li>
-      ))}
+        )
+        return (
+          <li key={q.question}>
+            <Reveal className="mb-5 max-w-[720px]">
+              <h4 className="text-[19px] font-bold leading-tight sm:text-[20px]">{q.question}</h4>
+              <p className="mt-2 text-[15.5px]">{q.answer}</p>
+              {n > 0 && chosen && (
+                <p className="mt-2 text-[15.5px]">
+                  <span className="font-semibold text-teal">I chose: {chosen.name}.</span> {chosen.note}
+                </p>
+              )}
+            </Reveal>
+            {n === 0 ? options : <Fold label={`Compare all ${q.options.length} options`}>{options}</Fold>}
+          </li>
+        )
+      })}
     </ol>
   )
 }

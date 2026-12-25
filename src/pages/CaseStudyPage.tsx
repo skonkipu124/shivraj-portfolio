@@ -1,28 +1,26 @@
 import { ArrowRight, ShieldCheck } from 'lucide-react'
 import type { ComponentType } from 'react'
-import { Link, Navigate, useParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
-import AuthcareBody, { AUTHCARE_SECTIONS } from '../components/authcare/AuthcareBody'
-import AutomationBody, { AUTOMATION_SECTIONS } from '../components/automation/AutomationBody'
 import { SectionHead, SubNav, type NavSection } from '../components/case/CaseParts'
-import EnlightenBody, { ENLIGHTEN_SECTIONS } from '../components/enlighten/EnlightenBody'
 import { CASES, type CaseStudy, type Slug } from '../data/cases'
 import { Reveal } from '../lib/motion'
+import { usePageMeta } from '../lib/usePageMeta'
 
-/** Each case study tells its story its own way; the hero, outcomes and footer link are shared. */
-const STORY: Record<Slug, { sections: NavSection[]; Body: ComponentType<{ c: CaseStudy }>; impactTitle: string }> = {
-  authcare: { sections: AUTHCARE_SECTIONS, Body: AuthcareBody, impactTitle: 'Outcomes, trade\u2011offs & next steps' },
-  'pharmacy-automation': { sections: AUTOMATION_SECTIONS, Body: AutomationBody, impactTitle: 'Results & trade-offs' },
-  'enlighten-me': { sections: ENLIGHTEN_SECTIONS, Body: EnlightenBody, impactTitle: 'Outcomes & learnings' },
+const IMPACT_TITLE: Record<Slug, string> = {
+  authcare: 'Outcomes, trade\u2011offs & next steps',
+  'pharmacy-automation': 'Results & trade-offs',
+  'enlighten-me': 'Outcomes & learnings',
 }
 
-export default function CaseStudyPage() {
-  const { slug } = useParams()
-  const c = CASES[slug as Slug]
-  if (!c) return <Navigate to="/" replace />
+export type StoryProps = { slug: Slug; sections: NavSection[]; Body: ComponentType<{ c: CaseStudy }> }
+
+/** Each case study tells its story its own way (`Body`); the hero, outcomes and footer links are shared. */
+export default function CaseStudyPage({ slug, sections, Body }: StoryProps) {
+  const c: CaseStudy = CASES[slug]
+  usePageMeta(`${c.title} case study`, c.summary)
   const others = Object.values(CASES).filter((o) => o.slug !== c.slug)
-  const { sections, Body, impactTitle } = STORY[c.slug]
   const isEn = c.slug === 'enlighten-me'
   const isAuto = c.slug === 'pharmacy-automation'
 
@@ -86,11 +84,11 @@ export default function CaseStudyPage() {
 
       {/* Outcomes, always the last section */}
       <section id="impact" className="page pt-20" style={{ scrollMarginTop: 68 }}>
-        <SectionHead n={sections[sections.length - 1].n} title={impactTitle} />
+        <SectionHead n={sections[sections.length - 1].n} title={IMPACT_TITLE[slug]} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
-              <p className="font-mono text-[11px] font-semibold text-teal">{isAuto ? 'RESULT' : 'OUTCOME'} {String(i + 1).padStart(2, '0')}</p>
+              <p className="font-mono text-[12px] font-semibold text-teal">{isAuto ? 'RESULT' : 'OUTCOME'} {String(i + 1).padStart(2, '0')}</p>
               <h3 className="mt-2 text-[18px] font-semibold">{o.title}</h3>
               <p className="mt-2 text-[15px]">{o.body}</p>
             </Reveal>

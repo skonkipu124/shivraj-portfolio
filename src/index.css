@@ -96,13 +96,20 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 60% at 30% 30%, #000 30%, transparent 75%);
 }
-.dark .card,
-.dark .glow-card {
+.dark .card {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 .dark .glow-hover { transition: box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms cubic-bezier(0.22, 1, 0.36, 1); }
-.dark .glow-hover:hover {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgb(var(--c-teal) / 0.25), 0 18px 60px -20px rgb(var(--c-teal) / 0.35);
+/* hover looks only apply where there is a real mouse: on a phone they would stick after a tap */
+@media (hover: hover) and (pointer: fine) {
+  .dark .glow-hover:hover {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgb(var(--c-teal) / 0.25), 0 18px 60px -20px rgb(var(--c-teal) / 0.35);
+  }
+  .dark .btn-primary:hover {
+    background-color: rgb(var(--c-teal));
+    color: rgb(var(--c-on-teal));
+    box-shadow: inset 0 0 0 1px rgb(var(--c-teal-hover) / 0.6), 0 10px 36px -4px rgb(var(--c-teal) / 0.7);
+  }
 }
 .dark .btn-primary {
   /* resting: quiet outline + colored text; hover: lights up to the solid glowing fill */
@@ -112,7 +119,6 @@
   transition: background-color 250ms cubic-bezier(0.22, 1, 0.36, 1), color 250ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.dark .btn-primary:hover,
 .dark .btn-primary:focus-visible {
   background-color: rgb(var(--c-teal));
   color: rgb(var(--c-on-teal));
@@ -241,6 +247,14 @@ html.theme-automation.dark body {
 }
 
 /* Accents alone: shared by each case study page and its card on the home page. */
+.accent-site {
+  --c-teal: 47 86 214;
+  --c-teal-tint: 239 243 255;
+}
+.dark .accent-site {
+  --c-teal: 122 162 255;
+  --c-teal-tint: 21 29 58;
+}
 html.theme-enlighten,
 .accent-enlighten {
   --c-teal: 123 63 196;         /* #7B3FC4 EnlightenME purple */
@@ -344,13 +358,17 @@ html.dark.theme-automation,
 }
 .btn-secondary::after { background: linear-gradient(100deg, transparent 0%, rgb(var(--c-teal) / 0.22) 50%, transparent 100%); }
 .dark .btn-secondary::after { background: linear-gradient(100deg, transparent 0%, rgb(255 255 255 / 0.22) 50%, transparent 100%); }
-.btn-primary:hover::after,
 .btn-primary:focus-visible::after,
-.btn-secondary:hover::after,
 .btn-secondary:focus-visible::after,
-.btn-shine:hover::after,
 .btn-shine:focus-visible::after {
   animation: btn-shine 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::after,
+  .btn-secondary:hover::after,
+  .btn-shine:hover::after {
+    animation: btn-shine 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 @keyframes btn-shine {
   0% { transform: translateX(-160%) skewX(-18deg); opacity: 1; }
@@ -479,4 +497,75 @@ html.dark.theme-automation,
 @keyframes flow-dots { to { stroke-dashoffset: -9; } }
 .flow-spin { animation: flow-spin 1.1s linear infinite; }
 @keyframes flow-spin { to { transform: rotate(360deg); } }
+[data-offscreen] .flow-line { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .flow-line, .flow-spin { animation: none; } }
+
+/* ── Loading: the opening screen in index.html, and the panel between pages (PageTransition.tsx) ── */
+.load-line {
+  display: block;
+  position: relative;
+  width: 120px;
+  height: 2px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgb(var(--c-teal) / 0.2);
+}
+.load-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--c-teal));
+  animation: load-line 0.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes load-line {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+#opening {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: rgb(var(--c-canvas));
+  color: rgb(var(--c-ink));
+  transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#opening svg { width: min(64vw, 300px); animation: opening-name 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.opened #opening svg { animation: none; }
+#opening.opening-done { opacity: 0; pointer-events: none; }
+@keyframes opening-name {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Slides up from below to cover the page, then carries on up and away. The site header stays in view. */
+.curtain {
+  position: fixed;
+  inset: 68px 0 auto;
+  z-index: 45;
+  display: flex;
+  height: 100lvh;
+  align-items: center;
+  background: rgb(var(--c-teal-tint));
+  will-change: transform;
+}
+.curtain-cover { animation: curtain-cover 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.curtain-lift { animation: curtain-lift 420ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.curtain-text { width: 100%; margin-top: -136px; }
+.curtain-cover .curtain-text { animation: curtain-text 280ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes curtain-cover { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes curtain-lift { from { transform: none; } to { transform: translateY(-101%); } }
+@keyframes curtain-text { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .load-line::after, #opening svg { animation: none; }
+  .curtain-cover { animation-name: curtain-fade; }
+  .curtain-lift { animation: curtain-fade 200ms reverse both; }
+  .curtain-cover .curtain-text { animation: none; }
+  @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
+}

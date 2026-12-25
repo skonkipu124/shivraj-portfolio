@@ -5,18 +5,21 @@ import { LOCATIONS } from '../../data/automation'
 import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead } from '../case/CaseParts'
+import KeyDecisions from '../case/KeyDecisions'
+import AutomationSystem from './AutomationSystem'
 import CourierButtonDemo from './CourierButtonDemo'
 import ReceiptParser from './ReceiptParser'
 import StaffScreens from './StaffScreens'
 import WorkflowCanvas from './WorkflowCanvas'
 
-export const AUTOMATION_SECTIONS = [
+export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
   { id: 'staff', n: '02', label: 'What Staff Do' },
   { id: 'workflow', n: '03', label: 'How It Works' },
   { id: 'receipt', n: '04', label: 'Reading Receipts' },
-  { id: 'decisions', n: '05', label: 'My Decisions' },
-  { id: 'impact', n: '06', label: 'Results & Trade-offs' },
+  { id: 'system', n: '05', label: 'Design System' },
+  { id: 'decisions', n: '06', label: 'Decisions' },
+  { id: 'impact', n: '07', label: 'Results' },
 ]
 
 const PROBLEM_ICON = { 'Cognitive Load': Users, 'System Fragmentation': Clock, 'Compliance / Error Risk': Keyboard }
@@ -43,6 +46,12 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
   }, [])
   return (
     <>
+      <div className="page pt-10">
+        <Reveal className="card p-6 sm:p-8">
+          <KeyDecisions c={c} />
+        </Reveal>
+      </div>
+
       <section id="problem" className="page pt-16" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="01"
@@ -142,8 +151,10 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
+      <AutomationSystem n="05" />
+
       <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 68 }}>
-        <SectionHead n="05" title="Why I took the AI out" intro="AI helped me build this faster, but I didn’t want patient information going through it." />
+        <SectionHead n="06" title="Why I took the AI out" intro="AI helped me build this faster, but I didn’t want patient information going through it." />
         <Reveal className="card p-6 sm:p-8">
           <ol className="grid gap-8 md:grid-cols-3">
             {AI_TO_CODE.map((s, i) => (
@@ -157,7 +168,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
           </ol>
         </Reveal>
 
-        <Reveal className="card mt-4 grid items-center gap-6 p-6 sm:p-8 lg:grid-cols-2">
+        <Reveal id="decision-copies" className="card mt-4 grid scroll-mt-[136px] items-center gap-6 p-6 sm:p-8 lg:grid-cols-2">
           <div>
             <h3 className="text-[22px] font-bold leading-tight">One copy for each location</h3>
             <p className="mt-2 text-[15.5px]">
@@ -177,7 +188,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
           </ul>
         </Reveal>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div id="decision-couriers" className="mt-6 grid scroll-mt-[136px] gap-4 md:grid-cols-3">
           {c.executionNotes.map((n, i) => (
             <Reveal key={n.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
               <h3 className="text-[16.5px] font-semibold">{n.title}</h3>

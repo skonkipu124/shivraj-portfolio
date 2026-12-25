@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Reveal } from '../../lib/motion'
+import Fold from '../case/Fold'
 import SwipeRow, { SWIPE_ITEM } from './SwipeRow'
 
 /*
@@ -228,10 +229,10 @@ const FRAMES: { title: string; note: string; alt: string; draw: ReactNode }[] = 
   },
 ]
 
-export default function Wireframes() {
+function Row({ frames, label }: { frames: typeof FRAMES; label: string }) {
   return (
-    <SwipeRow label="Wireframes" cols="sm:grid-cols-2 lg:grid-cols-3">
-      {FRAMES.map((f, i) => (
+    <SwipeRow label={label} cols="sm:grid-cols-2 lg:grid-cols-3">
+      {frames.map((f, i) => (
         <li key={f.title} className={SWIPE_ITEM}>
           <Reveal delay={(i % 3) * 0.06}>
             <div className="rounded-2xl border border-line bg-subtle p-2">
@@ -245,5 +246,17 @@ export default function Wireframes() {
         </li>
       ))}
     </SwipeRow>
+  )
+}
+
+/** The three that set the layout, then the rest on request. */
+export default function Wireframes() {
+  return (
+    <>
+      <Row label="Wireframes" frames={FRAMES.slice(0, 3)} />
+      <Fold label="See three more wireframes" className="mt-6">
+        <Row label="More wireframes" frames={FRAMES.slice(3)} />
+      </Fold>
+    </>
   )
 }

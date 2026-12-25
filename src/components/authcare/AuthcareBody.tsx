@@ -1,10 +1,13 @@
-import { ArrowRight, ArrowUpRight, ChevronDown, Eye, Lightbulb, ListChecks, PenLine } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Eye, Lightbulb, ListChecks, PenLine } from 'lucide-react'
 import cropDenied from '../../assets/authcare/crop-denied.webp'
 import cropLevels from '../../assets/authcare/crop-levels.webp'
 import { AUTHCARE_DEMO, SHOT, STAGES, WALKTHROUGH, WORDING } from '../../data/authcare'
 import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead } from '../case/CaseParts'
+import Fold from '../case/Fold'
+import KeyDecisions from '../case/KeyDecisions'
+import AuthcareSystem from './AuthcareSystem'
 import CompareSlider from './CompareSlider'
 import EvidenceCheck from './EvidenceCheck'
 import Evolution from './Evolution'
@@ -12,14 +15,15 @@ import Ideation from './Ideation'
 import LiveDemo from './LiveDemo'
 import Wireframes from './Wireframes'
 
-export const AUTHCARE_SECTIONS = [
+export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
-  { id: 'users', n: '02', label: 'Users & Process' },
+  { id: 'users', n: '02', label: 'Users' },
   { id: 'ideation', n: '03', label: 'Ideation' },
   { id: 'iteration', n: '04', label: 'Iteration' },
   { id: 'app', n: '05', label: 'Final App' },
-  { id: 'decisions', n: '06', label: 'Decisions' },
-  { id: 'impact', n: '07', label: 'Outcomes' },
+  { id: 'system', n: '06', label: 'Design System' },
+  { id: 'decisions', n: '07', label: 'Decisions' },
+  { id: 'impact', n: '08', label: 'Outcomes' },
 ]
 
 /** The whole story for someone who reads nothing else. */
@@ -98,6 +102,9 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
               </div>
             ))}
           </dl>
+          <div className="mt-6 border-t border-line pt-6">
+            <KeyDecisions c={c} />
+          </div>
         </Reveal>
         <Reveal className="fit-screen [--chrome:60px]">
           <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal" aria-label="Open the AuthCare live demo">
@@ -215,7 +222,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         <SubHead title="Low-fidelity wireframes" intro="Based on the original product requirements, with color and detail left out to focus on what goes where." />
         <Wireframes />
         <div className="mt-16">
-          <SubHead title="Options compared" intro="Each picture is a real screen from the app as I tried it that way. Select one to see it full size." />
+          <SubHead title="Options compared" intro="Each picture is a real screen from the app as I tried it that way." />
           <div className="mt-8">
             <Ideation />
           </div>
@@ -231,20 +238,13 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         <Reveal>
           <CompareSlider />
         </Reveal>
-        <details
-          className="group mt-8"
-          onToggle={(e) => {
-            if (e.currentTarget.open) e.currentTarget.querySelector('.card')?.scrollIntoView({ behavior: 'smooth' })
-          }}
+        <Fold
+          label="See all six versions and what each one taught me"
+          className="mt-8 [&_.card]:scroll-mt-[130px]"
+          onOpen={(el) => el.querySelector('.card')?.scrollIntoView({ behavior: 'smooth' })}
         >
-          <summary className="inline-flex min-h-[48px] cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal [&::-webkit-details-marker]:hidden">
-            See all six versions and what each one taught me
-            <ChevronDown size={18} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden />
-          </summary>
-          <div className="mt-5 [&>.card]:scroll-mt-[130px]">
-            <Evolution />
-          </div>
-        </details>
+          <Evolution />
+        </Fold>
       </section>
 
       <section id="app" className="page pt-20" style={{ scrollMarginTop: 68 }}>
@@ -279,9 +279,11 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
+      <AuthcareSystem n="06" />
+
       <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 68 }}>
-        <SectionHead n="06" title="Three decisions that shaped it" />
-        <Reveal className="card p-5 sm:p-8">
+        <SectionHead n="07" title="The three decisions, up close" />
+        <Reveal id="decision-words" className="card scroll-mt-[136px] p-5 sm:p-8">
           <h3 className="text-[22px] font-bold leading-tight">I simplified the words, then changed them back</h3>
           <p className="mt-2 max-w-read text-[15.5px]">
             I first swapped the jargon for everyday words. But the people using this read medical records all day, and “what the insurer needs” is vaguer to them than “payer criteria”. I went back to the terms they already use and cut only the ones that were just noise.
@@ -309,7 +311,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           </div>
         </Reveal>
 
-        <Reveal className="card mt-4 grid items-center overflow-hidden lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+        <Reveal id="decision-color" className="card mt-4 grid scroll-mt-[136px] items-center overflow-hidden lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
           <div className="p-5 sm:p-8">
             <h3 className="text-[22px] font-bold leading-tight">Color says how urgent, words say why</h3>
             <p className="mt-2 text-[15.5px]">
@@ -328,7 +330,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           />
         </Reveal>
 
-        <Reveal className="card mt-4 grid items-center overflow-hidden lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <Reveal id="decision-denial" className="card mt-4 grid scroll-mt-[136px] items-center overflow-hidden lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div className="p-5 sm:p-8">
             <h3 className="text-[22px] font-bold leading-tight">A denial is the start of the next task</h3>
             <p className="mt-2 max-w-read text-[15.5px]">
@@ -358,9 +360,8 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           <Reveal>
             <EvidenceCheck />
           </Reveal>
-          <Reveal className="card mt-4 p-5 sm:p-8">
-            <h3 className="text-[20px] font-bold leading-tight">Rules that hold everywhere</h3>
-            <ul className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
+          <Fold label="See the rules that hold everywhere" className="mt-5">
+            <ul className="card grid p-5 sm:p-8 gap-x-8 gap-y-3 md:grid-cols-2">
               {RULES.map((r) => (
                 <li key={r} className="flex gap-3 text-[15.5px] text-ink">
                   <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden />
@@ -368,7 +369,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </Fold>
         </div>
       </section>
     </>

@@ -1,4 +1,4 @@
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
@@ -19,9 +19,10 @@ import rxVideo from '../assets/pharmacy/delivery-loop.mp4'
 import rxVideoPoster from '../assets/pharmacy/delivery-loop-poster.jpg'
 import { GitHubLink } from '../components/ContactActions'
 import { SITE } from '../config'
-import { CASES, CASE_ORDER, type Slug } from '../data/cases'
+import { CASE_ACCENT, CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 import { useMedia } from '../lib/useMedia'
+import { usePageMeta } from '../lib/usePageMeta'
 
 const KPIS = [
   { value: 'M.Sc. UX/UI', label: 'Interaction Design & HCI Graduate' },
@@ -44,12 +45,6 @@ const CARD_VIDEO: Partial<Record<Slug, { src: string; poster: string; bg: string
     bg: 'bg-[#120A24]',
     label: 'EnlightenME brand video showing the homepage, AI buddy customization, and chat',
   },
-}
-
-/** Each card wears its case study's color; AuthCare keeps the site blue. */
-const CARD_ACCENT: Partial<Record<Slug, string>> = {
-  'pharmacy-automation': 'accent-automation',
-  'enlighten-me': 'accent-enlighten',
 }
 
 /** Icon shown above each metric on the work cards, keyed by the metric value. */
@@ -95,22 +90,22 @@ function BuildFlow({ steps, className = '' }: { steps: string[]; className?: str
   )
 }
 
-function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index: number; total: number; progress: MotionValue<number>; animate: boolean }) {
+function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number; total: number; progress: MotionValue<number> }) {
   const c = CASES[slug]
   const video = CARD_VIDEO[slug]
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
-  const scale = useTransform(progress, [index / total, 1], [1, reduce || !animate ? 1 : target])
+  const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : target])
   return (
-    <motion.article
+    <m.article
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: 0.45, ease: EASE }}
       whileHover={{ y: -4 }}
       style={{ scale, transformOrigin: 'top center' }}
-      className={`${CARD_ACCENT[slug] ?? ''} glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
+      className={`${CASE_ACCENT[slug] ?? ''} glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
     >
       {video ? (
         <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 lg:border-b-0 lg:border-r ${video.bg}`}>
@@ -183,19 +178,19 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
           </Link>
         </div>
       </div>
-    </motion.article>
+    </m.article>
   )
 }
 
 /** Scroll-stacking deck: on large screens each card pins below the nav, short enough to show its button, and the next slides over it. */
-function StackedWork({ animate }: { animate: boolean }) {
+function StackedWork() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   return (
     <div ref={ref} className="space-y-8 lg:space-y-20 lg:pb-10">
       {CASE_ORDER.map((s, i) => (
         <div key={s} className="[--step:24px] short:[--step:8px] [@media(min-width:1024px)_and_(min-height:560px)]:sticky" style={{ top: `calc(80px + ${i} * var(--step))` }}>
-          <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} animate={animate} />
+          <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
         </div>
       ))}
     </div>
@@ -222,7 +217,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   const short = MOBILE_SHORT[slug]
   const video = CARD_VIDEO[slug]
   return (
-    <article className={`${CARD_ACCENT[slug] ?? ''} flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]`}>
+    <article className={`${CASE_ACCENT[slug] ?? ''} flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]`}>
       {video ? (
         <div className={`relative min-h-[84px] flex-1 overflow-hidden border-b border-line ${video.bg}`}>
           <InViewVideo
@@ -267,12 +262,12 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
                 )}
                 <dt className="sr-only">{m.label}</dt>
                 <dd className="text-[15px] font-bold leading-tight text-teal">{m.value}</dd>
-                <dd className="mt-0.5 text-[11px] leading-snug text-muted" aria-hidden>{MOBILE_METRIC[m.label] ?? m.label}</dd>
+                <dd className="mt-0.5 text-[12px] leading-snug text-muted" aria-hidden>{MOBILE_METRIC[m.label] ?? m.label}</dd>
               </div>
             )
           })}
         </dl>
-        <BuildFlow steps={c.card.build} className="mt-3 text-[11.5px] font-medium leading-snug text-muted [@media(max-height:600px)]:hidden" />
+        <BuildFlow steps={c.card.build} className="mt-3 text-[12px] font-medium leading-snug text-muted [@media(max-height:600px)]:hidden" />
         <Link
           to={`/work/${c.slug}`}
           className="btn-shine mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-teal px-4 text-[15px] font-semibold text-on-teal shadow-[0_8px_20px_-10px_rgb(var(--c-teal)_/_0.5)] active:opacity-90"
@@ -395,7 +390,7 @@ function HeroPortrait() {
       </div>
 
       {HERO_TAGS.map((t) => (
-        <motion.div
+        <m.div
           key={t.label}
           className={`absolute ${t.pos} z-10 hidden sm:block`}
           animate={reduce ? undefined : { y: [0, -6, 0] }}
@@ -407,7 +402,7 @@ function HeroPortrait() {
             </span>
             {t.label}
           </span>
-        </motion.div>
+        </m.div>
       ))}
     </figure>
   )
@@ -433,6 +428,7 @@ function HeroTagRow() {
 }
 
 export default function Home() {
+  usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
   return (
     <Page>
@@ -535,7 +531,7 @@ export default function Home() {
               Two product concepts and one automation in daily use at four pharmacy locations. All patient details shown are made up.
             </p>
           </Reveal>
-          {desktopStack ? <StackedWork animate /> : <MobileStack />}
+          {desktopStack ? <StackedWork /> : <MobileStack />}
         </div>
       </section>
     </Page>
