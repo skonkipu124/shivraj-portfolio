@@ -3,11 +3,12 @@ import { HeartPulse, MapPin, MessageSquareHeart, Phone, ShieldCheck, Siren, X } 
 import { useEffect, useRef, useState } from 'react'
 import { EASE } from '../../lib/motion'
 import BrowserFrame from '../BrowserFrame'
-import { Bubble, PillButton } from './kit'
-import { styleVars } from './tokens'
 import danny from '../../assets/enlighten-me/danny.webp'
 
-const PANEL = 'var(--en-sheet)'
+/* Style 2 tokens from the EnlightenME style guide. */
+const NAVY = '#0E1322'
+const PANEL = '#161C2E'
+const GRAD = 'linear-gradient(90deg,#C4A5FF,#F0A6CA)'
 
 const OPTIONS = [
   { id: 'crisis', icon: Phone, title: 'I’m having thoughts of suicide or self-harm', action: 'Call or text 988', note: 'Suicide & Crisis Lifeline' },
@@ -50,30 +51,37 @@ export default function EmergencyScreen() {
 
   return (
     <BrowserFrame title="EnlightenME · Chat with Danny" badge="Sample data">
-      <div className="relative overflow-hidden text-white" style={{ ...styleVars('final'), background: 'var(--en-night)' }}>
+      <div className="relative overflow-hidden text-white" style={{ background: NAVY }}>
         <div className={`grid transition-[min-height] duration-300 sm:grid-cols-[minmax(0,1fr)_180px] ${open ? 'min-h-[760px] sm:min-h-[clamp(440px,calc(var(--fit)-38px),600px)]' : 'min-h-[440px] short:!min-h-[425px]'}`}>
           {/* Chat */}
           <div className="flex flex-col p-4 sm:p-5">
             <p className="text-[12px] text-white/50">Issue with breathing · Today</p>
             <div className="mt-3 flex-1 space-y-2.5" aria-live="polite">
               {msgs.map((m, i) => (
-                <motion.div
+                <motion.p
                   key={i}
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.3, ease: EASE }}
+                  className={`w-fit max-w-[85%] rounded-xl px-3 py-2 text-[13.5px] leading-snug ${m.from === 'me' ? 'ml-auto bg-white text-[#0E1322]' : 'bg-[#4F46E5]'}`}
                 >
-                  <Bubble from={m.from}>{m.text}</Bubble>
-                </motion.div>
+                  {m.text}
+                </motion.p>
               ))}
             </div>
             <div className="mt-4 flex h-11 items-center rounded-full bg-white/10 px-4 text-[13px] text-white/60">Reply…</div>
           </div>
           {/* Buddy column with pinned Emergency */}
           <div className="order-first flex flex-row items-center justify-between gap-3 border-b border-white/10 p-4 sm:order-none sm:flex-col sm:justify-start sm:border-b-0 sm:border-l" style={{ background: PANEL }}>
-            <PillButton ref={btnRef} pulse onClick={() => setOpen(true)} className="sm:w-full">
+            <button
+              ref={btnRef}
+              onClick={() => setOpen(true)}
+              className="relative inline-flex min-h-[44px] items-center gap-2 rounded-full px-4 text-[14px] font-bold text-[#2A1240] sm:w-full sm:justify-center"
+              style={{ background: GRAD }}
+            >
+              <span className="absolute inset-0 animate-ping rounded-full opacity-30 motion-reduce:hidden" style={{ background: GRAD }} aria-hidden />
               <Siren size={16} aria-hidden /> Emergency
-            </PillButton>
+            </button>
             <div className="flex items-center gap-3 sm:mt-4 sm:flex-col sm:gap-2 sm:text-center">
               <img src={danny} loading="lazy" alt="Danny, a friendly 3D character with orange hair" className="h-20 w-auto shrink-0 sm:h-[210px]" />
               <div>
@@ -122,9 +130,9 @@ export default function EmergencyScreen() {
                       key={o.id}
                       onClick={() => setPicked(o.id)}
                       aria-pressed={picked === o.id}
-                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border p-3 text-left short:!py-1.5 transition ${picked === o.id ? 'border-[color:var(--en-accentEnd)] bg-white/10' : 'border-white/10 hover:bg-white/5'}`}
+                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border p-3 text-left short:!py-1.5 transition ${picked === o.id ? 'border-[#F0A6CA] bg-white/10' : 'border-white/10 hover:bg-white/5'}`}
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[color:var(--en-accentEnd)]">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#F0A6CA]">
                         <o.icon size={17} aria-hidden />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -140,7 +148,7 @@ export default function EmergencyScreen() {
                 <label className="mt-3 flex short:!mt-1.5 min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-white/10 px-3 text-[13px]">
                   <MapPin size={16} className="text-white/60" aria-hidden />
                   <span className="flex-1">Share my location with responders</span>
-                  <input type="checkbox" checked={shareLoc} onChange={(e) => setShareLoc(e.target.checked)} className="h-4 w-4 accent-[var(--en-accent)]" />
+                  <input type="checkbox" checked={shareLoc} onChange={(e) => setShareLoc(e.target.checked)} className="h-4 w-4 accent-[#C4A5FF]" />
                 </label>
 
                 <AnimatePresence>
@@ -151,7 +159,7 @@ export default function EmergencyScreen() {
                       exit={{ opacity: 0, height: 0 }}
                       className="mt-3 flex gap-2 overflow-hidden rounded-xl bg-white/5 p-3 short:!mt-1.5 short:!py-2 text-[12.5px] text-white/75"
                     >
-                      <ShieldCheck size={15} className="mt-[1px] shrink-0 text-[color:var(--en-accent)]" aria-hidden />
+                      <ShieldCheck size={15} className="mt-[1px] shrink-0 text-[#C4A5FF]" aria-hidden />
                       In the live product this would {chosen.action.toLowerCase()}
                       {shareLoc ? ' and share your location' : ''}. This is a portfolio demo, so nothing is sent.
                     </motion.p>
