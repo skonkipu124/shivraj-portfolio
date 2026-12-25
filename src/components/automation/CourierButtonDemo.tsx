@@ -1,18 +1,13 @@
-import { Check, CircleDotDashed, File, Folder, FolderX, Play, Printer, RotateCcw, Truck } from 'lucide-react'
+import { Check, FolderX, Printer } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { COURIERS, PAID_ORDERS, type Courier } from '../../data/automation'
 import BrowserFrame from '../BrowserFrame'
+import { CourierChoice, DeliveryTag, FolderTile, OrderStatus, ReceiptButton, RunButton, type OrderState, type RunState } from './kit'
 
-type Phase = 'filing' | 'running' | 'done'
-
-function OrderStatus({ courier, done, readable }: { courier?: Courier; done: boolean; readable: boolean }) {
-  if (done && courier && !readable) return <span className="text-right text-[13px] font-medium text-danger">Not processed</span>
-  if (courier) return <span className={`text-right text-[13px] font-medium ${done ? 'text-ok' : 'text-teal'}`}>{done ? 'Slip ready' : `Saved · ${courier}`}</span>
-  return (
-    <span className="inline-flex items-center justify-end gap-1.5 text-[13px] text-body">
-      <CircleDotDashed size={14} className="text-warn" aria-hidden /> In progress
-    </span>
-  )
+const stateOf = (courier: Courier | undefined, done: boolean, readable: boolean): OrderState => {
+  if (!courier) return 'open'
+  if (!done) return 'saved'
+  return readable ? 'ready' : 'failed'
 }
 
 /** Recreates the staff side: file each paid receipt under a courier, then run every folder at once. Orders are invented. */
@@ -20,7 +15,7 @@ export default function CourierButtonDemo() {
   const [filed, setFiled] = useState<Record<string, Courier>>({})
   const [selected, setSelected] = useState(PAID_ORDERS[0].id)
   const [menu, setMenu] = useState(false)
-  const [phase, setPhase] = useState<Phase>('filing')
+  const [phase, setPhase] = useState<RunState>('filing')
 
   useEffect(() => {
     if (phase !== 'running') return
@@ -72,12 +67,10 @@ export default function CourierButtonDemo() {
                           <span className="text-[13px] text-muted">{o.id}</span>
                         </span>
                         <span className="hidden sm:block">
-                          <span className="inline-flex items-center gap-1 rounded bg-[#FCE4EC] px-1.5 py-0.5 text-[12px] font-medium text-[#9D1C4F] dark:bg-[#3D1626] dark:text-[#FF9DBF]">
-                            <Truck size={12} aria-hidden /> Delivery
-                          </span>
+                          <DeliveryTag />
                           <span className="block text-[12px] text-muted">{o.service}</span>
                         </span>
-                        <OrderStatus courier={filed[o.id]} done={phase === 'done'} readable={o.readable} />
+                        <OrderStatus state={stateOf(filed[o.id], phase === 'done', o.readable)} courier={filed[o.id]} />
                       </button>
                     </li>
                   )
@@ -85,31 +78,11 @@ export default function CourierButtonDemo() {
               </ul>
               <div className="mt-auto flex min-h-[72px] items-center justify-end gap-2.5 border-t border-line p-3">
                 {menu && phase === 'filing' ? (
-                  <div role="group" aria-label={`How to send ${sel.patient}’s order`} className="grid flex-1 grid-cols-2 gap-1.5">
-                    {COURIERS.map((c) => (
-                      <button
-                        key={c}
-                        type="button"
-                        onClick={() => file(c)}
-                        className="min-h-[44px] rounded-lg border border-line bg-surface text-[14px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
-                      >
-                        {c}
-                      </button>
-                    ))}
-                  </div>
+                  <CourierChoice couriers={COURIERS} label={`How to send ${sel.patient}’s order`} onPick={(c) => file(c as Courier)} />
                 ) : (
                   phase === 'filing' && <p className="flex-1 text-right text-[13.5px] text-muted">Courier or UPS?</p>
                 )}
-                <button
-                  type="button"
-                  disabled={phase !== 'filing'}
-                  aria-expanded={menu}
-                  aria-label="Delivery options"
-                  onClick={() => setMenu(!menu)}
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#7A838A] text-white shadow-md transition-colors enabled:hover:bg-[#656D74] disabled:opacity-50"
-                >
-                  <File size={20} aria-hidden />
-                </button>
+                <ReceiptButton open={menu} disabled={phase !== 'filing'} onClick={() => setMenu(!menu)} />
               </div>
             </div>
           </div>
@@ -118,22 +91,14 @@ export default function CourierButtonDemo() {
             <h3 className="text-[16.5px] font-semibold">2. Run every folder at once</h3>
             <ul className="mt-3 grid grid-cols-2 gap-2">
               {COURIERS.map((c) => (
-                <li key={c} className="rounded-lg border border-line bg-surface p-3">
-                  <Folder size={18} className="text-teal" aria-hidden />
-                  <span className="mt-1.5 block text-[14px] font-medium leading-tight text-ink">{c}</span>
-                  <span className="text-[13px] text-muted">{saved.filter((o) => filed[o.id] === c).length} saved</span>
+                <li key={c}>
+                  <FolderTile name={c} count={saved.filter((o) => filed[o.id] === c).length} />
                 </li>
               ))}
             </ul>
-            <button
-              type="button"
-              disabled={phase === 'running' || saved.length === 0}
-              onClick={() => (phase === 'done' ? reset() : setPhase('running'))}
-              className="mt-3 inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-teal px-5 text-[15px] font-semibold text-on-teal transition-colors enabled:hover:bg-teal-hover disabled:opacity-50"
-            >
-              {phase === 'done' ? <RotateCcw size={16} aria-hidden /> : <Play size={16} aria-hidden />}
-              {phase === 'filing' ? 'Run' : phase === 'running' ? 'Creating slips…' : 'Start again'}
-            </button>
+            <div className="mt-3">
+              <RunButton state={phase} disabled={saved.length === 0} onClick={() => (phase === 'done' ? reset() : setPhase('running'))} />
+            </div>
 
             <div className="mt-3 flex-1 rounded-lg border border-line bg-surface p-4" aria-live="polite">
               {phase !== 'done' ? (

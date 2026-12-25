@@ -7,6 +7,7 @@ import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead } from '../case/CaseParts'
 import Fold from '../case/Fold'
 import KeyDecisions from '../case/KeyDecisions'
+import AuthcareSystem from './AuthcareSystem'
 import CompareSlider from './CompareSlider'
 import EvidenceCheck from './EvidenceCheck'
 import Evolution from './Evolution'
@@ -16,12 +17,13 @@ import Wireframes from './Wireframes'
 
 export const AUTHCARE_SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
-  { id: 'users', n: '02', label: 'Users & Process' },
+  { id: 'users', n: '02', label: 'Users' },
   { id: 'ideation', n: '03', label: 'Ideation' },
   { id: 'iteration', n: '04', label: 'Iteration' },
   { id: 'app', n: '05', label: 'Final App' },
-  { id: 'decisions', n: '06', label: 'Decisions' },
-  { id: 'impact', n: '07', label: 'Outcomes' },
+  { id: 'system', n: '06', label: 'Design System' },
+  { id: 'decisions', n: '07', label: 'Decisions' },
+  { id: 'impact', n: '08', label: 'Outcomes' },
 ]
 
 /** The whole story for someone who reads nothing else. */
@@ -277,8 +279,10 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
+      <AuthcareSystem n="06" />
+
       <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 68 }}>
-        <SectionHead n="06" title="The three decisions, up close" />
+        <SectionHead n="07" title="The three decisions, up close" />
         <Reveal id="decision-words" className="card scroll-mt-[136px] p-5 sm:p-8">
           <h3 className="text-[22px] font-bold leading-tight">I simplified the words, then changed them back</h3>
           <p className="mt-2 max-w-read text-[15.5px]">

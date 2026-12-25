@@ -6,6 +6,7 @@ import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead } from '../case/CaseParts'
 import KeyDecisions from '../case/KeyDecisions'
+import AutomationSystem from './AutomationSystem'
 import CourierButtonDemo from './CourierButtonDemo'
 import ReceiptParser from './ReceiptParser'
 import StaffScreens from './StaffScreens'
@@ -16,8 +17,9 @@ export const AUTOMATION_SECTIONS = [
   { id: 'staff', n: '02', label: 'What Staff Do' },
   { id: 'workflow', n: '03', label: 'How It Works' },
   { id: 'receipt', n: '04', label: 'Reading Receipts' },
-  { id: 'decisions', n: '05', label: 'My Decisions' },
-  { id: 'impact', n: '06', label: 'Results & Trade-offs' },
+  { id: 'system', n: '05', label: 'Design System' },
+  { id: 'decisions', n: '06', label: 'Decisions' },
+  { id: 'impact', n: '07', label: 'Results' },
 ]
 
 const PROBLEM_ICON = { 'Cognitive Load': Users, 'System Fragmentation': Clock, 'Compliance / Error Risk': Keyboard }
@@ -149,8 +151,10 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
+      <AutomationSystem n="05" />
+
       <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 68 }}>
-        <SectionHead n="05" title="Why I took the AI out" intro="AI helped me build this faster, but I didn’t want patient information going through it." />
+        <SectionHead n="06" title="Why I took the AI out" intro="AI helped me build this faster, but I didn’t want patient information going through it." />
         <Reveal className="card p-6 sm:p-8">
           <ol className="grid gap-8 md:grid-cols-3">
             {AI_TO_CODE.map((s, i) => (

@@ -60,7 +60,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
               e.preventDefault()
               document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })
             }}
-            className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-2 px-3 text-[14px] font-medium transition-colors duration-200 ${
+            className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-1.5 px-2.5 text-[14px] font-medium transition-colors duration-200 ${
               active === s.id ? 'text-ink' : 'text-muted hover:text-ink'
             }`}
             aria-current={active === s.id ? 'location' : undefined}
@@ -68,7 +68,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
             <span className="font-mono text-[11px] text-teal">{s.n}</span>
             {s.label}
             {active === s.id && (
-              <motion.span layoutId="subnav" className="glow-line absolute inset-x-3 bottom-0 h-[2px] bg-teal" transition={{ duration: 0.35, ease: EASE }} />
+              <motion.span layoutId="subnav" className="glow-line absolute inset-x-2.5 bottom-0 h-[2px] bg-teal" transition={{ duration: 0.35, ease: EASE }} />
             )}
           </a>
         ))}

@@ -7,6 +7,7 @@ import { BeforeAfter, SectionHead, Surface } from '../case/CaseParts'
 import KeyDecisions from '../case/KeyDecisions'
 import FigmaPrototype from '../sandboxes/FigmaPrototype'
 import EmergencyShowcase from './EmergencyShowcase'
+import EnlightenSystem from './EnlightenSystem'
 import EnlightenFlow from './EnlightenFlow'
 import MotionVideo from './MotionVideo'
 import enPoster from '../../assets/enlighten-me/01-homepage.webp'
@@ -14,11 +15,12 @@ import enVideo from '../../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../../assets/enlighten-me/brand-poster.jpg'
 
 export const ENLIGHTEN_SECTIONS = [
-  { id: 'problem', n: '01', label: 'Problem & Research' },
+  { id: 'problem', n: '01', label: 'Problem' },
   { id: 'process', n: '02', label: 'Design Process' },
   { id: 'solution', n: '03', label: 'The Solution' },
   { id: 'safety', n: '04', label: 'Designing for Safety' },
-  { id: 'impact', n: '05', label: 'Outcomes & Learnings' },
+  { id: 'system', n: '05', label: 'Design System' },
+  { id: 'impact', n: '06', label: 'Outcomes' },
 ]
 
 const PROBLEM_ICON = { 'Cognitive Load': Compass, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
@@ -185,6 +187,9 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
         />
         <EmergencyShowcase />
       </section>
+
+      {/* 05 Design system */}
+      <EnlightenSystem n="05" />
     </>
   )
 }

@@ -45,7 +45,7 @@ type ViewProps = { active: number; statusOf: (i: number) => Status; onPick: (i: 
 
 const lineColor = (reached: boolean) => (reached ? '#4CCB7F' : '#858A9A')
 
-function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; status: Status }) {
+export function NodeIcon({ node, active, status }: { node: FlowNode; active: boolean; status: Status }) {
   const { Icon, color } = KIND[node.kind]
   const border =
     status === 'running'
