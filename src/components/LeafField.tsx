@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { COLORS, leafPath, type Shape } from '../lib/leaves'
+import { hasMargins, laneX } from '../lib/lanes'
+import { LEAF_COLORS, leafPath, PETAL_COLORS, type Shape } from '../lib/leaves'
 
 /**
- * Light-mode counterpart to the night sky: a handful of autumn leaves drifting down the page.
+ * Light-mode counterpart to the night sky: a handful of sage leaves and lavender petals drifting down the page.
  * Each leaf sways side to side as it falls, slowly turns, and tumbles (flips over) like a real
- * leaf catching the air. Kept sparse and soft so it stays in the background.
+ * leaf catching the air. Kept sparse and soft so it stays in the background. On case studies (`quiet`) they fall in
+ * the margins beside the text; where there are no margins, on phones, there are fewer and they are fainter.
  *
  * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
  * and draws a still scatter of leaves when the user prefers reduced motion.
@@ -49,16 +51,20 @@ function drawLeaf(ctx: CanvasRenderingContext2D, l: Leaf, t: number, still: bool
   leafPath(ctx, l.shape, l.size)
   ctx.fill()
   // midrib and stem
-  ctx.strokeStyle = `rgba(120, 70, 35, ${a * 0.55})`
+  if (l.shape === 'petal') {
+    ctx.restore()
+    return
+  }
+  ctx.strokeStyle = `rgba(52, 88, 66, ${a * 0.55})`
   ctx.lineWidth = 0.7
   ctx.beginPath()
   ctx.moveTo(0, -l.size * 0.8)
-  ctx.lineTo(0, l.size * (l.shape === 'maple' ? 0.85 : 1.05))
+  ctx.lineTo(0, l.size * 1.05)
   ctx.stroke()
   ctx.restore()
 }
 
-export default function LeafField() {
+export default function LeafField({ quiet }: { quiet: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -72,15 +78,15 @@ export default function LeafField() {
     let leaves: Leaf[] = []
 
     const make = (y: number): Leaf => {
-      const shape: Shape = Math.random() < 0.4 ? 'maple' : Math.random() < 0.5 ? 'oval' : 'birch'
+      const shape: Shape = Math.random() < 0.35 ? 'petal' : Math.random() < 0.6 ? 'oval' : 'birch'
       const small = w < 640
       return {
-        x: rand(0, w),
+        x: laneX(w, quiet, 60),
         y,
-        size: (shape === 'maple' ? rand(11, 16) : rand(9, 13)) * (small ? 0.85 : 1),
+        size: rand(9, 13) * (small ? 0.85 : 1),
         shape,
-        color: pick(COLORS),
-        alpha: rand(0.32, 0.5),
+        color: pick(shape === 'petal' ? PETAL_COLORS : LEAF_COLORS),
+        alpha: rand(0.32, 0.5) * (quiet && !hasMargins(w) ? 0.55 : 1),
         vy: rand(22, 42),
         swayA: rand(18, 50),
         swayF: rand(0.5, 1.1),
@@ -94,7 +100,7 @@ export default function LeafField() {
 
     const seed = () => {
       // just a few: ~1 leaf per 110k px², so a laptop gets ~10 and a phone ~5
-      const count = Math.min(12, Math.max(5, Math.round((w * h) / 110000)))
+      const count = Math.min(12, Math.max(5, Math.round((w * h) / 110000))) >> (quiet ? 1 : 0)
       leaves = Array.from({ length: count }, () => make(rand(-20, h)))
     }
 
@@ -161,7 +167,7 @@ export default function LeafField() {
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', onVisibility)
     }
-  }, [])
+  }, [quiet])
 
   return (
     <canvas

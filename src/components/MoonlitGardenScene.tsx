@@ -1,17 +1,22 @@
 import { useEffect, useRef } from 'react'
+import { fireflySprite, glowOf, makeFirefly, moveFirefly, type Area, type Firefly } from '../lib/fireflies'
+import { NIGHT, plantGarden, type Garden } from '../lib/garden'
 
 /**
- * Dark-mode footer: a night lake under the Capricorn, in a flat, wallpaper style. The sky stays the footer's own and
+ * Dark-mode footer, the night shift: the healing garden by moonlight, on the shore of a lake under the Capricorn, in
+ * a flat, wallpaper style. The sky stays the footer's own and
  * this adds the land below it: blue ranges fading back into a faint glow on the horizon, a small moon low on the left
- * (well away from the Capricorn), a lake that carries its glittering reflection, and grass and a leafy tree in
- * silhouette in front. A few faint stars, thin clouds and a rare shooting star tie it to the sky above.
+ * (well away from the Capricorn), a lake that carries its glittering reflection, and a leafy tree in silhouette. The
+ * same beds of lavender, chamomile and foxglove as by day (see lib/garden) stand along the shore, silvery blue now,
+ * with a few slow fireflies over them. Faint stars and thin clouds tie it to the sky above.
  *
  * The water is alive: it sways gently, lines of light drift across it, and the moon's reflection shimmers. A mouse
  * pointer sets off ripples wherever it moves over the lake; they spread, wobble the reflections they pass through
- * and fade, and a pointer resting on the water keeps dimpling it. Touch is ignored, so phones just watch the water.
+ * and fade, and a pointer resting on the water keeps dimpling it. The flowers lean out of its way, and fireflies near
+ * it light up and drift off. Phones and tablets have none of that and just watch the garden move.
  *
  * One canvas. The sky glow, moon, hills, water and tree are painted once per resize; only the stars, clouds, water,
- * tree and grass move, at about 30 fps while the footer is on screen and the tab is visible. Reduced motion shows a
+ * tree, plants and fireflies move, at about 30 fps while the footer is on screen and the tab is visible. Reduced motion shows a
  * still frame.
  */
 
@@ -27,11 +32,12 @@ type Blade = { x: number; h: number; w: number; bend: number; ph: number }
 /** a mountain on a ridgeline: where its top is (as a fraction of the width), how high, and how far each side runs */
 type Peak = [x: number, h: number, left: number, right: number]
 type Cloud = { img: HTMLCanvasElement; x: number; y: number; w: number; h: number; v: number }
-type Meteor = { x: number; y: number; vx: number; vy: number; age: number; life: number; len: number }
 
+/** css px across a firefly's glow */
+const FLY = 46
 /** the grass and the near shore; the strip under the scene (Footer) continues it in the same colour */
-const SHORE = '#05090F'
-const GLOW = '48, 104, 136'
+const SHORE = '#050E12'
+const GLOW = '50, 112, 128'
 const LIGHT = '172, 214, 244'
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
@@ -52,7 +58,7 @@ function rng(seed: number) {
   }
 }
 
-export default function NightLakeScene({ className = '' }: { className?: string }) {
+export default function MoonlitGardenScene({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -90,7 +96,10 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     let blades: Blade[] = []
     let clouds: Cloud[] = []
     let ripples: Ripple[] = []
-    let meteor: Meteor | null = null
+    let garden: Garden | null = null
+    let flies: Firefly[] = []
+    let light: HTMLCanvasElement | null = null
+    let air: Area = { x0: 0, y0: 0, x1: 0, y1: 0 } // where the fireflies stay
 
     // ---------- shapes ----------
     /**
@@ -190,10 +199,10 @@ export default function NightLakeScene({ className = '' }: { className?: string 
 
     const paintLand = () => {
       const g = canvasFor(land, w, lake + 2)
-      fillDown(g, far, lake + 2, '#27526D')
-      fillDown(g, mid, lake + 2, '#1C3D56')
-      fillDown(g, isle, lake + 2, '#132D44')
-      fillDown(g, hill, lake + 2, '#0D1F33')
+      fillDown(g, far, lake + 2, '#28566A')
+      fillDown(g, mid, lake + 2, '#1D4152')
+      fillDown(g, isle, lake + 2, '#133140')
+      fillDown(g, hill, lake + 2, '#0C222E')
     }
 
     const paintWater = () => {
@@ -201,9 +210,9 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       const wh = h - lake
       const g = canvasFor(water, ww, wh)
       const base = g.createLinearGradient(0, 0, 0, wh)
-      base.addColorStop(0, '#26506C')
-      base.addColorStop(0.3, '#18395A')
-      base.addColorStop(1, '#0A1828')
+      base.addColorStop(0, '#275468')
+      base.addColorStop(0.3, '#173F54')
+      base.addColorStop(1, '#091B24')
       g.fillStyle = base
       g.fillRect(0, 0, ww, wh)
       mirror(g, far, 'rgba(14, 34, 52, 0.5)')
@@ -422,7 +431,7 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       const gr = rng(47)
       for (let cxp = -20 * k; cxp < w + 20; cxp += (24 + gr() * 40) * Math.max(0.7, k)) {
         const right = smooth(w * 0.55, w * 0.92, cxp)
-        const H = (34 + gr() * 62) * k * (1 - 0.6 * right)
+        const H = (22 + gr() * 34) * k * (1 - 0.6 * right)
         const n = Math.round((7 + gr() * 9) * (1 - 0.5 * right))
         for (let i = 0; i < n; i++) {
           const off = (gr() - 0.5) * 2
@@ -441,6 +450,11 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       paintLand()
       paintWater()
       paintTree()
+      const size = Math.max(0.62, k * Math.min(1, Math.max(0.72, w / 900)))
+      garden = plantGarden({ w, ground: band + 3, k: size * 0.92, dpr, palette: NIGHT, gaps: [[mx - 2.2 * mr, mx + 2.2 * mr]] })
+      light = fireflySprite(FLY * dpr)
+      air = { x0: 0.04 * w, y0: 0.42 * h, x1: 0.94 * w, y1: band - 34 * k }
+      flies = Array.from({ length: w < 640 ? 5 : 9 }, () => makeFirefly(air, Math.max(0.75, s)))
       const cs = Math.max(0.6, s)
       clouds = [
         { fx: 0.16, y: 104, cw: 320, ch: 12, v: 2.2, seed: 40 },
@@ -502,10 +516,25 @@ export default function NightLakeScene({ className = '' }: { className?: string 
 
     // ---------- simulation ----------
     let nextDrip = 4
-    let nextMeteor = rand(8, 16)
-    const step = (dt: number) => {
+    const step = (dt: number, t: number) => {
+      const was = px
       locate()
       stir(dt)
+      const active = px > -40 && px < w + 40 && py > 0 && py < h + 20
+      const vx = active && was > -1e3 && dt > 0 ? Math.max(-500, Math.min(500, (px - was) / dt)) * 0.45 : 0
+      garden?.move(dt, { x: px, y: py, vx, active })
+      for (const f of flies) {
+        moveFirefly(f, air, t, dt)
+        // one that the pointer comes close to lights up and drifts off
+        const dx = f.x - px
+        const dy = f.y - py
+        const d = Math.hypot(dx, dy)
+        if (!active || d > 90) continue
+        const push = (1 - d / 90) * 60 * dt
+        f.x += (dx / (d || 1)) * push
+        f.y += (dy / (d || 1)) * push
+        if (glowOf(f) === 0) f.at = 0
+      }
       // now and then something touches the water on its own
       nextDrip -= dt
       if (nextDrip <= 0) {
@@ -521,20 +550,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       for (const c of clouds) {
         c.x += c.v * dt
         if (c.x + c.w < 0) c.x += w + c.w + 60
-      }
-      // a rare, faint shooting star
-      nextMeteor -= dt
-      if (!meteor && nextMeteor <= 0) {
-        const a = rand(0.22, 0.42)
-        const v = rand(240, 320) * Math.max(0.7, s)
-        meteor = { x: rand(0.2, 0.7) * w, y: rand(0.04, 0.16) * h, vx: Math.cos(a) * v, vy: Math.sin(a) * v, age: 0, life: rand(0.7, 1), len: rand(60, 90) * Math.max(0.7, s) }
-        nextMeteor = rand(18, 32)
-      }
-      if (meteor) {
-        meteor.age += dt
-        meteor.x += meteor.vx * dt
-        meteor.y += meteor.vy * dt
-        if (meteor.age > meteor.life) meteor = null
       }
     }
 
@@ -568,23 +583,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
         ctx.beginPath()
         ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2)
         ctx.fill()
-      }
-      if (meteor && !still) {
-        const m = meteor
-        const u = m.age / m.life
-        const v = Math.hypot(m.vx, m.vy)
-        const tx = m.x - (m.vx / v) * m.len
-        const ty = m.y - (m.vy / v) * m.len
-        const trail = ctx.createLinearGradient(tx, ty, m.x, m.y)
-        trail.addColorStop(0, 'rgba(200, 230, 255, 0)')
-        trail.addColorStop(1, 'rgba(220, 240, 255, 1)')
-        ctx.globalAlpha = 0.5 * Math.sin(Math.PI * u)
-        ctx.strokeStyle = trail
-        ctx.lineWidth = 1.2
-        ctx.beginPath()
-        ctx.moveTo(tx, ty)
-        ctx.lineTo(m.x, m.y)
-        ctx.stroke()
       }
       ctx.globalAlpha = 0.22
       for (const c of clouds) ctx.drawImage(c.img, c.x, c.y, c.w, c.h)
@@ -673,6 +671,8 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       ctx.drawImage(tree, treeX, treeY, tree.width / dpr, tree.height / dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
+      garden?.draw(ctx, t, Math.sin(t * 0.5) * 2 * k, 0.15, still)
+
       // grass along the shore
       ctx.fillStyle = SHORE
       ctx.fillRect(0, band, w, h - band + 1)
@@ -689,6 +689,25 @@ export default function NightLakeScene({ className = '' }: { className?: string 
         ctx.closePath()
       }
       ctx.fill()
+
+      // fireflies, with a faint reflection of each one that is over the water
+      if (light) {
+        ctx.globalCompositeOperation = 'lighter'
+        for (const f of flies) {
+          const glow = still ? 0.7 : glowOf(f)
+          if (glow < 0.02) continue
+          const size = FLY * f.size
+          ctx.globalAlpha = glow
+          ctx.drawImage(light, f.x - size / 2, f.y - size / 2, size, size)
+          const ry = 2 * lake - f.y
+          if (f.y < lake && ry < band) {
+            ctx.globalAlpha = glow * 0.35
+            ctx.drawImage(light, f.x - size * 0.4, ry - size * 0.18, size * 0.8, size * 0.36)
+          }
+        }
+        ctx.globalAlpha = 1
+        ctx.globalCompositeOperation = 'source-over'
+      }
     }
 
     const resize = () => {
@@ -710,8 +729,11 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     resize()
     if (reduce) return () => ro.disconnect()
 
-    window.addEventListener('pointermove', onMove, { passive: true })
-    window.addEventListener('pointerout', onOut, { passive: true })
+    // only where there is a real mouse: on phones the garden just moves by itself
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      window.addEventListener('pointermove', onMove, { passive: true })
+      window.addEventListener('pointerout', onOut, { passive: true })
+    }
 
     let raf = 0
     let last = 0
@@ -723,7 +745,7 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       const dt = Math.min(0.05, (now - (last || now)) / 1000)
       last = now
       lastDraw = now
-      step(dt)
+      step(dt, now / 1000)
       draw(now / 1000)
     }
     const start = () => {
