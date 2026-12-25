@@ -48,7 +48,6 @@ export interface CaseStudy {
   disclaimer?: string
   /** Optional link to the original design prototype (e.g. Figma). */
   prototypeUrl?: string
-  next: Slug
 }
 
 export const CASES: Record<Slug, CaseStudy> = {
@@ -132,7 +131,6 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Connect one real fax inbox or insurer system',
     ],
     disclaimer: 'Product concept. Every patient, insurer and document is made up.',
-    next: 'pharmacy-automation',
   },
 
   'pharmacy-automation': {
@@ -232,7 +230,6 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'Four copies instead of one', body: 'Each location’s logins stay separate. The downside is that I have to make every change four times.' },
     ],
     nextSteps: [],
-    next: 'enlighten-me',
   },
 
   'enlighten-me': {
@@ -353,7 +350,6 @@ export const CASES: Record<Slug, CaseStudy> = {
     disclaimer: 'Concept project with sample content only. Not a clinical or medical service.',
     prototypeUrl:
       'https://www.figma.com/proto/tsGFRnbhxLJ1M3O9zkUXQn/EnlightenME-Final--Copy-?page-id=599%3A890&node-id=599-1460&starting-point-node-id=599%3A1460',
-    next: 'authcare',
   },
 }
 
