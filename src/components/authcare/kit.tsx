@@ -1,4 +1,3 @@
-import '@fontsource/barlow-semi-condensed/latin-800.css'
 import { ChevronDown, ChevronRight, CircleCheck, Lock, Search, TriangleAlert, type LucideIcon } from 'lucide-react'
 import { createContext, useContext, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import { TINTS, type Level, type Tint } from './tokens'

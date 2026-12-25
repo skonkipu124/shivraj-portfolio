@@ -14,7 +14,7 @@ export interface SystemColor {
   dark?: string
 }
 
-export interface SystemType {
+interface SystemType {
   role: string
   /** Shown to readers, e.g. "Inter, 14px". */
   spec: string

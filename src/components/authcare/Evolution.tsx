@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { SHOT, STAGES, type Stage } from '../../data/authcare'
@@ -73,7 +73,7 @@ export default function Evolution() {
           style={{ aspectRatio: `${SHOT.width} / ${SHOT.height}` }}
         >
           <AnimatePresence initial={false}>
-            <motion.img
+            <m.img
               key={s.name}
               src={s.image}
               alt={s.alt}

@@ -13,7 +13,7 @@ import enPoster from '../../assets/enlighten-me/01-homepage.webp'
 import enVideo from '../../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../../assets/enlighten-me/brand-poster.jpg'
 
-export const ENLIGHTEN_SECTIONS = [
+export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem & Research' },
   { id: 'process', n: '02', label: 'Design Process' },
   { id: 'solution', n: '03', label: 'The Solution' },

@@ -1,13 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '@fontsource-variable/inter'
-import '@fontsource-variable/jetbrains-mono'
-import '@fontsource-variable/plus-jakarta-sans'
+import './fonts.css'
 import './index.css'
 import App from './App.tsx'
+import { preloadPage } from './routes'
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-)
+// The opening screen is up until the page's own code is here, so the first render shows the whole page at once.
+const start = () =>
+  createRoot(document.getElementById('root')!).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  )
+
+// If that code can't be fetched, go to the home page, which needs nothing extra.
+preloadPage(window.location.pathname).then(start, () => window.location.replace('/'))

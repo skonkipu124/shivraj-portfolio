@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { Download, Printer, X } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { SITE } from '../config'
@@ -45,7 +45,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <motion.div
+    <m.div
       className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-ink/30 dark:bg-black/70 px-3 py-6 sm:py-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -53,7 +53,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.25, ease: EASE }}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
-      <motion.article
+      <m.article
         id="resume-print"
         role="dialog"
         aria-modal="true"
@@ -147,7 +147,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
             ))}
           </div>
         </section>
-      </motion.article>
-    </motion.div>
+      </m.article>
+    </m.div>
   )
 }

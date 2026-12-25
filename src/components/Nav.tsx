@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, m } from 'framer-motion'
 import { ArrowDown, Check, Copy, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
@@ -7,11 +7,12 @@ import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
 import { useTheme } from '../lib/theme'
 import { useResume } from './ResumeModal'
+import SlidingMark from './SlidingMark'
 
 const linkBase =
   'relative inline-flex min-h-[44px] items-center px-3 text-[15px] font-medium transition-colors duration-200 ease-calm'
 
-export function useGoToWork() {
+function useGoToWork() {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   return () => {
@@ -21,13 +22,7 @@ export function useGoToWork() {
 }
 
 function ActiveBar() {
-  return (
-    <motion.span
-      layoutId="nav-active"
-      className="glow-line absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-teal"
-      transition={{ duration: 0.35, ease: EASE }}
-    />
-  )
+  return <SlidingMark id="nav" className="glow-line absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-teal" />
 }
 
 function ThemeToggle() {
@@ -41,7 +36,7 @@ function ThemeToggle() {
       className="relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-line bg-surface text-ink transition-colors duration-200 hover:border-teal hover:text-teal"
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={theme}
           initial={{ opacity: 0, rotate: -60, scale: 0.7 }}
           animate={{ opacity: 1, rotate: 0, scale: 1 }}
@@ -50,7 +45,7 @@ function ThemeToggle() {
           className="inline-flex"
         >
           {dark ? <Sun size={18} aria-hidden /> : <Moon size={18} aria-hidden />}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
     </button>
   )
@@ -70,7 +65,7 @@ function ContactPopover({ onClose }: { onClose: () => void }) {
     }
   }, [onClose])
   return (
-    <motion.div
+    <m.div
       ref={ref}
       role="dialog"
       aria-label="Contact"
@@ -101,7 +96,7 @@ function ContactPopover({ onClose }: { onClose: () => void }) {
         {copied ? 'Copied to clipboard ✓' : 'For full-time W-2 roles.'}
       </p>
       <p className="mt-1 text-xs text-muted">{[SITE.location, SITE.workPreference].filter(Boolean).join(' · ')}</p>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -178,7 +173,7 @@ export default function Nav() {
 
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -199,7 +194,7 @@ export default function Nav() {
                 Get in Touch
               </button>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>

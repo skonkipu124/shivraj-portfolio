@@ -15,7 +15,7 @@ import Ideation from './Ideation'
 import LiveDemo from './LiveDemo'
 import Wireframes from './Wireframes'
 
-export const AUTHCARE_SECTIONS = [
+export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
   { id: 'users', n: '02', label: 'Users' },
   { id: 'ideation', n: '03', label: 'Ideation' },

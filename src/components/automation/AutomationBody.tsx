@@ -12,7 +12,7 @@ import ReceiptParser from './ReceiptParser'
 import StaffScreens from './StaffScreens'
 import WorkflowCanvas from './WorkflowCanvas'
 
-export const AUTOMATION_SECTIONS = [
+export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
   { id: 'staff', n: '02', label: 'What Staff Do' },
   { id: 'workflow', n: '03', label: 'How It Works' },
