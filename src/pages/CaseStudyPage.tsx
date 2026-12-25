@@ -21,7 +21,7 @@ export default function CaseStudyPage() {
   const { slug } = useParams()
   const c = CASES[slug as Slug]
   if (!c) return <Navigate to="/" replace />
-  const next = CASES[c.next]
+  const others = Object.values(CASES).filter((o) => o.slug !== c.slug)
   const { sections, Body, impactTitle } = STORY[c.slug]
   const isEn = c.slug === 'enlighten-me'
   const isAuto = c.slug === 'pharmacy-automation'
@@ -123,21 +123,30 @@ export default function CaseStudyPage() {
           )}
         </div>
 
-        <Reveal className="mt-16">
-          <Link
-            to={`/work/${next.slug}`}
-            className="glow-hover group card flex flex-col gap-4 p-6 transition-[border-color,transform] duration-[250ms] ease-calm hover:-translate-y-1 hover:border-teal sm:flex-row sm:items-center sm:justify-between sm:p-8"
-          >
-            <div>
-              <p className="label">Next case study · {next.index}</p>
-              <p className="mt-2 font-display text-[22px] font-bold tracking-tightest text-ink sm:text-[26px]">{next.title}</p>
-              <p className="mt-1 text-[15px]">{next.subtitle}</p>
-            </div>
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors duration-[250ms] group-hover:border-teal group-hover:bg-teal group-hover:text-on-teal">
-              <ArrowRight size={20} aria-hidden />
-            </span>
-          </Link>
-        </Reveal>
+        <nav aria-labelledby="more-work" className="mt-16">
+          <h2 id="more-work" className="text-[22px] font-bold sm:text-[26px]">
+            More case studies
+          </h2>
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {others.map((o, i) => (
+              <Reveal key={o.slug} delay={i * 0.06}>
+                <Link
+                  to={`/work/${o.slug}`}
+                  className="glow-hover group card flex h-full items-center justify-between gap-4 p-6 transition-[border-color,transform] duration-[250ms] ease-calm hover:-translate-y-1 hover:border-teal"
+                >
+                  <div>
+                    <p className="label">Case study · {o.index}</p>
+                    <p className="mt-2 font-display text-[20px] font-bold leading-tight tracking-tightest text-ink sm:text-[22px]">{o.title}</p>
+                    <p className="mt-1 text-[15px]">{o.subtitle}</p>
+                  </div>
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-line text-ink transition-colors duration-[250ms] group-hover:border-teal group-hover:bg-teal group-hover:text-on-teal">
+                    <ArrowRight size={20} aria-hidden />
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        </nav>
       </section>
       </div>
     </Page>
