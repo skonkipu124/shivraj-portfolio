@@ -43,7 +43,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
   }, [])
   return (
     <>
-      <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
+      <section id="problem" className="page pt-16" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="01"
           title="Two people at each location typed every slip"
@@ -69,7 +69,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
-      <section id="staff" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="staff" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="02"
           title="What the staff do now"
@@ -85,7 +85,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
-      <section id="workflow" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="workflow" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="03"
           title="How the automation works"
@@ -120,7 +120,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
-      <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="receipt" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="04"
           title="The hardest part: reading the address"
@@ -142,7 +142,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
-      <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead n="05" title="Why I took the AI out" intro="AI helped me build this faster, but I didn’t want patient information going through it." />
         <Reveal className="card p-6 sm:p-8">
           <ol className="grid gap-8 md:grid-cols-3">

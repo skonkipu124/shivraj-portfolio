@@ -49,7 +49,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
   return (
     <>
       {/* 01 Problem & research */}
-      <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
+      <section id="problem" className="page pt-16" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="01"
           title="The problem & what I heard"
@@ -90,7 +90,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
       </section>
 
       {/* 02 Design process */}
-      <section id="process" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="process" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead n="02" title="Design process" intro="From the first mood board to the final style, including the version I changed after the first round of testing." />
         <div role="list" className="space-y-4">
           {process.map((p, i) => (
@@ -114,7 +114,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
       </section>
 
       {/* 03 Solution */}
-      <section id="solution" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="solution" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="03"
           title="The solution"
@@ -166,7 +166,7 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
       </section>
 
       {/* 04 Safety */}
-      <section id="safety" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="safety" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="04"
           title="Designing for safety"

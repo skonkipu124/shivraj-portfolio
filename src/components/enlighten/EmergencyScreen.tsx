@@ -52,7 +52,7 @@ export default function EmergencyScreen() {
   return (
     <BrowserFrame title="EnlightenME · Chat with Danny" badge="Sample data">
       <div className="relative overflow-hidden text-white" style={{ background: NAVY }}>
-        <div className={`grid transition-[min-height] duration-300 sm:grid-cols-[minmax(0,1fr)_180px] ${open ? 'min-h-[760px] sm:min-h-[600px]' : 'min-h-[440px]'}`}>
+        <div className={`grid transition-[min-height] duration-300 sm:grid-cols-[minmax(0,1fr)_180px] ${open ? 'min-h-[760px] sm:min-h-[clamp(440px,calc(var(--fit)-38px),600px)]' : 'min-h-[440px] short:!min-h-[425px]'}`}>
           {/* Chat */}
           <div className="flex flex-col p-4 sm:p-5">
             <p className="text-[12px] text-white/50">Issue with breathing · Today</p>
@@ -95,7 +95,7 @@ export default function EmergencyScreen() {
         <AnimatePresence>
           {open && (
             <motion.div
-              className="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-3 sm:items-center sm:p-6"
+              className="absolute inset-0 z-10 flex items-end justify-center bg-black/60 p-3 short:!p-2 sm:items-center sm:p-6"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -105,7 +105,7 @@ export default function EmergencyScreen() {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="em-title"
-                className="max-h-full w-full max-w-[520px] overflow-y-auto rounded-2xl border border-white/10 p-5"
+                className="max-h-full w-full max-w-[520px] overflow-y-auto rounded-2xl border border-white/10 p-5 short:!px-5 short:!py-3"
                 style={{ background: PANEL }}
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
@@ -124,13 +124,13 @@ export default function EmergencyScreen() {
                   </button>
                 </div>
 
-                <div className="mt-4 space-y-2">
+                <div className="mt-4 space-y-2 short:!mt-2 short:!space-y-1.5">
                   {OPTIONS.map((o) => (
                     <button
                       key={o.id}
                       onClick={() => setPicked(o.id)}
                       aria-pressed={picked === o.id}
-                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border p-3 text-left transition ${picked === o.id ? 'border-[#F0A6CA] bg-white/10' : 'border-white/10 hover:bg-white/5'}`}
+                      className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border p-3 text-left short:!py-1.5 transition ${picked === o.id ? 'border-[#F0A6CA] bg-white/10' : 'border-white/10 hover:bg-white/5'}`}
                     >
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-[#F0A6CA]">
                         <o.icon size={17} aria-hidden />
@@ -145,7 +145,7 @@ export default function EmergencyScreen() {
                   ))}
                 </div>
 
-                <label className="mt-3 flex min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-white/10 px-3 text-[13px]">
+                <label className="mt-3 flex short:!mt-1.5 min-h-[44px] cursor-pointer items-center gap-3 rounded-xl border border-white/10 px-3 text-[13px]">
                   <MapPin size={16} className="text-white/60" aria-hidden />
                   <span className="flex-1">Share my location with responders</span>
                   <input type="checkbox" checked={shareLoc} onChange={(e) => setShareLoc(e.target.checked)} className="h-4 w-4 accent-[#C4A5FF]" />
@@ -157,7 +157,7 @@ export default function EmergencyScreen() {
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
                       exit={{ opacity: 0, height: 0 }}
-                      className="mt-3 flex gap-2 overflow-hidden rounded-xl bg-white/5 p-3 text-[12.5px] text-white/75"
+                      className="mt-3 flex gap-2 overflow-hidden rounded-xl bg-white/5 p-3 short:!mt-1.5 short:!py-2 text-[12.5px] text-white/75"
                     >
                       <ShieldCheck size={15} className="mt-[1px] shrink-0 text-[#C4A5FF]" aria-hidden />
                       In the live product this would {chosen.action.toLowerCase()}
@@ -166,7 +166,7 @@ export default function EmergencyScreen() {
                   )}
                 </AnimatePresence>
 
-                <button onClick={() => close(true)} className="mt-4 min-h-[44px] w-full rounded-full border border-white/20 text-[14px] font-semibold hover:bg-white/10">
+                <button onClick={() => close(true)} className="mt-4 min-h-[44px] w-full short:!mt-2 rounded-full border border-white/20 text-[14px] font-semibold hover:bg-white/10">
                   I’m safe now, back to chat
                 </button>
               </motion.div>

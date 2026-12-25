@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { STAGES, type FlowNode, type NodeKind, type Stage } from '../../data/automation'
+import { SHORT, useMedia } from '../../lib/useMedia'
 
 /* The canvas keeps n8n's dark look in both themes, so its colors are fixed. */
 const KIND: Record<NodeKind, { Icon: LucideIcon; color: string }> = {
@@ -81,36 +82,40 @@ function StageHead({ stage }: { stage: Stage }) {
 
 /* Wide layout: six steps on the first row, then three and three on the second, joined as one path. */
 const COLS = 6
-const ROW_H = 160
-const GAP = 40
-const NODE_Y = 82
-const HEIGHT = ROW_H * 2 + GAP
+const ROOMY = { rowH: 160, gap: 40, nodeY: 82 }
+/** Tighter rows, so the run button and step details fit on a short laptop screen together. */
+const TIGHT = { rowH: 138, gap: 20, nodeY: 74 }
+type Size = typeof ROOMY
 
 const xOf = (i: number) => (((i % COLS) + 0.5) / COLS) * 100
-const yOf = (i: number) => Math.floor(i / COLS) * (ROW_H + GAP) + NODE_Y
+const yOf = (i: number, s: Size) => Math.floor(i / COLS) * (s.rowH + s.gap) + s.nodeY
 
-function edgePath(i: number) {
-  const [x1, y1, x2, y2] = [xOf(i), yOf(i), xOf(i + 1), yOf(i + 1)]
+function edgePath(i: number, s: Size) {
+  const [x1, y1, x2, y2] = [xOf(i), yOf(i, s), xOf(i + 1), yOf(i + 1, s)]
   if (y1 === y2) return `M${x1} ${y1} H${x2}`
-  const mid = ROW_H + GAP / 2
-  return `M${x1} ${y1} H97.4 Q98.6 ${y1} 98.6 ${y1 + 12} V${mid - 12} Q98.6 ${mid} 97.4 ${mid} H2.6 Q1.4 ${mid} 1.4 ${mid + 12} V${y2 - 12} Q1.4 ${y2} 2.6 ${y2} H${x2}`
+  const mid = s.rowH + s.gap / 2
+  const r = Math.min(12, s.gap / 2)
+  return `M${x1} ${y1} H97.4 Q98.6 ${y1} 98.6 ${y1 + r} V${mid - r} Q98.6 ${mid} 97.4 ${mid} H2.6 Q1.4 ${mid} 1.4 ${mid + r} V${y2 - r} Q1.4 ${y2} 2.6 ${y2} H${x2}`
 }
 
 function WideFlow({ active, statusOf, onPick }: ViewProps) {
+  const size = useMedia(SHORT) ? TIGHT : ROOMY
+  const { rowH, gap } = size
+  const height = rowH * 2 + gap
   return (
-    <div className="relative" style={{ height: HEIGHT }}>
+    <div className="relative" style={{ height }}>
       {STAGES.map((s, i) => (
         <div
           key={s.id}
           className="absolute rounded-xl border border-[#34363F] bg-[#1F2027]/80 py-3 pl-7 pr-4"
-          style={i === 0 ? { left: 0, right: 0, top: 0, height: ROW_H } : { left: i === 1 ? 0 : 'calc(50% + 6px)', width: 'calc(50% - 6px)', top: ROW_H + GAP, height: ROW_H }}
+          style={i === 0 ? { left: 0, right: 0, top: 0, height: rowH } : { left: i === 1 ? 0 : 'calc(50% + 6px)', width: 'calc(50% - 6px)', top: rowH + gap, height: rowH }}
         >
           <StageHead stage={s} />
         </div>
       ))}
-      <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 100 ${HEIGHT}`} preserveAspectRatio="none" fill="none" aria-hidden>
+      <svg className="absolute inset-0 h-full w-full" viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" fill="none" aria-hidden>
         {STEPS.slice(0, -1).map((n, i) => (
-          <path key={n.id} d={edgePath(i)} stroke={lineColor(statusOf(i) === 'done')} strokeWidth={3} vectorEffect="non-scaling-stroke" className="flow-line" />
+          <path key={n.id} d={edgePath(i, size)} stroke={lineColor(statusOf(i) === 'done')} strokeWidth={3} vectorEffect="non-scaling-stroke" className="flow-line" />
         ))}
       </svg>
       {STEPS.map((n, i) => (
@@ -120,7 +125,7 @@ function WideFlow({ active, statusOf, onPick }: ViewProps) {
           onClick={() => onPick(i)}
           aria-pressed={active === i}
           className="group absolute flex -translate-x-1/2 flex-col items-center gap-2"
-          style={{ left: `${xOf(i)}%`, top: yOf(i) - 30, width: `${100 / COLS - 1}%` }}
+          style={{ left: `${xOf(i)}%`, top: yOf(i, size) - 30, width: `${100 / COLS - 1}%` }}
         >
           <NodeIcon node={n} active={active === i} status={statusOf(i)} />
           <span className="text-center text-[13.5px] font-medium leading-tight text-[#E4E6ED]">{n.label}</span>
@@ -167,19 +172,9 @@ function CompactFlow({ active, statusOf, onPick }: ViewProps) {
 }
 
 const WIDE = '(min-width: 1024px)'
-function useWide() {
-  const [wide, setWide] = useState(() => window.matchMedia(WIDE).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(WIDE)
-    const on = () => setWide(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  return wide
-}
 
 export default function WorkflowCanvas() {
-  const wide = useWide()
+  const wide = useMedia(WIDE)
   const [active, setActive] = useState(0)
   // The step the sample order has reached, or null before the first run. STEPS.length means finished.
   const [step, setStep] = useState<number | null>(null)
@@ -252,7 +247,7 @@ export default function WorkflowCanvas() {
 
   return (
     <div ref={root} className="overflow-clip rounded-2xl border border-[#34363F] bg-[#17181D]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34363F] px-4 py-3 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#34363F] px-4 py-3 short:!py-1.5 sm:px-5">
         <p className="text-[14px] font-medium text-[#E4E6ED]" role="status">
           {finished ? `Finished. All ${STEPS.length} steps done.` : step === null ? 'Ready to run' : `${playing ? 'Running' : 'Paused at'} step ${step + 1} of ${STEPS.length}`}
         </p>
@@ -266,13 +261,13 @@ export default function WorkflowCanvas() {
         </button>
       </div>
 
-      <div className="p-4 sm:p-5" style={{ backgroundImage: 'radial-gradient(#2C2E37 1px, transparent 1px)', backgroundSize: '18px 18px' }}>
+      <div className="p-4 short:!px-3 short:!py-2 sm:p-5" style={{ backgroundImage: 'radial-gradient(#2C2E37 1px, transparent 1px)', backgroundSize: '18px 18px' }}>
         <View active={active} statusOf={statusOf} onPick={pick} />
       </div>
 
       <div
         ref={panel}
-        className="sticky bottom-0 grid gap-x-8 gap-y-2 border-t border-[#34363F] bg-[#1F2027] px-4 py-4 sm:px-5 lg:static lg:min-h-[104px] lg:grid-cols-[minmax(0,1fr)_300px]"
+        className="sticky bottom-0 grid gap-x-8 gap-y-2 border-t border-[#34363F] bg-[#1F2027] px-4 py-4 short:!min-h-[92px] short:!py-3 sm:px-5 lg:static lg:min-h-[104px] lg:grid-cols-[minmax(0,1fr)_300px]"
       >
         <div>
           <p className="text-[16px] font-semibold text-white">{node.label}</p>

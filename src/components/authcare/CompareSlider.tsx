@@ -9,7 +9,7 @@ const FINAL = STAGES[STAGES.length - 1]
 export default function CompareSlider() {
   const [x, setX] = useState(50)
   return (
-    <figure>
+    <figure className="fit-screen [--chrome:36px]">
       <div className="relative overflow-hidden rounded-2xl border border-line focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-teal">
         <img src={FINAL.image} alt={FINAL.alt} {...SHOT} decoding="async" loading="lazy" className="block h-auto w-full select-none" draggable={false} />
         <img

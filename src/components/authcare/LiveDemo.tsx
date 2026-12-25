@@ -1,5 +1,5 @@
 import { ArrowUpRight, Code2, Play } from 'lucide-react'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AUTHCARE_DEMO, AUTHCARE_REPO, SHOT, STAGES } from '../../data/authcare'
 import BrowserFrame from '../BrowserFrame'
 
@@ -12,17 +12,31 @@ const START =
 /** The real app. It loads on request, in the page on wide screens and in a new tab on smaller ones. */
 export default function LiveDemo() {
   const [open, setOpen] = useState(false)
+  const frame = useRef<HTMLDivElement>(null)
+  const start = () => {
+    setOpen(true)
+    frame.current?.scrollIntoView({ behavior: 'smooth' })
+  }
   return (
     <div>
+      <div className="mb-4 flex flex-wrap gap-3">
+        <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
+          Open full screen <ArrowUpRight size={15} aria-hidden />
+        </a>
+        <a href={AUTHCARE_REPO} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
+          <Code2 size={16} aria-hidden /> View the code
+        </a>
+      </div>
+      <div ref={frame} className="scroll-mt-[130px]">
       <BrowserFrame title="authcare.vercel.app" badge="Live app">
         {open ? (
-          <iframe title="AuthCare live demo" src={AUTHCARE_DEMO} allow="clipboard-write" className="block h-[720px] w-full" />
+          <iframe title="AuthCare live demo" src={AUTHCARE_DEMO} allow="clipboard-write" className="block h-[clamp(400px,calc(var(--fit)-38px),720px)] w-full" />
         ) : (
-          <div className="relative overflow-hidden lg:h-[640px]">
+          <div className="relative overflow-hidden lg:h-[clamp(400px,calc(var(--fit)-38px),720px)]">
             <img src={FINAL.image} alt="" {...SHOT} loading="lazy" decoding="async" className="block h-auto w-full" />
             <div className="absolute inset-0 flex items-center justify-center bg-[#0B1622]/45">
               {!IS_PREVIEW && (
-                <button type="button" onClick={() => setOpen(true)} className={`${START} hidden lg:inline-flex`}>
+                <button type="button" onClick={start} className={`${START} hidden lg:inline-flex`}>
                   <Play size={18} fill="currentColor" aria-hidden /> Start the demo
                 </button>
               )}
@@ -33,13 +47,6 @@ export default function LiveDemo() {
           </div>
         )}
       </BrowserFrame>
-      <div className="mt-4 flex flex-wrap gap-3">
-        <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-          Open full screen <ArrowUpRight size={15} aria-hidden />
-        </a>
-        <a href={AUTHCARE_REPO} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-          <Code2 size={16} aria-hidden /> View the code
-        </a>
       </div>
     </div>
   )

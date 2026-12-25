@@ -19,7 +19,15 @@ function toEmbedUrl(url: string) {
  */
 export default function FigmaPrototype({ url, title, poster }: { url: string; title: string; poster?: string }) {
   return (
-    <div>
+    <div className="fit-screen [--chrome:38px]">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+        <p className="font-mono text-[11px] uppercase tracking-label text-muted">
+          Original Figma prototype · click through it like the real product
+        </p>
+        <a href={url} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
+          <PenTool size={15} aria-hidden /> Open full screen in Figma <ArrowUpRight size={15} aria-hidden />
+        </a>
+      </div>
       <BrowserFrame title={`${title} · Figma prototype`} badge="Interactive">
         <div className="relative aspect-[4/5] w-full bg-[#0E1322] sm:aspect-[16/10]">
           {IS_PREVIEW ? (
@@ -48,14 +56,6 @@ export default function FigmaPrototype({ url, title, poster }: { url: string; ti
           )}
         </div>
       </BrowserFrame>
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-        <p className="font-mono text-[11px] uppercase tracking-label text-muted">
-          Original Figma prototype · click through it like the real product
-        </p>
-        <a href={url} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-          <PenTool size={15} aria-hidden /> Open full screen in Figma <ArrowUpRight size={15} aria-hidden />
-        </a>
-      </div>
     </div>
   )
 }

@@ -30,7 +30,7 @@ export default function CaseStudyPage() {
     <Page>
       <div className="case-glass">
       {/* Hero */}
-      <section className="page pb-10 pt-8 sm:pt-12">
+      <section className="page pb-10 pt-8 sm:pt-12 short:!pb-6 short:!pt-4">
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <nav aria-label="Breadcrumb" className="text-[14px] text-muted">
@@ -57,13 +57,13 @@ export default function CaseStudyPage() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.05} className="mt-8 grid gap-8 lg:grid-cols-12">
+        <Reveal delay={0.05} className="mt-8 grid gap-8 short:!mt-4 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <div className="flex flex-wrap items-center gap-2">
               <span className="chip border-teal-line bg-teal-tint text-teal">{c.label}</span>
               <span className="label">Case Study {c.index}</span>
             </div>
-            <h1 className="mt-4 text-[34px] font-bold leading-[1.08] sm:text-[46px]">{c.title}</h1>
+            <h1 className="mt-4 text-[34px] font-bold leading-[1.08] short:!text-[40px] sm:text-[46px]">{c.title}</h1>
             <p className="mt-2 font-display text-[19px] font-semibold text-body sm:text-[21px]">{c.subtitle}</p>
             <p className="mt-5 max-w-[62ch] text-[17px]">{c.lede}</p>
           </div>
@@ -85,7 +85,7 @@ export default function CaseStudyPage() {
       <Body c={c} />
 
       {/* Outcomes, always the last section */}
-      <section id="impact" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="impact" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead n={sections[sections.length - 1].n} title={impactTitle} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (

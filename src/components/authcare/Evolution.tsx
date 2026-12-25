@@ -39,7 +39,7 @@ export default function Evolution() {
         role="tablist"
         aria-label="Versions of the app"
         onKeyDown={onKey}
-        className="relative flex gap-2 overflow-x-auto border-b border-line p-3 sm:p-4"
+        className="relative flex gap-2 overflow-x-auto border-b border-line p-3 short:!p-2 sm:p-4"
       >
         {STAGES.map((x, i) => (
           <button
@@ -50,20 +50,28 @@ export default function Evolution() {
             aria-controls="stage-panel"
             tabIndex={i === at ? 0 : -1}
             onClick={() => setAt(i)}
-            className={`w-[124px] shrink-0 rounded-xl border p-1.5 text-left transition-colors ${
+            className={`w-[124px] shrink-0 rounded-xl short:!w-auto border p-1.5 text-left transition-colors ${
               i === at ? 'border-teal bg-teal-tint' : 'border-transparent hover:border-line-strong'
             }`}
           >
-            <img src={x.image} alt="" {...SHOT} loading="lazy" decoding="async" className={`h-auto w-full rounded-md transition-opacity ${i === at ? '' : 'opacity-70'}`} />
-            <span className={`mt-1.5 block px-0.5 text-[12.5px] font-medium leading-tight ${i === at ? 'text-ink' : 'text-muted'}`}>
+            <img src={x.image} alt="" {...SHOT} loading="lazy" decoding="async" className={`h-auto w-full rounded-md transition-opacity short:hidden ${i === at ? '' : 'opacity-70'}`} />
+            <span className={`mt-1.5 block px-0.5 short:!mt-0 short:!px-2 short:!py-1.5 text-[12.5px] font-medium leading-tight ${i === at ? 'text-ink' : 'text-muted'}`}>
               {i + 1}. {x.name}
             </span>
           </button>
         ))}
       </div>
 
-      <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${at}`}>
-        <a href={s.image} target="_blank" rel="noreferrer" aria-label={`Open full size: ${s.name}`} className="relative block bg-subtle" style={{ aspectRatio: `${SHOT.width} / ${SHOT.height}` }}>
+      {/* Wide screens: picture and notes side by side, so the arrows are always on screen with the picture. */}
+      <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${at}`} className="lg:flex">
+        <a
+          href={s.image}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Open full size: ${s.name}`}
+          className="relative block bg-subtle lg:w-[min(68%,max(560px,calc((var(--fit)-150px)*1.6)))] lg:shrink-0 lg:self-start short:!w-[min(68%,max(560px,calc((var(--fit)-70px)*1.6)))]"
+          style={{ aspectRatio: `${SHOT.width} / ${SHOT.height}` }}
+        >
           <AnimatePresence initial={false}>
             <motion.img
               key={s.name}
@@ -80,11 +88,11 @@ export default function Evolution() {
             />
           </AnimatePresence>
         </a>
-        <div className="border-t border-line p-5 sm:p-6">
+        <div className="flex min-w-0 flex-1 flex-col border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0 lg:p-5">
           <p className="mb-3 text-[13px] text-muted sm:hidden">Tap the picture to open it full size.</p>
           <div className="flex items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-              <h3 className="text-[20px] font-bold leading-tight sm:text-[22px]">{s.name}</h3>
+              <h3 className="text-[20px] font-bold leading-tight sm:text-[22px] lg:text-[20px]">{s.name}</h3>
               <span className={`rounded-full border px-2.5 py-0.5 text-[12.5px] font-semibold ${VERDICT[s.verdict]}`}>{s.verdict}</span>
             </div>
             <div className="flex shrink-0 gap-2">
@@ -96,14 +104,14 @@ export default function Evolution() {
               </button>
             </div>
           </div>
-          <dl className="mt-4 grid gap-4 md:min-h-[104px] md:grid-cols-2 md:gap-8">
+          <dl className="mt-4 grid gap-4 md:min-h-[104px] md:grid-cols-2 md:gap-8 lg:grid-cols-1 lg:content-start lg:gap-4">
             <div>
               <dt className="text-[14px] font-semibold text-teal">What I tried</dt>
-              <dd className="mt-1 text-[15.5px]">{s.tried}</dd>
+              <dd className="mt-1 text-[15.5px] lg:text-[15px] lg:leading-normal">{s.tried}</dd>
             </div>
             <div>
               <dt className="text-[14px] font-semibold text-teal">What I learned</dt>
-              <dd className="mt-1 text-[15.5px]">{s.learned}</dd>
+              <dd className="mt-1 text-[15.5px] lg:text-[15px] lg:leading-normal">{s.learned}</dd>
             </div>
           </dl>
         </div>

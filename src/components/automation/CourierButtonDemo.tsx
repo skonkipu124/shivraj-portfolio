@@ -47,9 +47,9 @@ export default function CourierButtonDemo() {
   }
 
   return (
-    <div className="card p-3 sm:p-5">
+    <div className="card p-3 short:!p-2 sm:p-5">
       <BrowserFrame title="Pharmacy orders · Tasks" badge="Sample orders">
-        <div className="grid gap-4 bg-well p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid gap-4 bg-well p-3 short:!p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="flex flex-col">
             <h3 className="text-[16.5px] font-semibold">1. Choose how to send each order</h3>
             <div className="mt-3 flex flex-1 flex-col rounded-lg border border-line bg-surface">
@@ -63,7 +63,7 @@ export default function CourierButtonDemo() {
                         disabled={phase !== 'filing'}
                         aria-pressed={on}
                         onClick={() => setSelected(o.id)}
-                        className={`grid min-h-[64px] w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-2 text-left transition-colors sm:grid-cols-[minmax(0,1fr)_110px_136px] ${
+                        className={`grid min-h-[64px] short:!min-h-[58px] w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-3.5 py-2 text-left transition-colors sm:grid-cols-[minmax(0,1fr)_110px_136px] ${
                           on ? 'bg-teal-tint' : 'enabled:hover:bg-subtle'
                         }`}
                       >
