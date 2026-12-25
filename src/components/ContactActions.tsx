@@ -65,18 +65,18 @@ export function GitHubLink({ className = 'btn-secondary' }: { className?: string
 }
 
 /** Downloads the PDF when configured; otherwise opens the printable resume view. */
-export function ResumeDownload({ className = 'btn-secondary' }: { className?: string }) {
+export function ResumeDownload({ className = 'btn-secondary', label = 'Download Resume' }: { className?: string; label?: string }) {
   const { openResume } = useResume()
   if (SITE.resumeUrl) {
     return (
-      <a href={SITE.resumeUrl} download className={className}>
-        Download Resume <ArrowDownToLine size={16} aria-hidden />
+      <a href={SITE.resumeUrl} download className={className} aria-label="Download Resume">
+        {label} <ArrowDownToLine size={16} aria-hidden />
       </a>
     )
   }
   return (
-    <button onClick={openResume} className={className}>
-      Download Resume <ArrowDownToLine size={16} aria-hidden />
+    <button onClick={openResume} className={className} aria-label="Download Resume">
+      {label} <ArrowDownToLine size={16} aria-hidden />
     </button>
   )
 }

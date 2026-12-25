@@ -1,3 +1,5 @@
+import plugin from 'tailwindcss/plugin'
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -29,5 +31,8 @@ export default {
       transitionTimingFunction: { calm: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     },
   },
-  plugins: [],
+  plugins: [
+    // Laptop windows with little height. Keep in step with SHORT in src/lib/useMedia.ts.
+    plugin(({ addVariant }) => addVariant('short', '@media (min-width: 1024px) and (max-height: 719px)')),
+  ],
 }

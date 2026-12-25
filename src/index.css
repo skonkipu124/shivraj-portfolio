@@ -26,6 +26,10 @@
   --c-warn-tint: 254 243 199;
   --c-warn-line: 253 230 138;
   color-scheme: light;
+
+  /* Room left on screen under the sticky header (68px) and the case study section bar (50px).
+     Pictures, players and demos size themselves to this so their controls stay in view. */
+  --fit: calc(100svh - 118px - 24px);
 }
 
 /* Dark edition: deep clinical night, teal light sources, hairline glass-free surfaces */
@@ -134,6 +138,13 @@ body:has(#selected-work:hover) .grid-reveal { opacity: 0; }
 
 
 @layer components {
+  /* Keeps a block of a known shape inside the screen: --ratio is width / height, --chrome is
+     anything that must stay visible with it. Never narrower than 560px, so it stays readable. */
+  .fit-screen {
+    width: 100%;
+    max-width: max(560px, calc((var(--fit) - var(--chrome, 0px)) * var(--ratio, 1.6)));
+    margin-inline: auto;
+  }
   .label { @apply font-mono text-[12px] font-medium uppercase tracking-label text-muted; }
   .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
   .card { @apply bg-surface border border-line rounded-2xl; }

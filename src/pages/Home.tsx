@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
-import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
@@ -21,6 +21,7 @@ import { GitHubLink } from '../components/ContactActions'
 import { SITE } from '../config'
 import { CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
+import { useMedia } from '../lib/useMedia'
 
 const KPIS = [
   { value: 'M.Sc. UX/UI', label: 'Interaction Design & HCI Graduate' },
@@ -112,7 +113,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
       className={`${CARD_ACCENT[slug] ?? ''} glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
     >
       {video ? (
-        <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] lg:border-b-0 lg:border-r ${video.bg}`}>
+        <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 lg:border-b-0 lg:border-r ${video.bg}`}>
           <InViewVideo
             src={video.src}
             poster={video.poster}
@@ -127,7 +128,7 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
           </div>
         </div>
       )}
-      <div className="flex flex-col p-6 sm:p-7 lg:col-span-5">
+      <div className="flex flex-col p-6 short:!px-6 short:!py-4 sm:p-7 lg:col-span-5">
         {/* Big number on the left; name with the status pill on the right, role below. */}
         {/* Field and status sit on the top line; number, name and role share one left edge below it. */}
         <div className="flex items-center justify-between gap-3">
@@ -137,22 +138,22 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
           </span>
         </div>
         <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
-          <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] tracking-tight text-teal">{c.index}</span>
+          <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] short:!text-[46px] tracking-tight text-teal">{c.index}</span>
           <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
           <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
             <span className="sr-only">Role: </span>
             {c.card.role}
           </p>
         </div>
-        <p className="mt-4 text-[14.5px] font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>
-        <p className="mt-2 text-[15px] leading-relaxed">{c.teaser}</p>
-        <dl className="mt-5 grid grid-cols-3 gap-2.5" aria-label="Key numbers">
+        <p className="mt-4 text-[14.5px] short:!mt-2.5 font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>
+        <p className="mt-2 text-[15px] leading-relaxed short:!mt-1 short:!text-[14.5px] short:!leading-normal">{c.teaser}</p>
+        <dl className="mt-5 grid grid-cols-3 gap-2.5 short:!mt-3" aria-label="Key numbers">
           {c.card.metrics.map((m) => {
             const Icon = METRIC_ICON[m.value]
             return (
-              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-3 py-3 text-center">
+              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-3 py-3 text-center short:!py-2">
                 {Icon && (
-                  <span className="mb-2 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-teal-tint text-teal" aria-hidden>
+                  <span className="mb-2 flex h-9 w-9 short:!mb-1 short:!h-7 short:!w-7 items-center justify-center overflow-hidden rounded-full bg-teal-tint text-teal" aria-hidden>
                     <Icon size={17} />
                   </span>
                 )}
@@ -163,18 +164,18 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
             )
           })}
         </dl>
-        <BuildFlow steps={c.card.build} className="mt-4 text-[12.5px] font-medium leading-snug text-ink/80" />
-        <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Tools">
+        <BuildFlow steps={c.card.build} className="mt-4 text-[12.5px] short:!mt-2.5 font-medium leading-snug text-ink/80" />
+        <ul className="mt-2.5 flex flex-wrap gap-1.5 short:!mt-2" aria-label="Tools">
           {c.card.stack.map((h) => (
-            <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] font-medium text-body">
+            <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] short:!py-0.5 font-medium text-body">
               {h}
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-5">
+        <div className="mt-auto pt-5 short:!pt-3">
           <Link
             to={`/work/${c.slug}`}
-            className="btn-shine flex min-h-[56px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(var(--c-teal)_/_0.5)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
+            className="btn-shine flex min-h-[56px] short:!min-h-[46px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(var(--c-teal)_/_0.5)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
             aria-label={`Read case study: ${c.title}`}
           >
             Read Case Study
@@ -186,14 +187,14 @@ function WorkCard({ slug, index, total, progress, animate }: { slug: Slug; index
   )
 }
 
-/** Scroll-stacking deck: on large screens each card pins below the nav and the next slides over it. */
+/** Scroll-stacking deck: on large screens each card pins below the nav, short enough to show its button, and the next slides over it. */
 function StackedWork({ animate }: { animate: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
   return (
     <div ref={ref} className="space-y-8 lg:space-y-20 lg:pb-10">
       {CASE_ORDER.map((s, i) => (
-        <div key={s} className="[@media(min-width:1024px)_and_(min-height:620px)]:sticky" style={{ top: 92 + i * 24 }}>
+        <div key={s} className="[--step:24px] short:[--step:8px] [@media(min-width:1024px)_and_(min-height:560px)]:sticky" style={{ top: `calc(80px + ${i} * var(--step))` }}>
           <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} animate={animate} />
         </div>
       ))}
@@ -202,18 +203,7 @@ function StackedWork({ animate }: { animate: boolean }) {
 }
 
 /** Large screens get the wide sticky deck; phones get compact, screen-sized stacking cards. */
-const DESKTOP_STACK = '(min-width: 1024px) and (min-height: 620px)'
-function useDesktopStack() {
-  const [desktop, setDesktop] = useState(() => typeof window !== 'undefined' && window.matchMedia(DESKTOP_STACK).matches)
-  useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_STACK)
-    const on = () => setDesktop(mq.matches)
-    mq.addEventListener('change', on)
-    return () => mq.removeEventListener('change', on)
-  }, [])
-  return desktop
-}
-
+const DESKTOP_STACK = '(min-width: 1024px) and (min-height: 560px)'
 /** Shorter name and role for the phone cards, so each fits on one line. */
 const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
   authcare: { title: 'AuthCare', role: 'Product Engineer & UX' },
@@ -443,15 +433,16 @@ function HeroTagRow() {
 }
 
 export default function Home() {
-  const desktopStack = useDesktopStack()
+  const desktopStack = useMedia(DESKTOP_STACK)
   return (
     <Page>
       <div className="relative">
       <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
       {/* Phones: the hero fills exactly one screen below the nav (svh = the height with the
-          browser toolbars showing), and the portrait shrinks on shorter screens so the
-          buttons are always in view. */}
-      <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:min-h-0 sm:items-center sm:gap-12 sm:pb-24 sm:pt-20 lg:grid-cols-12 lg:gap-10">
+          browser toolbars showing). On laptops it leaves room for the numbers strip below when the
+          window is tall enough. Text and portrait shrink on shorter screens so the buttons are
+          always in view. */}
+      <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-12 lg:gap-10 short:!py-6">
         <div className="lg:col-span-7">
         <Reveal>
           <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
@@ -464,7 +455,7 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-3.5 max-w-[900px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-7 leading-[1.06] sm:text-[52px] lg:text-[54px] xl:text-[58px]">
+          <h1 className="mt-3.5 max-w-[900px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,7vh,58px)]">
             <span className="sm:hidden">I design and build calm software for healthcare.</span>
             <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
           </h1>
@@ -473,12 +464,12 @@ export default function Home() {
           <p className="mt-2.5 max-w-[62ch] text-[15.5px] leading-normal sm:hidden">
             Healthcare Product Engineer &amp; UX/UI Designer with 7+ years of experience.
           </p>
-          <p className="mt-6 hidden max-w-[62ch] text-[18px] sm:block">
+          <p className="mt-6 hidden max-w-[62ch] text-[18px] short:!mt-4 short:!text-[16.5px] sm:block">
             Healthcare Product Engineer and UX/UI Designer with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years of
             experience building human-centered interfaces, design systems, and automated clinical workflows.
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-9 sm:flex sm:flex-wrap sm:gap-3">
+        <Reveal delay={0.18} className="mt-5 grid grid-cols-2 gap-2.5 short:!mt-6 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
           <button
             onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn-primary w-full px-3 sm:w-auto sm:px-5"
@@ -496,7 +487,7 @@ export default function Home() {
           </Link>
           <GitHubLink className="btn-secondary hidden sm:inline-flex" />
         </Reveal>
-        <Reveal delay={0.22} className="mt-3 flex items-start justify-between gap-3 text-[13px] text-muted sm:mt-6 sm:text-[15px]">
+        <Reveal delay={0.22} className="mt-3 flex items-start justify-between gap-3 text-[13px] text-muted short:!mt-4 sm:mt-6 sm:text-[15px]">
           <p className="flex items-start gap-1.5">
             <MapPin size={15} className="mt-[3px] shrink-0 text-teal" aria-hidden />
             <span>
@@ -513,7 +504,7 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-492px),230px)] shrink-0 sm:w-full sm:max-w-[400px] lg:order-none lg:col-span-5 lg:max-w-none">
+        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-492px),230px)] shrink-0 sm:w-[clamp(220px,calc(100svh-640px),400px)] lg:order-none lg:col-span-5 lg:w-full lg:max-w-[calc(100svh-190px)]">
           <HeroPortrait />
         </Reveal>
         <HeroTagRow />
@@ -524,7 +515,7 @@ export default function Home() {
         <ProofStrip items={KPIS} glass />
       </div>
 
-      <section id="selected-work" className="page pt-12 sm:pt-28">
+      <section id="selected-work" className="page scroll-mt-1 pt-12 sm:scroll-mt-[-44px] sm:pt-20 lg:scroll-mt-[-36px]">
         <div className="relative isolate py-8 sm:py-14">
           {/* bottom layer: soft colour glows */}
           <div className="pointer-events-none absolute -inset-x-3 inset-y-0 -z-20 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:-inset-y-10 lg:rounded-none" aria-hidden>

@@ -22,7 +22,7 @@ export default function ReceiptParser() {
     )
 
   return (
-    <div className="card p-4 sm:p-6">
+    <div className="card p-4 short:!px-5 short:!py-3 sm:p-6">
       <div role="group" aria-label="Order type" className="glass-deep inline-flex rounded-full border border-line bg-subtle p-1">
         {(['delivery', 'pickup'] as const).map((m) => (
           <button
@@ -39,7 +39,7 @@ export default function ReceiptParser() {
         ))}
       </div>
 
-      <div className="mt-5 grid gap-5 lg:grid-cols-2">
+      <div className="mt-5 grid gap-5 short:!mt-3 lg:grid-cols-2">
         <div className="rounded-xl border border-line bg-surface p-5 text-[13.5px] leading-relaxed text-body">
           <div className="flex flex-wrap justify-between gap-4">
             <div>
@@ -94,7 +94,7 @@ export default function ReceiptParser() {
                     onFocus={() => setActive(f.id)}
                     onClick={() => setActive(f.id)}
                     aria-pressed={active === f.id}
-                    className={`grid min-h-[44px] w-full grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3 px-2 text-left text-[14px] transition-colors ${
+                    className={`grid min-h-[44px] w-full short:!min-h-[40px] grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-center gap-3 px-2 text-left text-[14px] transition-colors ${
                       active === f.id ? 'bg-teal-tint' : ''
                     }`}
                   >

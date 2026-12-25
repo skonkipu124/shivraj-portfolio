@@ -198,7 +198,7 @@ export default function MotionShowcase() {
           </button>
         ))}
       </div>
-      <div className="relative aspect-video min-h-[300px] w-full bg-well">
+      <div className="relative aspect-video max-h-[max(300px,calc(100svh-340px))] min-h-[300px] w-full bg-well">
         <AnimatePresence mode="wait">
           <motion.div
             key={tab}

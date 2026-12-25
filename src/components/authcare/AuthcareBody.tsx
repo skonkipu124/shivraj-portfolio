@@ -99,7 +99,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             ))}
           </dl>
         </Reveal>
-        <Reveal>
+        <Reveal className="fit-screen [--chrome:60px]">
           <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal" aria-label="Open the AuthCare live demo">
             <img src={FINAL.image} alt={FINAL.alt} {...SHOT} decoding="async" className="block h-auto w-full" />
           </a>
@@ -112,7 +112,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </div>
 
-      <section id="problem" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="problem" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="01"
           title="One missing page can hold up a treatment"
@@ -139,7 +139,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </Reveal>
       </section>
 
-      <section id="users" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="users" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="02"
           title="Two people, one request"
@@ -206,7 +206,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      <section id="ideation" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="ideation" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="03"
           title="Eleven options, three choices"
@@ -222,7 +222,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      <section id="iteration" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="iteration" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="04"
           title="From everything at once to what’s next"
@@ -231,18 +231,23 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         <Reveal>
           <CompareSlider />
         </Reveal>
-        <details className="group mt-8">
+        <details
+          className="group mt-8"
+          onToggle={(e) => {
+            if (e.currentTarget.open) e.currentTarget.querySelector('.card')?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
           <summary className="inline-flex min-h-[48px] cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal [&::-webkit-details-marker]:hidden">
             See all six versions and what each one taught me
             <ChevronDown size={18} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden />
           </summary>
-          <div className="mt-5">
+          <div className="mt-5 [&>.card]:scroll-mt-[130px]">
             <Evolution />
           </div>
         </details>
       </section>
 
-      <section id="app" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="app" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead
           n="05"
           title="One request, start to finish"
@@ -274,7 +279,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         </div>
       </section>
 
-      <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="decisions" className="page pt-20" style={{ scrollMarginTop: 68 }}>
         <SectionHead n="06" title="Three decisions that shaped it" />
         <Reveal className="card p-5 sm:p-8">
           <h3 className="text-[22px] font-bold leading-tight">I simplified the words, then changed them back</h3>
@@ -341,7 +346,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
               height={890}
               loading="lazy"
               decoding="async"
-              className="block h-auto w-full max-w-[400px]"
+              className="block h-auto w-full max-w-[min(400px,calc(max(420px,var(--fit))*0.62))]"
             />
           </div>
         </Reveal>

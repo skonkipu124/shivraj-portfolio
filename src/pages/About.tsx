@@ -139,19 +139,28 @@ export default function About() {
         </div>
 
         <aside className="lg:col-span-4">
-          <Reveal delay={0.1} className="card p-6 lg:sticky lg:top-[92px]">
-            <img
-              src={portrait}
-              alt="Shivraj Konkipudi"
-              width={640}
-              height={640}
-              decoding="async"
-              className="mx-auto h-28 w-28 rounded-full object-cover"
-            />
-            <p className="mt-4 text-center font-display text-[19px] font-bold tracking-tightest text-ink">Shivraj Konkipudi</p>
+          <Reveal delay={0.1} className="card p-6 [@media(min-width:1024px)_and_(min-height:820px)]:sticky [@media(min-width:1024px)_and_(min-height:820px)]:top-[92px]">
+            <div className="flex items-center gap-4">
+              <img
+                src={portrait}
+                alt="Shivraj Konkipudi"
+                width={640}
+                height={640}
+                decoding="async"
+                className="h-16 w-16 shrink-0 rounded-full object-cover"
+              />
+              <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
+            </div>
+            {/* Actions come first so they are on screen without scrolling past the details. */}
+            <div className="mt-5 grid grid-cols-2 gap-2 [&>*]:w-full [&>*]:!px-3 [&>span>button]:w-full [&>span>button]:whitespace-nowrap [&>span>button]:!px-2 [&>span]:!px-0">
+              <CopyEmailButton variant="solid" label="Copy Email" />
+              <LinkedInLink className="btn-secondary" />
+              <GitHubLink className="btn-secondary" />
+              <ResumeDownload className="btn-secondary" label="Resume" />
+            </div>
             <div className="my-5 h-px bg-line" aria-hidden />
-            <p className="label text-center">At a glance</p>
-            <dl className="mt-4 space-y-5">
+            <p className="label">At a glance</p>
+            <dl className="mt-4 space-y-4">
               {META.map((m) => (
                 <div key={m.k} className="flex gap-3">
                   <m.Icon size={18} className="mt-0.5 shrink-0 text-teal" aria-hidden />
@@ -163,15 +172,6 @@ export default function About() {
                 </div>
               ))}
             </dl>
-            <div className="mt-6 border-t border-line pt-5">
-              <p className="label mb-3 text-center">Quick Actions</p>
-              <div className="flex flex-col gap-2 [&>*]:w-full [&>span>button]:w-full">
-                <CopyEmailButton variant="solid" label="Copy Email" />
-                <LinkedInLink className="btn-secondary w-full" />
-                <GitHubLink className="btn-secondary w-full" />
-                <ResumeDownload className="btn-secondary w-full" />
-              </div>
-            </div>
           </Reveal>
         </aside>
       </div>
