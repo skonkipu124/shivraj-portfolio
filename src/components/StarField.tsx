@@ -1,14 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { fireflySprite, glowOf, makeFirefly, moveFirefly, type Area, type Firefly } from '../lib/fireflies'
-import { hasMargins } from '../lib/lanes'
+import { useTheme } from '../lib/theme'
 
 /**
  * Quiet page-wide night sky: a sparse scatter of stars that twinkle unevenly like real
- * starlight, and a few slow fireflies that wander about and glow on and off. On case studies (`quiet`) the fireflies
- * keep to the margins beside the text; where there are no margins, on phones, there are fewer and they are fainter.
+ * starlight, and every few seconds a single thin falling star streaks across at its own angle and fades out.
  *
  * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
- * and draws a still sky (no twinkle, no fireflies) when the user prefers reduced motion.
+ * and draws a still sky (no twinkle, no falling stars) when the user prefers reduced motion.
  */
 
 type Star = {
@@ -24,15 +22,25 @@ type Star = {
   glintAt: number
   glintLen: number
 }
+type Meteor = { x: number; y: number; dx: number; dy: number; len: number; v: number; age: number; life: number; warm: boolean }
 
-const STAR = '222, 236, 246'
-/** css px across a firefly's glow */
-const FLY = 44
+const PALETTE = {
+  dark: { star: '226, 232, 255', head: '255, 255, 255', tail: '214, 222, 255', warm: '236, 200, 140', starMax: 1, meteorMax: 0.85 },
+  light: { star: '71, 85, 125', head: '60, 76, 130', tail: '110, 128, 180', warm: '170, 130, 70', starMax: 0.45, meteorMax: 0.4 },
+}
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
 
-export default function StarField({ quiet }: { quiet: boolean }) {
+export default function StarField() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const { theme } = useTheme()
+  const themeRef = useRef(theme)
+  const redrawRef = useRef<() => void>(() => {})
+
+  useEffect(() => {
+    themeRef.current = theme
+    redrawRef.current()
+  }, [theme])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -43,8 +51,8 @@ export default function StarField({ quiet }: { quiet: boolean }) {
     let w = 0
     let h = 0
     let stars: Star[] = []
-    let flies: { fly: Firefly; area: Area }[] = []
-    let light: HTMLCanvasElement | null = null
+    const meteors: Meteor[] = []
+    let nextMeteor = performance.now() + rand(1500, 4000)
 
     const seed = () => {
       // ~1 star per 28k px², so a laptop screen gets ~45 and a phone ~15 (never fewer than 14)
@@ -82,26 +90,34 @@ export default function StarField({ quiet }: { quiet: boolean }) {
       canvas.width = Math.round(w * dpr)
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      if (reseed) {
-        seed()
-        if (!reduce) release(dpr)
-      }
+      if (reseed) seed()
       draw(performance.now())
     }
 
-    const release = (dpr: number) => {
-      light = fireflySprite(FLY * dpr)
-      const margins = quiet && hasMargins(w)
-      const count = w < 640 ? (quiet ? 2 : 3) : quiet ? 4 : 6
-      flies = Array.from({ length: count }, (_, i) => {
-        const lane = (w - 1120) / 2 - 40
-        const x0 = margins && i % 2 ? w - lane : 20
-        const area: Area = { x0, x1: margins ? x0 + lane - 20 : w - 20, y0: h * 0.12, y1: h * 0.92 }
-        return { fly: makeFirefly(area, 0.9), area }
+    const spawn = () => {
+      const len = rand(80, 190)
+      // like a real night sky: each one streaks at its own angle, down-left or down-right,
+      // anywhere from a shallow glide (15°) to a steep drop (75°)
+      const angle = (rand(15, 75) * Math.PI) / 180
+      const dir = Math.random() < 0.5 ? -1 : 1
+      const dx = Math.cos(angle) * dir
+      const dy = Math.sin(angle)
+      meteors.push({
+        // start on the side it travels away from so it crosses open sky
+        x: dir > 0 ? rand(w * 0.02, w * 0.7) : rand(w * 0.3, w * 0.98),
+        y: rand(h * 0.02, h * 0.55),
+        dx,
+        dy,
+        len,
+        v: rand(320, 520), // px per second
+        age: 0,
+        life: rand(0.9, 1.5),
+        warm: Math.random() < 0.35,
       })
     }
 
     const draw = (now: number) => {
+      const p = PALETTE[themeRef.current]
       const t = now / 1000
       ctx.clearRect(0, 0, w, h)
 
@@ -123,14 +139,14 @@ export default function StarField({ quiet }: { quiet: boolean }) {
             a += glint * 0.45
           }
         }
-        const alpha = Math.max(0.05, Math.min(1, a))
-        ctx.fillStyle = `rgba(${STAR}, ${alpha})`
+        const alpha = Math.max(0.05, Math.min(1, a)) * p.starMax
+        ctx.fillStyle = `rgba(${p.star}, ${alpha})`
         ctx.beginPath()
         ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
         ctx.fill()
-        if (s.r > 1.05) {
+        if (s.r > 1.05 && themeRef.current === 'dark') {
           // faint halo on the brighter stars only
-          ctx.fillStyle = `rgba(${STAR}, ${alpha * 0.12})`
+          ctx.fillStyle = `rgba(${p.star}, ${alpha * 0.12})`
           ctx.beginPath()
           ctx.arc(s.x, s.y, s.r * 3.2, 0, Math.PI * 2)
           ctx.fill()
@@ -139,7 +155,7 @@ export default function StarField({ quiet }: { quiet: boolean }) {
           // tiny four-point glint on the brighter stars at the peak of a flare
           const g = (glint - 0.2) / 0.8
           const arm = s.r * (3 + 4 * g)
-          ctx.strokeStyle = `rgba(${STAR}, ${g * 0.55})`
+          ctx.strokeStyle = `rgba(${p.star}, ${g * 0.55 * p.starMax})`
           ctx.lineWidth = 0.7
           ctx.beginPath()
           ctx.moveTo(s.x - arm, s.y)
@@ -150,23 +166,41 @@ export default function StarField({ quiet }: { quiet: boolean }) {
         }
       }
 
-      if (!light) return
-      const strength = quiet && !hasMargins(w) ? 0.45 : 0.85
-      for (const { fly } of flies) {
-        const glow = glowOf(fly)
-        if (glow < 0.02) continue
-        const size = FLY * fly.size
-        ctx.globalAlpha = glow * strength
-        ctx.drawImage(light, fly.x - size / 2, fly.y - size / 2, size, size)
+      for (const m of meteors) {
+        const k = m.age / m.life
+        // ease in quickly, fade out slowly
+        const fade = k < 0.15 ? k / 0.15 : 1 - (k - 0.15) / 0.85
+        const alpha = Math.max(0, fade) * p.meteorMax
+        const travel = m.v * m.age
+        const headX = m.x + m.dx * travel
+        const headY = m.y + m.dy * travel
+        // tail grows in over the first moments so it doesn't pop in at full length
+        const tail = Math.min(m.len, travel + 10)
+        const tailX = headX - m.dx * tail
+        const tailY = headY - m.dy * tail
+        const g = ctx.createLinearGradient(tailX, tailY, headX, headY)
+        g.addColorStop(0, `rgba(${m.warm ? p.warm : p.tail}, 0)`)
+        g.addColorStop(0.75, `rgba(${m.warm ? p.warm : p.tail}, ${alpha * 0.45})`)
+        g.addColorStop(1, `rgba(${p.head}, ${alpha})`)
+        ctx.strokeStyle = g
+        ctx.lineWidth = 1.4
+        ctx.lineCap = 'round'
+        ctx.beginPath()
+        ctx.moveTo(tailX, tailY)
+        ctx.lineTo(headX, headY)
+        ctx.stroke()
       }
-      ctx.globalAlpha = 1
     }
 
+    redrawRef.current = () => draw(performance.now())
     resize()
     window.addEventListener('resize', resize)
 
     if (reduce) {
-      return () => window.removeEventListener('resize', resize)
+      return () => {
+        window.removeEventListener('resize', resize)
+        redrawRef.current = () => {}
+      }
     }
 
     let raf = 0
@@ -179,7 +213,15 @@ export default function StarField({ quiet }: { quiet: boolean }) {
       last = now
       lastDraw = now
 
-      for (const { fly, area } of flies) moveFirefly(fly, area, now / 1000, dt)
+      if (now > nextMeteor) {
+        spawn()
+        // occasionally a second one follows close behind, otherwise a calm 2.5–6s gap
+        nextMeteor = now + (Math.random() < 0.2 ? rand(400, 900) : rand(2500, 6000))
+      }
+      for (let i = meteors.length - 1; i >= 0; i--) {
+        meteors[i].age += dt
+        if (meteors[i].age >= meteors[i].life) meteors.splice(i, 1)
+      }
       draw(now)
     }
 
@@ -187,6 +229,7 @@ export default function StarField({ quiet }: { quiet: boolean }) {
       cancelAnimationFrame(raf)
       if (document.hidden) return
       last = performance.now()
+      nextMeteor = last + rand(1500, 4000)
       raf = requestAnimationFrame(loop)
     }
     document.addEventListener('visibilitychange', onVisibility)
@@ -196,8 +239,9 @@ export default function StarField({ quiet }: { quiet: boolean }) {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', onVisibility)
+      redrawRef.current = () => {}
     }
-  }, [quiet])
+  }, [])
 
   return (
     <canvas

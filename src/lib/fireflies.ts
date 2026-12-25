@@ -1,4 +1,4 @@
-/** Fireflies for the night theme: slow, warm lights that wander about and glow on and off. */
+/** Fireflies for the night footer: slow, warm lights no bigger than its stars, that wander about and glow on and off. */
 
 export type Firefly = {
   x: number

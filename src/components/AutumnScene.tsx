@@ -3,17 +3,17 @@ import { DAY, plantGarden, type Garden } from '../lib/garden'
 import { leafPath, type Shape } from '../lib/leaves'
 
 /**
- * Light-mode footer, the day shift: a hospital's healing garden in a flat, storybook style. Soft sage hills with rows
- * of lavender and a winding path, a round tree on the left, a big leaning one on the right, and beds of lavender,
- * chamomile and foxglove along the front. There is no sky, only faint clouds that drift with the breeze, and leaves
- * and petals that blow across from right to left whenever it picks up.
+ * Light-mode footer: an autumn meadow in a flat, storybook style. Rolling green hills with a winding path and a
+ * few bushes, a round tree on the left and a big leaning maple on the right. There is no sky, only faint clouds
+ * that drift with the breeze, and leaves that blow across from right to left whenever it picks up. A few flowers bloom
+ * out of the grass in front (see lib/garden).
  *
  * A mouse pointer is part of the scene, no clicking needed (phones and tablets just watch the breeze):
  * - leaves in the air flow around it like water around a stone, so it blocks their way and they slide off to
  *   either side of it;
  * - leaves on the trees shy away from it, but they are attached, so they only lean out of its way, tremble and
  *   spring back once it moves on;
- * - the flowers and the grass bend away from it.
+ * - the grass and the flowers bend away from it.
  *
  * One canvas. Hills, path, bushes, trunks and crowns are painted once per resize into offscreen layers; only the
  * clouds, the leaves on the trees, the flying leaves and the grass animate. It runs only while the footer is on
@@ -71,28 +71,26 @@ type Flyer = {
 type Blade = { x: number; h: number; w: number; lean: number; ph: number; bend: number }
 type Cloud = { img: HTMLCanvasElement; x: number; y: number; w: number; h: number; drift: number }
 
-// flat sage palette
-const HILL_FAR = '#E2EDDD'
-const HILL_MID = '#CCDFC6'
-const MEADOW_TOP = '#B0CDA6'
-const MEADOW_LOW = '#8FB78B'
-const PATH = '#F5F1E2'
-const PATH_EDGE = '#DCE3CB'
-const TUFT = '#82AC80'
-const BLADE_BACK = '#5C8F69'
+// flat autumn palette
+const HILL_FAR = '#DDEFBE'
+const HILL_MID = '#C3E290'
+const MEADOW_TOP = '#A2D267'
+const MEADOW_LOW = '#86C04A'
+const PATH = '#EEF2C6'
+const PATH_EDGE = '#D9E7A9'
+const TUFT = '#7DB845'
+const BLADE_BACK = '#5E9F35'
 /** the front band of grass; the strip under the scene (Footer) continues it in the same colour */
-const GROUND = '#35634B'
-const BARK = '#80664F'
-const BARK_SHADE = '#64503E'
-/** leaf colours: pale sage through to deep eucalyptus, then some warmer greens, and petals of lavender and foxglove */
-const TONES = ['#D3E3BE', '#B9D3A8', '#9DC097', '#80AB87', '#669677', '#4F8168', '#D9E0AE', '#B5C790', '#95B07D', '#789A6E', '#A893D6', '#D79CC2']
-const PETALS = [10, 11]
+const GROUND = '#3B7A24'
+const BARK = '#7C4D2C'
+const BARK_SHADE = '#5F3920'
+/** leaf colours: golden through orange to deep red-orange, then ochre and olive */
+const TONES = ['#FAD05A', '#F7B43C', '#F3962A', '#EB7A21', '#DF611D', '#CC4C1A', '#E3B843', '#C4AE3E', '#A3A43B', '#86973A']
 /** a foliage palette: the deep colour under the leaves, and leaf tones from the lit side to the shaded side */
 type Palette = { shade: string; tones: number[] }
-const BROAD: Palette = { shade: '#3F6F58', tones: [0, 1, 2, 3, 4, 5] }
-const ROUND: Palette = { shade: '#5F8259', tones: [0, 6, 1, 7, 2, 8, 9] }
-const SHAPES: Shape[] = ['oval', 'birch', 'petal']
-const PETAL = 2
+const MAPLE: Palette = { shade: '#B4431B', tones: [0, 1, 2, 3, 4, 5] }
+const ROUND: Palette = { shade: '#7A782B', tones: [0, 6, 1, 7, 2, 8, 9] }
+const SHAPES: Shape[] = ['maple', 'oval', 'birch']
 /** leaf size (css px) the leaf sprites are drawn at; leaves are stamped scaled from these */
 const LMAX = 10
 
@@ -166,7 +164,7 @@ function crownPuffs(cx: number, cy: number, rx: number, ry: number, r: () => num
   return out
 }
 
-export default function HealingGardenScene({ className = '' }: { className?: string }) {
+export default function AutumnScene({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -208,11 +206,11 @@ export default function HealingGardenScene({ className = '' }: { className?: str
           g.fillStyle = tone
           leafPath(g, shape, LMAX * dpr)
           g.fill()
-          g.strokeStyle = 'rgba(45, 85, 60, 0.3)'
+          g.strokeStyle = 'rgba(110, 45, 15, 0.32)'
           g.lineWidth = 0.7 * dpr
           g.beginPath()
-          g.moveTo(0, -LMAX * dpr * (shape === 'petal' ? 0.4 : 0.72))
-          g.lineTo(0, LMAX * dpr * (shape === 'petal' ? 0.5 : 0.74))
+          g.moveTo(0, -LMAX * dpr * 0.72)
+          g.lineTo(0, LMAX * dpr * (shape === 'maple' ? 0.5 : 0.74))
           g.stroke()
           sprites.push(c)
         }
@@ -325,7 +323,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
 
       // far hills, with a few small trees on them
       fillUnder(g, far, HILL_FAR)
-      for (const [fx, pal, seed] of [[0.31, BROAD, 7], [0.4, ROUND, 8], [0.73, BROAD, 9]] as const) {
+      for (const [fx, pal, seed] of [[0.31, MAPLE, 7], [0.4, ROUND, 8], [0.73, MAPLE, 9]] as const) {
         const x = w * fx
         const y = at(far, x) + 2 * k
         const tr = rng(seed)
@@ -340,9 +338,9 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         g.globalAlpha = 1
       }
 
-      // middle hills, with a big clump of shrubs
+      // middle hills, with a big clump of autumn shrubs
       fillUnder(g, mid, HILL_MID)
-      bush(g, w * 0.63, at(mid, w * 0.63) + 6 * k, 180 * s, 44 * s, BROAD, 3)
+      bush(g, w * 0.63, at(mid, w * 0.63) + 6 * k, 180 * s, 44 * s, MAPLE, 3)
       bush(g, w * 0.05, at(mid, w * 0.05) + 6 * k, 130 * s, 30 * s, ROUND, 4)
 
       // a path: its far stretch winds over the middle hills, its near one comes down the meadow toward us
@@ -380,31 +378,9 @@ export default function HealingGardenScene({ className = '' }: { className?: str
       fillUnder(g, near, mg)
       path(w * 0.4, h + 8 * k, crestX, at(near, crestX) + 3 * k, 76 * s, 3 * s, 80 * s)
 
-      // rows of lavender either side of the path, smaller and closer together further up
-      for (const [from, to] of [[0.27, 0.42], [0.57, 0.76]] as const) {
-        g.globalAlpha = 0.7
-        for (let row = 0; row < 3; row++) {
-          const size = (0.5 + 0.25 * row) * s
-          for (let x = w * from + r() * 24 * s; x < w * to - r() * 24 * s; x += 9 * size) {
-            const y = at(near, x) + (12 + 24 * row) * k + (r() - 0.5) * 2 * size
-            g.fillStyle = '#7FA583'
-            g.beginPath()
-            g.ellipse(x, y, 7 * size, 5 * size, 0, 0, Math.PI * 2)
-            g.fill()
-            for (let j = 0; j < 4; j++) {
-              g.fillStyle = DAY.lavender[Math.floor(r() * 3)]
-              g.beginPath()
-              g.ellipse(x + (r() - 0.5) * 12 * size, y - (7 + r() * 7) * size, 1.7 * size, 5 * size, (r() - 0.5) * 0.5, 0, Math.PI * 2)
-              g.fill()
-            }
-          }
-        }
-      }
-      g.globalAlpha = 1
-
       // shrubs on the meadow
       bush(g, w * 0.25, at(near, w * 0.25) + 8 * k, 120 * s, 32 * s, ROUND, 5)
-      bush(g, w * 0.8, at(near, w * 0.8) + 10 * k, 110 * s, 28 * s, BROAD, 6)
+      bush(g, w * 0.8, at(near, w * 0.8) + 10 * k, 110 * s, 28 * s, MAPLE, 6)
 
       // tufts of grass over the meadow and along the middle hills
       const tuft = (x: number, y: number, size: number) => {
@@ -423,7 +399,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         tuft(x, y, (6 + r() * 5) * k)
       }
       g.fill()
-      g.fillStyle = '#B4CFAE'
+      g.fillStyle = '#ADD978'
       g.beginPath()
       for (let i = 0; i < Math.round(w / 60); i++) {
         const x = r() * w
@@ -432,7 +408,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
       g.fill()
 
       // a few leaves already lying in the grass
-      for (let i = 0; i < Math.round(w / 110); i++) {
+      for (let i = 0; i < Math.round(w / 60); i++) {
         const x = r() * w
         const y = at(near, x) + 10 * k + r() * (bandTop - at(near, x) - 12 * k)
         g.save()
@@ -440,7 +416,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         g.rotate(r() * 6.3)
         g.scale(1, 0.55)
         g.fillStyle = TONES[Math.floor(r() * 6)]
-        leafPath(g, SHAPES[Math.floor(r() * 2)], (4 + r() * 3) * Math.max(0.75, s))
+        leafPath(g, SHAPES[Math.floor(r() * 3)], (4 + r() * 3) * Math.max(0.75, s))
         g.fill()
         g.restore()
       }
@@ -461,7 +437,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
       ry: number
     }
     /** Trunk, limbs and the depths of the crown, painted into the tree's own layer; its outer leaves become twigs. */
-    const makeTree = (sp: TreeSpec, pal: Palette, ovals: number, seed: number): Tree => {
+    const makeTree = (sp: TreeSpec, pal: Palette, shapeOdds: number[], seed: number): Tree => {
       const r = rng(seed)
       const { bx, by, qx, qy, tx, ty, trunk, cx, cy, rx, ry } = sp
       const puffs = crownPuffs(cx, cy, rx, ry, r)
@@ -539,7 +515,8 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         const y = p.y + Math.sin(a) * d
         const lit = clamp(0.55 - 0.5 * ((x - cx) / rx) - 0.6 * ((y - cy) / ry) + (r() - 0.5) * 0.55, 0, 0.999)
         const tone = pal.tones[Math.min(pal.tones.length - 1, Math.floor((1 - lit) * pal.tones.length))]
-        const shape = r() < ovals ? 0 : 1
+        const u = r()
+        const shape = u < shapeOdds[0] ? 0 : u < shapeOdds[0] + shapeOdds[1] ? 1 : 2
         twigs.push({
           x,
           y,
@@ -593,7 +570,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
     const build = () => {
       makeSprites()
       paintBack()
-      // the round tree stands on the left; the big one leans in from beyond the right edge
+      // the round tree stands on the left; the big maple leans in from beyond the right edge
       const lrx = 100 * s
       const lry = 82 * s
       const lcx = Math.max(w * 0.11, lrx + 14 * s)
@@ -607,7 +584,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         makeTree(
           { bx: lcx + 4 * s, by: lground, qx: lcx - 4 * s, qy: lcy + lry, tx: lcx, ty: lcy + lry * 0.4, trunk: 17 * s, cx: lcx, cy: lcy, rx: lrx, ry: lry },
           ROUND,
-          0.5,
+          [0.1, 0.45, 0.45],
           41,
         ),
         makeTree(
@@ -624,8 +601,8 @@ export default function HealingGardenScene({ className = '' }: { className?: str
             rx: brx,
             ry: bry,
           },
-          BROAD,
-          0.65,
+          MAPLE,
+          [0.55, 0.3, 0.15],
           42,
         ),
       ]
@@ -635,8 +612,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         const ch = cw * 0.45
         return { img: makeCloud(cw, 90 + i), x: w * fx - cw / 2, y: at(far, w * fx) - ch * (0.78 + 0.1 * i), w: cw, h: ch, drift: 0.7 + i * 0.2 }
       })
-      // the beds, with a gap where the path comes in
-      garden = plantGarden({ w, ground: bandTop + 4 * k, k: Math.max(0.62, k * clamp(w / 900, 0.72, 1)), dpr, palette: DAY, gaps: [[w * 0.4 - 66 * s, w * 0.4 + 84 * s]] })
+      garden = plantGarden({ w, ground: bandTop + 4 * k, k: Math.max(0.62, k * Math.min(1, Math.max(0.72, w / 900))), dpr, palette: DAY })
       // grass along the front
       blades = []
       backBlades = []
@@ -711,7 +687,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
     }
     const spawnFromEdge = () => {
       if (flyers.length > 80) flyers.shift()
-      const tone = PETALS[Math.floor(Math.random() * PETALS.length)]
+      const tone = MAPLE.tones[Math.floor(Math.random() * MAPLE.tones.length)]
       flyers.push({
         x: w + 12,
         y: rand(0.15, 0.65) * h,
@@ -722,7 +698,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
         flip: rand(0, 6.3),
         vflip: rand(3, 7),
         size: rand(5.5, 8) * Math.max(0.72, s),
-        img: spriteOf(tone, PETAL),
+        img: spriteOf(tone, Math.floor(Math.random() * 3)),
         ph: rand(0, 6.3),
         depth: rand(0.05, 0.95),
         rest: -1,
@@ -766,7 +742,7 @@ export default function HealingGardenScene({ className = '' }: { className?: str
       nextLeaf -= dt * (1 + 3 * gust)
       if (nextLeaf <= 0) {
         spawnFrom(Math.random() < 0.78 ? trees[1] : trees[0])
-        nextLeaf = rand(1, 2.4)
+        nextLeaf = rand(0.5, 1.4)
       }
       if (gust > 0.4 && Math.random() < (gust - 0.4) * 2.2 * dt) spawnFromEdge()
 
@@ -975,9 +951,8 @@ export default function HealingGardenScene({ className = '' }: { className?: str
     resize()
     if (reduce) return () => ro.disconnect()
 
-    // only where there is a real mouse: on phones the garden just moves by itself
-    const mouse = window.matchMedia('(hover: hover) and (pointer: fine)').matches
-    if (mouse) window.addEventListener('pointermove', onMove, { passive: true })
+    // only where there is a real mouse: on phones the scene just moves by itself
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', clearPointer)
 
     let raf = 0

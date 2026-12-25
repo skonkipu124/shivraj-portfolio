@@ -4,20 +4,19 @@
 
 /* ── Theme tokens (RGB channels so Tailwind opacity modifiers work) ── */
 :root {
-  /* Day shift: the healing garden. Warm off-white with sage greens. */
-  --c-canvas: 250 250 246;      /* #FAFAF6 warm off-white */
+  --c-canvas: 250 250 250;      /* #FAFAFA warm alabaster */
   --c-surface: 255 255 255;
-  --c-well: 247 249 245;
-  --c-line: 226 232 224;        /* #E2E8E0 */
-  --c-line-strong: 204 214 204;
-  --c-subtle: 241 245 239;      /* #F1F5EF */
-  --c-ink: 20 33 27;            /* #14211B */
-  --c-body: 71 86 78;           /* #47564E */
-  --c-muted: 98 113 105;        /* #627169 */
-  --c-teal: 46 107 82;          /* #2E6B52 deep sage, pairs with night #93D0BC */
-  --c-teal-hover: 35 84 64;     /* #235440 */
-  --c-teal-tint: 236 245 238;   /* #ECF5EE */
-  --c-teal-line: 203 224 209;   /* #CBE0D1 */
+  --c-well: 248 250 252;
+  --c-line: 229 231 235;        /* #E5E7EB */
+  --c-line-strong: 209 213 219;
+  --c-subtle: 243 244 246;      /* #F3F4F6 */
+  --c-ink: 17 24 39;            /* #111827 */
+  --c-body: 75 85 99;           /* #4B5563 */
+  --c-muted: 107 114 128;       /* #6B7280 */
+  --c-teal: 47 86 214;          /* #2F56D6 deep periwinkle blue, pairs with dark #7AA2FF */
+  --c-teal-hover: 36 67 176;     /* #2443B0 */
+  --c-teal-tint: 239 243 255;   /* #EFF3FF */
+  --c-teal-line: 214 225 255;   /* #D6E1FF */
   --c-on-teal: 255 255 255;
   --c-ok: 21 128 61;           /* #15803D */
   --c-danger: 185 28 28;
@@ -33,22 +32,22 @@
   --fit: calc(100svh - 118px - 24px);
 }
 
-/* Night shift: the same garden by moonlight. Deep blue-green with moonlit sage. */
+/* Dark edition: deep clinical night, teal light sources, hairline glass-free surfaces */
 .dark {
-  --c-canvas: 7 16 21;          /* #071015 deep blue-green */
-  --c-surface: 15 27 33;        /* #0F1B21 */
-  --c-well: 11 21 27;
-  --c-line: 30 47 54;           /* #1E2F36 */
-  --c-line-strong: 47 70 78;
-  --c-subtle: 21 36 43;
-  --c-ink: 232 241 242;         /* #E8F1F2 */
-  --c-body: 168 186 190;        /* #A8BABE */
-  --c-muted: 126 146 151;       /* #7E9297 */
-  --c-teal: 147 208 188;        /* #93D0BC moonlit sage */
-  --c-teal-hover: 184 226 212;  /* #B8E2D4 */
-  --c-teal-tint: 17 44 44;      /* #112C2C */
-  --c-teal-line: 38 82 78;      /* #26524E */
-  --c-on-teal: 6 28 24;         /* #061C18 */
+  --c-canvas: 11 12 16;         /* #0B0C10 near-black */
+  --c-surface: 22 23 28;        /* #16171C charcoal */
+  --c-well: 16 17 22;
+  --c-line: 38 40 49;           /* #262831 */
+  --c-line-strong: 56 59 72;
+  --c-subtle: 29 30 37;
+  --c-ink: 236 238 245;         /* #ECEEF5 */
+  --c-body: 172 177 192;        /* #ACB1C0 */
+  --c-muted: 130 136 152;       /* #828898 */
+  --c-teal: 122 162 255;        /* #7AA2FF accent blue */
+  --c-teal-hover: 162 191 255;  /* #A2BFFF */
+  --c-teal-tint: 21 29 58;      /* #151D3A */
+  --c-teal-line: 40 58 122;     /* #283A7A */
+  --c-on-teal: 8 13 36;         /* #080D24 */
   --c-ok: 76 203 127;           /* #4CCB7F */
   --c-danger: 248 113 113;
   --c-danger-tint: 40 16 20;
@@ -85,7 +84,7 @@
 .dark body {
   background-color: rgb(var(--c-canvas));
   /* the moving light source lives in <CursorGlow />; keep a faint static wash at the top */
-  background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(24, 96, 108, 0.2), transparent 75%);
+  background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(28, 52, 150, 0.18), transparent 75%);
   background-repeat: no-repeat;
 }
 /* faint engineering grid behind the hero, fading out */
@@ -249,12 +248,12 @@ html.theme-automation.dark body {
 
 /* Accents alone: shared by each case study page and its card on the home page. */
 .accent-site {
-  --c-teal: 46 107 82;
-  --c-teal-tint: 236 245 238;
+  --c-teal: 47 86 214;
+  --c-teal-tint: 239 243 255;
 }
 .dark .accent-site {
-  --c-teal: 147 208 188;
-  --c-teal-tint: 17 44 44;
+  --c-teal: 122 162 255;
+  --c-teal-tint: 21 29 58;
 }
 html.theme-enlighten,
 .accent-enlighten {
@@ -311,12 +310,12 @@ html.dark.theme-automation,
   will-change: transform;
   animation: work-drift 22s ease-in-out infinite alternate;
 }
-.work-glow-a { --glow: rgb(134 178 144 / 0.5); left: 0; top: 3%; width: 56%; height: 44%; }
-.work-glow-b { --glow: rgb(178 162 220 / 0.38); right: 0; top: 30%; width: 52%; height: 40%; animation-delay: -7s; }
-.work-glow-c { --glow: rgb(160 198 170 / 0.45); left: 14%; bottom: 0; width: 60%; height: 40%; animation-delay: -14s; }
-.dark .work-glow-a { --glow: rgb(38 116 122 / 0.38); }
-.dark .work-glow-b { --glow: rgb(147 200 208 / 0.2); }
-.dark .work-glow-c { --glow: rgb(120 128 196 / 0.24); }
+.work-glow-a { --glow: rgb(59 130 246 / 0.55); left: 0; top: 3%; width: 56%; height: 44%; }
+.work-glow-b { --glow: rgb(56 189 248 / 0.5); right: 0; top: 30%; width: 52%; height: 40%; animation-delay: -7s; }
+.work-glow-c { --glow: rgb(129 140 248 / 0.45); left: 14%; bottom: 0; width: 60%; height: 40%; animation-delay: -14s; }
+.dark .work-glow-a { --glow: rgb(59 91 219 / 0.35); }
+.dark .work-glow-b { --glow: rgb(122 162 255 / 0.25); }
+.dark .work-glow-c { --glow: rgb(139 92 246 / 0.25); }
 @keyframes work-drift {
   0% { transform: translate3d(0, 0, 0) scale(1); }
   50% { transform: translate3d(6%, -4%, 0) scale(1.08); }

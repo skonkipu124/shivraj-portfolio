@@ -1,5 +1,5 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'framer-motion'
-import { BrowserRouter, MemoryRouter, useLocation } from 'react-router-dom'
+import { BrowserRouter, MemoryRouter } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
@@ -18,11 +18,10 @@ function Router({ children }: { children: ReactNode }) {
   return IS_PREVIEW ? <MemoryRouter>{children}</MemoryRouter> : <BrowserRouter>{children}</BrowserRouter>
 }
 
-/** Night shift: stars and a few fireflies. Day shift: drifting sage leaves and petals. Both keep clear of case study text. */
+/** Night sky with falling stars in dark mode, drifting autumn leaves in light mode. */
 function Backdrop() {
   const { theme } = useTheme()
-  const quiet = useLocation().pathname.startsWith('/work/')
-  return theme === 'dark' ? <StarField quiet={quiet} /> : <LeafField quiet={quiet} />
+  return theme === 'dark' ? <StarField /> : <LeafField />
 }
 
 export default function App() {

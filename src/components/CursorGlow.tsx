@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Dark-edition light source: a soft blue-green glow that trails the pointer with an eased lag.
+ * Dark-edition light source: a soft navy glow that trails the pointer with an eased lag.
  * Moves via transform only (GPU-composited). Static when the user prefers reduced motion
  * or has no hover-capable pointer.
  */
@@ -69,7 +69,7 @@ export default function CursorGlow() {
         className="absolute left-0 top-0 hidden h-[900px] w-[1300px] will-change-transform dark:block"
         style={{
           background:
-            'radial-gradient(closest-side, var(--glow-a, rgba(22, 92, 104, 0.5)), var(--glow-b, rgba(14, 54, 70, 0.26)) 50%, transparent 100%)',
+            'radial-gradient(closest-side, var(--glow-a, rgba(30, 56, 160, 0.55)), var(--glow-b, rgba(20, 34, 100, 0.28)) 50%, transparent 100%)',
         }}
       />
       <div ref={gridRef} className="grid-reveal absolute inset-0" />

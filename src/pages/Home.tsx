@@ -118,7 +118,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
         </div>
       ) : (
         <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-5 lg:col-span-7 lg:border-b-0 lg:border-r">
-          <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(46,107,82,0.4)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(147,208,188,0.35)] rounded-xl">
+          <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(47,86,214,0.4)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(122,162,255,0.35)] rounded-xl">
             <AuthcarePreview />
           </div>
         </div>

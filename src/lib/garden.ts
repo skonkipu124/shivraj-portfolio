@@ -1,10 +1,9 @@
 /**
- * The medicinal plants in the footer: lavender, chamomile and foxglove, growing in beds along the front of the scene.
- * The day and the night garden plant the same beds in the same places, each with its own palette, so switching themes
- * feels like time passing in one garden.
+ * A few flowers that bloom out of the grass in the footer: chamomile, foxglove and lavender. The day and the night
+ * footer grow the same ones in the same places, in autumn colors by day and dimmed by moonlight at night.
  *
- * Flower heads are painted once per resize and stamped onto curved stems, which sway in the breeze and, where there
- * is a mouse, lean out of the pointer's way and spring back.
+ * Flower heads are painted once per resize and stamped onto curved stems. They grow up when the footer is first seen,
+ * sway in the breeze and, where there is a mouse, lean out of the pointer's way and spring back.
  */
 
 export type GardenPalette = {
@@ -20,33 +19,34 @@ export type GardenPalette = {
   eyeShade: string
 }
 
+/** golds and corals from the autumn trees, and a soft version of the site's blue */
 export const DAY: GardenPalette = {
-  stem: '#4F7F5C',
-  leaf: '#5F9068',
-  lavender: ['#7B62B5', '#9A82CF', '#BFADE6'],
+  stem: '#3F7F2A',
+  leaf: '#4F9334',
+  lavender: ['#5C78CF', '#829AE4', '#B0C1F5'],
   foxglove: [
-    ['#A9538F', '#C978AF', '#E3A6CD', '#F8E3EF', '#9A3F7E'],
-    ['#8E6BB4', '#AF8DCF', '#D0B7E6', '#F3EAFA', '#7A53A3'],
+    ['#CF5A2C', '#EC8247', '#F8B07C', '#FFE8D2', '#B5461C'],
+    ['#D9922A', '#F4B544', '#FBD583', '#FFF3D6', '#B8741A'],
   ],
-  petal: '#FFFFFF',
-  petalShade: '#DFE7EC',
-  eye: '#F4C33C',
-  eyeShade: '#D9962A',
+  petal: '#FFFDF6',
+  petalShade: '#E9DFC6',
+  eye: '#F7B43C',
+  eyeShade: '#DF7F21',
 }
 
-/** the same plants by moonlight: silvery blue flowers on dark blue-green stems */
+/** the same flowers by moonlight */
 export const NIGHT: GardenPalette = {
-  stem: '#3B6A75',
-  leaf: '#2A5662',
-  lavender: ['#42568A', '#667FB6', '#98B0DC'],
+  stem: '#2F5563',
+  leaf: '#23434F',
+  lavender: ['#3F5796', '#6480BF', '#94AEE2'],
   foxglove: [
-    ['#46608C', '#6C89B6', '#9DB7DA', '#C6D8EE', '#3E5681'],
-    ['#426880', '#6690A8', '#98BDCE', '#C2DCE6', '#3A5E74'],
+    ['#7A4A4C', '#A46C66', '#C99A8E', '#E3C9BF', '#693C40'],
+    ['#80683F', '#AB8F5C', '#CFB886', '#E8DBBB', '#6C5630'],
   ],
-  petal: '#B7CCE4',
-  petalShade: '#7893B4',
-  eye: '#A5A27F',
-  eyeShade: '#6C7466',
+  petal: '#C3D3E6',
+  petalShade: '#8197B2',
+  eye: '#C9A860',
+  eyeShade: '#94784A',
 }
 
 type Kind = 'lavender' | 'chamomile' | 'foxglove'
@@ -62,6 +62,8 @@ type Plant = {
   size: number
   head: Head
   ph: number
+  /** seconds it waits before it starts to grow */
+  delay: number
   back: boolean
   /** springy sideways push from the pointer */
   bend: number
@@ -228,68 +230,59 @@ function chamomileHead(pal: GardenPalette, tilt: number, r: () => number, scale:
   return head
 }
 
-/** What grows along the front, in order; the row repeats until it reaches the right edge. */
-const BEDS: { kind: Kind; n: number }[] = [
-  { kind: 'lavender', n: 9 },
-  { kind: 'chamomile', n: 7 },
-  { kind: 'foxglove', n: 3 },
-  { kind: 'lavender', n: 8 },
-  { kind: 'chamomile', n: 8 },
-  { kind: 'lavender', n: 7 },
-  { kind: 'foxglove', n: 4 },
-  { kind: 'chamomile', n: 6 },
+/** The clumps, by how far across the footer they stand. Narrow screens get only the ones marked `phone`. */
+const CLUMPS: { at: number; phone?: number; kinds: Kind[] }[] = [
+  { at: 0.17, phone: 0.27, kinds: ['chamomile', 'foxglove', 'chamomile'] },
+  { at: 0.33, kinds: ['lavender', 'lavender', 'chamomile'] },
+  { at: 0.52, phone: 0.56, kinds: ['chamomile', 'lavender', 'chamomile'] },
+  { at: 0.66, kinds: ['foxglove', 'chamomile'] },
+  { at: 0.79, phone: 0.8, kinds: ['lavender', 'foxglove'] },
 ]
-const HEIGHT: Record<Kind, [min: number, max: number]> = { lavender: [20, 62], chamomile: [16, 56], foxglove: [28, 70] }
+/** stem lengths, below the flower head */
+const HEIGHT: Record<Kind, [min: number, max: number]> = { lavender: [30, 46], chamomile: [30, 52], foxglove: [24, 38] }
+/** seconds a flower takes to grow */
+const GROW = 1.6
 
 export type Garden = ReturnType<typeof plantGarden>
 
-/**
- * Plants the beds. `k` is the size of the plants (1 on a desktop), `ground` the y they grow from, and `gaps` are
- * stretches of the width kept clear, for a path or the moon's reflection.
- */
-export function plantGarden(o: { w: number; ground: number; k: number; dpr: number; palette: GardenPalette; gaps?: [from: number, to: number][] }) {
-  const { w, ground, k, dpr, palette: pal, gaps = [] } = o
+/** Plants the flowers. `k` is their size (1 on a desktop) and `ground` the y they grow from. */
+export function plantGarden(o: { w: number; ground: number; k: number; dpr: number; palette: GardenPalette }) {
+  const { w, ground, k, dpr, palette: pal } = o
   const r = rng(71)
   const heads: Record<Kind, Head[]> = {
-    lavender: [0, 1, 2].map(() => lavenderHead(pal, r, k, dpr)),
+    lavender: [0, 1].map(() => lavenderHead(pal, r, k, dpr)),
     foxglove: pal.foxglove.map((tones) => foxgloveHead(pal, tones, r, k, dpr)),
-    chamomile: [0.95, 0.75, 0.5].map((tilt) => chamomileHead(pal, tilt, r, k, dpr)),
+    chamomile: [0.95, 0.7].map((tilt) => chamomileHead(pal, tilt, r, k, dpr)),
   }
   const plants: Plant[] = []
-  const step = 84 * k
-  const count = Math.ceil(w / step) + 1
-  for (let i = 0; i < count; i++) {
-    const { kind, n } = BEDS[i % BEDS.length]
-    const middle = (i + 0.1 + (r() - 0.5) * 0.3) * step
-    const [lo, hi] = HEIGHT[kind]
-    for (let j = 0; j < n; j++) {
-      const off = ((j + 0.5) / n) * 2 - 1 + (r() - 0.5) * 0.25
-      const x = middle + off * (kind === 'foxglove' ? 30 : 42) * k
-      // tallest in the middle of its bed
-      const h = (lo + (hi - lo) * (0.35 + 0.65 * r()) * (1 - 0.45 * off * off)) * k
-      const plant: Plant = {
+  let made = 0
+  for (const { at, phone, kinds } of CLUMPS) {
+    if (w < 640 && phone === undefined) continue
+    kinds.forEach((kind, j) => {
+      const off = j - (kinds.length - 1) / 2
+      const [lo, hi] = HEIGHT[kind]
+      plants.push({
         kind,
-        x,
+        x: w * (w < 640 ? phone! : at) + (off * 27 + (r() - 0.5) * 8) * k,
         y: ground,
-        h,
-        lean: (off * 9 + (r() - 0.5) * 7) * k,
-        size: 0.82 + r() * 0.18,
-        head: heads[kind][Math.floor(r() * heads[kind].length)],
+        h: (lo + (hi - lo) * r()) * k,
+        lean: (off * 7 + (r() - 0.5) * 6) * k,
+        size: 0.88 + r() * 0.12,
+        head: heads[kind][made % heads[kind].length],
         ph: r() * TAU,
-        back: r() < 0.45,
+        delay: made * 0.13,
+        back: kind === 'foxglove',
         bend: 0,
         v: 0,
-      }
-      if (!gaps.some(([a, b]) => x > a && x < b)) plants.push(plant)
-    }
+      })
+      made++
+    })
   }
-  // the ones at the back stand a little taller, and foxgloves always stand behind
-  for (const p of plants) {
-    if (p.kind === 'foxglove') p.back = true
-    else if (p.back) p.h *= 1.18
-  }
+  /** seconds since the flowers started to grow */
+  let age = 0
 
   const move = (dt: number, pointer: Pointer) => {
+    age += dt
     const reach = 74 * k
     for (const p of plants) {
       let force = 0
@@ -318,7 +311,11 @@ export function plantGarden(o: { w: number; ground: number; k: number; dpr: numb
   const draw = (ctx: CanvasRenderingContext2D, t: number, wind: number, gust: number, still: boolean) => {
     for (const back of [true, false]) {
       const row = plants.filter((p) => p.back === back)
-      const placed = row.map((p) => {
+      const placed = row.map((plant) => {
+        // up out of the grass, quickly at first, with the flower opening on the way
+        const u = still ? 1 : Math.min(1, Math.max(0, (age - plant.delay) / GROW))
+        const grown = 1 - Math.pow(1 - u, 3)
+        const p = { ...plant, h: plant.h * grown + 0.01, lean: plant.lean * grown, size: plant.size * grown }
         const tall = p.h / (50 * k)
         const sway = still ? 0 : (Math.sin(t * 1.3 + p.ph + p.x * 0.006) * (1.6 + 2 * gust) + Math.sin(t * 2.9 + p.ph * 2) * (0.4 + gust)) * k
         const off = p.lean + (wind + sway) * tall + p.bend
