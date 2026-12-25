@@ -82,7 +82,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Role: Product Engineer & UX Designer · React, Tailwind CSS, Playwright',
     ],
     lede:
-      'Some treatments can’t start until the insurer says yes, and often they wait on a single missing document. AuthCare is a working app for the hospital staff who chase those approvals. It shows what each request still needs, where the proof is, and which patient to help first.',
+      'A working app for the hospital staff who chase insurance approvals. It shows what each request is missing, where the proof is, and which patient to help first.',
     meta: [
       { k: 'Role', v: 'Product Engineer & UX Designer' },
       { k: 'Type', v: 'Product Concept & Interactive Prototype' },
@@ -96,26 +96,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { value: '15 Requests', label: 'Sample cases, from draft to appeal' },
       { value: '107 Tests', label: 'Run against the rules and screens' },
     ],
-    problems: [
-      {
-        kind: 'System Fragmentation',
-        label: 'Scattered proof',
-        title: 'The gap is hard to find',
-        body: 'Staff compare the insurer’s rules with faxes, refill history and the chart to work out which single item is missing.',
-      },
-      {
-        kind: 'Compliance / Error Risk',
-        label: 'Silent delays',
-        title: 'Nothing says it’s stuck',
-        body: 'A request waiting for a lab, a signature or a late decision looks the same as one that’s moving, until someone checks.',
-      },
-      {
-        kind: 'Cognitive Load',
-        label: 'Provider time',
-        title: 'Doctors get asked twice',
-        body: 'A provider can be pulled in more than once, sometimes for facts that are already in the patient’s record.',
-      },
-    ],
+    problems: [],
     legacy: [
       { title: 'Read the rules', detail: 'Find what this insurer wants for this drug' },
       { title: 'Search the chart', detail: 'Look for the diagnosis, results and refills', pain: 'Easy to miss' },

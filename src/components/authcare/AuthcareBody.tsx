@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Eye, FileText, Files, Lightbulb, ListChecks, PenLine, UserRound } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, ChevronDown, Eye, Lightbulb, ListChecks, PenLine } from 'lucide-react'
 import cropDenied from '../../assets/authcare/crop-denied.webp'
 import cropLevels from '../../assets/authcare/crop-levels.webp'
 import { AUTHCARE_DEMO, SHOT, STAGES, WALKTHROUGH, WORDING } from '../../data/authcare'
@@ -14,13 +14,19 @@ import Wireframes from './Wireframes'
 
 export const AUTHCARE_SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
-  { id: 'approach', n: '02', label: 'Approach' },
+  { id: 'users', n: '02', label: 'Users & Process' },
   { id: 'ideation', n: '03', label: 'Ideation' },
   { id: 'iteration', n: '04', label: 'Iteration' },
   { id: 'app', n: '05', label: 'Final App' },
   { id: 'decisions', n: '06', label: 'Decisions' },
-  { id: 'rules', n: '07', label: 'Rules' },
-  { id: 'impact', n: '08', label: 'Outcomes' },
+  { id: 'impact', n: '07', label: 'Outcomes' },
+]
+
+/** The whole story for someone who reads nothing else. */
+const SUMMARY = [
+  { title: 'The problem', body: 'Some treatments can’t start until the insurer approves them. Requests often stall on one missing document, and staff have to hunt for it.' },
+  { title: 'What I did', body: 'I defined the users and the rules, compared eleven design options, and took the app through six versions, deciding what stayed at each step.' },
+  { title: 'The result', body: 'A live app that carries a request from a missing lab result to an approval, or through a denial and appeal. Testing with specialists is next.' },
 ]
 
 const AMA_SURVEY = 'https://www.ama-assn.org/press-center/ama-press-releases/ama-survey-prior-authorization-reform-pledge-falls-short-physicians'
@@ -29,8 +35,6 @@ const BURDEN = [
   { value: '13 hours', label: 'of physician and staff time a week spent on them' },
   { value: '95%', label: 'of physicians say it delays access to necessary care' },
 ]
-
-const PROBLEM_ICON = { 'Cognitive Load': UserRound, 'System Fragmentation': Files, 'Compliance / Error Risk': FileText }
 
 const FINAL = STAGES[STAGES.length - 1]
 
@@ -84,6 +88,17 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
   return (
     <>
       <div className="page pt-10">
+        <Reveal className="card mb-6 p-6 sm:p-8">
+          <h2 className="text-[20px] font-bold leading-tight">In short</h2>
+          <dl className="mt-4 grid gap-5 md:grid-cols-3 md:gap-8">
+            {SUMMARY.map((x) => (
+              <div key={x.title}>
+                <dt className="text-[15px] font-semibold text-teal">{x.title}</dt>
+                <dd className="mt-1 text-[15.5px]">{x.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
         <Reveal>
           <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal" aria-label="Open the AuthCare live demo">
             <img src={FINAL.image} alt={FINAL.alt} {...SHOT} decoding="async" className="block h-auto w-full" />
@@ -119,27 +134,12 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             American Medical Association survey of 1,000 physicians, 2025
           </a>
         </p>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {c.problems.map((p, i) => {
-            const Icon = PROBLEM_ICON[p.kind]
-            return (
-              <Reveal key={p.kind} delay={i * 0.06} className="card p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
-                  <Icon size={18} aria-hidden />
-                </span>
-                <p className="label mt-5">{p.label ?? p.kind}</p>
-                <h3 className="mt-1.5 text-[18px] font-semibold leading-snug">{p.title}</h3>
-                <p className="mt-2 text-[15px]">{p.body}</p>
-              </Reveal>
-            )
-          })}
-        </div>
-        <Reveal className="mt-4">
-          <BeforeAfter c={c} labels={['Without AuthCare', 'With AuthCare']} notes={['Five steps, each easy to lose track of', 'The same five steps in one place']} />
+        <Reveal className="mt-8">
+          <BeforeAfter c={c} initial="legacy" labels={['Without AuthCare', 'With AuthCare']} notes={['Five steps, each easy to lose track of', 'The same five steps in one place']} />
         </Reveal>
       </section>
 
-      <section id="approach" className="page pt-20" style={{ scrollMarginTop: 130 }}>
+      <section id="users" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="02"
           title="Two people, one request"
@@ -209,14 +209,14 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
       <section id="ideation" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="03"
-          title="Working out the shape"
-          intro="First, the screens the product brief called for. Then the directions I compared, including the ones I turned down."
+          title="Eleven options, three choices"
+          intro="I compared layouts, colors and controls side by side. The blue outline marks what I chose."
         />
         <SubHead title="Low-fidelity wireframes" intro="Based on the original product requirements, with color and detail left out to focus on what goes where." />
         <Wireframes />
-        <div className="mt-20">
-          <SubHead title="Three questions, eleven options" intro="Each picture is a real screen from the app as I tried it that way." />
-          <div className="mt-10">
+        <div className="mt-16">
+          <SubHead title="Options compared" intro="Each picture is a real screen from the app as I tried it that way. Select one to see it full size." />
+          <div className="mt-8">
             <Ideation />
           </div>
         </div>
@@ -226,23 +226,26 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         <SectionHead
           n="04"
           title="From everything at once to what’s next"
-          intro="The first build showed all it knew. The final one opens on who needs you first."
+          intro="The first build gave everything the same weight, so the one missing lab result was easy to miss. The final app puts the most urgent patient first and names the next step."
         />
         <Reveal>
           <CompareSlider />
         </Reveal>
-        <div className="mt-14">
-          <SubHead title="How it got there" intro="Pick a version to see what I tried and what it taught me." />
-          <Reveal>
+        <details className="group mt-8">
+          <summary className="inline-flex min-h-[48px] cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-surface px-5 text-[15px] font-semibold text-ink transition-colors hover:border-teal hover:text-teal [&::-webkit-details-marker]:hidden">
+            See all six versions and what each one taught me
+            <ChevronDown size={18} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden />
+          </summary>
+          <div className="mt-5">
             <Evolution />
-          </Reveal>
-        </div>
+          </div>
+        </details>
       </section>
 
       <section id="app" className="page pt-20" style={{ scrollMarginTop: 130 }}>
         <SectionHead
           n="05"
-          title="Follow one request"
+          title="One request, start to finish"
           intro="Maya Alvarez, a sample patient with type 2 diabetes, is prescribed Mounjaro. Her insurer wants four things first, and one of them is out of date."
         />
         <ol className="grid gap-x-5 gap-y-10 md:grid-cols-2">
@@ -342,28 +345,26 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             />
           </div>
         </Reveal>
-      </section>
-
-      <section id="rules" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead
-          n="07"
-          title="What the app refuses to do"
-          intro="A wrong attachment can cost a patient weeks, so the app checks each one. This runs the same checks AuthCare uses on Maya’s faxed lab. Change the fax to see what gets through."
-        />
-        <Reveal>
-          <EvidenceCheck />
-        </Reveal>
-        <Reveal className="card mt-4 p-5 sm:p-8">
-          <h3 className="text-[20px] font-bold leading-tight">Rules that hold everywhere</h3>
-          <ul className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
-            {RULES.map((r) => (
-              <li key={r} className="flex gap-3 text-[15.5px] text-ink">
-                <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden />
-                {r}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+        <div className="mt-14">
+          <SubHead
+            title="The app can say no"
+            intro="A wrong attachment can cost a patient weeks, so AuthCare checks each one. Change Maya’s faxed lab to see what gets through."
+          />
+          <Reveal>
+            <EvidenceCheck />
+          </Reveal>
+          <Reveal className="card mt-4 p-5 sm:p-8">
+            <h3 className="text-[20px] font-bold leading-tight">Rules that hold everywhere</h3>
+            <ul className="mt-4 grid gap-x-8 gap-y-3 md:grid-cols-2">
+              {RULES.map((r) => (
+                <li key={r} className="flex gap-3 text-[15.5px] text-ink">
+                  <span className="mt-[10px] h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden />
+                  {r}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
       </section>
     </>
   )

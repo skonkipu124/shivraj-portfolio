@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Reveal } from '../../lib/motion'
+import SwipeRow, { SWIPE_ITEM } from './SwipeRow'
 
 /*
  * Low-fidelity wireframes of the screens the original product requirements describe.
@@ -229,11 +230,11 @@ const FRAMES: { title: string; note: string; alt: string; draw: ReactNode }[] = 
 
 export default function Wireframes() {
   return (
-    <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2">
+    <SwipeRow label="Wireframes" cols="sm:grid-cols-2 lg:grid-cols-3">
       {FRAMES.map((f, i) => (
-        <li key={f.title}>
-          <Reveal delay={(i % 2) * 0.06}>
-            <div className="rounded-2xl border border-line bg-subtle p-2 sm:p-4">
+        <li key={f.title} className={SWIPE_ITEM}>
+          <Reveal delay={(i % 3) * 0.06}>
+            <div className="rounded-2xl border border-line bg-subtle p-2">
               <svg viewBox="0 0 400 250" role="img" aria-label={f.alt} className="block h-auto w-full font-sans">
                 {f.draw}
               </svg>
@@ -243,6 +244,6 @@ export default function Wireframes() {
           </Reveal>
         </li>
       ))}
-    </ul>
+    </SwipeRow>
   )
 }
