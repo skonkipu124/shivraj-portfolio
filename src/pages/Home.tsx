@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Code2, Flag, LayoutGrid, LifeBuoy, Link2, MapPin, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -45,7 +45,7 @@ const CARD_VIDEO: Partial<Record<Slug, { src: string; poster: string; bg: string
   },
 }
 
-/** Each card wears its case study's color; Authcare keeps the site blue. */
+/** Each card wears its case study's color; AuthCare keeps the site blue. */
 const CARD_ACCENT: Partial<Record<Slug, string>> = {
   'pharmacy-automation': 'accent-automation',
   'enlighten-me': 'accent-enlighten',
@@ -56,8 +56,8 @@ type MetricIcon = (props: { size?: number }) => ReactNode
 const nudge = (Icon: LucideIcon): MetricIcon => ({ size }) => <NudgeIcon Icon={Icon} size={size} />
 const METRIC_ICON: Record<string, MetricIcon> = {
   '4 → 1': MergeCirclesIcon,
-  Flagged: nudge(Flag),
-  Matched: nudge(Link2),
+  Once: nudge(PenLine),
+  '107': nudge(ListChecks),
   '1.5–3 hrs': CycleIcon,
   '5 min': nudge(Timer),
   '2 → 1': TwoToOneIcon,
@@ -71,7 +71,6 @@ const DESK_SUBTITLE: Partial<Record<Slug, string>> = {
   'enlighten-me': 'AI Companion for Mental & Emotional Wellbeing',
 }
 const DESK_METRIC: Record<string, string> = {
-  'Stalled prior auths': 'Stalled PAs',
   'Research to hi-fi': 'Research to hi\u2011fi',
 }
 
@@ -217,7 +216,7 @@ function useDesktopStack() {
 
 /** Shorter name and role for the phone cards, so each fits on one line. */
 const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
-  authcare: { title: 'Authcare', role: 'Product Engineer & UX' },
+  authcare: { title: 'AuthCare', role: 'Product Engineer & UX' },
   'pharmacy-automation': { title: 'Pharmacy Automation', role: 'UX & Product Engineer' },
   'enlighten-me': { title: 'EnlightenME', role: 'Lead UX/UI Designer' },
 }

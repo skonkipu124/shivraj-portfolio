@@ -29,7 +29,7 @@ function PeekDemo() {
           transition={{ duration: 0.3, ease: EASE }}
           className="absolute bottom-2 right-2 top-2 w-[48%] rounded-md border border-line bg-surface p-2 shadow-[0_10px_24px_-14px_rgba(17,24,39,0.35)]"
         >
-          <p className="font-display text-[12px] font-bold text-ink">Authcare</p>
+          <p className="font-display text-[12px] font-bold text-ink">Side panel</p>
           <p className="mt-1 rounded bg-warn-tint px-1.5 py-1 text-[10.5px] text-warn">PA · Info requested</p>
           <p className="mt-1 rounded bg-teal-tint px-1.5 py-1 text-[10.5px] text-teal">Voicemail · Dr. Patel</p>
         </motion.div>

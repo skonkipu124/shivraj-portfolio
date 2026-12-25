@@ -125,8 +125,18 @@ export function Flow({ steps, mode }: { steps: FlowStep[]; mode: 'legacy' | 'red
   )
 }
 
-export function BeforeAfter({ c, labels = ['Legacy Fragmented Flow', 'Redesigned Unified System'], notes }: { c: CaseStudy; labels?: [string, string]; notes?: [string, string] }) {
-  const [mode, setMode] = useState<'legacy' | 'redesigned'>('redesigned')
+export function BeforeAfter({
+  c,
+  labels = ['Legacy Fragmented Flow', 'Redesigned Unified System'],
+  notes,
+  initial = 'redesigned',
+}: {
+  c: CaseStudy
+  labels?: [string, string]
+  notes?: [string, string]
+  initial?: 'legacy' | 'redesigned'
+}) {
+  const [mode, setMode] = useState(initial)
   return (
     <div className="card p-4 sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

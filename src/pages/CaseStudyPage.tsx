@@ -1,120 +1,20 @@
-import { ArrowRight, ArrowUpRight, Brain, PenTool, Layers, ShieldAlert, ShieldCheck } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { ArrowRight, ShieldCheck } from 'lucide-react'
+import type { ComponentType } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
-import AuthcareSandbox from '../components/sandboxes/AuthcareSandbox'
-import FigmaPrototype from '../components/sandboxes/FigmaPrototype'
-import EnlightenBody, { ENLIGHTEN_SECTIONS } from '../components/enlighten/EnlightenBody'
+import AuthcareBody, { AUTHCARE_SECTIONS } from '../components/authcare/AuthcareBody'
 import AutomationBody, { AUTOMATION_SECTIONS } from '../components/automation/AutomationBody'
+import { SectionHead, SubNav, type NavSection } from '../components/case/CaseParts'
+import EnlightenBody, { ENLIGHTEN_SECTIONS } from '../components/enlighten/EnlightenBody'
 import { CASES, type CaseStudy, type Slug } from '../data/cases'
-import { CASE_MEDIA, CASE_PROCESS } from '../data/media'
-import enPoster from '../assets/enlighten-me/01-homepage.webp'
 import { Reveal } from '../lib/motion'
-import { BeforeAfter, SectionHead, SubNav, Surface } from '../components/case/CaseParts'
 
-const SECTIONS = [
-  { id: 'problem', n: '01', label: 'Problem' },
-  { id: 'architecture', n: '02', label: 'Workflow Architecture' },
-  { id: 'executions', n: '03', label: 'Interactive Executions' },
-  { id: 'impact', n: '04', label: 'Impact & Takeaways' },
-]
-
-/** Case studies with their own page body don't need an entry here. */
-const SANDBOX: Partial<Record<Slug, (c: CaseStudy) => ReactNode>> = {
-  authcare: () => <AuthcareSandbox />,
-  'enlighten-me': (c) => <FigmaPrototype url={c.prototypeUrl!} title={c.title} poster={enPoster} />,
-}
-
-const PROBLEM_ICON = { 'Cognitive Load': Brain, 'System Fragmentation': Layers, 'Compliance / Error Risk': ShieldAlert }
-
-const IS_PREVIEW = import.meta.env.MODE === 'preview'
-
-/** Original design artifacts: Figma prototype (embedded on the live site) plus any screens or motion clips. */
-function DesignArtifacts({ c }: { c: CaseStudy }) {
-  const media = CASE_MEDIA[c.slug] ?? []
-  const proto = c.slug !== 'enlighten-me' ? c.prototypeUrl : undefined
-  const process = CASE_PROCESS[c.slug] ?? []
-  if (!proto && media.length === 0 && process.length === 0) return null
-  return (
-    <div className="mt-10 space-y-4">
-      {process.length > 0 && (
-        <div className="pb-6">
-          <Reveal className="mb-5 max-w-[720px]">
-            <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">How the design evolved</h3>
-            <p className="mt-2 text-[15.5px]">From the first mood board to the final style, including the version I changed after testing.</p>
-          </Reveal>
-          <div role="list" className="space-y-4">
-            {process.map((p, i) => (
-              <Reveal key={p.title} role="listitem" className="card grid overflow-hidden md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-                <div className="flex flex-col justify-center gap-2 p-5 sm:p-6">
-                  <p className="font-mono text-[11px] uppercase tracking-label text-teal">Step {i + 1}</p>
-                  <h4 className="text-[18px] font-semibold text-ink">{p.title}</h4>
-                  <p className="text-[15px]">{p.body}</p>
-                </div>
-                <div className="glass-deep flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
-                  <img
-                    src={p.image}
-                    alt={p.alt}
-                    loading="lazy"
-                    className={`w-full rounded-lg object-contain ${p.tall ? 'max-h-[460px] w-auto' : 'max-h-[380px]'}`}
-                  />
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      )}
-      {proto && (
-        <Reveal className="card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
-                <PenTool size={18} aria-hidden />
-              </span>
-              <div>
-                <p className="font-semibold text-ink">Original Figma prototype</p>
-                <p className="text-[13.5px] text-muted">The high-fidelity, clickable prototype used in usability testing.</p>
-              </div>
-            </div>
-            <a href={proto} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-              Open in Figma <ArrowUpRight size={15} aria-hidden />
-            </a>
-          </div>
-          {!IS_PREVIEW && (
-            <div className="aspect-video w-full bg-subtle">
-              <iframe
-                title={`${c.title} Figma prototype`}
-                src={`https://www.figma.com/embed?embed_host=share&url=${encodeURIComponent(proto)}`}
-                className="h-full w-full"
-                loading="lazy"
-                allowFullScreen
-              />
-            </div>
-          )}
-        </Reveal>
-      )}
-      {media.length > 0 && process.length > 0 && (
-        <Reveal className="max-w-[720px]">
-          <h3 className="text-[22px] font-bold leading-tight sm:text-[24px]">Final screens</h3>
-        </Reveal>
-      )}
-      {media.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2">
-          {media.map((m) => (
-            <Reveal key={m.src} className="card overflow-hidden">
-              {m.type === 'video' ? (
-                <video src={m.src} className="w-full" autoPlay muted loop playsInline aria-label={m.caption} />
-              ) : (
-                <img src={m.src} alt={m.caption} className="w-full" loading="lazy" />
-              )}
-              <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{m.caption}</p>
-            </Reveal>
-          ))}
-        </div>
-      )}
-    </div>
-  )
+/** Each case study tells its story its own way; the hero, outcomes and footer link are shared. */
+const STORY: Record<Slug, { sections: NavSection[]; Body: ComponentType<{ c: CaseStudy }>; impactTitle: string }> = {
+  authcare: { sections: AUTHCARE_SECTIONS, Body: AuthcareBody, impactTitle: 'Outcomes, trade\u2011offs & next steps' },
+  'pharmacy-automation': { sections: AUTOMATION_SECTIONS, Body: AutomationBody, impactTitle: 'Results & trade-offs' },
+  'enlighten-me': { sections: ENLIGHTEN_SECTIONS, Body: EnlightenBody, impactTitle: 'Outcomes & learnings' },
 }
 
 export default function CaseStudyPage() {
@@ -122,6 +22,7 @@ export default function CaseStudyPage() {
   const c = CASES[slug as Slug]
   if (!c) return <Navigate to="/" replace />
   const next = CASES[c.next]
+  const { sections, Body, impactTitle } = STORY[c.slug]
   const isEn = c.slug === 'enlighten-me'
   const isAuto = c.slug === 'pharmacy-automation'
 
@@ -179,67 +80,13 @@ export default function CaseStudyPage() {
 
       <ProofStrip items={c.metrics} glass />
 
-      <SubNav sections={isEn ? ENLIGHTEN_SECTIONS : isAuto ? AUTOMATION_SECTIONS : SECTIONS} />
+      <SubNav sections={sections} />
 
-      {isEn ? (
-        <EnlightenBody c={c} />
-      ) : isAuto ? (
-        <AutomationBody c={c} />
-      ) : (
-        <>
-          {/* 01 */}
-          <section id="problem" className="page pt-16" style={{ scrollMarginTop: 130 }}>
-            <SectionHead n="01" title="Operational & clinical friction" />
-            <div className="grid gap-4 md:grid-cols-3">
-              {c.problems.map((p, i) => {
-                const Icon = PROBLEM_ICON[p.kind]
-                return (
-                  <Reveal key={p.kind} delay={i * 0.06} className="card p-6">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-teal-line bg-teal-tint text-teal">
-                      <Icon size={18} aria-hidden />
-                    </span>
-                    <p className="label mt-5">{p.label ?? p.kind}</p>
-                    <h3 className="mt-1.5 text-[18px] font-semibold leading-snug">{p.title}</h3>
-                    <p className="mt-2 text-[15px]">{p.body}</p>
-                  </Reveal>
-                )
-              })}
-            </div>
-          </section>
+      <Body c={c} />
 
-          {/* 02 */}
-          <section id="architecture" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-            <SectionHead
-              n="02"
-              title="Workflow architecture"
-              intro="Toggle between the legacy flow and the redesigned system, then see what runs above and below the interface."
-            />
-            <Reveal>
-              <BeforeAfter c={c} />
-            </Reveal>
-            <Surface c={c} />
-          </section>
-
-          {/* 03 */}
-          <section id="executions" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-            <SectionHead n="03" title={c.executionTitle} intro={c.executionIntro} />
-            <Reveal>{SANDBOX[c.slug]?.(c)}</Reveal>
-            <DesignArtifacts c={c} />
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {c.executionNotes.map((n, i) => (
-                <Reveal key={n.title} delay={i * 0.06} className="border-t-2 border-teal pt-4">
-                  <h3 className="text-[16.5px] font-semibold">{n.title}</h3>
-                  <p className="mt-1.5 text-[15px]">{n.body}</p>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-        </>
-      )}
-
-      {/* 04 */}
+      {/* Outcomes, always the last section */}
       <section id="impact" className="page pt-20" style={{ scrollMarginTop: 130 }}>
-        <SectionHead n={isAuto ? '06' : isEn ? '05' : '04'} title={isEn ? 'Outcomes & learnings' : isAuto ? 'Results & trade-offs' : c.nextSteps.length ? 'Outcomes, trade-offs & next steps' : 'Outcomes & trade-offs'} />
+        <SectionHead n={sections[sections.length - 1].n} title={impactTitle} />
         <div className="grid gap-4 md:grid-cols-3">
           {c.outcomes.map((o, i) => (
             <Reveal key={o.title} delay={i * 0.06} className="card p-6">
@@ -251,7 +98,7 @@ export default function CaseStudyPage() {
         </div>
         <div className="mt-4 grid gap-4 lg:grid-cols-12">
           <Reveal className={`card p-6 ${c.nextSteps.length ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
-            <p className="label">{isEn ? 'Design trade-offs' : isAuto ? 'Trade-offs' : 'Technical trade-offs'}</p>
+            <p className="label">{isEn ? 'Design trade-offs' : 'Trade-offs'}</p>
             <dl className={`mt-4 ${c.nextSteps.length ? 'space-y-4' : 'grid gap-6 md:grid-cols-2'}`}>
               {c.tradeoffs.map((t) => (
                 <div key={t.title}>
