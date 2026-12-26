@@ -34,15 +34,14 @@ const KPIS = [
   { value: 'End-to-End', label: 'UX Research, Figma Systems & React UI' },
 ]
 
-/** The looping video on each card. `still` replaces the poster for people who turn motion off; `demo` adds the "Demo data" label. */
-const CARD_VIDEO: Record<Slug, { src: string; poster: string; still?: string; demo?: boolean; bg: string; label: string }> = {
+/** The looping video on each card. `still` replaces the poster for people who turn motion off. */
+const CARD_VIDEO: Record<Slug, { src: string; poster: string; still?: string; bg: string; label: string }> = {
   authcare: {
     src: acVideo,
     poster: acVideoPoster,
     still: acVideoStill,
-    demo: true,
-    bg: 'bg-[#113453]',
-    label: 'Animation of one approval: a patient’s request is missing a lab result, the result drops in like the last puzzle piece, the request is approved, and the doctor, pharmacist and patient celebrate',
+    bg: 'bg-[#C3D6E3]',
+    label: 'Animation of one request in AuthCare: a faxed lab result fills the missing criterion, the doctor signs, the request is submitted and approved, the pharmacist fills the prescription, and the patient receives it',
   },
   'pharmacy-automation': {
     src: rxVideo,
@@ -105,12 +104,7 @@ function BuildFlow({ steps, className = '' }: { steps: string[]; className?: str
 function CardVideo({ slug }: { slug: Slug }) {
   const video = CARD_VIDEO[slug]
   return (
-    <>
-      <InViewVideo src={video.src} poster={video.poster} still={video.still} className="absolute inset-0 h-full w-full object-cover" label={video.label} />
-      {video.demo && (
-        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#D9F1E8] px-2.5 py-0.5 text-[11px] font-semibold text-[#14523F]">Demo data</span>
-      )}
-    </>
+    <InViewVideo src={video.src} poster={video.poster} still={video.still} className="absolute inset-0 h-full w-full object-cover" label={video.label} />
   )
 }
 
