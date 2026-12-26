@@ -625,7 +625,9 @@ html.dark.theme-automation,
 /* the name glides to the header (opening.ts) and the page appears once it has cleared the headline; the logo shows once it lands */
 #opening.opening-fly { pointer-events: none; }
 #opening.opening-fly::before { opacity: 0; }
-#opening.opening-fly .load-line { opacity: 0; }
+#opening.opening-fly .load-line, #opening.opening-fly .load-note { opacity: 0; }
+.load-note { max-width: 90vw; text-align: center; font-size: 15px; }
+.load-note a { color: rgb(var(--c-teal)); text-decoration: underline; }
 #opening.opening-landed { opacity: 0; transition-duration: 150ms; }
 @keyframes opening-name {
   from { clip-path: inset(0 100% 0 0); }
