@@ -318,6 +318,7 @@ html.dark.theme-automation,
 }
 
 /* ── Pill buttons (and .btn-shine): light shine that sweeps left → right on hover ── */
+:root { --shine: 1.5s cubic-bezier(0.3, 0.25, 0.6, 1); } /* slow, even glide; a sharp ease-out would rush it across */
 .btn-primary,
 .btn-secondary,
 .btn-shine {
@@ -344,13 +345,13 @@ html.dark.theme-automation,
 .btn-primary:focus-visible::after,
 .btn-secondary:focus-visible::after,
 .btn-shine:focus-visible::after {
-  animation: btn-shine 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: btn-shine var(--shine);
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover::after,
   .btn-secondary:hover::after,
   .btn-shine:hover::after {
-    animation: btn-shine 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: btn-shine var(--shine);
   }
 }
 @keyframes btn-shine {
