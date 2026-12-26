@@ -1,38 +1,57 @@
-import { Briefcase, GraduationCap, MapPin, Pill, ShieldCheck } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Briefcase, Dumbbell, Gamepad2, GraduationCap, MapPin, Pill, ShieldCheck, Sparkles } from 'lucide-react'
 import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
 import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
-import MotionShowcase from '../components/MotionShowcase'
 import Page from '../components/Page'
-import { CASES } from '../data/cases'
-import { EXPERIENCE, STACK } from '../data/profile'
+import { SKILLS } from '../data/profile'
 import { Reveal } from '../lib/motion'
 import { usePageMeta } from '../lib/usePageMeta'
 
-const PILLARS = [
+const WHAT_I_DO = [
   {
-    n: '01',
-    title: 'Workflow Before Wireframes',
-    body: 'Map edge cases, compliance checks, and human handoffs first so the UI reflects real clinical mental models rather than idealized happy paths.',
+    title: 'I learn how the work happens',
+    body: 'Before I draw a screen, I follow the task from start to finish: who does it, who they hand it to, and what happens when something goes wrong.',
   },
   {
-    n: '02',
-    title: 'Progressive Disclosure Under Pressure',
-    body: 'Healthcare users scan; they don’t read essays. Build visual hierarchies that surface critical alerts upfront while keeping secondary details one click away.',
+    title: 'I design the product',
+    body: 'I turn that into flows, wireframes and finished screens, with a design system behind them and prototypes people can click through.',
   },
   {
-    n: '03',
-    title: 'Design-to-Code Execution',
-    body: 'Validate interactions directly in React, TypeScript, Tailwind CSS, and Framer, and wire real backend automation logic using n8n and APIs.',
+    title: 'I bring it to life',
+    body: 'I direct agentic AI workflows to build what I designed, front to back, and keep every design decision, motion and small detail in my hands.',
   },
 ]
 
+const WHAT_I_BRING = [
+  {
+    title: 'Designs that survive the build',
+    body: 'I take my designs all the way to a working product, so less gets lost between the mockup and what people use.',
+  },
+  {
+    title: 'A head start in healthcare',
+    body: 'I already work around prior authorizations, insurance claims and HIPAA, so there is less to explain on day one.',
+  },
+  {
+    title: 'Less busywork for the team',
+    body: 'I look for the copying, checking and chasing that a better flow can remove, and give people that time back.',
+  },
+  {
+    title: 'Screens more people can use',
+    body: 'I design to WCAG 2.1 AA, with clear contrast, full keyboard use and plain wording.',
+  },
+]
+
+const FREE_TIME = [
+  { Icon: Gamepad2, title: 'Computer games', body: 'I love playing them, and I do whenever I have some free time.' },
+  { Icon: Dumbbell, title: 'The gym', body: 'This is where my mind refreshes, and I come back to work clearer.' },
+  { Icon: Sparkles, title: 'New technology', body: 'I follow how it is changing the world, and try to bring it into my own daily workflows and AI agents.' },
+]
+
 const META = [
-  { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · UX/UI Designer' },
+  { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
   { Icon: GraduationCap, k: 'Education', v: 'M.Sc. UX/UI & Interaction Design — Touro University (2024)' },
-  { Icon: Pill, k: 'Domain Fluency', v: 'Certified Pharmacy Technician (Clinical & Payer Workflow Knowledge)' },
+  { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
     Icon: ShieldCheck,
     k: 'Work Authorization',
@@ -52,7 +71,7 @@ function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
 }
 
 export default function About() {
-  usePageMeta('About', 'Shivraj Konkipudi designs and builds healthcare software, with an M.Sc. in UX/UI & Interaction Design and a Pharmacy Technician certification.')
+  usePageMeta('About', 'Shivraj Konkipudi is a UX engineer and product designer for healthcare, with an M.Sc. in UX/UI & Interaction Design.')
   return (
     <Page>
       <div className="page grid gap-12 pb-8 pt-12 sm:pt-20 lg:grid-cols-12 lg:gap-14">
@@ -60,37 +79,49 @@ export default function About() {
           <Reveal>
             <p className="label">About Me</p>
             <h1 className="mt-4 text-[36px] font-bold leading-[1.08] sm:text-[48px]">
-              Bridging the gap between the pharmacy counter and the codebase.
+              Hi, I’m Shivraj, a UX engineer and product designer for healthcare.
             </h1>
             <LocationLine className="mt-4 text-[15px]" />
           </Reveal>
           <Reveal delay={0.06} className="mt-8 max-w-read space-y-5 text-[17px]">
             <p>
-              Most healthcare software fails because the people designing it have never stood behind a pharmacy counter during
-              a rush—managing blocked prior authorizations, missing prescriber faxes, and impatient patients across four
-              disconnected screens.
+              I design how a product works and feels, then use agentic AI workflows to turn the design into something real. I
+              work in healthcare, where the people using it are busy, often interrupted, and can’t afford a mistake. Right now I
+              do this for a pharmacy with four locations.
             </p>
             <p>
-              I bring both sides of the equation. Alongside my <strong className="font-semibold text-ink">M.Sc. in UX/UI &amp; Interaction Design</strong>{' '}
-              from Touro University, I hold a <strong className="font-semibold text-ink">Pharmacy Technician certification</strong> and build
-              production web interfaces and workflow tools at <strong className="font-semibold text-ink">Ultra Care Pharmacy (Riddhi Rx)</strong>. That
-              firsthand clinical domain fluency allows me to map complex insurance adjudication, prior authorization, and HIPAA
-              compliance requirements directly into intuitive web interfaces—without guesswork.
+              Ask my teammates what I’m best at and they’ll say <strong className="font-semibold text-ink">problem solving</strong>.
+              I like the hardest problems most. To me that is what a designer is for: finding an answer that is simple, clean and
+              good looking, so anybody can understand it and use it.
             </p>
           </Reveal>
 
           <section className="mt-20">
             <Reveal>
-              <H2 eyebrow="How I Build">Three engineering &amp; UX pillars</H2>
+              <H2 eyebrow="How I Got Here">It started with Photoshop</H2>
+            </Reveal>
+            <Reveal delay={0.05} className="mt-6 max-w-read space-y-5 text-[17px]">
+              <p>
+                After 10th grade I got hooked on online design communities. I wanted to know how people made the things they
+                posted, so I took a Photoshop course, and that was it.
+              </p>
+              <p>
+                I went on to a bachelor’s in animation design, where I learned motion graphics and animation. Then I took a
+                master’s in UX/UI and interaction design to learn how a good design becomes something people can use. I wanted
+                my work to move well, look clean and hold up in real use.
+              </p>
+            </Reveal>
+          </section>
+
+          <section className="mt-20">
+            <Reveal>
+              <H2 eyebrow="What I Do">From the first question to the finished product</H2>
             </Reveal>
             <div className="mt-8 divide-y divide-line border-y border-line">
-              {PILLARS.map((p, i) => (
-                <Reveal key={p.n} delay={i * 0.05} className="grid gap-2 py-6 sm:grid-cols-[88px_1fr]">
-                  <span className="font-mono text-[13px] font-semibold text-teal">{p.n} /</span>
-                  <div>
-                    <h3 className="text-[19px] font-semibold">{p.title}</h3>
-                    <p className="mt-1.5 max-w-read text-[16px]">{p.body}</p>
-                  </div>
+              {WHAT_I_DO.map((x, i) => (
+                <Reveal key={x.title} delay={i * 0.05} className="grid gap-1.5 py-6 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-8">
+                  <h3 className="text-[19px] font-semibold leading-snug">{x.title}</h3>
+                  <p className="text-[16px]">{x.body}</p>
                 </Reveal>
               ))}
             </div>
@@ -98,36 +129,11 @@ export default function About() {
 
           <section className="mt-20">
             <Reveal>
-              <MotionShowcase />
-            </Reveal>
-          </section>
-
-          <section className="mt-20">
-            <Reveal>
-              <H2 eyebrow="Experience">Timeline</H2>
-            </Reveal>
-            <div role="list" className="mt-8 border-t border-line">
-              {EXPERIENCE.map((x, i) => (
-                <Reveal key={x.role} delay={i * 0.04}>
-                  <div role="listitem" className="grid gap-1 border-b border-line py-5 sm:grid-cols-[1fr_auto] sm:gap-6">
-                    <div>
-                      <p className="font-display text-[17px] font-semibold tracking-tightest text-ink">{x.role}</p>
-                      <p className="text-[15px] text-body">{x.org}</p>
-                    </div>
-                    <p className="whitespace-nowrap font-mono text-[12.5px] font-medium uppercase tracking-label text-muted sm:pt-1">{x.dates}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </section>
-
-          <section className="mt-20">
-            <Reveal>
-              <H2 eyebrow="Core Stack">Tools I design and build with</H2>
+              <H2 eyebrow="Skills">What I’m good at</H2>
             </Reveal>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {STACK.map((s, i) => (
-                <Reveal key={s.title} delay={i * 0.05} className="card flex flex-col p-5">
+              {SKILLS.map((s, i) => (
+                <Reveal key={s.title} delay={i * 0.05} className="card p-5">
                   <h3 className="text-[16px] font-semibold">{s.title}</h3>
                   <ul className="mt-3 space-y-1.5">
                     {s.items.map((it) => (
@@ -136,14 +142,35 @@ export default function About() {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-auto pt-5">
-                    <p className="border-t border-line pt-3 text-[13px] text-muted">See it in</p>
-                    {s.seenIn.map((slug) => (
-                      <Link key={slug} to={`/work/${slug}`} className="flex min-h-[44px] items-center text-[14.5px] font-semibold leading-snug text-teal underline-offset-4 hover:underline sm:min-h-[36px]">
-                        {CASES[slug].title}
-                      </Link>
-                    ))}
-                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-20">
+            <Reveal>
+              <H2 eyebrow="What I Bring">What your team gets</H2>
+            </Reveal>
+            <div className="mt-8 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+              {WHAT_I_BRING.map((x, i) => (
+                <Reveal key={x.title} delay={i * 0.05}>
+                  <h3 className="text-[18px] font-semibold leading-snug">{x.title}</h3>
+                  <p className="mt-1.5 text-[16px]">{x.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-20">
+            <Reveal>
+              <H2 eyebrow="Away From Work">How I spend my free time</H2>
+            </Reveal>
+            <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+              {FREE_TIME.map((x, i) => (
+                <Reveal key={x.title} delay={i * 0.05}>
+                  <x.Icon size={22} className="text-teal" aria-hidden />
+                  <h3 className="mt-3 text-[18px] font-semibold leading-snug">{x.title}</h3>
+                  <p className="mt-1.5 text-[16px]">{x.body}</p>
                 </Reveal>
               ))}
             </div>

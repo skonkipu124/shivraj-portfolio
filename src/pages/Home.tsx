@@ -244,7 +244,7 @@ function StackedWork() {
 const DESKTOP_STACK = '(min-width: 1024px) and (min-height: 560px)'
 /** Shorter name and role for the phone cards, so each fits on one line. */
 const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
-  authcare: { title: 'AuthCare', role: 'Product Engineer & UX' },
+  authcare: { title: 'AuthCare', role: 'Product Designer & UX' },
   'pharmacy-automation': { title: 'Pharmacy Automation', role: 'UX & Product Engineer' },
   'enlighten-me': { title: 'EnlightenME', role: 'Lead UX/UI Designer' },
 }
@@ -402,7 +402,7 @@ function MobileStack() {
 }
 
 export default function Home() {
-  usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
+  usePageMeta(undefined, 'UX engineer, product designer and UX/UI designer for healthcare. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
   const work = useRef<HTMLElement>(null)
   useDeck(work, desktopStack)
@@ -421,18 +421,18 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-30 motion-reduce:hidden" />
               <span className="glow-dot relative inline-flex h-2 w-2 rounded-full bg-teal" />
             </span>
-            Open to product design roles in health tech
+            Open to UX &amp; product roles in health tech
           </p>
         </Reveal>
         <Reveal delay={0.06}>
           <h1 className="hero-title max-w-[960px] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7.6vh,max(56px,3.35vw)),70px)]">
-            <span className="sm:hidden">I design and build calm software for healthcare.</span>
-            <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
+            <span className="sm:hidden">I design and build calm products for healthcare.</span>
+            <span className="hidden sm:inline">I design and build calm, error-resistant products for healthcare.</span>
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="hero-text max-w-[62ch] short:!mt-4 short:!text-[16.5px] sm:mt-6 sm:text-[18px] sm:leading-[inherit]">
-            7+ years building human-centered interfaces, design systems and automated clinical workflows, with an M.Sc. in
+            UX engineer and product designer with 7+ years in human-centered interfaces and design systems, and an M.Sc. in
             UX/UI &amp; Interaction Design.
           </p>
         </Reveal>

@@ -60,7 +60,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     teaser: 'Shows hospital staff what an insurer still needs before it will approve a treatment, and which patient to help first.',
     highlights: ['Prior authorization', 'Working React app', 'Live demo'],
     card: {
-      role: 'Product Engineer & UX Designer',
+      role: 'Product Designer & UX Engineer',
       domain: 'Hospital prior authorization',
       brief: 'Shows hospital staff what an insurer still needs, and which patient to help first.',
       build: ['Product brief', '11 options', 'Live React app'],
@@ -80,7 +80,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       'Checks each insurer rule against the chart and faxes, and links every match to its source',
       'Sorts patients by urgency and gives each one a next step',
       'Covers the whole path: missing records, provider signature, decision, appeal and renewal',
-      'Role: Product Engineer & UX Designer · React, Tailwind CSS, Playwright',
+      'Role: Product Designer & UX Engineer · React, Tailwind CSS, Playwright',
     ],
     lede:
       'A working app for the hospital staff who chase insurance approvals. It shows what each request is missing, where the proof is, and which patient to help first.',
@@ -90,7 +90,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'A denial starts the next task', body: 'It names the rule the insurer turned down, the reason, and the last day to appeal.', to: 'decision-denial' },
     ],
     meta: [
-      { k: 'Role', v: 'Product Engineer & UX Designer' },
+      { k: 'Role', v: 'Product Designer & UX Engineer' },
       { k: 'Type', v: 'Product Concept & Interactive Prototype' },
       { k: 'Stack', v: 'React · Tailwind CSS · Playwright' },
       { k: 'Process', v: 'Agentic AI workflow, human-in-the-loop design' },

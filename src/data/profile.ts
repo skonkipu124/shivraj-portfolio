@@ -1,11 +1,9 @@
-import type { Slug } from './cases'
-
 export const EXPERIENCE = [
   {
-    role: 'UI/UX Designer & Front-End Product Engineer',
+    role: 'UX/UI Designer & Automation Engineer',
     org: 'Ultra Care Pharmacy (Falls Rx LLC / Riddhi Rx)',
     dates: '2025 – Present',
-    note: 'Production web interfaces, operator dashboards, and n8n workflow automation across a multi-location pharmacy.',
+    note: 'Design web interfaces and operator dashboards, and automate manual work with n8n for a pharmacy with four locations.',
   },
   {
     role: 'UX/UI & Motion Designer',
@@ -29,25 +27,38 @@ export const EXPERIENCE = [
     role: 'Graphics QA Tester',
     org: 'AMD',
     dates: '2019 – 2020',
-    note: 'Visual quality and regression testing for graphics drivers and rendering.',
+    note: 'Tested what users see on screen, checking graphics drivers and rendering for visual quality and regressions.',
   },
 ]
 
-/** `seenIn` links each group of skills to the case studies that show them. */
-export const STACK: { title: string; items: string[]; seenIn: Slug[] }[] = [
+/** Skills on the About page, design first. */
+export const SKILLS: { title: string; items: string[] }[] = [
   {
     title: 'Product & UX',
     items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
-    seenIn: ['authcare', 'enlighten-me'],
   },
   {
-    title: 'Engineering & Automation',
-    items: ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML/CSS', 'Framer', 'n8n Workflow Automation', 'REST APIs'],
-    seenIn: ['pharmacy-automation', 'authcare'],
+    title: 'Interaction & Prototyping',
+    items: ['Figma', 'Framer', 'Rive', 'Lottie', 'Interactive State Prototyping'],
+  },
+  {
+    title: 'UX Engineering',
+    items: ['Agentic AI Workflows', 'React', 'TypeScript', 'Tailwind CSS', 'HTML/CSS', 'n8n Workflow Automation'],
+  },
+]
+
+/** Skills on the resume. */
+export const STACK: { title: string; items: string[] }[] = [
+  {
+    title: 'Product & UX',
+    items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
+  },
+  {
+    title: 'UX Engineering & Automation',
+    items: ['Agentic AI Workflows', 'React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML/CSS', 'Framer', 'n8n Workflow Automation', 'REST APIs'],
   },
   {
     title: 'Interaction & Prototyping',
     items: ['Figma', 'Rive', 'Lottie', 'Interactive State Prototyping'],
-    seenIn: ['enlighten-me'],
   },
 ]

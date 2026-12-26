@@ -22,7 +22,4 @@ export const SITE = {
 
   /** TODO: path or URL to the resume PDF. Drop the file in /public and use '/Shivraj-Konkipudi-Resume.pdf' */
   resumeUrl: '',
-
-  /** TODO: path or URL to the 15-second UI motion reel (MP4/WebM). Shown on the About page. */
-  reelVideoUrl: '',
 }
