@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
-import { AuthcarePreview } from '../components/previews/Previews'
 import InViewVideo from '../components/InViewVideo'
 import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import NudgeIcon from '../components/icons/NudgeIcon'
@@ -13,6 +12,9 @@ import TwoToOneIcon from '../components/icons/TwoToOneIcon'
 import CycleIcon from '../components/icons/CycleIcon'
 import TwoRoundsIcon from '../components/icons/TwoRoundsIcon'
 import FlipCalendarIcon from '../components/icons/FlipCalendarIcon'
+import acVideo from '../assets/authcare/approval-loop.mp4'
+import acVideoPoster from '../assets/authcare/approval-loop-poster.jpg'
+import acVideoStill from '../assets/authcare/approval-loop-still.jpg'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import rxVideo from '../assets/pharmacy/delivery-loop.mp4'
@@ -32,8 +34,16 @@ const KPIS = [
   { value: 'End-to-End', label: 'UX Research, Figma Systems & React UI' },
 ]
 
-/** Cards that show a looping video; the others show a live preview. */
-const CARD_VIDEO: Partial<Record<Slug, { src: string; poster: string; bg: string; label: string }>> = {
+/** The looping video on each card. `still` replaces the poster for people who turn motion off; `demo` adds the "Demo data" label. */
+const CARD_VIDEO: Record<Slug, { src: string; poster: string; still?: string; demo?: boolean; bg: string; label: string }> = {
+  authcare: {
+    src: acVideo,
+    poster: acVideoPoster,
+    still: acVideoStill,
+    demo: true,
+    bg: 'bg-[#113453]',
+    label: 'Animation of one approval: a patient’s request is missing a lab result, the result drops in like the last puzzle piece, the request is approved, and the doctor, pharmacist and patient celebrate',
+  },
   'pharmacy-automation': {
     src: rxVideo,
     poster: rxVideoPoster,
@@ -91,9 +101,21 @@ function BuildFlow({ steps, className = '' }: { steps: string[]; className?: str
   )
 }
 
+/** Fills its box with the card's video, cropped to fit. */
+function CardVideo({ slug }: { slug: Slug }) {
+  const video = CARD_VIDEO[slug]
+  return (
+    <>
+      <InViewVideo src={video.src} poster={video.poster} still={video.still} className="absolute inset-0 h-full w-full object-cover" label={video.label} />
+      {video.demo && (
+        <span className="pointer-events-none absolute left-3 top-3 rounded-full bg-[#D9F1E8] px-2.5 py-0.5 text-[11px] font-semibold text-[#14523F]">Demo data</span>
+      )}
+    </>
+  )
+}
+
 function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number; total: number; progress: MotionValue<number> }) {
   const c = CASES[slug]
-  const video = CARD_VIDEO[slug]
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
@@ -108,22 +130,9 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       style={{ scale, transformOrigin: 'top center' }}
       className={`${CASE_ACCENT[slug] ?? ''} glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
     >
-      {video ? (
-        <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 lg:border-b-0 lg:border-r ${video.bg}`}>
-          <InViewVideo
-            src={video.src}
-            poster={video.poster}
-            className="absolute inset-0 h-full w-full object-cover"
-            label={video.label}
-          />
-        </div>
-      ) : (
-        <div className="flex items-center border-b border-line bg-subtle p-4 sm:p-5 lg:col-span-7 lg:border-b-0 lg:border-r">
-          <div className="w-full transition-shadow duration-[250ms] ease-calm group-hover:shadow-[0_18px_40px_-24px_rgba(47,86,214,0.4)] dark:group-hover:shadow-[0_18px_50px_-20px_rgba(122,162,255,0.35)] rounded-xl">
-            <AuthcarePreview />
-          </div>
-        </div>
-      )}
+      <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 lg:border-b-0 lg:border-r ${CARD_VIDEO[slug].bg}`}>
+        <CardVideo slug={slug} />
+      </div>
       <div className="flex flex-col p-6 short:!px-6 short:!py-4 sm:p-7 lg:col-span-5">
         {/* Big number on the left; name with the status pill on the right, role below. */}
         {/* Field and status sit on the top line; number, name and role share one left edge below it. */}
@@ -220,24 +229,11 @@ const MOBILE_METRIC: Record<string, string> = {
 function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
   const short = MOBILE_SHORT[slug]
-  const video = CARD_VIDEO[slug]
   return (
     <article className={`${CASE_ACCENT[slug] ?? ''} flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]`}>
-      {video ? (
-        <div className={`relative min-h-[84px] flex-1 overflow-hidden border-b border-line ${video.bg}`}>
-          <InViewVideo
-            src={video.src}
-            poster={video.poster}
-            className="absolute inset-0 h-full w-full object-cover"
-            label={video.label}
-          />
-        </div>
-      ) : (
-        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-subtle p-3">
-          <div className="pointer-events-none origin-top"><AuthcarePreview /></div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-subtle to-transparent" aria-hidden />
-        </div>
-      )}
+      <div className={`relative min-h-[84px] flex-1 overflow-hidden border-b border-line ${CARD_VIDEO[slug].bg}`}>
+        <CardVideo slug={slug} />
+      </div>
       <div className="flex shrink-0 flex-col px-5 pb-5 pt-4 text-center">
         {/* Number on the left, sized to the height of the two lines beside it:
             name on top, then role and status as plain coloured text. */}
