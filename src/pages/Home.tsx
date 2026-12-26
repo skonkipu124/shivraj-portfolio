@@ -421,7 +421,7 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-30 motion-reduce:hidden" />
               <span className="glow-dot relative inline-flex h-2 w-2 rounded-full bg-teal" />
             </span>
-            Open to full-time healthcare roles
+            Open to product design roles in health tech
           </p>
         </Reveal>
         <Reveal delay={0.06}>
