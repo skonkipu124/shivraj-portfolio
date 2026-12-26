@@ -118,6 +118,7 @@ export default function Nav() {
       <nav className="page flex h-full items-center justify-between" aria-label="Primary">
         <Link
           to="/"
+          id="site-logo"
           className="inline-flex min-h-[44px] items-center font-display text-[17px] font-bold tracking-tightest text-ink"
         >
           Shivraj Konkipudi
