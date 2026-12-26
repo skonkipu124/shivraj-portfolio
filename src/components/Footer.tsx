@@ -4,10 +4,10 @@ import { Reveal } from '../lib/motion'
 import LazyScene from './LazyScene'
 import { useTheme } from '../lib/theme'
 import LocationLine from './LocationLine'
-import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from './ContactActions'
+import { ContactRow } from './ContactActions'
 
 // The drawings are a good share of the site's code and sit at the very bottom, so they load on the way down.
-const CapricornLine = lazy(() => import('./CapricornLine'))
+const CapricornPoster = lazy(() => import('./CapricornPoster'))
 const AutumnScene = lazy(() => import('./AutumnScene'))
 const NightLakeScene = lazy(() => import('./NightLakeScene'))
 
@@ -27,30 +27,28 @@ export default function Footer() {
         </div>
       </div>
       <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-4'}`}>
-        <div className="flex flex-col items-center lg:flex-row lg:gap-12">
-        <Reveal className="mx-auto max-w-[720px] text-center lg:mx-0 lg:flex-1 lg:text-left">
-          <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
-            Hiring for a Healthcare Product Engineer or UX/UI Designer?
-          </h2>
-          <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
-            Authorized to work in the U.S. under F-1 STEM OPT (E-Verify eligible). Let's build high-trust clinical software.
-          </p>
-          <LocationLine className="mt-3" />
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-            <CopyEmailButton />
-            <LinkedInLink />
-            <GitHubLink />
-            <ResumeDownload />
-          </div>
-        </Reveal>
-        {/* Capricorn line drawing with its constellation, centred in the space beside the text (dark mode only) */}
-        {!light && (
-          <div className="pointer-events-none order-first mb-8 flex w-full justify-center lg:order-none lg:mb-0 lg:w-[34%] lg:shrink-0" aria-hidden>
-            <LazyScene className="h-[220px] sm:h-[260px] lg:h-[320px] xl:h-[360px]">
-              <CapricornLine className="h-full w-auto" />
-            </LazyScene>
-          </div>
-        )}
+        {/* dark mode splits into two equal halves: the invitation, and the Capricorn poster at the same height */}
+        <div className={light ? '' : 'grid gap-14 lg:grid-cols-2 lg:gap-16'}>
+          <Reveal className="mx-auto w-full max-w-[720px] text-center lg:mx-0 lg:text-left">
+            <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
+              Hiring for a Healthcare Product Engineer or UX/UI Designer?
+            </h2>
+            <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
+              Authorized to work in the U.S. under{' '}
+              <span className="whitespace-nowrap">F-1</span> STEM OPT (<span className="whitespace-nowrap">E-Verify</span> eligible). Let's build{' '}
+              <span className="whitespace-nowrap">high-trust</span> clinical software.
+            </p>
+            <LocationLine className="mt-3" split={!light} />
+            <ContactRow className="mt-8 justify-center lg:justify-start" />
+          </Reveal>
+          {!light && (
+            <div className="relative mx-auto h-[330px] w-full max-w-[520px] sm:h-[400px] lg:h-auto lg:max-w-none">
+              <p className="sr-only">Capricorn, the goat: patient, independent, reliable.</p>
+              <LazyScene className="absolute inset-0">
+                <CapricornPoster className="h-full" />
+              </LazyScene>
+            </div>
+          )}
         </div>
       </div>
       {light ? (

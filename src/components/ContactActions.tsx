@@ -1,11 +1,13 @@
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowDownToLine, ArrowUpRight, Check, Copy } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, Check, Copy, FileDown } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { SITE } from '../config'
 import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
+import { GitHubIcon, LinkedInIcon } from './icons/BrandIcons'
 import { useResume } from './ResumeModal'
 
-export function CopyEmailButton({ variant = 'solid', label }: { variant?: 'solid' | 'outline'; label?: string }) {
+export function CopyEmailButton({ variant = 'solid', label, shortOnPhone = false }: { variant?: 'solid' | 'outline'; label?: string; shortOnPhone?: boolean }) {
   const { copied, copy } = useCopy()
   return (
     <span className="relative inline-flex">
@@ -15,7 +17,7 @@ export function CopyEmailButton({ variant = 'solid', label }: { variant?: 'solid
         aria-label={`Copy email address ${SITE.email}`}
       >
         {copied ? <Check size={16} aria-hidden /> : <Copy size={16} aria-hidden />}
-        <span>{label ?? SITE.email}</span>
+        {label ? <span>{label}</span> : <EmailText short={shortOnPhone} />}
       </button>
       <AnimatePresence>
         {copied && (
@@ -78,5 +80,68 @@ export function ResumeDownload({ className = 'btn-secondary', label = 'Download 
     <button onClick={openResume} className={className} aria-label="Download Resume">
       {label} <ArrowDownToLine size={16} aria-hidden />
     </button>
+  )
+}
+
+/** The address; with `short`, narrow phones read "Copy email" so the button leaves room for others beside it. */
+function EmailText({ short }: { short: boolean }) {
+  if (!short) return <span>{SITE.email}</span>
+  return (
+    <>
+      <span className="min-[460px]:hidden">Copy email</span>
+      <span className="hidden min-[460px]:inline">{SITE.email}</span>
+    </>
+  )
+}
+
+const ICON_BUTTON = 'btn-secondary w-[44px] shrink-0 !px-0'
+
+/** Names an icon button on hover and keyboard focus. The button carries the same name for screen readers. */
+function Named({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <span className="group relative inline-flex">
+      {children}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-canvas opacity-0 transition-opacity duration-200 ease-calm group-hover:opacity-100 group-has-[:focus-visible]:opacity-100"
+      >
+        {name}
+      </span>
+    </span>
+  )
+}
+
+/** Every way to get in touch on one line: the email address, then LinkedIn, GitHub and the resume as icons. */
+export function ContactRow({ className = '' }: { className?: string }) {
+  const { openResume } = useResume()
+  return (
+    <div data-contact-row className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
+      <CopyEmailButton shortOnPhone />
+      {SITE.linkedinUrl && (
+        <Named name="LinkedIn">
+          <a href={SITE.linkedinUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="LinkedIn">
+            <LinkedInIcon size={18} />
+          </a>
+        </Named>
+      )}
+      {SITE.githubUrl && (
+        <Named name="GitHub">
+          <a href={SITE.githubUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="GitHub">
+            <GitHubIcon size={20} />
+          </a>
+        </Named>
+      )}
+      <Named name="Download resume">
+        {SITE.resumeUrl ? (
+          <a href={SITE.resumeUrl} download className={ICON_BUTTON} aria-label="Download resume">
+            <FileDown size={20} aria-hidden />
+          </a>
+        ) : (
+          <button onClick={openResume} className={ICON_BUTTON} aria-label="Download resume">
+            <FileDown size={20} aria-hidden />
+          </button>
+        )}
+      </Named>
+    </div>
   )
 }
