@@ -86,19 +86,23 @@ export default function HeroPeek() {
       const p = lens.open
       el.style.visibility = p > 0 ? 'visible' : 'hidden'
       el.style.zIndex = String(stack.indexOf(i) + 1)
-      if (p === 0 && !v.paused && engine.current.active !== i) v.pause()
+      if (p === 0 && !v.paused && engine.current.active !== i) {
+        // rewound while hidden, so the next opening starts on the first frame instead of jumping back to it
+        v.pause()
+        v.currentTime = 0
+      }
       if (reduce) {
         el.style.opacity = String(p)
         return
       }
-      // the lens grows from the skill's side of the circle, and is past the far side before it settles
+      // The lens grows from the skill's side of the circle, and is past the far side before it settles. Only the lens
+      // moves: browsers place a video on whole pixels, so scaling one a little each frame makes it visibly shake.
       const q = Math.min(1, p * 1.1)
       const r = q * (1 + EDGE) * engine.current.size
       const { x, y } = spot(PEEKS[i].at)
       el.style.maskImage = el.style.webkitMaskImage =
         q === 1 ? 'none' : `radial-gradient(circle at ${x}% ${y}%, #000 ${Math.max(0, r - EDGE * engine.current.size)}px, transparent ${r}px)`
       el.style.opacity = String(Math.min(1, p * 2.5))
-      v.style.transform = p === 1 ? 'none' : `scale(${1 + 0.14 * (1 - p)})`
     })
     const p = Math.max(...lenses.map((l) => l.open))
     if (names.current) names.current.style.opacity = String(Math.min(1, Math.max(0, (p - 0.35) / 0.5)))
@@ -139,7 +143,6 @@ export default function HeroPeek() {
       }
       load(i)
       if (!reduce) {
-        if (e.lenses[i].open === 0 && v.readyState > 0) v.currentTime = 0
         const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
         await Promise.all([wait(RING_LEAD), Promise.race([v.play().catch(() => {}), wait(PLAY_WAIT)])])
       }
