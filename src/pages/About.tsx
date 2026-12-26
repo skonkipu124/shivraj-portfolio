@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, MapPin, Pill, ShieldCheck } from 'lucide-react'
+import { Briefcase, Dumbbell, Gamepad2, GraduationCap, MapPin, Pill, ShieldCheck, Sparkles } from 'lucide-react'
 import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
 import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -42,6 +42,12 @@ const WHAT_I_BRING = [
   },
 ]
 
+const FREE_TIME = [
+  { Icon: Gamepad2, title: 'Computer games', body: 'I love playing them, and I do whenever I have some free time.' },
+  { Icon: Dumbbell, title: 'The gym', body: 'This is where my mind refreshes, and I come back to work clearer.' },
+  { Icon: Sparkles, title: 'New technology', body: 'I follow how it is changing the world, and try to bring it into my own daily workflows and AI agents.' },
+]
+
 const META = [
   { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · UX/UI Designer' },
   { Icon: GraduationCap, k: 'Education', v: 'M.Sc. UX/UI & Interaction Design — Touro University (2024)' },
@@ -80,15 +86,32 @@ export default function About() {
           <Reveal delay={0.06} className="mt-8 max-w-read space-y-5 text-[17px]">
             <p>
               I’m a product designer who codes. I work in healthcare, where the people using the software are busy, often
-              interrupted, and can’t afford a mistake. My job is to give them screens that stay calm and clear.
+              interrupted, and can’t afford a mistake. Right now I design and build web tools for a pharmacy with four
+              locations.
             </p>
             <p>
-              Right now I design and build web tools for a pharmacy with four locations. Before that I tested graphics at AMD,
-              worked in product and motion design, and earned a master’s in UX/UI and interaction design at Touro University
-              in New York. All of it still shows in how I work: I look at how a screen reads, how it moves, and where it could
-              break.
+              Ask my teammates what I’m best at and they’ll say <strong className="font-semibold text-ink">problem solving</strong>.
+              I like the hardest problems most. To me that is what a designer is for: finding an answer that is simple, clean and
+              good looking, so anybody can understand it and use it.
             </p>
           </Reveal>
+
+          <section className="mt-20">
+            <Reveal>
+              <H2 eyebrow="How I Got Here">It started with Photoshop</H2>
+            </Reveal>
+            <Reveal delay={0.05} className="mt-6 max-w-read space-y-5 text-[17px]">
+              <p>
+                After 10th grade I got hooked on online design communities. I wanted to know how people made the things they
+                posted, so I took a Photoshop course, and that was it.
+              </p>
+              <p>
+                I went on to a bachelor’s in animation design, where I learned motion graphics and animation. Then I took a
+                master’s in UX/UI and interaction design to learn the engineering side. I wanted the things I design to move
+                well, look good and actually work.
+              </p>
+            </Reveal>
+          </section>
 
           <section className="mt-20">
             <Reveal>
@@ -132,6 +155,21 @@ export default function About() {
               {WHAT_I_BRING.map((x, i) => (
                 <Reveal key={x.title} delay={i * 0.05}>
                   <h3 className="text-[18px] font-semibold leading-snug">{x.title}</h3>
+                  <p className="mt-1.5 text-[16px]">{x.body}</p>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+
+          <section className="mt-20">
+            <Reveal>
+              <H2 eyebrow="Away From Work">How I spend my free time</H2>
+            </Reveal>
+            <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-3">
+              {FREE_TIME.map((x, i) => (
+                <Reveal key={x.title} delay={i * 0.05}>
+                  <x.Icon size={22} className="text-teal" aria-hidden />
+                  <h3 className="mt-3 text-[18px] font-semibold leading-snug">{x.title}</h3>
                   <p className="mt-1.5 text-[16px]">{x.body}</p>
                 </Reveal>
               ))}
