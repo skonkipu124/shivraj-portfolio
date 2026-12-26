@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from 'react'
  * pauses while scrolled away, and resumes when it comes back. The video and its poster only start
  * downloading once it is close to the screen, so it does not slow down the first page load.
  *
+ * With reduced motion it never plays by itself and shows `still` if there is one, otherwise the poster.
+ *
  * iPhone Safari notes:
  * - Autoplay is only allowed when the element is muted, so `muted` is set on the element itself
  *   (React only sets the property, not the attribute Safari checks before the first play).
@@ -14,7 +16,7 @@ import { useEffect, useRef, useState } from 'react'
  * - In Low Power Mode iOS refuses every autoplay. Then the next tap anywhere starts it, and a
  *   play button over the poster shows the video can be played.
  */
-export default function InViewVideo({ src, poster, label, className = '' }: { src: string; poster?: string; label: string; className?: string }) {
+export default function InViewVideo({ src, poster, still, label, className = '' }: { src: string; poster?: string; still?: string; label: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
   const reduce = useReducedMotion()
   const [blocked, setBlocked] = useState(false)
@@ -93,7 +95,7 @@ export default function InViewVideo({ src, poster, label, className = '' }: { sr
 
   return (
     <>
-      <video ref={ref} src={src} poster={near ? poster : undefined} className={className} muted loop playsInline preload="none" aria-label={label} />
+      <video ref={ref} src={src} poster={near ? (reduce && still) || poster : undefined} className={className} muted loop playsInline preload="none" aria-label={label} />
       {blocked && (
         <button
           type="button"
