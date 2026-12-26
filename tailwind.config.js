@@ -36,5 +36,7 @@ export default {
   plugins: [
     // Laptop windows with little height. Keep in step with SHORT in src/lib/useMedia.ts.
     plugin(({ addVariant }) => addVariant('short', '@media (min-width: 1024px) and (max-height: 719px)')),
+    // Laptop windows where a work card has to share the screen with the Selected Work heading (see .deck in index.css).
+    plugin(({ addVariant }) => addVariant('deck-short', '@media (min-width: 1024px) and (max-height: 889px)')),
   ],
 }

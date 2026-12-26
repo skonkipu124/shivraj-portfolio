@@ -1,6 +1,6 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
-import { Fragment, useEffect, useRef, type ReactNode } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, type CSSProperties, type FocusEvent, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
@@ -96,7 +96,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
-  const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : target])
+  const scale = useTransform(progress, [Math.min(index / (total - 1), 0.999), 1], [1, reduce ? 1 : target])
   return (
     <m.article
       initial={{ opacity: 0, y: 16 }}
@@ -105,10 +105,10 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       transition={{ duration: 0.45, ease: EASE }}
       whileHover={{ y: -4 }}
       style={{ scale, transformOrigin: 'top center' }}
-      className={`${CASE_ACCENT[slug] ?? ''} glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
+      className={`${CASE_ACCENT[slug] ?? ''} glow-hover group grid h-full grid-cols-1 overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] transition-colors duration-[250ms] ease-calm hover:border-teal lg:grid-cols-12`}
     >
       {video ? (
-        <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 lg:border-b-0 lg:border-r ${video.bg}`}>
+        <div className={`relative aspect-video overflow-hidden border-b border-line lg:col-span-7 lg:aspect-auto lg:min-h-[400px] deck-short:!min-h-0 lg:border-b-0 lg:border-r ${video.bg}`}>
           <InViewVideo
             src={video.src}
             poster={video.poster}
@@ -123,7 +123,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
           </div>
         </div>
       )}
-      <div className="flex flex-col p-6 short:!px-6 short:!py-4 sm:p-7 lg:col-span-5">
+      <div className="flex flex-col p-6 deck-short:!px-6 deck-short:!py-4 sm:p-7 lg:col-span-5">
         {/* Big number on the left; name with the status pill on the right, role below. */}
         {/* Field and status sit on the top line; number, name and role share one left edge below it. */}
         <div className="flex items-center justify-between gap-3">
@@ -133,22 +133,22 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
           </span>
         </div>
         <div className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4">
-          <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] short:!text-[46px] tracking-tight text-teal">{c.index}</span>
+          <span className="row-span-2 font-display text-[56px] font-bold leading-[0.95] deck-short:!text-[46px] tracking-tight text-teal">{c.index}</span>
           <h3 className="pt-0.5 text-[22px] font-bold leading-[1.2] sm:text-[24px]">{c.title}</h3>
           <p className="mt-1 text-[13.5px] font-medium leading-snug text-muted">
             <span className="sr-only">Role: </span>
             {c.card.role}
           </p>
         </div>
-        <p className="mt-4 text-[14.5px] short:!mt-2.5 font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>
-        <p className="mt-2 text-[15px] leading-relaxed short:!mt-1 short:!text-[14.5px] short:!leading-normal">{c.teaser}</p>
-        <dl className="mt-5 grid grid-cols-3 gap-2.5 short:!mt-3" aria-label="Key numbers">
+        <p className="mt-4 text-[14.5px] deck-short:!mt-2.5 font-medium leading-snug text-ink/80">{DESK_SUBTITLE[c.slug] ?? c.subtitle}</p>
+        <p className="mt-2 text-[15px] leading-relaxed deck-short:!mt-1 deck-short:!text-[14.5px] deck-short:!leading-normal">{c.teaser}</p>
+        <dl className="mt-5 grid grid-cols-3 gap-2.5 deck-short:!mt-3" aria-label="Key numbers">
           {c.card.metrics.map((m) => {
             const Icon = METRIC_ICON[m.value]
             return (
-              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-3 py-3 text-center short:!py-2">
+              <div key={m.label} className="flex flex-col items-center rounded-xl border border-line bg-surface px-3 py-3 text-center deck-short:!py-2">
                 {Icon && (
-                  <span className="mb-2 flex h-9 w-9 short:!mb-1 short:!h-7 short:!w-7 items-center justify-center overflow-hidden rounded-full bg-teal-tint text-teal" aria-hidden>
+                  <span className="mb-2 flex h-9 w-9 deck-short:!mb-1 deck-short:!h-7 deck-short:!w-7 items-center justify-center overflow-hidden rounded-full bg-teal-tint text-teal" aria-hidden>
                     <Icon size={17} />
                   </span>
                 )}
@@ -159,18 +159,18 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
             )
           })}
         </dl>
-        <BuildFlow steps={c.card.build} className="mt-4 text-[12.5px] short:!mt-2.5 font-medium leading-snug text-ink/80" />
-        <ul className="mt-2.5 flex flex-wrap gap-1.5 short:!mt-2" aria-label="Tools">
+        <BuildFlow steps={c.card.build} className="mt-4 text-[12.5px] deck-short:!mt-2.5 font-medium leading-snug text-ink/80" />
+        <ul className="mt-2.5 flex flex-wrap gap-1.5 deck-short:!mt-2" aria-label="Tools">
           {c.card.stack.map((h) => (
-            <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] short:!py-0.5 font-medium text-body">
+            <li key={h} className="rounded-full border border-line bg-subtle px-2.5 py-1 text-[12.5px] deck-short:!py-0.5 font-medium text-body">
               {h}
             </li>
           ))}
         </ul>
-        <div className="mt-auto pt-5 short:!pt-3">
+        <div className="mt-auto pt-5 deck-short:!pt-3">
           <Link
             to={`/work/${c.slug}`}
-            className="btn-shine flex min-h-[56px] short:!min-h-[46px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(var(--c-teal)_/_0.5)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
+            className="btn-shine flex min-h-[56px] deck-short:!min-h-[46px] w-full items-center justify-between gap-3 rounded-xl bg-teal px-5 text-[15.5px] font-semibold text-on-teal shadow-[0_10px_24px_-12px_rgb(var(--c-teal)_/_0.5)] transition-[filter,box-shadow] duration-[250ms] ease-calm hover:brightness-110"
             aria-label={`Read case study: ${c.title}`}
           >
             Read Case Study
@@ -182,23 +182,47 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
   )
 }
 
-/** Scroll-stacking deck: on large screens each card pins below the nav, short enough to show its button, and the next slides over it. */
+/**
+ * Selected Work holds still under the nav while the cards stack below its heading, then the footer slides up over
+ * the finished stack. It is all sticky positioning in the normal page flow; the sizes live under `.deck` in index.css.
+ */
+
+/** Tabbing to a card that another card or the footer is covering scrolls back to where that card is on top. */
+function revealFocused(e: FocusEvent<HTMLDivElement>) {
+  if (!e.target.matches(':focus-visible')) return
+  const stack = e.currentTarget
+  const cards = Array.from(stack.querySelectorAll<HTMLElement>(':scope > .deck-card'))
+  const i = cards.findIndex((c) => c.contains(e.target))
+  if (i < 0 || getComputedStyle(cards[i]).position !== 'sticky') return
+  window.scrollTo({ top: dockedAt(stack, cards, i), behavior: 'instant' as ScrollBehavior })
+}
+
+/** The page scroll (px) at which card `i` settles into its place on the stack. */
+function dockedAt(stack: HTMLElement, cards: HTMLElement[], i: number) {
+  const card = getComputedStyle(cards[i])
+  const pitch = cards[0].offsetHeight + parseFloat(getComputedStyle(cards[1]).marginTop)
+  return stack.getBoundingClientRect().top + window.scrollY + i * pitch - parseFloat(card.top)
+}
+
+/** Large screens: each card slides over the last, leaving a thin edge of it showing. */
 function StackedWork() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const travel = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: travel, offset: ['start start', 'end start'] })
   return (
-    <div ref={ref} className="space-y-8 lg:space-y-20 lg:pb-10">
+    <div className="relative" onFocus={revealFocused}>
+      <div ref={travel} className="deck-travel" aria-hidden />
       {CASE_ORDER.map((s, i) => (
-        <div key={s} className="[--step:24px] short:[--step:8px] [@media(min-width:1024px)_and_(min-height:560px)]:sticky" style={{ top: `calc(80px + ${i} * var(--step))` }}>
+        <div key={s} className="deck-card" style={{ '--i': i } as CSSProperties}>
           <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
         </div>
       ))}
+      <div className="deck-runout" aria-hidden />
     </div>
   )
 }
 
 /** Large screens get the wide sticky deck; phones get compact, screen-sized stacking cards. */
-const DESKTOP_STACK = '(min-width: 1024px) and (min-height: 560px)'
+const DESKTOP_STACK = '(min-width: 1024px)'
 /** Shorter name and role for the phone cards, so each fits on one line. */
 const MOBILE_SHORT: Record<Slug, { title: string; role: string }> = {
   authcare: { title: 'AuthCare', role: 'Product Engineer & UX' },
@@ -219,7 +243,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   return (
     <article className={`${CASE_ACCENT[slug] ?? ''} flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]`}>
       {video ? (
-        <div className={`relative min-h-[84px] flex-1 overflow-hidden border-b border-line ${video.bg}`}>
+        <div className={`stack-media relative min-h-[60px] flex-1 overflow-hidden border-b border-line ${video.bg}`}>
           <InViewVideo
             src={video.src}
             poster={video.poster}
@@ -228,7 +252,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
           />
         </div>
       ) : (
-        <div className="relative min-h-[84px] flex-1 overflow-hidden border-b border-line bg-subtle p-3">
+        <div className="stack-media relative min-h-[60px] flex-1 overflow-hidden border-b border-line bg-subtle p-3">
           <div className="pointer-events-none origin-top"><AuthcarePreview /></div>
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-subtle to-transparent" aria-hidden />
         </div>
@@ -281,11 +305,8 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   )
 }
 
-/** One phone card: as the next card slides over it, it eases back and dims. */
-const NAV_H = 68
-
 /**
- * Phones: each card is a screen-sized sticky block in the normal page flow, so the
+ * Phones: each card is a sticky block that fills the screen below the heading, so the
  * next one slides over the last as you scroll. Plain browser scrolling, no snapping.
  *
  * As the next card slides up, the one underneath shrinks and dims. Where the browser
@@ -299,18 +320,22 @@ function MobileStack() {
   useEffect(() => {
     const el = root.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const wraps = Array.from(el.children) as HTMLElement[]
+    const wraps = Array.from(el.querySelectorAll<HTMLElement>(':scope > .deck-card'))
     const cards = wraps.map((w) => w.firstElementChild as HTMLElement)
 
     if (CSS.supports('animation-timeline: scroll()')) {
       // Scroll positions (px) where each next card starts entering and where it docks.
       const measure = () => {
-        const top = el.getBoundingClientRect().top + window.scrollY
-        const h = wraps[0].offsetHeight
+        const pinned = getComputedStyle(wraps[0]).position === 'sticky'
         cards.forEach((c, i) => {
           if (i === cards.length - 1) return
-          const nextTop = top + (i + 1) * h
-          c.style.setProperty('--stack-range', `${nextTop - window.innerHeight}px ${nextTop - NAV_H}px`)
+          if (!pinned) {
+            delete c.dataset.shrink
+            return
+          }
+          const docked = dockedAt(el, wraps, i + 1)
+          const enters = docked - (window.innerHeight - parseFloat(getComputedStyle(wraps[i + 1]).top))
+          c.style.setProperty('--stack-range', `${enters}px ${docked}px`)
           c.dataset.shrink = ''
         })
       }
@@ -328,11 +353,13 @@ function MobileStack() {
     const update = () => {
       raf = 0
       const vh = window.innerHeight
+      const { position, top } = getComputedStyle(wraps[0])
+      const dock = parseFloat(top)
       cards.forEach((c, i) => {
         const next = wraps[i + 1]
         if (!next) return
-        const p = Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - NAV_H)))
-        c.style.transform = `translate3d(0, ${-14 * p}px, 0) scale(${1 - 0.1 * p})`
+        const p = position === 'sticky' ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - dock))) : 0
+        c.style.transform = `translate3d(0, calc(var(--peek) * ${-p}), 0) scale(${1 - 0.1 * p})`
         ;(c.lastElementChild as HTMLElement).style.opacity = String(0.35 * p)
       })
     }
@@ -350,19 +377,16 @@ function MobileStack() {
   }, [])
 
   return (
-    <div ref={root}>
+    <div ref={root} onFocus={revealFocused}>
       {CASE_ORDER.map((s, i) => (
-        <div
-          key={s}
-          className="sticky top-[68px] h-[calc(100svh-68px)] pb-4 pt-4 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-3"
-          style={{ zIndex: i }}
-        >
+        <div key={s} className="deck-card" style={{ zIndex: i }}>
           <div className="stack-card relative h-full">
             <MobileWorkCard slug={s} />
             <div className="stack-shade pointer-events-none absolute inset-0 rounded-2xl bg-canvas opacity-0" aria-hidden />
           </div>
         </div>
       ))}
+      <div className="deck-runout" aria-hidden />
     </div>
   )
 }
@@ -430,6 +454,17 @@ function HeroTagRow() {
 export default function Home() {
   usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
+  const work = useRef<HTMLElement>(null)
+  // The footer slides over the finished stack by its own height at most, so the section never runs on below it.
+  useLayoutEffect(() => {
+    const footer = document.getElementById('contact')
+    if (!footer) return
+    const measure = () => work.current?.style.setProperty('--footer-h', `${footer.offsetHeight}px`)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(footer)
+    return () => ro.disconnect()
+  }, [])
   return (
     <Page>
       <div className="relative">
@@ -510,23 +545,30 @@ export default function Home() {
         <ProofStrip items={KPIS} glass />
       </div>
 
-      <section id="selected-work" className="page scroll-mt-1 pt-12 sm:scroll-mt-[-44px] sm:pt-20 lg:scroll-mt-[-36px]">
-        <div className="relative isolate py-8 sm:py-14">
-          {/* bottom layer: soft colour glows */}
-          <div className="pointer-events-none absolute -inset-x-3 inset-y-0 -z-20 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:-inset-y-10 lg:rounded-none" aria-hidden>
-            <span className="work-glow work-glow-a" />
-            <span className="work-glow work-glow-b" />
-            <span className="work-glow work-glow-c" />
-          </div>
-          {/* middle layer: frosted glass panel */}
-          <div className="work-glass pointer-events-none absolute -inset-x-3 inset-y-0 -z-10 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" aria-hidden />
-          {/* top layer: heading and cards */}
-          <Reveal className="mb-8 flex flex-col items-center gap-3 text-center sm:mb-10">
-            <div>
-              <p className="label text-teal">Selected Work</p>
-              <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three healthcare products, designed end to end</h2>
+      <section ref={work} id="selected-work" className="deck page">
+        <div className="relative isolate">
+          {/* the glows and the glass stay on screen with the heading while the cards scroll over them */}
+          <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+            <div className="deck-backdrop">
+              {/* bottom layer: soft colour glows */}
+              <div className="absolute -inset-x-3 inset-y-0 overflow-hidden sm:-inset-x-8 lg:-inset-x-16">
+                <span className="work-glow work-glow-a" />
+                <span className="work-glow work-glow-b" />
+                <span className="work-glow work-glow-c" />
+              </div>
+              {/* middle layer: frosted glass panel */}
+              <div className="work-glass absolute -inset-x-3 inset-y-0 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" />
             </div>
-            <p className="max-w-[60ch] text-[15px] text-muted">
+          </div>
+          {/* top layer: heading and cards */}
+          <Reveal className="deck-head">
+            <p className="label text-teal">
+              Selected Work<span className="deck-note"> · Sample patient data</span>
+            </p>
+            <h2>
+              Three healthcare products<span className="deck-title-rest">, designed end to end</span>
+            </h2>
+            <p className="deck-intro">
               Two product concepts and one automation in daily use at four pharmacy locations. All patient details shown are made up.
             </p>
           </Reveal>
