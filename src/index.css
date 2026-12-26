@@ -729,8 +729,10 @@ html.dark.theme-automation,
    HeroPeek.tsx moves the lens itself. The ring, the skills and the line below follow with the transitions here. */
 .peek-coral { --peek: 190 62 28; }
 .peek-green { --peek: 22 118 98; }
+.peek-react { --peek: 10 122 163; } /* React's own cyan, darkened to read on white; it opens AuthCare too, so green would repeat */
 .dark .peek-coral { --peek: 255 148 120; }
 .dark .peek-green { --peek: 82 207 176; }
+.dark .peek-react { --peek: 97 218 251; }
 /* --d is the photo's width. The icons are centered on the ring, so the top one reaches half its height above it. */
 .peek { --d: clamp(148px, calc(100svh - 540px), 212px); }
 @media (min-width: 640px) { .peek { --d: clamp(200px, calc(100svh - 700px), 330px); } }
