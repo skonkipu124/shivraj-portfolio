@@ -137,7 +137,6 @@
   .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
   /* The header spans the whole window; its side margins grow with the screen. */
   .header-row { width: 100%; padding-inline: clamp(20px, 3.5vw, 96px); }
-  @media (min-width: 768px) { .header-row { padding-inline: min(3.5vw + 30px, 126px); } }
   .card { @apply bg-surface border border-line rounded-2xl; }
   .btn {
     @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-semibold
