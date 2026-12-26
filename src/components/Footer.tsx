@@ -73,7 +73,7 @@ export default function Footer() {
       ) : (
         <>
           {/* night lake under the Capricorn: the water ripples where the pointer moves over it */}
-          <div className="relative">
+          <div data-land className="relative">
             <LazyScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]">
               <NightLakeScene className="h-full" />
             </LazyScene>
