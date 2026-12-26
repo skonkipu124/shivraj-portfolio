@@ -26,7 +26,6 @@ import rxVideoStill from '../assets/pharmacy/label-loop-still.jpg'
 import rxWide from '../assets/pharmacy/label-loop-wide.mp4'
 import rxWidePoster from '../assets/pharmacy/label-loop-wide-poster.jpg'
 import rxWideStill from '../assets/pharmacy/label-loop-wide-still.jpg'
-import { GitHubLink } from '../components/ContactActions'
 import { SITE } from '../config'
 import { CASE_ACCENT, CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { dockedAt, revealFocused, useDeck } from '../lib/deck'
@@ -517,9 +516,8 @@ export default function Home() {
             <span className="hidden sm:inline">About My Background</span>
             <ArrowRight size={16} aria-hidden />
           </Link>
-          <GitHubLink className="btn-secondary hidden sm:inline-flex" />
         </Reveal>
-        <Reveal delay={0.22} className="mt-3 flex items-start justify-between gap-3 text-[13px] text-muted short:!mt-4 sm:mt-6 sm:text-[15px]">
+        <Reveal delay={0.22} className="mt-3 text-[13px] text-muted short:!mt-4 sm:mt-6 sm:text-[15px]">
           <p className="flex items-start gap-1.5">
             <MapPin size={15} className="mt-[3px] shrink-0 text-teal" aria-hidden />
             <span>
@@ -532,7 +530,6 @@ export default function Home() {
               )}
             </span>
           </p>
-          <GitHubLink className="-my-1 inline-flex min-h-[44px] shrink-0 items-center gap-1 font-semibold text-teal sm:hidden" />
         </Reveal>
         </div>
 
