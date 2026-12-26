@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Dark-mode footer: one night sky behind everything, from the top edge of the footer down past the ridgeline, so the
  * text, the Capricorn and the lake all sit in the same picture. It deepens from the page's own background into the
- * blue of the lake. The stars fill its lower part, from beside the foot of the
- * Capricorn down to the ridgeline, and the sky above them stays clear.
+ * blue of the lake. The stars fill its lower part, from beside the foot of the Capricorn (on phones, from the contact
+ * buttons above it) down to the ridgeline, and the sky above them stays clear.
  *
  * The stars keep away from words: none sit behind or right beside anything marked `data-quiet`, and they come back
  * gradually around it. Around the Capricorn (`data-quiet="soft"`) only faint ones show, so it stays the brightest.
@@ -80,9 +80,14 @@ export default function NightSky() {
           quiet.push(...Array.from(range.getClientRects(), place))
         }
       }
-      // the stars begin part way down the Capricorn, which holds on phones too, where it sits below the text
+      // beside the text the stars begin part way down the Capricorn; on phones, where the Capricorn sits below the
+      // text, they begin at the contact buttons
       const sign = soft[0]
-      const top = sign ? sign.y0 + (sign.y1 - sign.y0) * STARS_BEGIN : h * 0.36
+      const links = host.querySelector('[data-quiet="box"]')?.firstElementChild
+      const from = links ? place(links.getBoundingClientRect()) : undefined
+      const stacked = sign && from && sign.y0 >= from.y1
+      const top = stacked ? from.y0 : sign ? sign.y0 + (sign.y1 - sign.y0) * STARS_BEGIN : h * 0.36
+      const fade = stacked ? FADE / 3 : FADE
       const land = host.querySelector('[data-land]')
       const scene = land ? place(land.getBoundingClientRect()) : { x0: 0, y0: h * 0.6, x1: w, y1: h }
       const low = scene.y0 + (scene.y1 - scene.y0) * 0.62 // about the shoreline
@@ -99,7 +104,7 @@ export default function NightSky() {
 
       /** How much of a star may show here, from 0 (behind words, or above where the stars begin) to 1 (open sky). */
       const open = (x: number, y: number) => {
-        let v = smooth(top, top + FADE, y) * (1 - 0.8 * smooth(scene.y0 + (low - scene.y0) * 0.2, low, y))
+        let v = smooth(top, top + fade, y) * (1 - 0.8 * smooth(scene.y0 + (low - scene.y0) * 0.2, low, y))
         for (const b of quiet) {
           const d = away(b, x, y)
           if (d < CLEAR) return 0
@@ -107,7 +112,9 @@ export default function NightSky() {
         }
         return v
       }
-      const calm = (x: number, y: number) => soft.some((b) => away(b, x, y) === 0)
+      // stacked, the Capricorn's box spans the screen but the drawing only its middle, so the sides get full stars
+      const side = stacked ? (sign.x1 - sign.x0) * 0.2 : 0
+      const calm = (x: number, y: number) => soft.some((b) => away({ ...b, x0: b.x0 + side, x1: b.x1 - side }, x, y) === 0)
 
       const r = rng(73)
       // one star somewhere in each square of a loose grid, so a few stars still cover the whole sky without clumps

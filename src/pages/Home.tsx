@@ -409,14 +409,14 @@ export default function Home() {
   return (
     <Page>
       <div className="relative">
-      {/* Phones: the hero fills exactly one screen below the nav (svh = the height with the
-          browser toolbars showing). On laptops it leaves room for the numbers strip below when the
+      {/* Phones: the hero fills the screen below the nav, everything centered; .hero in index.css sizes the photo and
+          the spacing to the height. On laptops it leaves room for the numbers strip below when the
           window is tall enough. Text and portrait shrink on shorter screens so the buttons are
           always in view. */}
-      <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
+      <section className="hero page relative sm:grid sm:min-h-[calc(100svh-68px)] sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
         <div>
         <Reveal>
-          <p className="flex items-center gap-2.5 text-[14px] font-medium text-teal sm:text-[15px]">
+          <p className="hero-status flex items-center gap-2.5 text-[14px] font-medium text-teal sm:text-[15px]">
             <span className="relative flex h-2 w-2" aria-hidden>
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-30 motion-reduce:hidden" />
               <span className="glow-dot relative inline-flex h-2 w-2 rounded-full bg-teal" />
@@ -425,18 +425,18 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-3.5 max-w-[960px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7.6vh,max(56px,3.35vw)),70px)]">
+          <h1 className="hero-title max-w-[960px] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7.6vh,max(56px,3.35vw)),70px)]">
             <span className="sm:hidden">I design and build calm software for healthcare.</span>
             <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mt-2.5 max-w-[62ch] text-[15.5px] leading-normal short:!mt-4 short:!text-[16.5px] sm:mt-6 sm:text-[18px] sm:leading-[inherit]">
+          <p className="hero-text max-w-[62ch] short:!mt-4 short:!text-[16.5px] sm:mt-6 sm:text-[18px] sm:leading-[inherit]">
             7+ years building human-centered interfaces, design systems and automated clinical workflows, with an M.Sc. in
             UX/UI &amp; Interaction Design.
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 short:!mt-6 sm:mt-8 sm:gap-x-7">
+        <Reveal delay={0.18} className="hero-actions flex flex-wrap items-center gap-x-3 gap-y-1 short:!mt-6 sm:mt-8 sm:gap-x-7">
           <button
             onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
             className="btn-primary btn-solid px-3.5 sm:px-5"
@@ -452,9 +452,9 @@ export default function Home() {
             <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </Link>
         </Reveal>
-        <Reveal delay={0.22} className="mt-3 text-[13px] text-muted short:!mt-4 sm:mt-6 sm:text-[15px]">
-          <p className="flex items-start gap-1.5">
-            <MapPin size={15} className="mt-[3px] shrink-0 text-teal" aria-hidden />
+        <Reveal delay={0.22} viewport={{ once: true }} className="hero-place text-[13px] text-muted short:!mt-4 sm:mt-6 sm:text-[15px]">
+          <p className="sm:flex sm:items-start sm:gap-1.5">
+            <MapPin size={15} className="mr-1 inline-block shrink-0 align-[-2px] text-teal sm:mr-0 sm:mt-[3px] sm:block" aria-hidden />
             <span>
               <span className="font-medium text-ink">{SITE.location}</span>
               {SITE.workPreference && (
