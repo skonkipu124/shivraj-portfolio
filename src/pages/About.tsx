@@ -3,7 +3,6 @@ import { ContactRow } from '../components/ContactActions'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
 import Page from '../components/Page'
-import UnderFooter from '../components/UnderFooter'
 import { SKILLS } from '../data/profile'
 import { Reveal } from '../lib/motion'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -72,7 +71,7 @@ export default function About() {
   usePageMeta('About', 'Shivraj Konkipudi is a UX engineer and product designer for healthcare, with an M.Sc. in UX/UI & Interaction Design.')
   return (
     <Page>
-      <UnderFooter className="page grid gap-12 pb-16 pt-12 sm:pb-24 sm:pt-20 short:!pb-8 lg:grid-cols-12 lg:gap-14">
+      <div className="page grid gap-12 pb-8 pt-12 sm:pt-20 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-8">
           <Reveal>
             <p className="label">About Me</p>
@@ -175,37 +174,39 @@ export default function About() {
           </section>
         </div>
 
-        <aside className="lg:col-span-4">
-          <Reveal delay={0.1} className="about-panel card p-6 short:p-5">
-            <div className="flex items-center gap-4">
-              <img
-                src={portrait}
-                alt="Shivraj Konkipudi"
-                width={640}
-                height={640}
-                decoding="async"
-                className="h-16 w-16 shrink-0 rounded-full object-cover"
-              />
-              <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
-            </div>
-            <ContactRow className="mt-5" />
-            <div className="my-5 h-px bg-line" aria-hidden />
-            <p className="label">At a glance</p>
-            <dl className="mt-4 space-y-4">
-              {META.map((m) => (
-                <div key={m.k} className="relative pl-[30px]">
-                  <dt className="label">
-                    <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
-                    {m.k}
-                  </dt>
-                  <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
-                  {m.sub && <dd className="mt-1 font-mono text-[12px] leading-relaxed text-muted">{m.sub}</dd>}
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+        <aside className="about-aside lg:col-span-4">
+          <div className="about-float">
+            <Reveal delay={0.1} className="about-panel card p-6 short:p-5">
+              <div className="flex items-center gap-4">
+                <img
+                  src={portrait}
+                  alt="Shivraj Konkipudi"
+                  width={640}
+                  height={640}
+                  decoding="async"
+                  className="h-16 w-16 shrink-0 rounded-full object-cover"
+                />
+                <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
+              </div>
+              <ContactRow className="mt-5" />
+              <div className="my-5 h-px bg-line" aria-hidden />
+              <p className="label">At a glance</p>
+              <dl className="mt-4 space-y-4">
+                {META.map((m) => (
+                  <div key={m.k} className="relative pl-[30px]">
+                    <dt className="label">
+                      <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
+                      {m.k}
+                    </dt>
+                    <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
+                    {m.sub && <dd className="mt-1 font-mono text-[12px] leading-relaxed text-muted">{m.sub}</dd>}
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
         </aside>
-      </UnderFooter>
+      </div>
     </Page>
   )
 }
