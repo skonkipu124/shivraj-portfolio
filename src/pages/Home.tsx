@@ -433,7 +433,6 @@ export default function Home() {
   return (
     <Page>
       <div className="relative">
-      <div className="hero-grid pointer-events-none absolute inset-0 -top-[68px]" aria-hidden />
       {/* Phones: the hero fills exactly one screen below the nav (svh = the height with the
           browser toolbars showing). On laptops it leaves room for the numbers strip below when the
           window is tall enough. Text and portrait shrink on shorter screens so the buttons are
