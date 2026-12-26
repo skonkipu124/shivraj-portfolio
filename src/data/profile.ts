@@ -1,9 +1,9 @@
 export const EXPERIENCE = [
   {
-    role: 'UI/UX Designer & Front-End Product Engineer',
+    role: 'UX/UI Designer & Automation Engineer',
     org: 'Ultra Care Pharmacy (Falls Rx LLC / Riddhi Rx)',
     dates: '2025 – Present',
-    note: 'Production web interfaces, operator dashboards, and n8n workflow automation across a multi-location pharmacy.',
+    note: 'Design web interfaces and operator dashboards, and automate manual work with n8n for a pharmacy with four locations.',
   },
   {
     role: 'UX/UI & Motion Designer',
@@ -27,7 +27,7 @@ export const EXPERIENCE = [
     role: 'Graphics QA Tester',
     org: 'AMD',
     dates: '2019 – 2020',
-    note: 'Visual quality and regression testing for graphics drivers and rendering.',
+    note: 'Tested what users see on screen, checking graphics drivers and rendering for visual quality and regressions.',
   },
 ]
 
