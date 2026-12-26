@@ -1,11 +1,12 @@
 import { useReducedMotion } from 'framer-motion'
 import { Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
+import { afterOpening } from '../lib/opening'
 
 /**
  * Muted looping video that starts from the beginning the first time it is half on screen,
  * pauses while scrolled away, and resumes when it comes back. The video and its poster only start
- * downloading once it is close to the screen, so it does not slow down the first page load.
+ * downloading once it is close to the screen and the opening screen has gone, so it does not slow down the first page load.
  *
  * With reduced motion it never plays by itself and shows `still` if there is one, otherwise the poster.
  *
@@ -75,8 +76,6 @@ export default function InViewVideo({ src, poster, still, label, className = '' 
       },
       { rootMargin: '600px 0px' },
     )
-    nearby.observe(v)
-    if (reduce) return () => nearby.disconnect()
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting
@@ -85,8 +84,12 @@ export default function InViewVideo({ src, poster, still, label, className = '' 
       },
       { threshold: 0.5 },
     )
-    io.observe(v)
+    const cancel = afterOpening(() => {
+      nearby.observe(v)
+      if (!reduce) io.observe(v)
+    })
     return () => {
+      cancel()
       nearby.disconnect()
       io.disconnect()
       removeGesture()

@@ -9,6 +9,7 @@ import systemsClip from '../assets/peek/design-systems.mp4'
 import systemsStill from '../assets/peek/design-systems.jpg'
 import reactClip from '../assets/peek/react-app.mp4'
 import reactStill from '../assets/peek/react-app.jpg'
+import { afterOpening } from '../lib/opening'
 import { stepLenses, type Lens } from '../lib/lens'
 
 /** `at` is where the skill's icon sits on the ring, in degrees clockwise from the top. */
@@ -157,10 +158,13 @@ export default function HeroPeek() {
   // The clips wait until the page itself has loaded. The hint plays once, only if the photo is on screen and unused.
   useEffect(() => {
     let idle = 0
+    let cancel = () => {}
     let hint = 0
     let end = 0
     const start = () => {
-      idle = window.setTimeout(() => PEEKS.forEach((_, i) => load(i)), 1500)
+      cancel = afterOpening(() => {
+        idle = window.setTimeout(() => PEEKS.forEach((_, i) => load(i)), 500)
+      })
       if (reduce || sessionStorage.getItem(HINT_KEY)) return
       hint = window.setTimeout(() => {
         const box = root.current?.getBoundingClientRect()
@@ -180,6 +184,7 @@ export default function HeroPeek() {
     document.addEventListener('pointerdown', away)
     const e = engine.current
     return () => {
+      cancel()
       window.removeEventListener('load', start)
       document.removeEventListener('pointerdown', away)
       for (const t of [idle, hint, end, timer.current]) window.clearTimeout(t)
