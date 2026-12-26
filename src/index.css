@@ -116,6 +116,12 @@
   transition: background-color 250ms cubic-bezier(0.22, 1, 0.36, 1), color 250ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
+/* the one main action on a screen: solid at rest in dark mode too */
+.dark .btn-solid {
+  background-color: rgb(var(--c-teal));
+  color: rgb(var(--c-on-teal));
+  box-shadow: none;
+}
 .dark .btn-primary:focus-visible {
   background-color: rgb(var(--c-teal));
   color: rgb(var(--c-on-teal));
@@ -660,4 +666,103 @@ html.dark.theme-automation,
 /* wide screens have open sky beside the text, so the trees may reach up into it */
 @media (min-width: 1280px) {
   .foot-scene-meadow { margin-top: calc(-1 * clamp(40px, var(--fh) * 0.32 - 120px, 120px)); }
+}
+
+/* ── Hero photo: each skill opens a peek into the work ────────────────
+   HeroPeek.tsx moves the lens itself. The ring, the skills and the line below follow with the transitions here. */
+.peek-blue { --peek: 47 86 214; }
+.peek-coral { --peek: 190 62 28; }
+.peek-green { --peek: 22 118 98; }
+.dark .peek-blue { --peek: 122 162 255; }
+.dark .peek-coral { --peek: 255 148 120; }
+.dark .peek-green { --peek: 82 207 176; }
+/* --d is the photo's width. The icons are centered on the ring, so the top one reaches half its height above it. */
+.peek { --d: clamp(148px, calc(100svh - 540px), 212px); }
+@media (min-width: 640px) { .peek { --d: clamp(200px, calc(100svh - 700px), 330px); } }
+@media (min-width: 1024px) { .peek { --d: min(85%, 340px, 100svh - 300px); } }
+.peek-photo { width: var(--d); margin-top: 22px; }
+.peek-lines { margin-top: 12px; }
+.peek-track { stroke: rgb(var(--c-line-strong)); stroke-width: 0.35; }
+.peek-ring {
+  stroke: rgb(var(--peek));
+  stroke-width: 0.9;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  /* going back, it unwinds into the skill it came from */
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.15s ease 0.6s;
+}
+[data-on].peek-ring { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1s cubic-bezier(0.5, 0, 0.25, 1), opacity 0.1s ease; }
+.peek-spot { position: absolute; transform: translate(-50%, -50%); }
+/* the link is always a full 44px target; the disc inside it is a little smaller on phones */
+.peek-skill { display: grid; width: 44px; height: 44px; place-items: center; border-radius: 999px; }
+.peek-skill > span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid rgb(var(--c-line-strong));
+  background: rgb(var(--c-surface));
+  color: rgb(var(--peek));
+  box-shadow: 0 6px 16px -6px rgb(17 24 39 / 0.3);
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.peek-skill svg { width: 17px; height: 17px; }
+@media (min-width: 640px) {
+  .peek-skill { width: 50px; height: 50px; }
+  .peek-skill > span { width: 42px; height: 42px; }
+  .peek-skill svg { width: 19px; height: 19px; }
+}
+.peek-skill[data-on] > span {
+  background: rgb(var(--peek));
+  border-color: rgb(var(--peek));
+  color: #fff;
+  transform: scale(1.1);
+}
+.dark .peek-skill[data-on] > span { color: rgb(var(--c-on-teal)); }
+/* the skill's name on the clip, over a shade that keeps it readable on light and dark clips alike */
+.peek-names {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(9 12 22 / 0.92) 0%, rgb(9 12 22 / 0.84) 24%, transparent 50%);
+  opacity: 0; /* HeroPeek.tsx fades it with the lens, so it never darkens the photo by itself */
+}
+.peek-names > p {
+  position: absolute;
+  inset: auto 0 15%;
+  margin: auto;
+  width: 60%;
+  text-align: center;
+  text-wrap: balance;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+@media (min-width: 640px) { .peek-names > p { bottom: 12%; width: 72%; font-size: 16px; } }
+.peek-names > p[data-on] { opacity: 1; transform: none; transition: opacity 0.45s ease 0.3s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s; }
+.peek-line {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-weight: 500;
+  color: rgb(var(--peek));
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s 0.25s;
+}
+.peek-line[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease 0.2s, transform 0.45s ease 0.2s, visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .peek-ring, [data-on].peek-ring { stroke-dashoffset: 0; transition: opacity 0.3s ease; }
+  .peek-line, .peek-names > p, .peek-skill[data-on] > span { transform: none; }
 }
