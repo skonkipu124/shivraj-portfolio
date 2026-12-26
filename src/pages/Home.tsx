@@ -20,8 +20,12 @@ import acWidePoster from '../assets/authcare/approval-loop-wide-poster.jpg'
 import acWideStill from '../assets/authcare/approval-loop-wide-still.jpg'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
-import rxVideo from '../assets/pharmacy/delivery-loop.mp4'
-import rxVideoPoster from '../assets/pharmacy/delivery-loop-poster.jpg'
+import rxVideo from '../assets/pharmacy/label-loop.mp4'
+import rxVideoPoster from '../assets/pharmacy/label-loop-poster.jpg'
+import rxVideoStill from '../assets/pharmacy/label-loop-still.jpg'
+import rxWide from '../assets/pharmacy/label-loop-wide.mp4'
+import rxWidePoster from '../assets/pharmacy/label-loop-wide-poster.jpg'
+import rxWideStill from '../assets/pharmacy/label-loop-wide-still.jpg'
 import { GitHubLink } from '../components/ContactActions'
 import { SITE } from '../config'
 import { CASE_ACCENT, CASES, CASE_ORDER, type Slug } from '../data/cases'
@@ -54,8 +58,10 @@ const CARD_VIDEO: Record<Slug, Cut & { wide?: Cut; bg: string; label: string }> 
   'pharmacy-automation': {
     src: rxVideo,
     poster: rxVideoPoster,
+    still: rxVideoStill,
+    wide: { src: rxWide, poster: rxWidePoster, still: rxWideStill },
     bg: 'bg-[#17181D]',
-    label: 'Animation of the delivery process: receipts are saved, the workflow runs, code reads the details, slips go on the bags, and the courier leaves',
+    label: 'Animation of the delivery automation as objects on its dark canvas: the workflow runs on a stack of receipts, the details move to the courier’s sheet, slips are printed and go on the bags, and one bag reaches the patient’s door with its task complete',
   },
   'enlighten-me': {
     src: enVideo,
