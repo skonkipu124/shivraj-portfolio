@@ -159,7 +159,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       style={{ scale, transformOrigin: 'top center' }}
       className={`${CASE_ACCENT[slug]} work-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12`}
     >
-      <div className={`relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[max(400px,min(26vw,100svh-400px,620px))] short:!min-h-0 ${CARD_VIDEO[slug].bg}`}>
+      <div className={`relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[max(400px,min(26vw,100svh-400px,580px))] short:!min-h-0 ${CARD_VIDEO[slug].bg}`}>
         <CardVideo slug={slug} />
       </div>
       <div className="flex flex-col bg-surface p-6 short:!px-6 short:!py-4 sm:p-7 lg:col-span-5">
@@ -413,8 +413,8 @@ export default function Home() {
           browser toolbars showing). On laptops it leaves room for the numbers strip below when the
           window is tall enough. Text and portrait shrink on shorter screens so the buttons are
           always in view. */}
-      <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-12 lg:gap-10 short:!py-6">
-        <div className="lg:col-span-7">
+      <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
+        <div>
         <Reveal>
           <p className="flex items-center gap-2.5 text-[14px] font-medium text-teal sm:text-[15px]">
             <span className="relative flex h-2 w-2" aria-hidden>
@@ -425,7 +425,7 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-3.5 max-w-[960px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7vh,max(58px,3.9vw)),76px)]">
+          <h1 className="mt-3.5 max-w-[960px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7.6vh,max(56px,3.35vw)),70px)]">
             <span className="sm:hidden">I design and build calm software for healthcare.</span>
             <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
           </h1>
@@ -468,7 +468,7 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-first w-full shrink-0 lg:order-none lg:col-span-5">
+        <Reveal delay={0.12} className="order-first w-full shrink-0 lg:order-none">
           <HeroPeek />
         </Reveal>
       </section>
