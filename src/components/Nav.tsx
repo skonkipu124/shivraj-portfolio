@@ -1,7 +1,7 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowDown, Check, Copy, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
@@ -12,14 +12,8 @@ import SlidingMark from './SlidingMark'
 const linkBase =
   'relative inline-flex min-h-[44px] items-center px-3 text-[15px] font-medium transition-colors duration-200 ease-calm'
 
-function useGoToWork() {
-  const navigate = useNavigate()
-  const { pathname } = useLocation()
-  return () => {
-    if (pathname === '/') document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })
-    else navigate('/', { state: { scrollTo: 'selected-work' } })
-  }
-}
+/** Home always plays the page panel and opens at the top, even from further down the home page (see PageTransition). */
+const HOME_STATE = { panel: true }
 
 function ActiveBar() {
   return <SlidingMark id="nav" className="glow-line absolute inset-x-3 -bottom-[1px] h-[2px] rounded-full bg-teal" />
@@ -102,7 +96,6 @@ function ContactPopover({ onClose }: { onClose: () => void }) {
 
 export default function Nav() {
   const { pathname } = useLocation()
-  const goToWork = useGoToWork()
   const { openResume } = useResume()
   const [contactOpen, setContactOpen] = useState(false)
   // The menu remembers which page it was opened on, so it closes by itself when the page changes.
@@ -110,8 +103,6 @@ export default function Nav() {
   const menuOpen = menuPath === pathname
   const setMenuOpen = (open: boolean | ((v: boolean) => boolean)) =>
     setMenuPath(() => ((typeof open === 'function' ? open(menuOpen) : open) ? pathname : null))
-
-  const workActive = pathname === '/' || pathname.startsWith('/work')
 
   return (
     <header className="sticky top-0 z-50 h-[68px] border-b border-line bg-canvas/90 backdrop-blur-md">
@@ -125,14 +116,14 @@ export default function Nav() {
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
-          <button
-            onClick={goToWork}
-            className={`${linkBase} ${workActive ? 'text-ink' : 'text-body hover:text-ink'}`}
-            aria-current={workActive ? 'page' : undefined}
-          >
-            Work
-            {workActive && <ActiveBar />}
-          </button>
+          <NavLink to="/" end state={HOME_STATE} className={({ isActive }) => `${linkBase} ${isActive ? 'text-ink' : 'text-body hover:text-ink'}`}>
+            {({ isActive }) => (
+              <>
+                Home
+                {isActive && <ActiveBar />}
+              </>
+            )}
+          </NavLink>
           <NavLink to="/about" className={({ isActive }) => `${linkBase} ${isActive ? 'text-ink' : 'text-body hover:text-ink'}`}>
             {({ isActive }) => (
               <>
@@ -182,7 +173,7 @@ export default function Nav() {
             className="border-b border-line bg-canvas md:hidden"
           >
             <div className="header-row flex flex-col items-end py-2 text-right">
-              <button onClick={goToWork} className={`${linkBase} !px-0 text-ink`}>Work</button>
+              <Link to="/" state={HOME_STATE} onClick={() => setMenuOpen(false)} className={`${linkBase} !px-0 text-ink`}>Home</Link>
               <Link to="/about" className={`${linkBase} !px-0 text-ink`}>About</Link>
               <button onClick={openResume} className={`${linkBase} !px-0 text-ink`}>Resume ↗</button>
               <button

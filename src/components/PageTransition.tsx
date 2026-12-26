@@ -59,7 +59,8 @@ function FirstPageReady() {
 
 /**
  * Shows the current page. Following a link slides a panel over the old page, swaps in the new one once its
- * code is here, and slides away, so nothing is seen half loaded. Back and forward swap at once.
+ * code is here, and slides away, so nothing is seen half loaded. A link with `panel` in its state does this even
+ * when its page is already open. Back and forward swap at once.
  */
 export default function PageTransition() {
   const location = useLocation()
@@ -67,7 +68,8 @@ export default function PageTransition() {
   const [shown, setShown] = useState(location)
   const [target, setTarget] = useState(location)
   const [curtain, setCurtain] = useState<Curtain | null>(null)
-  const covers = type === 'PUSH' && location.pathname !== shown.pathname
+  const covers =
+    (type === 'PUSH' && location.pathname !== shown.pathname) || (type !== 'POP' && location.state?.panel === true)
 
   if (location !== target) {
     setTarget(location)
