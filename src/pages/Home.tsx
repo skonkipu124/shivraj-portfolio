@@ -108,12 +108,15 @@ function CardVideo({ slug }: { slug: Slug }) {
   )
 }
 
+/** Share of each card's turn that it rests for before the next card shows, so it doesn't ease back too early. */
+const REST = 0.25
+
 function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number; total: number; progress: MotionValue<number> }) {
   const c = CASES[slug]
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
-  const scale = useTransform(progress, [Math.min(index / (total - 1), 0.999), 1], [1, reduce ? 1 : target])
+  const scale = useTransform(progress, [Math.min((index + REST) / (total - 1), 0.999), 1], [1, reduce ? 1 : target])
   return (
     <m.article
       initial={{ opacity: 0, y: 16 }}
@@ -194,7 +197,7 @@ function StackedWork() {
     <div className="deck-stack relative" onFocus={revealFocused}>
       <div ref={travel} className="deck-travel" aria-hidden />
       {CASE_ORDER.map((s, i) => (
-        <div key={s} className="deck-card grid [&+&]:mt-20" style={{ '--i': i } as CSSProperties}>
+        <div key={s} className="deck-card grid" style={{ '--i': i } as CSSProperties}>
           <div className="deck-zoom grid min-w-0">
             <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
           </div>
