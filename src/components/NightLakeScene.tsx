@@ -4,10 +4,10 @@ import { fireflySprite, glowOf, makeFirefly, moveFirefly, type Area, type Firefl
 import { NIGHT, plantGarden, type Garden } from '../lib/garden'
 
 /**
- * Dark-mode footer: a night lake under the Capricorn, in a flat, wallpaper style. The sky stays the footer's own and
- * this adds the land below it: snow-capped mountains lit from the moon's side, fading back into a faint glow, a small moon low on the left
+ * Dark-mode footer: a night lake under the Capricorn, in a flat, wallpaper style. The sky and its
+ * stars are the footer's own (NightSky) and this adds the land below it: snow-capped mountains lit from the moon's side, fading back into a faint glow, a small moon low on the left
  * (well away from the Capricorn), a lake that carries its glittering reflection, and grass and a leafy tree in
- * silhouette in front. A few faint stars, thin clouds and a rare shooting star tie it to the sky above. The few
+ * silhouette in front. Thin clouds and a rare shooting star tie it to the sky above. The few
  * flowers of the day footer bloom out of the grass here too (see lib/garden), with tiny fireflies about.
  *
  * The water is alive: it sways gently, lines of light drift across it, and the moon's reflection shimmers. A mouse
@@ -15,12 +15,11 @@ import { NIGHT, plantGarden, type Garden } from '../lib/garden'
  * and fade, and a pointer resting on the water keeps dimpling it. The grass, the flowers
  * and the leaves on the tree lean out of its way. Phones and tablets have none of that and just watch the scene move.
  *
- * One canvas. The sky glow, moon, hills, water and tree are painted once per resize; only the stars, clouds, water,
+ * One canvas. The sky glow, moon, hills, water and tree are painted once per resize; only the clouds, water,
  * tree, grass, flowers and fireflies move, at about 30 fps while the footer is on screen and the tab is visible. Reduced motion shows a
  * still frame.
  */
 
-type Star = { x: number; y: number; r: number; a: number; f: number; ph: number }
 /** a strip of the moon's glitter on the water */
 type Glint = { y: number; h: number; half: number; dx: number; f: number; ph: number; a: number }
 /** a glint on the water that flashes now and then */
@@ -104,7 +103,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     let crown: Crown = { cx: 0, cy: 0, rx: 0, ry: 0, twigs: [], near: 1 }
     let behind = 0 // how many of its leaves, from the first, hang behind the branches
     let leafImgs: HTMLCanvasElement[] = []
-    let stars: Star[] = []
     let glints: Glint[] = []
     let sparks: Spark[] = []
     let flows: Flow[] = []
@@ -580,14 +578,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       treeT = Math.min(118 * k, 0.165 * w)
 
       const r = rng(31)
-      stars = []
-      for (let i = 0; i < Math.round(w / 34); i++) {
-        const x = r() * w
-        const y = r() * (lake - 40 * k)
-        const fade = smooth(0, 0.3 * h, y) // fewer and fainter toward the top, so there's no edge where the scene starts
-        if (Math.hypot(x - mx, y - my) < mr * 4 || r() > 0.25 + 0.75 * fade) continue
-        stars.push({ x, y, r: (0.45 + r() * 0.75) * Math.max(0.8, s), a: (0.25 + r() * 0.5) * fade, f: 0.5 + r() * 1.6, ph: r() * 6.3 })
-      }
       glints = []
       const end = lake + 0.8 * (band - lake)
       for (let y = lake + k; y < end; ) {
@@ -790,13 +780,6 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       ctx.clearRect(0, 0, w, h)
 
       ctx.drawImage(sky, 0, 0, sky.width / dpr, sky.height / dpr)
-      ctx.fillStyle = '#DCE8FF'
-      for (const st of stars) {
-        ctx.globalAlpha = st.a * (still ? 0.85 : 0.6 + 0.4 * Math.sin(t * st.f + st.ph))
-        ctx.beginPath()
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2)
-        ctx.fill()
-      }
       if (meteor && !still) {
         const m = meteor
         const u = m.age / m.life

@@ -94,7 +94,7 @@ function EmailText({ short }: { short: boolean }) {
   )
 }
 
-const ICON_BUTTON = 'btn-secondary w-[44px] shrink-0 !px-0'
+const ICON_BUTTON = 'btn-secondary w-[44px] shrink-0 !px-0 dark:bg-ink/5'
 
 /** Names an icon button on hover and keyboard focus. The button carries the same name for screen readers. */
 function Named({ name, children }: { name: string; children: ReactNode }) {
@@ -115,7 +115,7 @@ function Named({ name, children }: { name: string; children: ReactNode }) {
 export function ContactRow({ className = '' }: { className?: string }) {
   const { openResume } = useResume()
   return (
-    <div data-contact-row className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
+    <div data-quiet="box" className={`flex items-center gap-2.5 sm:gap-3 ${className}`}>
       <CopyEmailButton shortOnPhone />
       {SITE.linkedinUrl && (
         <Named name="LinkedIn">

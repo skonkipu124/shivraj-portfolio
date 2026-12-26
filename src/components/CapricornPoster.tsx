@@ -9,11 +9,11 @@ export default function CapricornPoster({ className = '' }: { className?: string
   return (
     <div className={`flex flex-col items-center ${className}`}>
       <CapricornStars className="min-h-0 w-full flex-1" />
-      <p className="mt-5 flex items-baseline gap-3">
+      <p data-quiet className="mt-5 flex items-baseline gap-3">
         <span className="font-display text-[30px] font-bold leading-none tracking-tightest text-ink">Capricorn</span>
         <span className="text-[17px] leading-none text-body">The goat</span>
       </p>
-      <p className="mt-4 flex items-center gap-3 text-[15px] leading-none text-muted">
+      <p data-quiet className="mt-4 flex items-center gap-3 text-[15px] leading-none text-muted">
         <span>Patient</span>
         <span className="h-3.5 w-px bg-line-strong" />
         <span>Independent</span>

@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 /**
  * Capricorn as a star system, for the dark-mode footer. When it scrolls into view the stars come out and shine,
  * brightest first; then one line links them up, star to star, and each star flares as the line reaches it. After that
- * they twinkle over faint stardust, and now and then one of the tiny stars flares.
+ * they twinkle. The small stars around them belong to the footer's sky (NightSky).
  *
  * Two canvases: the stars and their line (static once drawn, with a CSS glow), and the twinkles on top, which animate
  * only while the footer is on screen. They reach a little past the component's box, so no glow is ever cut off. With
@@ -30,8 +30,6 @@ const VIEW = { x: 410.4, y: 443.4, w: 730, h: 480 }
 /** css px the canvases reach past the box on every side */
 const BLEED = 48
 
-/** a tiny star; x and y are fractions of the canvas */
-type Dust = { x: number; y: number; r: number; a: number; fq: number; ph: number }
 /** One hop of the linking line, from star a to star b, between times t0 and t1. */
 type Leg = { a: number; b: number; t0: number; t1: number }
 type Plan = { starAt: number[]; legs: Leg[]; arrive: number[][]; end: number }
@@ -45,14 +43,6 @@ const LINK_PAUSE = 0.25 // after the last star has opened, before the linking li
 
 const GLOW = 'drop-shadow(0 0 1.2px rgba(150, 215, 255, 0.95)) drop-shadow(0 0 5px rgba(80, 160, 255, 0.55))'
 
-/** Small deterministic random, so the stardust sits in the same places on every visit. */
-function rng(seed: number) {
-  let s = seed >>> 0
-  return () => {
-    s = (s * 1664525 + 1013904223) >>> 0
-    return s / 4294967296
-  }
-}
 const easeInOut = (u: number) => 0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, Math.max(0, u)))
 const easeBack = (u: number) => {
   const v = Math.min(1, Math.max(0, u)) - 1
@@ -142,29 +132,6 @@ function glowSprite(size: number, inner: string, outer: string) {
   return c
 }
 
-/** A four-point sparkle with a soft glow, for the occasional flare. */
-function sparkleSprite(size: number) {
-  const c = document.createElement('canvas')
-  c.width = c.height = size
-  const g = c.getContext('2d')!
-  const h = size / 2
-  const halo = g.createRadialGradient(h, h, 0, h, h, h * 0.55)
-  halo.addColorStop(0, 'rgba(200, 230, 255, 0.55)')
-  halo.addColorStop(1, 'rgba(120, 180, 255, 0)')
-  g.fillStyle = halo
-  g.fillRect(0, 0, size, size)
-  g.fillStyle = '#FFFFFF'
-  g.beginPath()
-  const w = size * 0.035
-  g.moveTo(h, 0)
-  g.quadraticCurveTo(h + w, h - w, size, h)
-  g.quadraticCurveTo(h + w, h + w, h, size)
-  g.quadraticCurveTo(h - w, h + w, 0, h)
-  g.quadraticCurveTo(h - w, h - w, h, 0)
-  g.fill()
-  return c
-}
-
 /** A long, thin four-point flare that fades toward its tips: a star shining as it comes out. */
 function flareSprite(size: number) {
   const c = document.createElement('canvas')
@@ -208,19 +175,6 @@ export default function CapricornStars({ className = '' }: { className?: string 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const tl = timeline()
     const introEnd = tl.end
-    const rand = rng(29)
-
-    // stardust: a faint scatter around the stars
-    const dust: Dust[] = Array.from({ length: 90 }, () => ({
-      x: rand(),
-      y: rand(),
-      r: 0.35 + rand() * 0.7,
-      a: 0.12 + rand() * 0.38,
-      fq: 0.25 + rand() * 0.9,
-      ph: rand() * 6.3,
-    }))
-    const flares: { d: Dust; born: number; life: number; size: number }[] = []
-    let nextFlare = tl.end + 0.5
 
     let dpr = 1
     let scale = 1 // css px per drawing unit
@@ -228,7 +182,6 @@ export default function CapricornStars({ className = '' }: { className?: string 
     let oy = 0
     let glintImg: HTMLCanvasElement | null = null
     let haloImg: HTMLCanvasElement | null = null
-    let sparkImg: HTMLCanvasElement | null = null
     let flareImg: HTMLCanvasElement | null = null
 
     const size = () => {
@@ -246,7 +199,6 @@ export default function CapricornStars({ className = '' }: { className?: string 
       }
       glintImg = glowSprite(Math.round(24 * dpr), 'rgba(255, 255, 255, 1)', 'rgba(170, 215, 255, 0.35)')
       haloImg = glowSprite(Math.round(160 * dpr), 'rgba(235, 242, 255, 0.5)', 'rgba(150, 190, 255, 0.22)')
-      sparkImg = sparkleSprite(Math.round(48 * dpr))
       flareImg = flareSprite(Math.round(160 * dpr))
       return true
     }
@@ -284,26 +236,16 @@ export default function CapricornStars({ className = '' }: { className?: string 
       })
     }
 
-    // ---------- twinkles: halos, stardust, the pen tip, flares ----------
+    // ---------- twinkles: halos, the pen tip, flares ----------
     const drawFx = (t: number, still = false) => {
       fctx.setTransform(1, 0, 0, 1, 0, 0)
       fctx.clearRect(0, 0, fc.width, fc.height)
-      if (!glintImg || !haloImg || !sparkImg || !flareImg) return
+      if (!glintImg || !haloImg || !flareImg) return
       fctx.globalCompositeOperation = 'lighter'
       const k = dpr * scale // device px per drawing unit
       const tw = (fq: number, ph: number) => (still ? 0.75 : 0.55 + 0.45 * Math.sin(t * fq + ph))
       const X = (x: number) => (ox + x * scale) * dpr
       const Y = (y: number) => (oy + y * scale) * dpr
-
-      // faint stardust: the sky fills in as the stars come out
-      const dustIn = still ? 1 : Math.min(1, Math.max(0, (t - STARS_AT) / 2.2))
-      for (const d of dust) {
-        const a = d.a * tw(d.fq, d.ph) * dustIn
-        if (a < 0.02) continue
-        const R = d.r * 3.2 * dpr
-        fctx.globalAlpha = a
-        fctx.drawImage(glintImg, d.x * fc.width - R, d.y * fc.height - R, R * 2, R * 2)
-      }
 
       // the constellation's stars: a halo, faint rays on the bright ones, and a flare as each one comes out and
       // again when the linking line reaches it
@@ -358,25 +300,6 @@ export default function CapricornStars({ className = '' }: { className?: string 
         }
       }
 
-      // now and then one of the tiny stars flares into a sparkle
-      if (!still) {
-        if (t > nextFlare) {
-          flares.push({ d: dust[Math.floor(Math.random() * dust.length)], born: t, life: 1.2 + Math.random() * 0.6, size: 5 + Math.random() * 4 })
-          nextFlare = t + 0.8 + Math.random() * 1.4
-        }
-        for (let i = flares.length - 1; i >= 0; i--) {
-          const fl = flares[i]
-          const u = (t - fl.born) / fl.life
-          if (u >= 1) {
-            flares.splice(i, 1)
-            continue
-          }
-          const e = Math.sin(Math.PI * u)
-          const S = fl.size * e * dpr
-          fctx.globalAlpha = 0.95 * e
-          fctx.drawImage(sparkImg, fl.d.x * fc.width - S, fl.d.y * fc.height - S, S * 2, S * 2)
-        }
-      }
       fctx.globalAlpha = 1
       fctx.globalCompositeOperation = 'source-over'
     }
@@ -455,7 +378,7 @@ export default function CapricornStars({ className = '' }: { className?: string 
 
   const canvas = { inset: -BLEED, width: `calc(100% + ${BLEED * 2}px)`, height: `calc(100% + ${BLEED * 2}px)` }
   return (
-    <div ref={wrapRef} className={`relative ${className}`} aria-hidden>
+    <div ref={wrapRef} data-quiet="soft" className={`relative ${className}`} aria-hidden>
       <canvas ref={lineRef} className="pointer-events-none absolute max-w-none" style={{ ...canvas, filter: GLOW }} />
       <canvas ref={fxRef} className="pointer-events-none absolute max-w-none" style={canvas} />
     </div>
