@@ -29,7 +29,7 @@ export default {
         mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       letterSpacing: { tightest: '-0.025em', label: '0.06em' },
-      maxWidth: { page: '1120px', read: '65ch' },
+      maxWidth: { read: '65ch' },
       transitionTimingFunction: { calm: 'cubic-bezier(0.22, 1, 0.36, 1)' },
     },
   },

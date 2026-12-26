@@ -140,7 +140,9 @@
     margin-inline: auto;
   }
   .label { @apply font-mono text-[12px] font-medium uppercase tracking-label text-muted; }
-  .page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  /* The content column. From about 1370px it grows with the window, so the space on each side stays in proportion
+     to the screen instead of piling up on big monitors. */
+  .page { @apply mx-auto w-full px-5 sm:px-8; max-width: clamp(1120px, 82%, 1720px); }
   /* The header spans the whole window; its side margins grow with the screen. */
   .header-row { width: 100%; padding-inline: clamp(20px, 3.5vw, 96px); }
   .card { @apply bg-surface border border-line rounded-2xl; }
@@ -724,8 +726,9 @@ html.dark.theme-automation,
 /* --d is the photo's width. The icons are centered on the ring, so the top one reaches half its height above it. */
 .peek { --d: clamp(148px, calc(100svh - 540px), 212px); }
 @media (min-width: 640px) { .peek { --d: clamp(200px, calc(100svh - 700px), 330px); } }
-@media (min-width: 1024px) { .peek { --d: min(85%, 340px, 100svh - 300px); } }
-.peek-photo { width: var(--d); margin-top: 22px; }
+/* on wide screens the photo ends exactly on the column's right edge, as far from the side as the headline is */
+@media (min-width: 1024px) { .peek { --d: min(100%, clamp(340px, 22vw, 460px), 100svh - 300px); width: var(--d); margin-left: auto; } }
+.peek-photo { width: 100%; max-width: var(--d); margin-top: 22px; }
 .peek-lines { margin-top: 12px; }
 .peek-track { stroke: rgb(var(--c-line-strong)); stroke-width: 0.35; }
 .peek-ring {
