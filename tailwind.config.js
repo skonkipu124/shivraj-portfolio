@@ -27,7 +27,6 @@ export default {
         display: ['"Plus Jakarta Sans Variable"', '"Inter Variable"', 'system-ui', 'sans-serif'],
         sans: ['"Inter Variable"', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
         mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
-        poster: ['Elsie', 'Georgia', 'serif'],
       },
       letterSpacing: { tightest: '-0.025em', label: '0.06em' },
       maxWidth: { page: '1120px', read: '65ch' },

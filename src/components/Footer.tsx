@@ -29,8 +29,8 @@ export default function Footer() {
       <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-4'}`}>
         {/* dark mode splits into two equal halves: the invitation, and the Capricorn poster at the same height */}
         <div className={light ? '' : 'grid gap-14 lg:grid-cols-2 lg:gap-16'}>
-          <Reveal className="mx-auto w-full max-w-[720px] text-center lg:mx-0 lg:text-left">
-            <h2 className="text-[30px] font-bold leading-[1.15] sm:text-[38px]">
+          <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
+            <h2 className={`text-[30px] font-bold leading-[1.15] ${light ? 'sm:text-[38px]' : ''}`}>
               Hiring for a Healthcare Product Engineer or UX/UI Designer?
             </h2>
             <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
@@ -39,10 +39,10 @@ export default function Footer() {
               <span className="whitespace-nowrap">high-trust</span> clinical software.
             </p>
             <LocationLine className="mt-3" split={!light} />
-            <ContactRow className="mt-8 justify-center lg:justify-start" />
+            <ContactRow className="mt-8 justify-center lg:mt-auto lg:justify-start lg:pt-8" />
           </Reveal>
           {!light && (
-            <div className="relative mx-auto h-[330px] w-full max-w-[520px] sm:h-[400px] lg:h-auto lg:max-w-none">
+            <div className="relative mx-auto h-[300px] w-full max-w-[520px] sm:h-[360px] lg:h-auto lg:min-h-[305px] lg:max-w-none">
               <p className="sr-only">Capricorn, the goat: patient, independent, reliable.</p>
               <LazyScene className="absolute inset-0">
                 <CapricornPoster className="h-full" />
