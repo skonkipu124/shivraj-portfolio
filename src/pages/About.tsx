@@ -1,5 +1,5 @@
 import { Briefcase, Dumbbell, Gamepad2, GraduationCap, MapPin, Pill, ShieldCheck, Sparkles } from 'lucide-react'
-import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
+import { ContactRow } from '../components/ContactActions'
 import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
@@ -177,41 +177,36 @@ export default function About() {
           </section>
         </div>
 
-        <aside className="lg:col-span-4">
-          <Reveal delay={0.1} className="card p-6 [@media(min-width:1024px)_and_(min-height:820px)]:sticky [@media(min-width:1024px)_and_(min-height:820px)]:top-[92px]">
-            <div className="flex items-center gap-4">
-              <img
-                src={portrait}
-                alt="Shivraj Konkipudi"
-                width={640}
-                height={640}
-                decoding="async"
-                className="h-16 w-16 shrink-0 rounded-full object-cover"
-              />
-              <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
-            </div>
-            {/* Actions come first so they are on screen without scrolling past the details. */}
-            <div className="mt-5 grid grid-cols-2 gap-2 [&>*]:w-full [&>*]:!px-3 [&>span>button]:w-full [&>span>button]:whitespace-nowrap [&>span>button]:!px-2 [&>span]:!px-0">
-              <CopyEmailButton variant="solid" label="Copy Email" />
-              <LinkedInLink className="btn-secondary" />
-              <GitHubLink className="btn-secondary" />
-              <ResumeDownload className="btn-secondary" label="Resume" />
-            </div>
-            <div className="my-5 h-px bg-line" aria-hidden />
-            <p className="label">At a glance</p>
-            <dl className="mt-4 space-y-4">
-              {META.map((m) => (
-                <div key={m.k} className="relative pl-[30px]">
-                  <dt className="label">
-                    <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
-                    {m.k}
-                  </dt>
-                  <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
-                  {m.sub && <dd className="mt-1 font-mono text-[12px] leading-relaxed text-muted">{m.sub}</dd>}
-                </div>
-              ))}
-            </dl>
-          </Reveal>
+        <aside className="about-aside lg:col-span-4">
+          <div className="about-float">
+            <Reveal delay={0.1} className="about-panel card">
+              <p className="label text-center">At a glance</p>
+              <div className="about-who flex items-center gap-4">
+                <img
+                  src={portrait}
+                  alt="Shivraj Konkipudi"
+                  width={640}
+                  height={640}
+                  decoding="async"
+                  className="about-photo shrink-0 rounded-full object-cover"
+                />
+                <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
+              </div>
+              <ContactRow className="about-links" />
+              <dl className="about-facts border-t border-line">
+                {META.map((m) => (
+                  <div key={m.k} data-fact={m.k} className="relative pl-[30px]">
+                    <dt className="label">
+                      <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
+                      {m.k}
+                    </dt>
+                    <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
+                    {m.sub && <dd className="mt-1 font-mono text-[12px] leading-relaxed text-muted">{m.sub}</dd>}
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
         </aside>
       </div>
     </Page>
