@@ -372,8 +372,9 @@ export const CASES: Record<Slug, CaseStudy> = {
 
 export const CASE_ORDER: Slug[] = ['authcare', 'pharmacy-automation', 'enlighten-me']
 
-/** The class that gives a card or panel its case study's color; AuthCare keeps the site blue. */
-export const CASE_ACCENT: Partial<Record<Slug, string>> = {
+/** The class that gives a card or panel its case study's color. The site's own pages stay blue. */
+export const CASE_ACCENT: Record<Slug, string> = {
+  authcare: 'accent-authcare',
   'pharmacy-automation': 'accent-automation',
   'enlighten-me': 'accent-enlighten',
 }

@@ -13,7 +13,7 @@ import { stepLenses, type Lens } from '../lib/lens'
 
 /** `at` is where the skill's icon sits on the ring, in degrees clockwise from the top. */
 const PEEKS = [
-  { skill: 'Clinical workflows', Icon: Stethoscope, line: 'AuthCare, see the case study', to: '/work/authcare', clip: clinicalClip, still: clinicalStill, tint: 'peek-blue', at: 0 },
+  { skill: 'Clinical workflows', Icon: Stethoscope, line: 'AuthCare, see the case study', to: '/work/authcare', clip: clinicalClip, still: clinicalStill, tint: 'peek-green', at: 0 },
   { skill: 'Design systems', Icon: LayoutGrid, line: 'Pharmacy automation, see the parts', to: '/work/pharmacy-automation#system', clip: systemsClip, still: systemsStill, tint: 'peek-coral', at: 240 },
   { skill: 'React + TypeScript', Icon: Code2, line: 'AuthCare, see the working app', to: '/work/authcare#app', clip: reactClip, still: reactStill, tint: 'peek-green', at: 120 },
 ]
