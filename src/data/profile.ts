@@ -54,8 +54,8 @@ export const STACK: { title: string; items: string[] }[] = [
     items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
   },
   {
-    title: 'Engineering & Automation',
-    items: ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML/CSS', 'Framer', 'n8n Workflow Automation', 'REST APIs'],
+    title: 'UX Engineering & Automation',
+    items: ['Agentic AI Workflows', 'React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML/CSS', 'Framer', 'n8n Workflow Automation', 'REST APIs'],
   },
   {
     title: 'Interaction & Prototyping',

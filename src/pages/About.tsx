@@ -49,9 +49,9 @@ const FREE_TIME = [
 ]
 
 const META = [
-  { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · UX/UI Designer' },
+  { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
   { Icon: GraduationCap, k: 'Education', v: 'M.Sc. UX/UI & Interaction Design — Touro University (2024)' },
-  { Icon: Pill, k: 'Domain Fluency', v: 'Certified Pharmacy Technician (Clinical & Payer Workflow Knowledge)' },
+  { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
     Icon: ShieldCheck,
     k: 'Work Authorization',

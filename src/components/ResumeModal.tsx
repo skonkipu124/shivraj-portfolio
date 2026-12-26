@@ -93,7 +93,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
 
         <header>
           <h2 id="resume-title" className="text-[28px] font-bold leading-tight">Shivraj Konkipudi</h2>
-          <p className="mt-1 font-medium text-ink">Healthcare Product Engineer · UX/UI Designer</p>
+          <p className="mt-1 font-medium text-ink">Healthcare Product Engineer · Product Designer · UX/UI Designer</p>
           <p className="mt-2 text-sm text-muted">
             {SITE.email} · {SITE.location} · Authorized to work in the U.S. (F-1 STEM OPT)
           </p>
@@ -102,8 +102,9 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
         <section className="mt-7">
           <h3 className="label mb-2">Summary</h3>
           <p className="text-[15px]">
-            Healthcare Product Engineer and UX/UI Designer with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years
-            of experience building human-centered interfaces, design systems, and automated clinical workflows.
+            UX engineer and product designer for healthcare, with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years of
+            experience in human-centered interfaces, design systems, and motion. Takes products from research and Figma to
+            working software with agentic AI workflows, including an automation in daily use at four pharmacy locations.
           </p>
         </section>
 

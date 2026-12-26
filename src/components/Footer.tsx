@@ -37,12 +37,12 @@ export default function Footer() {
         <div className={light ? '' : 'foot-halves grid lg:grid-cols-2 lg:gap-16'}>
           <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
             <h2 data-quiet className={`foot-title font-bold leading-[1.15] ${light ? 'foot-title-big' : ''}`}>
-              Hiring for a Healthcare Product Engineer or UX/UI Designer?
+              Hiring a Product Designer, Product Engineer or UX/UI Designer?
             </h2>
             <p data-quiet className="foot-text mx-auto max-w-read lg:mx-0">
               Authorized to work in the U.S. under{' '}
               <span className="whitespace-nowrap">F-1</span> STEM OPT (<span className="whitespace-nowrap">E-Verify</span> eligible). Let's build{' '}
-              <span className="whitespace-nowrap">high-trust</span> clinical software.
+              <span className="whitespace-nowrap">high-trust</span> healthcare products.
             </p>
             <div data-quiet>
               <LocationLine className="foot-place" split={!light} />
