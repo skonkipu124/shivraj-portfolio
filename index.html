@@ -12,10 +12,9 @@
         var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
         var root = document.documentElement.classList;
         if (dark) root.add('dark');
-        // the opening screen wears the case study's colors, and only draws the name once per session
+        // the opening screen wears the case study's colors
         if (location.pathname.indexOf('/work/pharmacy-automation') === 0) root.add('theme-automation');
         if (location.pathname.indexOf('/work/enlighten-me') === 0) root.add('theme-enlighten');
-        if (sessionStorage.getItem('sk-opened')) root.add('opened');
       } catch (e) {}
     </script>
     <title>Shivraj Konkipudi · Healthcare Product Engineer</title>
