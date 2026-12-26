@@ -1,23 +1,25 @@
-import { Code2, LayoutGrid, Stethoscope } from 'lucide-react'
+import { Code2, PenTool, Search, Stethoscope, Workflow } from 'lucide-react'
 import { useId, useLayoutEffect, useRef, useState } from 'react'
 import portrait from '../assets/shivraj-portrait.webp'
 
 const SKILLS = [
-  { label: 'Clinical Workflows', Icon: Stethoscope },
-  { label: 'Design Systems', Icon: LayoutGrid },
-  { label: 'React + TypeScript', Icon: Code2 },
+  { label: 'Healthcare', Icon: Stethoscope },
+  { label: 'Research', Icon: Search },
+  { label: 'Figma', Icon: PenTool },
+  { label: 'React', Icon: Code2 },
+  { label: 'Automation', Icon: Workflow },
 ]
 const FONT_WEIGHT = 600
 
 /** Sizes for a ring that fills a box `size` px wide. Text stays readable on small screens instead of scaling down with the photo. */
 function ringSizes(size: number) {
-  const font = Math.min(16, Math.max(11.5, size * 0.037))
+  const font = Math.min(17.5, Math.max(12, size * 0.042))
   const chip = font * 1.75
   const radius = size / 2 - chip / 2
-  return { font, chip, radius, baseline: radius - font * 0.36, photo: 2 * (radius - chip / 2 - font * 0.95) }
+  return { font, chip, radius, baseline: radius - font * 0.36, photo: 2 * (radius - chip / 2 - font * 0.4) }
 }
 
-/** Lays the skills around the circle with equal gaps, going round twice when there is room. Angles are in degrees. */
+/** Lays the skills around the circle with equal gaps between them. Angles are in degrees. */
 function layoutRing(size: number, family: string) {
   const s = ringSizes(size)
   const ctx = document.createElement('canvas').getContext('2d')
@@ -29,14 +31,13 @@ function layoutRing(size: number, family: string) {
     return deg(s.chip / 2, s.radius) + textStart + deg(width, s.baseline)
   })
   const used = spans.reduce((a, b) => a + b, 0)
-  const rounds = (360 - used * 2) / (SKILLS.length * 2) >= deg(s.font * 1.2, s.radius) ? 2 : 1
-  const gap = (360 - used * rounds) / (SKILLS.length * rounds)
+  const gap = (360 - used) / SKILLS.length
   // the first skill sits centred at the top when the ring is still
   let at = deg(s.chip / 2, s.radius) - spans[0] / 2
-  const items = Array.from({ length: SKILLS.length * rounds }, (_, i) => {
+  const items = SKILLS.map((skill, i) => {
     const angle = at
-    at += spans[i % SKILLS.length] + gap
-    return { ...SKILLS[i % SKILLS.length], angle }
+    at += spans[i] + gap
+    return { ...skill, angle }
   })
   return { ...s, size, textStart, items }
 }
@@ -91,8 +92,8 @@ export default function HeroPortrait() {
                 d={`M ${c} ${c - ring.baseline} a ${ring.baseline} ${ring.baseline} 0 0 1 0 ${2 * ring.baseline} a ${ring.baseline} ${ring.baseline} 0 0 1 0 ${-2 * ring.baseline}`}
               />
             </defs>
-            {ring.items.map(({ label, Icon, angle }, i) => (
-              <g key={i} transform={`rotate(${angle} ${c} ${c})`}>
+            {ring.items.map(({ label, Icon, angle }) => (
+              <g key={label} transform={`rotate(${angle} ${c} ${c})`}>
                 <circle cx={c} cy={c - ring.radius} r={ring.chip / 2} className="fill-teal-tint" />
                 <Icon
                   x={c - ring.font / 2}
@@ -100,7 +101,7 @@ export default function HeroPortrait() {
                   size={ring.font}
                   className="text-teal"
                 />
-                <text transform={`rotate(${ring.textStart} ${c} ${c})`} className="fill-ink" fontSize={ring.font} fontWeight={FONT_WEIGHT}>
+                <text transform={`rotate(${ring.textStart} ${c} ${c})`} className="fill-body opacity-85" fontSize={ring.font} fontWeight={FONT_WEIGHT}>
                   <textPath href={`#${pathId}`}>{label}</textPath>
                 </text>
               </g>
