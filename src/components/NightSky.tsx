@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Dark-mode footer: one night sky behind everything, from the top edge of the footer down past the ridgeline, so the
  * text, the Capricorn and the lake all sit in the same picture. It deepens from the page's own background into the
- * blue of the lake, and the stars thin out toward the glow on the horizon.
+ * blue of the lake. The stars fill its upper part and fade out before the buttons and the Capricorn's caption, so the
+ * sky over the mountains stays clear.
  *
  * The stars keep away from words: none sit behind or right beside anything marked `data-quiet`, and they come back
  * gradually around it. Around the Capricorn (`data-quiet="soft"`) only faint ones show, so it stays the brightest.
@@ -24,6 +25,9 @@ const TWINKLE_ROOM = 42000
 /** css px around words with no stars at all, and how much further it takes for the sky to fill up again */
 const CLEAR = 9
 const RETURN = 38
+/** how far down the Capricorn's box the stars end (0 is its top, 1 its bottom), and css px over which they fade out */
+const STARS_END = 0.79
+const FADE = 45
 const TINTS = ['220, 232, 255', '220, 232, 255', '240, 245, 255', '178, 208, 255', '255, 236, 214']
 
 /** Deterministic pseudo-random (mulberry32), so the sky is the same on every visit. */
@@ -76,9 +80,9 @@ export default function NightSky() {
           quiet.push(...Array.from(range.getClientRects(), place))
         }
       }
-      const land = host.querySelector('[data-land]')
-      const scene = land ? place(land.getBoundingClientRect()) : { x0: 0, y0: h * 0.6, x1: w, y1: h }
-      const low = scene.y0 + (scene.y1 - scene.y0) * 0.62 // about the shoreline
+      // the stars end part way down the Capricorn, which holds on phones too, where it sits below the text
+      const sign = soft[0]
+      const low = sign ? sign.y0 + (sign.y1 - sign.y0) * STARS_END : h * 0.36
 
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const key = [w, h, dpr, ...[...quiet, ...soft].flatMap((b) => [b.x0, b.y0, b.x1, b.y1].map((v) => Math.round(v / 4)))].join()
@@ -90,9 +94,9 @@ export default function NightSky() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
 
-      /** How much of a star may show here, from 0 (behind words, or below the shore) to 1 (open sky). */
+      /** How much of a star may show here, from 0 (behind words, or below where the stars end) to 1 (open sky). */
       const open = (x: number, y: number) => {
-        let v = 1 - 0.8 * smooth(scene.y0 + (low - scene.y0) * 0.2, low, y)
+        let v = 1 - smooth(low - FADE, low, y)
         for (const b of quiet) {
           const d = away(b, x, y)
           if (d < CLEAR) return 0
@@ -113,7 +117,7 @@ export default function NightSky() {
         const tint = TINTS[Math.floor(r() * TINTS.length)]
         const glow = 0.32 + r() * 0.45
         const v = open(x, y)
-        if (v === 0) continue
+        if (v < 0.04) continue
         const bright = big * v * (calm(x, y) ? 0.2 : 1)
         const size = 0.45 + r() * 0.3 + bright * 0.75
         const alpha = Math.min(1, glow * v + bright * 0.4)
@@ -134,7 +138,7 @@ export default function NightSky() {
       const q = rng(19)
       for (let i = Math.round((w * low) / TWINKLE_ROOM); i > 0; i--) {
         const x = q() * w
-        const y = q() * low * 0.94
+        const y = q() * low
         const spark = q() < 0.3
         const size = spark ? 9 + q() * 5 : 5 + q() * 3
         const every = 3.5 + q() * 5
