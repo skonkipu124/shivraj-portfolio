@@ -1,9 +1,9 @@
-import { Briefcase, Dumbbell, Gamepad2, GraduationCap, MapPin, Pill, ShieldCheck, Sparkles } from 'lucide-react'
-import { CopyEmailButton, GitHubLink, LinkedInLink, ResumeDownload } from '../components/ContactActions'
-import { SITE } from '../config'
+import { Briefcase, Dumbbell, Gamepad2, GraduationCap, ShieldCheck, Sparkles } from 'lucide-react'
+import { ContactRow } from '../components/ContactActions'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
 import Page from '../components/Page'
+import UnderFooter from '../components/UnderFooter'
 import { SKILLS } from '../data/profile'
 import { Reveal } from '../lib/motion'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -51,14 +51,12 @@ const FREE_TIME = [
 const META = [
   { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
   { Icon: GraduationCap, k: 'Education', v: 'M.Sc. UX/UI & Interaction Design — Touro University (2024)' },
-  { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
     Icon: ShieldCheck,
     k: 'Work Authorization',
     v: 'Authorized to work in the U.S.',
-    sub: 'F-1 STEM OPT · E-Verify Employer Eligible · Form I-983 Ready',
+    sub: 'F-1 STEM OPT · E-Verify eligible',
   },
-  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference },
 ]
 
 function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
@@ -74,7 +72,7 @@ export default function About() {
   usePageMeta('About', 'Shivraj Konkipudi is a UX engineer and product designer for healthcare, with an M.Sc. in UX/UI & Interaction Design.')
   return (
     <Page>
-      <div className="page grid gap-12 pb-8 pt-12 sm:pt-20 lg:grid-cols-12 lg:gap-14">
+      <UnderFooter className="page grid gap-12 pb-16 pt-12 sm:pb-24 sm:pt-20 short:!pb-8 lg:grid-cols-12 lg:gap-14">
         <div className="min-w-0 lg:col-span-8">
           <Reveal>
             <p className="label">About Me</p>
@@ -178,7 +176,7 @@ export default function About() {
         </div>
 
         <aside className="lg:col-span-4">
-          <Reveal delay={0.1} className="card p-6 [@media(min-width:1024px)_and_(min-height:820px)]:sticky [@media(min-width:1024px)_and_(min-height:820px)]:top-[92px]">
+          <Reveal delay={0.1} className="about-panel card p-6 short:p-5">
             <div className="flex items-center gap-4">
               <img
                 src={portrait}
@@ -190,13 +188,7 @@ export default function About() {
               />
               <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
             </div>
-            {/* Actions come first so they are on screen without scrolling past the details. */}
-            <div className="mt-5 grid grid-cols-2 gap-2 [&>*]:w-full [&>*]:!px-3 [&>span>button]:w-full [&>span>button]:whitespace-nowrap [&>span>button]:!px-2 [&>span]:!px-0">
-              <CopyEmailButton variant="solid" label="Copy Email" />
-              <LinkedInLink className="btn-secondary" />
-              <GitHubLink className="btn-secondary" />
-              <ResumeDownload className="btn-secondary" label="Resume" />
-            </div>
+            <ContactRow className="mt-5" />
             <div className="my-5 h-px bg-line" aria-hidden />
             <p className="label">At a glance</p>
             <dl className="mt-4 space-y-4">
@@ -213,7 +205,7 @@ export default function About() {
             </dl>
           </Reveal>
         </aside>
-      </div>
+      </UnderFooter>
     </Page>
   )
 }
