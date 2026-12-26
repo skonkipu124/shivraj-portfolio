@@ -1,7 +1,7 @@
 import { startTransition, Suspense, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
 import { CASE_ACCENT, CASES, type Slug } from '../data/cases'
-import { finishOpening } from '../lib/opening'
+import { afterOpening, finishOpening } from '../lib/opening'
 import Home from '../pages/Home'
 import { LAZY_PAGES, preloadAllPages, preloadPage } from '../routes'
 
@@ -43,8 +43,14 @@ function FirstPageReady() {
     finishOpening()
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
     if (saveData) return
-    const timer = window.setTimeout(preloadAllPages, 2500)
-    return () => window.clearTimeout(timer)
+    let timer = 0
+    const cancel = afterOpening(() => {
+      timer = window.setTimeout(preloadAllPages, 1000)
+    })
+    return () => {
+      cancel()
+      window.clearTimeout(timer)
+    }
   }, [])
   return null
 }
