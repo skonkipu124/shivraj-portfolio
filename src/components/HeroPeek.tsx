@@ -1,5 +1,5 @@
 import { useReducedMotion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Code2, LayoutGrid, Stethoscope } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -11,11 +11,11 @@ import reactClip from '../assets/peek/react-app.mp4'
 import reactStill from '../assets/peek/react-app.jpg'
 import { stepLenses, type Lens } from '../lib/lens'
 
-/** `at` is where the skill sits around the photo, in degrees clockwise from the top. index.css places the text there. */
+/** `at` is where the skill's icon sits on the ring, in degrees clockwise from the top. */
 const PEEKS = [
-  { skill: ['Clinical', 'workflows'], line: 'AuthCare, see the case study', to: '/work/authcare', clip: clinicalClip, still: clinicalStill, tint: 'peek-blue', at: 0 },
-  { skill: ['Design', 'systems'], line: 'Pharmacy automation, see the parts', to: '/work/pharmacy-automation#system', clip: systemsClip, still: systemsStill, tint: 'peek-coral', at: 215 },
-  { skill: ['React +', 'TypeScript'], line: 'AuthCare, see the working app', to: '/work/authcare#app', clip: reactClip, still: reactStill, tint: 'peek-green', at: 145 },
+  { skill: 'Clinical workflows', Icon: Stethoscope, line: 'AuthCare, see the case study', to: '/work/authcare', clip: clinicalClip, still: clinicalStill, tint: 'peek-blue', at: 0 },
+  { skill: 'Design systems', Icon: LayoutGrid, line: 'Pharmacy automation, see the parts', to: '/work/pharmacy-automation#system', clip: systemsClip, still: systemsStill, tint: 'peek-coral', at: 240 },
+  { skill: 'React + TypeScript', Icon: Code2, line: 'AuthCare, see the working app', to: '/work/authcare#app', clip: reactClip, still: reactStill, tint: 'peek-green', at: 120 },
 ]
 
 /** Wait before opening, so passing over a skill does nothing, and before closing, so a small slip doesn't either (ms). */
@@ -41,14 +41,15 @@ function spot(at: number, radius = 50) {
 }
 
 /**
- * Shiv's photo with the skills around it. From the skill you point at, a ring wraps around the photo and a lens opens
- * onto a short clip of the work.
+ * Shiv's photo with the skills around it as icons. From the icon you point at, a ring wraps around the photo and a lens
+ * opens onto a short clip of the work, with the skill's name on it.
  */
 export default function HeroPeek() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState<number | null>(null)
   const root = useRef<HTMLDivElement>(null)
   const photo = useRef<HTMLImageElement>(null)
+  const names = useRef<HTMLDivElement>(null)
   const layers = useRef<(HTMLDivElement | null)[]>([])
   const videos = useRef<(HTMLVideoElement | null)[]>([])
   const timer = useRef(0)
@@ -98,8 +99,9 @@ export default function HeroPeek() {
       el.style.opacity = String(Math.min(1, p * 2.5))
       v.style.transform = p === 1 ? 'none' : `scale(${1 + 0.14 * (1 - p)})`
     })
+    const p = Math.max(...lenses.map((l) => l.open))
+    if (names.current) names.current.style.opacity = String(Math.min(1, Math.max(0, (p - 0.35) / 0.5)))
     if (photo.current && !reduce) {
-      const p = Math.max(...lenses.map((l) => l.open))
       photo.current.style.transform = p ? `scale(${1 + 0.07 * p})` : ''
       photo.current.style.filter = p ? `blur(${(7 * p).toFixed(2)}px)` : ''
     }
@@ -219,15 +221,9 @@ export default function HeroPeek() {
       <div className="peek-photo relative mx-auto aspect-square">
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" fill="none" aria-hidden>
           <circle cx="50" cy="50" r="49.4" className="peek-track" />
-          {PEEKS.map((p, i) => {
-            const dot = spot(p.at, 49.4)
-            return (
-              <g key={p.clip} className={p.tint} data-on={active === i || undefined}>
-                <circle cx="50" cy="50" r="49.4" pathLength={1} transform={`rotate(${p.at - 90} 50 50)`} className="peek-ring" />
-                <circle cx={dot.x} cy={dot.y} r="1" className="peek-dot" />
-              </g>
-            )
-          })}
+          {PEEKS.map((p, i) => (
+            <circle key={p.clip} cx="50" cy="50" r="49.4" pathLength={1} transform={`rotate(${p.at - 90} 50 50)`} className={`peek-ring ${p.tint}`} data-on={active === i || undefined} />
+          ))}
         </svg>
         <div className="absolute inset-[3.2%] isolate overflow-hidden rounded-full">
           <img ref={photo} src={portrait} alt="Shivraj Konkipudi" width={640} height={640} decoding="async" className="h-full w-full object-cover" />
@@ -236,31 +232,40 @@ export default function HeroPeek() {
               <video ref={(el) => void (videos.current[i] = el)} src={p.clip} className="h-full w-full object-cover" muted loop playsInline preload="none" tabIndex={-1} />
             </div>
           ))}
+          <div ref={names} className="peek-names" aria-hidden>
+            {PEEKS.map((p, i) => (
+              <p key={p.clip} data-on={active === i || undefined}>
+                {p.skill}
+              </p>
+            ))}
+          </div>
         </div>
         <ul>
-          {PEEKS.map((p, i) => (
-            <li key={p.to} className={`peek-spot ${p.tint}`} data-at={p.at}>
-              <Link
-                to={p.to}
-                className="peek-skill"
-                data-on={active === i || undefined}
-                aria-label={`${p.skill.join(' ')}: ${p.line}`}
-                onPointerEnter={enter(i)}
-                onPointerLeave={() => window.clearTimeout(timer.current)}
-                onClick={tap(i)}
-                onFocus={(ev) => {
-                  if (!ev.currentTarget.matches(':focus-visible')) return
-                  used.current = true
-                  show(i)
-                }}
-              >
-                <span>
-                  {p.skill[0]} {p.at !== 0 && <br />}
-                  {p.skill[1]}
-                </span>
-              </Link>
-            </li>
-          ))}
+          {PEEKS.map((p, i) => {
+            const { x, y } = spot(p.at, 49.4)
+            return (
+              <li key={p.to} className={`peek-spot ${p.tint}`} style={{ left: `${x}%`, top: `${y}%` }}>
+                <Link
+                  to={p.to}
+                  className="peek-skill"
+                  data-on={active === i || undefined}
+                  aria-label={`${p.skill}: ${p.line}`}
+                  onPointerEnter={enter(i)}
+                  onPointerLeave={() => window.clearTimeout(timer.current)}
+                  onClick={tap(i)}
+                  onFocus={(ev) => {
+                    if (!ev.currentTarget.matches(':focus-visible')) return
+                    used.current = true
+                    show(i)
+                  }}
+                >
+                  <span>
+                    <p.Icon aria-hidden />
+                  </span>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       </div>
       {/* always takes up its line, so nothing moves when it appears; the skills are the same links for keyboards */}
