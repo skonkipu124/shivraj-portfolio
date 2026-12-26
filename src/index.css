@@ -760,7 +760,7 @@ html.dark.theme-automation,
   border-radius: 999px;
   border: 1px solid rgb(var(--c-line-strong));
   background: rgb(var(--c-surface));
-  color: rgb(var(--peek));
+  color: rgb(var(--c-teal)); /* the site's blue at rest; the project's own color comes with the peek */
   box-shadow: 0 6px 16px -6px rgb(17 24 39 / 0.3);
   transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
