@@ -1,5 +1,5 @@
 import { startTransition, Suspense, useEffect, useState } from 'react'
-import { Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigationType, type Location } from 'react-router-dom'
 import { CASE_ACCENT, CASES, type Slug } from '../data/cases'
 import { afterOpening, finishOpening } from '../lib/opening'
 import Home from '../pages/Home'
@@ -15,17 +15,19 @@ const COVER_REDUCED = 320
 const LIFT_REDUCED = 200
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-type Curtain = { path: string; phase: 'cover' | 'lift' }
+type Curtain = { to: Location; phase: 'cover' | 'lift' }
 
 /** What the panel says while the next page gets ready. */
-function describe(path: string) {
-  const c = CASES[path.split('/')[2] as Slug]
+function describe({ pathname, hash, state }: Location) {
+  const c = CASES[pathname.split('/')[2] as Slug]
   if (c) return { label: `Case study ${c.index}`, title: c.title, accent: CASE_ACCENT[c.slug] }
-  return { label: 'Shivraj Konkipudi', title: path.startsWith('/about') ? 'About' : 'Home', accent: 'accent-site' }
+  const toWork = state?.scrollTo === 'selected-work' || hash === '#selected-work'
+  const title = pathname.startsWith('/about') ? 'About' : toWork ? 'Work' : 'Home'
+  return { label: 'Shivraj Konkipudi', title, accent: 'accent-site' }
 }
 
-function CurtainPanel({ path, phase }: Curtain) {
-  const { label, title, accent } = describe(path)
+function CurtainPanel({ to, phase }: Curtain) {
+  const { label, title, accent } = describe(to)
   return (
     <div className={`curtain curtain-${phase} ${accent}`} aria-hidden>
       <div className="curtain-text page">
@@ -69,7 +71,7 @@ export default function PageTransition() {
 
   if (location !== target) {
     setTarget(location)
-    if (covers) setCurtain({ path: location.pathname, phase: 'cover' })
+    if (covers) setCurtain({ to: location, phase: 'cover' })
   }
 
   useEffect(() => {
