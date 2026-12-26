@@ -13,5 +13,7 @@ const start = () =>
     </StrictMode>,
   )
 
-// If that code can't be fetched, go to the home page, which needs nothing extra.
-preloadPage(window.location.pathname).then(start, () => window.location.replace('/'))
+// If that code can't be fetched, try again (skRecover in index.html). When that runs out, go to the home page, which
+// needs nothing extra.
+const recover = (window as Window & { skRecover?: () => boolean }).skRecover
+preloadPage(window.location.pathname).then(start, () => recover?.() || window.location.replace('/'))

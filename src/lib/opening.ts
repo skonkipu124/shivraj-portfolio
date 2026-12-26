@@ -3,6 +3,8 @@ const FONT_WAIT = 300
 const GLIDE = 800
 const LAND_FADE = 150
 const FADE = 400
+/** Whatever happens, the opening screen is gone this long after the page is ready (ms). */
+const LIMIT = 5000
 /** Longest the glide waits for the browser to finish setting up the page, so it starts on a free moment (ms). */
 const SETTLE = 250
 /** Motion blur: faint copies of the name, each this far behind the last (ms), fading toward the tail. */
@@ -83,6 +85,13 @@ export function finishOpening() {
   const el = document.getElementById('opening')
   if (!el) return open()
   const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
+  const end = () => {
+    const logo = document.getElementById('site-logo')
+    if (logo) logo.style.opacity = ''
+    el.remove()
+    open()
+  }
+  const limit = window.setTimeout(end, LIMIT)
   const svg = el.querySelector('svg')
   const drawing = svg?.getAnimations()[0]
   const drawn = drawing?.finished.catch(() => {})
@@ -116,7 +125,7 @@ export function finishOpening() {
       el.classList.add('opening-done')
       await wait(FADE)
     }
-    el.remove()
-    open()
+    window.clearTimeout(limit)
+    end()
   })
 }

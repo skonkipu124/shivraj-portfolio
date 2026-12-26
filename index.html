@@ -17,6 +17,48 @@
         if (location.pathname.indexOf('/work/enlighten-me') === 0) root.add('theme-enlighten');
       } catch (e) {}
     </script>
+    <script>
+      /* Right after an update goes live, a file this page needs can be missing for a few seconds. skRecover downloads
+         the files again, past any bad copy the browser kept, and reloads: up to 4 times, waiting longer each time.
+         It returns false once it has used up its tries. */
+      (function () {
+        var busy = false;
+        function started() { var r = document.getElementById('root'); return !!r && r.childElementCount > 0; }
+        function note() {
+          var el = document.getElementById('opening');
+          if (!el || started() || el.querySelector('.load-note')) return;
+          el.removeAttribute('aria-hidden');
+          el.insertAdjacentHTML('beforeend', '<p class="load-note" role="status">This is taking longer than usual. <a href="">Reload the page</a></p>');
+        }
+        window.skRecover = function () {
+          if (busy) return true;
+          var tries = 0;
+          try {
+            var last = JSON.parse(sessionStorage.getItem('sk-recover') || '{}');
+            if (Date.now() - last.at < 60000) tries = last.tries;
+            if (tries >= 4) { note(); return false; }
+            sessionStorage.setItem('sk-recover', JSON.stringify({ tries: tries + 1, at: Date.now() }));
+          } catch (e) { note(); return false; }
+          busy = true;
+          setTimeout(function () {
+            var files = Array.prototype.map.call(document.querySelectorAll('script[src], link[href^="/assets/"]'), function (n) { return n.src || n.href; });
+            Promise.all(files.map(function (f) { return fetch(f, { cache: 'reload' }).catch(function () {}); })).then(function () { location.reload(); });
+          }, 1000 * Math.pow(2, tries));
+          return true;
+        };
+        // errors on files don't bubble, so this listens on the way down; once the page is up only its styles matter
+        window.addEventListener('error', function (e) {
+          var n = e.target;
+          if (!n || !n.tagName) return;
+          if (n.rel === 'stylesheet' || (!started() && (n.tagName === 'SCRIPT' || n.rel === 'modulepreload'))) window.skRecover();
+        }, true);
+        // a wrong file in place of the styles raises no error, so look for one of their values
+        window.addEventListener('load', function () {
+          if (!getComputedStyle(document.documentElement).getPropertyValue('--c-canvas')) window.skRecover();
+        });
+        setTimeout(note, 12000);
+      })();
+    </script>
     <title>Shivraj Konkipudi · Healthcare Product Engineer &amp; Designer</title>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Shivraj Konkipudi" />
