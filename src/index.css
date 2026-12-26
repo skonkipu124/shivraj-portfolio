@@ -569,11 +569,3 @@ html.dark.theme-automation,
   .curtain-cover .curtain-text { animation: none; }
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
-
-/* ── Footer constellation: each star's glow swells and fades (see CapricornPoster) ── */
-.star-twinkle { animation: star-twinkle 4.4s ease-in-out infinite; }
-@keyframes star-twinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-@media (prefers-reduced-motion: reduce) { .star-twinkle { animation: none; } }
