@@ -158,13 +158,12 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       transition={{ duration: 0.45, ease: EASE }}
       whileHover={{ y: -4 }}
       style={{ scale, transformOrigin: 'top center' }}
-      className={`${CASE_ACCENT[slug] ?? ''} work-card glow-hover group grid grid-cols-1 overflow-hidden rounded-2xl shadow-[0_-12px_40px_-24px_rgba(17,24,39,0.25)] dark:shadow-[0_-16px_50px_-20px_rgba(0,0,0,0.8)] lg:grid-cols-12`}
+      className={`${CASE_ACCENT[slug] ?? ''} work-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12`}
     >
       <div className={`relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 ${CARD_VIDEO[slug].bg}`}>
         <CardVideo slug={slug} />
       </div>
-      {/* The outline and fill sit on the text side only, so the video runs clean to the card's rounded edge. */}
-      <div className="flex flex-col rounded-b-2xl border border-t-0 border-line bg-surface p-6 transition-colors duration-[250ms] ease-calm group-hover:border-teal short:!px-6 short:!py-4 sm:p-7 lg:col-span-5 lg:rounded-bl-none lg:rounded-tr-2xl lg:border-l-0 lg:border-t">
+      <div className="flex flex-col bg-surface p-6 short:!px-6 short:!py-4 sm:p-7 lg:col-span-5">
         {/* Big number on the left; name with the status pill on the right, role below. */}
         {/* Field and status sit on the top line; number, name and role share one left edge below it. */}
         <div className="flex items-center justify-between gap-3">
@@ -261,11 +260,11 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
   const short = MOBILE_SHORT[slug]
   return (
-    <article className={`${CASE_ACCENT[slug] ?? ''} flex h-full flex-col overflow-hidden rounded-2xl shadow-[0_-10px_36px_-18px_rgba(17,24,39,0.3)] dark:shadow-[0_-14px_44px_-16px_rgba(0,0,0,0.85)]`}>
+    <article className={`${CASE_ACCENT[slug] ?? ''} work-card flex h-full flex-col overflow-hidden rounded-2xl`}>
       <div className={`relative min-h-[84px] flex-1 overflow-hidden ${CARD_VIDEO[slug].bg}`}>
         <CardVideo slug={slug} />
       </div>
-      <div className="flex shrink-0 flex-col rounded-b-2xl border border-t-0 border-line bg-surface px-5 pb-5 pt-4 text-center">
+      <div className="flex shrink-0 flex-col bg-surface px-5 pb-5 pt-4 text-center">
         {/* Number on the left, sized to the height of the two lines beside it:
             name on top, then role and status as plain coloured text. */}
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3.5 text-left">
