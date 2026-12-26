@@ -18,7 +18,7 @@ export default function Footer() {
   const { theme } = useTheme()
   const light = theme === 'light'
   return (
-    <footer ref={ref} id="contact" data-sky className={`relative mt-24 border-t border-line ${light ? 'bg-surface' : 'night-sky'}`}>
+    <footer ref={ref} id="contact" data-sky className={`foot relative mt-24 flex flex-col border-t border-line ${light ? 'bg-surface' : 'night-sky'}`}>
       {!light && (
         <LazyScene className="pointer-events-none absolute inset-0">
           <NightSky />
@@ -32,25 +32,25 @@ export default function Footer() {
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
-      <div className={`page relative z-10 pt-16 sm:pt-20 ${light ? 'pb-6' : 'pb-4'}`}>
+      <div className={`foot-top page relative z-10`}>
         {/* dark mode splits into two equal halves: the invitation, and the Capricorn poster at the same height */}
-        <div className={light ? '' : 'grid gap-14 lg:grid-cols-2 lg:gap-16'}>
+        <div className={light ? '' : 'foot-halves grid lg:grid-cols-2 lg:gap-16'}>
           <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
-            <h2 data-quiet className={`text-[30px] font-bold leading-[1.15] ${light ? 'sm:text-[38px]' : ''}`}>
+            <h2 data-quiet className={`foot-title font-bold leading-[1.15] ${light ? 'foot-title-big' : ''}`}>
               Hiring for a Healthcare Product Engineer or UX/UI Designer?
             </h2>
-            <p data-quiet className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
+            <p data-quiet className="foot-text mx-auto max-w-read lg:mx-0">
               Authorized to work in the U.S. under{' '}
               <span className="whitespace-nowrap">F-1</span> STEM OPT (<span className="whitespace-nowrap">E-Verify</span> eligible). Let's build{' '}
               <span className="whitespace-nowrap">high-trust</span> clinical software.
             </p>
             <div data-quiet>
-              <LocationLine className="mt-3" split={!light} />
+              <LocationLine className="foot-place" split={!light} />
             </div>
-            <ContactRow className="mt-8 justify-center lg:mt-auto lg:justify-start lg:pt-8" />
+            <ContactRow className="foot-links justify-center lg:mt-auto lg:justify-start" />
           </Reveal>
           {!light && (
-            <div className="relative mx-auto h-[300px] w-full max-w-[520px] sm:h-[360px] lg:h-auto lg:min-h-[305px] lg:max-w-none">
+            <div className="foot-sign relative mx-auto w-full max-w-[520px] lg:max-w-none">
               <p className="sr-only">Capricorn, the goat: patient, independent, reliable.</p>
               <LazyScene className="absolute inset-0">
                 <CapricornPoster className="h-full" />
@@ -62,8 +62,8 @@ export default function Footer() {
       {light ? (
         <>
           {/* autumn meadow: leaves blow past the pointer, and the trees' leaves lean away from it */}
-          <LazyScene className="h-[300px] sm:h-[380px] xl:-mt-[120px] xl:h-[480px]">
-            <AutumnScene className="h-full" />
+          <LazyScene className="foot-scene foot-scene-meadow">
+            <AutumnScene className="absolute inset-0 h-full" />
           </LazyScene>
           {/* the scene's front band of grass, continued (same green as GROUND in AutumnScene) */}
           <div className="bg-[#3B7A24]">
@@ -73,8 +73,8 @@ export default function Footer() {
       ) : (
         <>
           {/* night lake under the Capricorn: the water ripples where the pointer moves over it */}
-          <div data-land className="relative">
-            <LazyScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]">
+          <div data-land className="foot-scene">
+            <LazyScene className="absolute inset-0">
               <NightLakeScene className="h-full" />
             </LazyScene>
           </div>
@@ -90,9 +90,9 @@ export default function Footer() {
 
 function BottomBar({ className = '' }: { className?: string }) {
   return (
-    <div className={`flex flex-col items-center gap-3 py-6 text-center text-sm lg:flex-row lg:flex-wrap lg:justify-between lg:text-left ${className}`}>
+    <div className={`foot-bar flex flex-col items-center text-center lg:flex-row lg:flex-wrap lg:justify-between lg:text-left ${className}`}>
       <p>© 2026 Shivraj Konkipudi · Designed &amp; Engineered with Care</p>
-      <p className="font-mono text-[12px] uppercase tracking-label">React · TypeScript · Tailwind CSS · AI Workflow</p>
+      <p className="foot-stack font-mono uppercase tracking-label">React · TypeScript · Tailwind CSS · AI Workflow</p>
     </div>
   )
 }

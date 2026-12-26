@@ -62,7 +62,7 @@ export default function About() {
             <h1 className="mt-4 text-[36px] font-bold leading-[1.08] sm:text-[48px]">
               Bridging the gap between the pharmacy counter and the codebase.
             </h1>
-            <LocationLine className="mt-4" />
+            <LocationLine className="mt-4 text-[15px]" />
           </Reveal>
           <Reveal delay={0.06} className="mt-8 max-w-read space-y-5 text-[17px]">
             <p>
