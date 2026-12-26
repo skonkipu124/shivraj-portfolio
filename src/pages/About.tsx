@@ -1,5 +1,6 @@
-import { Briefcase, Dumbbell, Gamepad2, GraduationCap, ShieldCheck, Sparkles } from 'lucide-react'
+import { Briefcase, Dumbbell, Gamepad2, GraduationCap, MapPin, Pill, ShieldCheck, Sparkles } from 'lucide-react'
 import { ContactRow } from '../components/ContactActions'
+import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
 import Page from '../components/Page'
@@ -50,12 +51,14 @@ const FREE_TIME = [
 const META = [
   { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
   { Icon: GraduationCap, k: 'Education', v: 'M.Sc. UX/UI & Interaction Design — Touro University (2024)' },
+  { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
     Icon: ShieldCheck,
     k: 'Work Authorization',
     v: 'Authorized to work in the U.S.',
-    sub: 'F-1 STEM OPT · E-Verify eligible',
+    sub: 'F-1 STEM OPT · E-Verify Employer Eligible · Form I-983 Ready',
   },
+  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference },
 ]
 
 function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
@@ -176,24 +179,23 @@ export default function About() {
 
         <aside className="about-aside lg:col-span-4">
           <div className="about-float">
-            <Reveal delay={0.1} className="about-panel card p-6 short:p-5">
-              <div className="flex items-center gap-4">
+            <Reveal delay={0.1} className="about-panel card">
+              <p className="label text-center">At a glance</p>
+              <div className="about-who flex items-center gap-4">
                 <img
                   src={portrait}
                   alt="Shivraj Konkipudi"
                   width={640}
                   height={640}
                   decoding="async"
-                  className="h-16 w-16 shrink-0 rounded-full object-cover"
+                  className="about-photo shrink-0 rounded-full object-cover"
                 />
                 <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
               </div>
-              <ContactRow className="mt-5" />
-              <div className="my-5 h-px bg-line" aria-hidden />
-              <p className="label">At a glance</p>
-              <dl className="mt-4 space-y-4">
+              <ContactRow className="about-links" />
+              <dl className="about-facts border-t border-line">
                 {META.map((m) => (
-                  <div key={m.k} className="relative pl-[30px]">
+                  <div key={m.k} data-fact={m.k} className="relative pl-[30px]">
                     <dt className="label">
                       <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
                       {m.k}
