@@ -17,10 +17,10 @@ import { useEffect, useRef, useState } from 'react'
 type Box = { x0: number; y0: number; x1: number; y1: number }
 type Twinkle = { x: number; y: number; size: number; every: number; delay: number; spark: boolean }
 
-/** square px of sky per star */
-const ROOM = 1000
+/** square px of sky per star: raise it for fewer stars */
+const ROOM = 3200
 /** square px of sky per twinkling star */
-const TWINKLE_ROOM = 24000
+const TWINKLE_ROOM = 42000
 /** css px around words with no stars at all, and how much further it takes for the sky to fill up again */
 const CLEAR = 9
 const RETURN = 38
@@ -103,9 +103,12 @@ export default function NightSky() {
       const calm = (x: number, y: number) => soft.some((b) => away(b, x, y) === 0)
 
       const r = rng(73)
-      for (let i = Math.round((w * low) / ROOM); i > 0; i--) {
-        const x = r() * w
-        const y = r() * low
+      // one star somewhere in each square of a loose grid, so a few stars still cover the whole sky without clumps
+      const cols = Math.max(1, Math.round(w / Math.sqrt(ROOM)))
+      const rows = Math.max(1, Math.round(low / Math.sqrt(ROOM)))
+      for (let i = 0; i < cols * rows; i++) {
+        const x = (((i % cols) + r()) * w) / cols
+        const y = ((Math.floor(i / cols) + r()) * low) / rows
         const big = Math.pow(r(), 7) // mostly tiny, a few bright
         const tint = TINTS[Math.floor(r() * TINTS.length)]
         const glow = 0.32 + r() * 0.45
