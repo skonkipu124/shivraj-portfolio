@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { stirCrown, type Crown, type Twig } from '../lib/crown'
 import { DAY, plantGarden, type Garden } from '../lib/garden'
 import { leafPath, type Shape } from '../lib/leaves'
 
@@ -22,29 +23,6 @@ import { leafPath, type Shape } from '../lib/leaves'
  */
 
 type Puff = { x: number; y: number; r: number }
-/** A leaf on a tree: where it grows, and a springy offset that the wind and the pointer push around. */
-type Twig = {
-  x: number
-  y: number
-  rot: number
-  size: number
-  img: number
-  ox: number
-  oy: number
-  vx: number
-  vy: number
-  ph: number
-}
-/** The leaves of a tree or a bush that move, and the ellipse they fill. */
-type Crown = {
-  cx: number
-  cy: number
-  rx: number
-  ry: number
-  twigs: Twig[]
-  /** how close it stands, 1 (in front) to 0 (far away): leaves further off react less and over a shorter reach */
-  near: number
-}
 type Tree = Crown & {
   /** foot of the trunk; the crown sways about it */
   bx: number
@@ -863,44 +841,10 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       flyers = flyers.filter((l) => l.x > -30 && l.x < w + 40 && l.y > -60 && l.rest < 9)
 
       // leaves on the trees and bushes: springs that the wind sways and the pointer pushes, but never lets go of
-      const stir = (crown: Crown, lean: number, foot: number) => {
-        const { near } = crown
-        const R = Math.max(40, 66 * s) * (0.4 + 0.6 * near)
-        const K = 150
-        const C = 11
-        const push = 1.5 * K * R * near
-        const sway = (0.6 + 2.2 * gust) * s * near
-        const close = active && Math.abs(px - crown.cx) < crown.rx + R && Math.abs(py - crown.cy) < crown.ry + R
-        for (const tw of crown.twigs) {
-          const gx = Math.sin(t * 3.1 + tw.ph) * sway
-          const gy = Math.cos(t * 2.3 + tw.ph * 1.3) * sway * 0.5
-          let fx = 0
-          let fy = 0
-          if (close) {
-            const wx = tw.x + lean * (tw.y - foot) + tw.ox
-            const wy = tw.y + tw.oy
-            const dx = wx - px
-            const dy = wy - py
-            const d = Math.hypot(dx, dy)
-            if (d < R) {
-              const f = 1 - d / R
-              const nx = d > 0.5 ? dx / d : Math.cos(tw.ph)
-              const ny = d > 0.5 ? dy / d : Math.sin(tw.ph)
-              fx = nx * push * f * f + mvx * 3 * f * near
-              fy = ny * push * f * f + mvy * 3 * f * near
-              // straining against the stem
-              fx += (Math.random() - 0.5) * 900 * f * near
-              fy += (Math.random() - 0.5) * 900 * f * near
-            }
-          }
-          tw.vx += (fx - K * (tw.ox - gx) - C * tw.vx) * dt
-          tw.vy += (fy - K * (tw.oy - gy) - C * tw.vy) * dt
-          tw.ox += tw.vx * dt
-          tw.oy += tw.vy * dt
-        }
-      }
-      for (const tree of trees) stir(tree, -(0.004 + 0.016 * gust) + 0.004 * Math.sin(t * 1.1 + tree.ph), tree.by)
-      for (const shrub of shrubs) stir(shrub, 0, 0)
+      const push = { x: px, y: py, vx: mvx, vy: mvy, active, reach: Math.max(40, 66 * s) }
+      const sway = (0.6 + 2.2 * gust) * s
+      for (const tree of trees) stirCrown(tree, dt, t, sway, push, -(0.004 + 0.016 * gust) + 0.004 * Math.sin(t * 1.1 + tree.ph), tree.by)
+      for (const shrub of shrubs) stirCrown(shrub, dt, t, sway, push)
 
       garden?.move(dt, { x: px, y: py, vx: mvx, active })
 
