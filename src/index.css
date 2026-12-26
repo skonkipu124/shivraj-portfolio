@@ -453,6 +453,13 @@ html.dark.theme-automation,
   .arrow-nudge { animation: none; }
 }
 
+/* Home portrait: the skills circle the photo, one turn a minute. */
+@keyframes skill-ring { to { transform: rotate(360deg); } }
+.skill-ring { animation: skill-ring 60s linear infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .skill-ring { animation: none; }
+}
+
 /* ── Case studies: tinted glass panels over the night sky ─────────────
    .glass       outer panel (every .card inside .case-glass gets this too)
    .glass-inner box sitting inside a panel: tint only, never a second blur

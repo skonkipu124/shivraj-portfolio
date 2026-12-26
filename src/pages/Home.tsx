@@ -1,8 +1,8 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, LifeBuoy, ListChecks, MapPin, PenLine, Timer, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import portrait from '../assets/shivraj-portrait.webp'
+import HeroPortrait from '../components/HeroPortrait'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import InViewVideo from '../components/InViewVideo'
@@ -402,66 +402,6 @@ function MobileStack() {
   )
 }
 
-const HERO_TAGS = [
-  { label: 'Clinical Workflows', Icon: Stethoscope, pos: 'left-[-2%] top-[10%] sm:left-[-10%] sm:top-[18%]', delay: 0 },
-  { label: 'Design Systems', Icon: LayoutGrid, pos: 'right-[-2%] top-[66%] sm:right-[-8%] sm:top-[50%]', delay: 1.2 },
-  { label: 'React + TypeScript', Icon: Code2, pos: 'left-[2%] top-[84%] sm:left-[-4%] sm:top-[80%]', delay: 2.4 },
-]
-
-/** Portrait in a circular cutout, with domain tags floating around it. */
-function HeroPortrait() {
-  const reduce = useReducedMotion()
-  return (
-    <figure className="relative mx-auto aspect-square w-full max-w-[420px]">
-      <div className="absolute inset-[6%] overflow-hidden rounded-full">
-        <img
-          src={portrait}
-          alt="Shivraj Konkipudi"
-          width={640}
-          height={640}
-          decoding="async"
-          className="h-full w-full rounded-full object-cover"
-        />
-      </div>
-
-      {HERO_TAGS.map((t) => (
-        <m.div
-          key={t.label}
-          className={`absolute ${t.pos} z-10 hidden sm:block`}
-          animate={reduce ? undefined : { y: [0, -6, 0] }}
-          transition={{ duration: 5, ease: 'easeInOut', repeat: Infinity, delay: t.delay }}
-        >
-          <span className="flex items-center gap-2 rounded-full border border-line bg-surface/95 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold text-ink shadow-[0_12px_30px_-14px_rgba(17,24,39,0.35)] backdrop-blur-sm dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.7)]">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-tint text-teal">
-              <t.Icon size={14} aria-hidden />
-            </span>
-            {t.label}
-          </span>
-        </m.div>
-      ))}
-    </figure>
-  )
-}
-
-/** Phones: the domain tags sit in a row under the portrait instead of over it. */
-function HeroTagRow() {
-  return (
-    <ul className="order-first -mt-1 flex flex-wrap justify-center gap-1.5 sm:hidden">
-      {HERO_TAGS.map((t) => (
-        <li
-          key={t.label}
-          className="flex items-center gap-1 rounded-full border border-line bg-surface py-[3px] pl-[3px] pr-2.5 text-[12px] font-semibold text-ink [@media(max-width:374px)]:text-[11.5px]"
-        >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-tint text-teal">
-            <t.Icon size={11} aria-hidden />
-          </span>
-          {t.label}
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export default function Home() {
   usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
@@ -536,10 +476,9 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-492px),230px)] shrink-0 sm:w-[clamp(220px,calc(100svh-640px),400px)] lg:order-none lg:col-span-5 lg:w-full lg:max-w-[calc(100svh-190px)]">
+        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(174px,calc(100svh-450px),272px)] shrink-0 sm:w-[clamp(220px,calc(100svh-640px),400px)] lg:order-none lg:col-span-5 lg:w-full lg:max-w-[calc(100svh-190px)]">
           <HeroPortrait />
         </Reveal>
-        <HeroTagRow />
       </section>
       </div>
 
