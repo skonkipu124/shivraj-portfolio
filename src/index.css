@@ -368,10 +368,12 @@ html.dark.theme-automation,
    Sticky positioning only. lib/deck.ts measures the pieces and sets data-pin and the lengths used here. The run-out
    after the last card keeps the finished stack in place while the footer, pulled up by the negative margin, slides
    over it. */
-.deck { --hold: 34svh; margin-bottom: calc(-1 * var(--cover, 0px) - 96px); /* 96px: the footer's own top margin */ }
+.deck { --pause: 22svh; /* scroll each card rests for before the next one comes up */ --hold: 34svh; margin-bottom: calc(-1 * var(--cover, 0px) - 96px); /* 96px: the footer's own top margin */ }
 .deck-screen { position: absolute; width: 0; height: 100svh; visibility: hidden; }
 .deck-zoom { zoom: var(--zoom, 1); }
 .deck-card { position: sticky; top: calc(var(--card-top) + var(--i, 0) * var(--step)); }
+.deck-card + .deck-card { margin-top: calc(80px + var(--pause)); }
+.deck-card-tall + .deck-card-tall { margin-top: var(--pause); }
 .deck-card-tall { height: calc(100svh - var(--card-top)); }
 .deck-runout { height: calc(var(--cover) + var(--hold)); }
 /* spans the scroll from the first card at rest to the last, for the cards easing back */
@@ -383,7 +385,7 @@ html.dark.theme-automation,
 .deck[data-pin='frame'] .deck-backdrop { position: sticky; top: 28px; height: 100svh; }
 .deck[data-pin='frame'] .deck-glow-field { bottom: auto; height: 1900px; }
 .deck[data-pin='none'] { margin-bottom: 0; }
-.deck[data-pin='none'] .deck-card { position: static; height: auto; }
+.deck[data-pin='none'] .deck-card { position: static; height: auto; margin-top: 0; }
 .deck[data-pin='none'] .deck-card article > :first-child { min-height: 220px; }
 .deck[data-pin='none'] .deck-runout { display: none; }
 /* Phones: stacked work cards shrink and dim as the next card slides over them.
