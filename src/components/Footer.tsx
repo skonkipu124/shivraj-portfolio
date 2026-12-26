@@ -10,6 +10,7 @@ import { ContactRow } from './ContactActions'
 const CapricornPoster = lazy(() => import('./CapricornPoster'))
 const AutumnScene = lazy(() => import('./AutumnScene'))
 const NightLakeScene = lazy(() => import('./NightLakeScene'))
+const NightSky = lazy(() => import('./NightSky'))
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null)
@@ -17,7 +18,12 @@ export default function Footer() {
   const { theme } = useTheme()
   const light = theme === 'light'
   return (
-    <footer ref={ref} id="contact" className="relative mt-24 border-t border-line bg-surface">
+    <footer ref={ref} id="contact" data-sky className={`relative mt-24 border-t border-line ${light ? 'bg-surface' : 'night-sky'}`}>
+      {!light && (
+        <LazyScene className="pointer-events-none absolute inset-0">
+          <NightSky />
+        </LazyScene>
+      )}
       {/* top hairline + soft glow that drift slowly left to right (dark mode only) */}
       <div className="pointer-events-none absolute inset-x-0 -top-px hidden h-[320px] overflow-hidden dark:block" aria-hidden>
         <div className="absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(90deg, transparent, rgb(var(--c-teal) / 0.25), transparent)' }} />
@@ -30,15 +36,17 @@ export default function Footer() {
         {/* dark mode splits into two equal halves: the invitation, and the Capricorn poster at the same height */}
         <div className={light ? '' : 'grid gap-14 lg:grid-cols-2 lg:gap-16'}>
           <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
-            <h2 className={`text-[30px] font-bold leading-[1.15] ${light ? 'sm:text-[38px]' : ''}`}>
+            <h2 data-quiet className={`text-[30px] font-bold leading-[1.15] ${light ? 'sm:text-[38px]' : ''}`}>
               Hiring for a Healthcare Product Engineer or UX/UI Designer?
             </h2>
-            <p className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
+            <p data-quiet className="mx-auto mt-4 max-w-read text-[17px] lg:mx-0">
               Authorized to work in the U.S. under{' '}
               <span className="whitespace-nowrap">F-1</span> STEM OPT (<span className="whitespace-nowrap">E-Verify</span> eligible). Let's build{' '}
               <span className="whitespace-nowrap">high-trust</span> clinical software.
             </p>
-            <LocationLine className="mt-3" split={!light} />
+            <div data-quiet>
+              <LocationLine className="mt-3" split={!light} />
+            </div>
             <ContactRow className="mt-8 justify-center lg:mt-auto lg:justify-start lg:pt-8" />
           </Reveal>
           {!light && (
@@ -65,11 +73,13 @@ export default function Footer() {
       ) : (
         <>
           {/* night lake under the Capricorn: the water ripples where the pointer moves over it */}
-          <LazyScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]">
-            <NightLakeScene className="h-full" />
-          </LazyScene>
+          <div data-land className="relative">
+            <LazyScene className="h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[380px]">
+              <NightLakeScene className="h-full" />
+            </LazyScene>
+          </div>
           {/* the scene's near shore, continued (same colour as SHORE in NightLakeScene) */}
-          <div className="bg-[#05090F]">
+          <div className="relative bg-[#05090F]">
             <BottomBar className="page text-muted" />
           </div>
         </>

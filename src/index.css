@@ -550,3 +550,24 @@ html.dark.theme-automation,
   .curtain-cover .curtain-text { animation: none; }
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
+
+/* ── Dark footer: one sky from the page's own background down to the lake (see NightSky) ── */
+.night-sky {
+  background: linear-gradient(180deg, rgb(var(--c-canvas)) 0%, #0A101C 30%, #0B1624 62%, #0C1B2A 100%);
+}
+.sky-twinkle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, #fff 0%, #fff 20%, rgb(178 212 255 / 0.4) 40%, transparent 100%);
+  animation: sky-twinkle 5s ease-in-out infinite;
+}
+.sky-spark {
+  border-radius: 0;
+  background: #F2F8FF;
+  clip-path: polygon(50% 0, 54% 46%, 100% 50%, 54% 54%, 50% 100%, 46% 54%, 0 50%, 46% 46%);
+}
+@keyframes sky-twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.95; }
+}
+@media (prefers-reduced-motion: reduce) { .sky-twinkle { animation: none; opacity: 0.6; } }
