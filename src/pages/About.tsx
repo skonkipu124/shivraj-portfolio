@@ -4,7 +4,7 @@ import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
 import Page from '../components/Page'
-import { STACK } from '../data/profile'
+import { SKILLS } from '../data/profile'
 import { Reveal } from '../lib/motion'
 import { usePageMeta } from '../lib/usePageMeta'
 
@@ -18,15 +18,15 @@ const WHAT_I_DO = [
     body: 'I turn that into flows, wireframes and finished screens, with a design system behind them and prototypes people can click through.',
   },
   {
-    title: 'I build it',
-    body: 'I write the front end in React and TypeScript, and use n8n to automate the steps nobody should have to repeat by hand.',
+    title: 'I bring it to life',
+    body: 'I direct agentic AI workflows to build what I designed, front to back, and keep every design decision, motion and small detail in my hands.',
   },
 ]
 
 const WHAT_I_BRING = [
   {
-    title: 'Design and code in one person',
-    body: 'I design with the build in mind, so less gets lost between the mockup and the working product.',
+    title: 'Designs that survive the build',
+    body: 'I take my designs all the way to a working product, so less gets lost between the mockup and what people use.',
   },
   {
     title: 'A head start in healthcare',
@@ -34,7 +34,7 @@ const WHAT_I_BRING = [
   },
   {
     title: 'Less busywork for the team',
-    body: 'I look for the copying, checking and chasing that software can take over, and give people that time back.',
+    body: 'I look for the copying, checking and chasing that a better flow can remove, and give people that time back.',
   },
   {
     title: 'Screens more people can use',
@@ -71,7 +71,7 @@ function H2({ eyebrow, children }: { eyebrow: string; children: string }) {
 }
 
 export default function About() {
-  usePageMeta('About', 'Shivraj Konkipudi designs and builds healthcare software, and has an M.Sc. in UX/UI & Interaction Design.')
+  usePageMeta('About', 'Shivraj Konkipudi is a UX engineer and product designer for healthcare, with an M.Sc. in UX/UI & Interaction Design.')
   return (
     <Page>
       <div className="page grid gap-12 pb-8 pt-12 sm:pt-20 lg:grid-cols-12 lg:gap-14">
@@ -79,15 +79,15 @@ export default function About() {
           <Reveal>
             <p className="label">About Me</p>
             <h1 className="mt-4 text-[36px] font-bold leading-[1.08] sm:text-[48px]">
-              Hi, I’m Shivraj. I design healthcare software, and I build it too.
+              Hi, I’m Shivraj, a UX engineer and product designer for healthcare.
             </h1>
             <LocationLine className="mt-4 text-[15px]" />
           </Reveal>
           <Reveal delay={0.06} className="mt-8 max-w-read space-y-5 text-[17px]">
             <p>
-              I’m a product designer who codes. I work in healthcare, where the people using the software are busy, often
-              interrupted, and can’t afford a mistake. Right now I design and build web tools for a pharmacy with four
-              locations.
+              I design how a product works and feels, then use agentic AI workflows to turn the design into something real. I
+              work in healthcare, where the people using it are busy, often interrupted, and can’t afford a mistake. Right now I
+              do this for a pharmacy with four locations.
             </p>
             <p>
               Ask my teammates what I’m best at and they’ll say <strong className="font-semibold text-ink">problem solving</strong>.
@@ -107,15 +107,15 @@ export default function About() {
               </p>
               <p>
                 I went on to a bachelor’s in animation design, where I learned motion graphics and animation. Then I took a
-                master’s in UX/UI and interaction design to learn the engineering side. I wanted the things I design to move
-                well, look good and actually work.
+                master’s in UX/UI and interaction design to learn how a good design becomes something people can use. I wanted
+                my work to move well, look clean and hold up in real use.
               </p>
             </Reveal>
           </section>
 
           <section className="mt-20">
             <Reveal>
-              <H2 eyebrow="What I Do">From the first question to working software</H2>
+              <H2 eyebrow="What I Do">From the first question to the finished product</H2>
             </Reveal>
             <div className="mt-8 divide-y divide-line border-y border-line">
               {WHAT_I_DO.map((x, i) => (
@@ -132,7 +132,7 @@ export default function About() {
               <H2 eyebrow="Skills">What I’m good at</H2>
             </Reveal>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {STACK.map((s, i) => (
+              {SKILLS.map((s, i) => (
                 <Reveal key={s.title} delay={i * 0.05} className="card p-5">
                   <h3 className="text-[16px] font-semibold">{s.title}</h3>
                   <ul className="mt-3 space-y-1.5">

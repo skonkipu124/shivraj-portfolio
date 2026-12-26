@@ -17,6 +17,6 @@ npm run build:preview  # single-file index.html in dist-preview/ (used for the h
 
 ## Where content lives
 - src/data/cases.ts    — all three case studies (copy, metrics, flows, outcomes)
-- src/data/profile.ts  — experience (shown on the resume) and skills
+- src/data/profile.ts  — experience (resume) and skills (About page and resume)
 - src/components/sandboxes/ — interactive demos (synthetic data only)
 - src/data/automation.ts — steps shown on the n8n delivery automation canvas (invented order)

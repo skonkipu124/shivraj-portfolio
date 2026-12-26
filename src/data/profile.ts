@@ -31,6 +31,23 @@ export const EXPERIENCE = [
   },
 ]
 
+/** Skills on the About page, design first. */
+export const SKILLS: { title: string; items: string[] }[] = [
+  {
+    title: 'Product & UX',
+    items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
+  },
+  {
+    title: 'Interaction & Prototyping',
+    items: ['Figma', 'Framer', 'Rive', 'Lottie', 'Interactive State Prototyping'],
+  },
+  {
+    title: 'UX Engineering',
+    items: ['Agentic AI Workflows', 'React', 'TypeScript', 'Tailwind CSS', 'HTML/CSS', 'n8n Workflow Automation'],
+  },
+]
+
+/** Skills on the resume. */
 export const STACK: { title: string; items: string[] }[] = [
   {
     title: 'Product & UX',
