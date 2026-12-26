@@ -1,6 +1,6 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
-import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
@@ -15,6 +15,9 @@ import FlipCalendarIcon from '../components/icons/FlipCalendarIcon'
 import acVideo from '../assets/authcare/approval-loop.mp4'
 import acVideoPoster from '../assets/authcare/approval-loop-poster.jpg'
 import acVideoStill from '../assets/authcare/approval-loop-still.jpg'
+import acWide from '../assets/authcare/approval-loop-wide.mp4'
+import acWidePoster from '../assets/authcare/approval-loop-wide-poster.jpg'
+import acWideStill from '../assets/authcare/approval-loop-wide-still.jpg'
 import enVideo from '../assets/enlighten-me/brand-video.mp4'
 import enVideoPoster from '../assets/enlighten-me/brand-poster.jpg'
 import rxVideo from '../assets/pharmacy/delivery-loop.mp4'
@@ -34,12 +37,17 @@ const KPIS = [
   { value: 'End-to-End', label: 'UX Research, Figma Systems & React UI' },
 ]
 
-/** The looping video on each card. `still` replaces the poster for people who turn motion off. */
-const CARD_VIDEO: Record<Slug, { src: string; poster: string; still?: string; bg: string; label: string }> = {
+type Cut = { src: string; poster: string; still?: string }
+/**
+ * The looping video on each card. `still` replaces the poster for people who turn motion off.
+ * `wide` is a second cut for wide cards, so the action keeps clear space around it at every card shape.
+ */
+const CARD_VIDEO: Record<Slug, Cut & { wide?: Cut; bg: string; label: string }> = {
   authcare: {
     src: acVideo,
     poster: acVideoPoster,
     still: acVideoStill,
+    wide: { src: acWide, poster: acWidePoster, still: acWideStill },
     bg: 'bg-[#C3D6E3]',
     label: 'Animation of one request in AuthCare: a faxed lab result fills the missing criterion, the doctor signs, the request is submitted and approved, the pharmacist fills the prescription, and the patient receives it',
   },
@@ -100,11 +108,30 @@ function BuildFlow({ steps, className = '' }: { steps: string[]; className?: str
   )
 }
 
-/** Fills its box with the card's video, cropped to fit. */
+/** A card this many times wider than it is tall gets the wide cut. */
+const WIDE_CARD = 1.25
+
+/** Fills its box with the card's video, cropped to fit. Picks the cut that suits the box before anything downloads. */
 function CardVideo({ slug }: { slug: Slug }) {
   const video = CARD_VIDEO[slug]
+  const box = useRef<HTMLDivElement>(null)
+  const [wide, setWide] = useState<boolean>()
+  useLayoutEffect(() => {
+    const el = box.current
+    if (!el) return
+    const measure = () => el.clientHeight && setWide(el.clientWidth / el.clientHeight > WIDE_CARD)
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const cut = (wide && video.wide) || video
   return (
-    <InViewVideo src={video.src} poster={video.poster} still={video.still} className="absolute inset-0 h-full w-full object-cover" label={video.label} />
+    <div ref={box} className="absolute inset-0">
+      {wide !== undefined && (
+        <InViewVideo key={cut.src} src={cut.src} poster={cut.poster} still={cut.still} className="absolute inset-0 h-full w-full object-cover" label={video.label} />
+      )}
+    </div>
   )
 }
 
