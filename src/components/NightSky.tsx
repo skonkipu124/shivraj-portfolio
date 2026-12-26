@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Dark-mode footer: one night sky behind everything, from the top edge of the footer down past the ridgeline, so the
  * text, the Capricorn and the lake all sit in the same picture. It deepens from the page's own background into the
- * blue of the lake, and the stars thin out toward the glow on the horizon.
+ * blue of the lake. The stars fill its lower part, from beside the foot of the
+ * Capricorn down to the ridgeline, and the sky above them stays clear.
  *
  * The stars keep away from words: none sit behind or right beside anything marked `data-quiet`, and they come back
  * gradually around it. Around the Capricorn (`data-quiet="soft"`) only faint ones show, so it stays the brightest.
@@ -24,6 +25,9 @@ const TWINKLE_ROOM = 42000
 /** css px around words with no stars at all, and how much further it takes for the sky to fill up again */
 const CLEAR = 9
 const RETURN = 38
+/** how far down the Capricorn's box the stars begin (0 is its top, 1 its bottom), and css px over which they come in */
+const STARS_BEGIN = 0.79
+const FADE = 45
 const TINTS = ['220, 232, 255', '220, 232, 255', '240, 245, 255', '178, 208, 255', '255, 236, 214']
 
 /** Deterministic pseudo-random (mulberry32), so the sky is the same on every visit. */
@@ -76,6 +80,9 @@ export default function NightSky() {
           quiet.push(...Array.from(range.getClientRects(), place))
         }
       }
+      // the stars begin part way down the Capricorn, which holds on phones too, where it sits below the text
+      const sign = soft[0]
+      const top = sign ? sign.y0 + (sign.y1 - sign.y0) * STARS_BEGIN : h * 0.36
       const land = host.querySelector('[data-land]')
       const scene = land ? place(land.getBoundingClientRect()) : { x0: 0, y0: h * 0.6, x1: w, y1: h }
       const low = scene.y0 + (scene.y1 - scene.y0) * 0.62 // about the shoreline
@@ -90,9 +97,9 @@ export default function NightSky() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
 
-      /** How much of a star may show here, from 0 (behind words, or below the shore) to 1 (open sky). */
+      /** How much of a star may show here, from 0 (behind words, or above where the stars begin) to 1 (open sky). */
       const open = (x: number, y: number) => {
-        let v = 1 - 0.8 * smooth(scene.y0 + (low - scene.y0) * 0.2, low, y)
+        let v = smooth(top, top + FADE, y) * (1 - 0.8 * smooth(scene.y0 + (low - scene.y0) * 0.2, low, y))
         for (const b of quiet) {
           const d = away(b, x, y)
           if (d < CLEAR) return 0
@@ -105,15 +112,15 @@ export default function NightSky() {
       const r = rng(73)
       // one star somewhere in each square of a loose grid, so a few stars still cover the whole sky without clumps
       const cols = Math.max(1, Math.round(w / Math.sqrt(ROOM)))
-      const rows = Math.max(1, Math.round(low / Math.sqrt(ROOM)))
+      const rows = Math.max(1, Math.round((low - top) / Math.sqrt(ROOM)))
       for (let i = 0; i < cols * rows; i++) {
         const x = (((i % cols) + r()) * w) / cols
-        const y = ((Math.floor(i / cols) + r()) * low) / rows
+        const y = top + ((Math.floor(i / cols) + r()) * (low - top)) / rows
         const big = Math.pow(r(), 7) // mostly tiny, a few bright
         const tint = TINTS[Math.floor(r() * TINTS.length)]
         const glow = 0.32 + r() * 0.45
         const v = open(x, y)
-        if (v === 0) continue
+        if (v < 0.04) continue
         const bright = big * v * (calm(x, y) ? 0.2 : 1)
         const size = 0.45 + r() * 0.3 + bright * 0.75
         const alpha = Math.min(1, glow * v + bright * 0.4)
@@ -132,9 +139,9 @@ export default function NightSky() {
 
       const next: Twinkle[] = []
       const q = rng(19)
-      for (let i = Math.round((w * low) / TWINKLE_ROOM); i > 0; i--) {
+      for (let i = Math.round((w * (low - top)) / TWINKLE_ROOM); i > 0; i--) {
         const x = q() * w
-        const y = q() * low * 0.94
+        const y = top + q() * (low - top)
         const spark = q() < 0.3
         const size = spark ? 9 + q() * 5 : 5 + q() * 3
         const every = 3.5 + q() * 5
