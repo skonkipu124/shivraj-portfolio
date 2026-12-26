@@ -7,7 +7,7 @@ import { EASE } from '../../lib/motion'
 const VERDICT: Record<Stage['verdict'], string> = {
   Start: 'border-line bg-subtle text-body',
   Kept: 'border-ok/30 bg-ok/10 text-ok',
-  Final: 'border-teal-line bg-teal-tint text-teal',
+  Final: 'border-teal bg-teal text-on-teal', // solid, so it stays apart from the green Kept
 }
 
 /** The builds that led to the final app. Pick one from the strip, or step through them in order. */

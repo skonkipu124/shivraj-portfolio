@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Eye, Lightbulb, ListChecks, PenLine } from 'lucide-react'
+import { useEffect } from 'react'
 import cropDenied from '../../assets/authcare/crop-denied.webp'
 import cropLevels from '../../assets/authcare/crop-levels.webp'
 import { AUTHCARE_DEMO, SHOT, STAGES, WALKTHROUGH, WORDING } from '../../data/authcare'
@@ -89,6 +90,11 @@ function SubHead({ title, intro }: { title: string; intro?: string }) {
 
 /** AuthCare: problem, users and process, explored directions, iterations, the final flow, then the decisions and safeguards behind it. */
 export default function AuthcareBody({ c }: { c: CaseStudy }) {
+  // Page-level sea green palette (see index.css); removed when leaving the case study.
+  useEffect(() => {
+    document.documentElement.classList.add('theme-authcare')
+    return () => document.documentElement.classList.remove('theme-authcare')
+  }, [])
   return (
     <>
       <div className="page pt-10">

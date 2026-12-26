@@ -235,6 +235,37 @@ html.theme-automation.dark body {
   background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(140, 52, 30, 0.2), transparent 75%);
 }
 
+/* ── AuthCare case study theme ───────────────────────────────
+   Sea green from the app's approval panel, over faintly green neutrals.
+   Applied to <html> only while the AuthCare case study is open. */
+html.theme-authcare {
+  --c-canvas: 247 251 249;      /* #F7FBF9 */
+  --c-well: 243 249 246;
+  --c-line: 220 231 226;        /* #DCE7E2 */
+  --c-line-strong: 196 212 205;
+  --c-subtle: 236 244 240;      /* #ECF4F0 */
+  --c-ink: 16 32 28;            /* #10201C */
+  --c-body: 66 84 78;           /* #42544E */
+  --c-muted: 94 112 105;        /* #5E7069 */
+}
+html.dark.theme-authcare {
+  --c-canvas: 8 14 13;          /* #080E0D */
+  --c-surface: 17 25 23;        /* #111917 */
+  --c-well: 12 19 17;
+  --c-line: 32 46 42;           /* #202E2A */
+  --c-line-strong: 50 70 64;
+  --c-subtle: 23 34 31;         /* #17221F */
+  --c-ink: 234 245 241;         /* #EAF5F1 */
+  --c-body: 176 195 188;        /* #B0C3BC */
+  --c-muted: 131 152 144;       /* #839890 */
+  --glow-a: rgba(18, 104, 86, 0.42);
+  --glow-b: rgba(12, 62, 54, 0.26);
+  --footer-glow: rgba(24, 120, 98, 0.24);
+}
+html.theme-authcare.dark body {
+  background-image: radial-gradient(ellipse 60% 420px at 50% 0, rgba(18, 104, 86, 0.2), transparent 75%);
+}
+
 /* Accents alone: shared by each case study page and its card on the home page. */
 .accent-site {
   --c-teal: 47 86 214;
@@ -243,6 +274,22 @@ html.theme-automation.dark body {
 .dark .accent-site {
   --c-teal: 122 162 255;
   --c-teal-tint: 21 29 58;
+}
+html.theme-authcare,
+.accent-authcare {
+  --c-teal: 22 118 98;          /* #167662 sea green */
+  --c-teal-hover: 16 92 76;     /* #105C4C */
+  --c-teal-tint: 231 246 240;   /* #E7F6F0 */
+  --c-teal-line: 190 226 213;   /* #BEE2D5 */
+  --c-on-teal: 255 255 255;
+}
+html.dark.theme-authcare,
+.dark .accent-authcare {
+  --c-teal: 82 207 176;         /* #52CFB0 */
+  --c-teal-hover: 134 226 203;  /* #86E2CB */
+  --c-teal-tint: 14 46 39;      /* #0E2E27 */
+  --c-teal-line: 29 86 73;      /* #1D5649 */
+  --c-on-teal: 3 32 26;         /* #03201A */
 }
 html.theme-enlighten,
 .accent-enlighten {
@@ -670,10 +717,8 @@ html.dark.theme-automation,
 
 /* ── Hero photo: each skill opens a peek into the work ────────────────
    HeroPeek.tsx moves the lens itself. The ring, the skills and the line below follow with the transitions here. */
-.peek-blue { --peek: 47 86 214; }
 .peek-coral { --peek: 190 62 28; }
 .peek-green { --peek: 22 118 98; }
-.dark .peek-blue { --peek: 122 162 255; }
 .dark .peek-coral { --peek: 255 148 120; }
 .dark .peek-green { --peek: 82 207 176; }
 /* --d is the photo's width. The icons are centered on the ring, so the top one reaches half its height above it. */

@@ -157,7 +157,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       transition={{ duration: 0.45, ease: EASE }}
       whileHover={{ y: -4 }}
       style={{ scale, transformOrigin: 'top center' }}
-      className={`${CASE_ACCENT[slug] ?? ''} work-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12`}
+      className={`${CASE_ACCENT[slug]} work-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12`}
     >
       <div className={`relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 ${CARD_VIDEO[slug].bg}`}>
         <CardVideo slug={slug} />
@@ -259,7 +259,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   const c = CASES[slug]
   const short = MOBILE_SHORT[slug]
   return (
-    <article className={`${CASE_ACCENT[slug] ?? ''} work-card flex h-full flex-col overflow-hidden rounded-2xl`}>
+    <article className={`${CASE_ACCENT[slug]} work-card flex h-full flex-col overflow-hidden rounded-2xl`}>
       <div className={`relative min-h-[84px] flex-1 overflow-hidden ${CARD_VIDEO[slug].bg}`}>
         <CardVideo slug={slug} />
       </div>

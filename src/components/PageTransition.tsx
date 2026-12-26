@@ -20,7 +20,7 @@ type Curtain = { path: string; phase: 'cover' | 'lift' }
 /** What the panel says while the next page gets ready. */
 function describe(path: string) {
   const c = CASES[path.split('/')[2] as Slug]
-  if (c) return { label: `Case study ${c.index}`, title: c.title, accent: CASE_ACCENT[c.slug] ?? 'accent-site' }
+  if (c) return { label: `Case study ${c.index}`, title: c.title, accent: CASE_ACCENT[c.slug] }
   return { label: 'Shivraj Konkipudi', title: path.startsWith('/about') ? 'About' : 'Home', accent: 'accent-site' }
 }
 
