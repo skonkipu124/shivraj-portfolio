@@ -17,9 +17,11 @@ export default function CursorGlow() {
     const pos = { x: window.innerWidth / 2, y: 380 }
     const target = { ...pos }
     const grid = gridRef.current
+    // The footer hides the grid, so it isn't repainted while the pointer is down there.
+    let covered = false
     const apply = () => {
       el.style.transform = `translate3d(${pos.x - W / 2}px, ${pos.y - H / 2}px, 0)`
-      if (grid) {
+      if (grid && !covered) {
         // spotlight mask follows the glow; grid offset tracks scroll so lines align with the page grid
         grid.style.setProperty('--mx', `${pos.x}px`)
         grid.style.setProperty('--my', `${pos.y}px`)
@@ -48,6 +50,11 @@ export default function CursorGlow() {
       raf = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.5 ? requestAnimationFrame(tick) : 0
     }
     const onMove = (e: PointerEvent) => {
+      const over = e.target instanceof Element && e.target.closest('footer') !== null
+      if (over !== covered) {
+        covered = over
+        if (grid) grid.style.visibility = over ? 'hidden' : ''
+      }
       target.x = e.clientX
       target.y = e.clientY
       if (!raf) raf = requestAnimationFrame(tick)

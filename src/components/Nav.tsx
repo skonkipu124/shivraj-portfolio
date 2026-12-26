@@ -31,8 +31,8 @@ function ThemeToggle() {
   return (
     <button
       onClick={toggle}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      title={dark ? 'Light theme' : 'Dark theme'}
+      aria-label={dark ? 'Switch to day shift (light theme)' : 'Switch to night shift (dark theme)'}
+      title={dark ? 'Day shift' : 'Night shift'}
       className="relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-line bg-surface text-ink transition-colors duration-200 hover:border-teal hover:text-teal"
     >
       <AnimatePresence mode="wait" initial={false}>

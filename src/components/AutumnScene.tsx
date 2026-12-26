@@ -1,17 +1,21 @@
 import { useEffect, useRef } from 'react'
+import { stirCrown, type Crown, type Twig } from '../lib/crown'
+import { DAY, plantGarden, type Garden } from '../lib/garden'
 import { leafPath, type Shape } from '../lib/leaves'
 
 /**
  * Light-mode footer: an autumn meadow in a flat, storybook style. Rolling green hills with a winding path and a
  * few bushes, a round tree on the left and a big leaning maple on the right. There is no sky, only faint clouds
- * that drift with the breeze, and leaves that blow across from right to left whenever it picks up.
+ * that drift with the breeze, and leaves that blow across from right to left whenever it picks up. A few flowers bloom
+ * out of the grass in front (see lib/garden).
  *
- * A mouse pointer is part of the scene, no clicking needed (touch is ignored, so phones just watch the breeze):
+ * A mouse pointer is part of the scene, no clicking needed (phones and tablets just watch the breeze):
  * - leaves in the air flow around it like water around a stone, so it blocks their way and they slide off to
  *   either side of it;
  * - leaves on the trees shy away from it, but they are attached, so they only lean out of its way, tremble and
- *   spring back once it moves on;
- * - the grass bends away from it.
+ *   spring back once it moves on. The bushes and the small trees on the far hills do the same, but the further back
+ *   they stand the less they move;
+ * - the grass and the flowers bend away from it.
  *
  * One canvas. Hills, path, bushes, trunks and crowns are painted once per resize into offscreen layers; only the
  * clouds, the leaves on the trees, the flying leaves and the grass animate. It runs only while the footer is on
@@ -19,33 +23,14 @@ import { leafPath, type Shape } from '../lib/leaves'
  */
 
 type Puff = { x: number; y: number; r: number }
-/** A leaf on a tree: where it grows, and a springy offset that the wind and the pointer push around. */
-type Twig = {
-  x: number
-  y: number
-  rot: number
-  size: number
-  img: number
-  ox: number
-  oy: number
-  vx: number
-  vy: number
-  ph: number
-}
-type Tree = {
+type Tree = Crown & {
   /** foot of the trunk; the crown sways about it */
   bx: number
   by: number
-  /** crown centre and radii */
-  cx: number
-  cy: number
-  rx: number
-  ry: number
   /** trunk, branches and crown, painted once per resize, and where that layer sits */
   layer: HTMLCanvasElement
   lx: number
   ly: number
-  twigs: Twig[]
   ph: number
 }
 /** A leaf blowing about, or lying in the grass. */
@@ -91,6 +76,10 @@ const ROUND: Palette = { shade: '#7A782B', tones: [0, 6, 1, 7, 2, 8, 9] }
 const SHAPES: Shape[] = ['maple', 'oval', 'birch']
 /** leaf size (css px) the leaf sprites are drawn at; leaves are stamped scaled from these */
 const LMAX = 10
+/** how close the plants in each row of hills stand (see Crown); the two trees in front are 1 */
+const NEAR = 0.75
+const MID = 0.5
+const FAR = 0.22
 
 const rand = (a: number, b: number) => a + Math.random() * (b - a)
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
@@ -175,9 +164,11 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
     let sprites: HTMLCanvasElement[] = []
     let clouds: Cloud[] = []
     let trees: Tree[] = []
+    let shrubs: Crown[] = [] // the bushes and the small trees far off; their stems and shade are part of `back`
     let flyers: Flyer[] = []
     let blades: Blade[] = []
     let backBlades: Blade[] = []
+    let garden: Garden | null = null
     let w = 0
     let h = 0
     let k = 1 // vertical scale: the scene is designed 460 px tall
@@ -289,8 +280,39 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       }
     }
 
+    /** Gives a bush or a small tree leaves that move, over the ones painted on it. None grow below `ground`. */
+    const addShrub = (puffs: Puff[], crown: Omit<Crown, 'twigs'>, ground: number, pal: Palette, count: number, size: number, r: () => number) => {
+      const { cx, cy, rx, ry } = crown
+      const twigs: (Twig & { lit: number })[] = []
+      for (let i = 0; i < count; i++) {
+        const p = puffs[Math.floor(r() * puffs.length)]
+        const a = r() * Math.PI * 2
+        const d = Math.sqrt(r()) * p.r
+        const x = p.x + Math.cos(a) * d
+        const y = p.y + Math.sin(a) * d
+        if (y > ground - size * 0.6) continue
+        const lit = clamp(0.5 - 0.45 * ((x - cx) / rx) - 0.55 * ((y - cy) / ry) + (r() - 0.5) * 0.5, 0, 0.999)
+        const tone = pal.tones[Math.floor((1 - lit) * pal.tones.length)] ?? pal.tones[pal.tones.length - 1]
+        twigs.push({
+          x,
+          y,
+          rot: Math.atan2(y - cy, x - cx) + Math.PI / 2 + (r() - 0.5) * 1.6,
+          size: size * (0.8 + r() * 0.5),
+          img: spriteOf(tone, r() < 0.6 ? 1 : 2),
+          ox: 0,
+          oy: 0,
+          vx: 0,
+          vy: 0,
+          ph: r() * 6.3,
+          lit,
+        })
+      }
+      twigs.sort((a, b) => a.lit - b.lit)
+      shrubs.push({ ...crown, twigs })
+    }
+
     /** A leafy shrub sitting on the ground line. */
-    const bush = (g: CanvasRenderingContext2D, x: number, ground: number, bw: number, bh: number, pal: Palette, seed: number) => {
+    const bush = (g: CanvasRenderingContext2D, x: number, ground: number, bw: number, bh: number, pal: Palette, seed: number, near: number) => {
       const r = rng(seed)
       const puffs: Puff[] = []
       const n = Math.max(3, Math.round(bw / (bh * 0.6)))
@@ -306,11 +328,16 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       g.fillStyle = pal.shade
       circles(g, puffs, 0.9)
       const leaf = 4.6 * Math.max(0.7, s)
-      foliage(g, puffs, x, ground - bh * 0.6, bw / 2, bh, pal, Math.round((bw * bh) / (1.4 * leaf * leaf)), leaf, r)
+      const count = Math.round((bw * bh) / (1.4 * leaf * leaf))
+      const cy = ground - bh * 0.6
+      // the darker leaves deep inside stay put, and the outer ones move
+      foliage(g, puffs, x, cy, bw / 2, bh, pal, Math.round(count * 0.6), leaf, r, 2)
       g.restore()
+      addShrub(puffs, { cx: x, cy, rx: bw / 2, ry: bh, near }, ground, pal, Math.round(count * 0.75), leaf, r)
     }
 
     const paintBack = () => {
+      shrubs = []
       back.width = Math.round(w * dpr)
       back.height = Math.round(h * dpr)
       const g = back.getContext('2d')!
@@ -331,14 +358,17 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
         const puffs = crownPuffs(x, y - 22 * s - cr * 0.7, cr * 1.05, cr, tr)
         g.fillStyle = pal.shade
         circles(g, puffs, 0.85)
-        foliage(g, puffs, x, y - 22 * s - cr * 0.7, cr, cr, pal, 26, 3.2 * Math.max(0.7, s), tr)
+        const leaf = 3.2 * Math.max(0.7, s)
+        const cy = y - 22 * s - cr * 0.7
+        foliage(g, puffs, x, cy, cr, cr, pal, 20, leaf, tr, 2)
+        addShrub(puffs, { cx: x, cy, rx: cr, ry: cr, near: FAR }, y, pal, 34, leaf, tr)
         g.globalAlpha = 1
       }
 
       // middle hills, with a big clump of autumn shrubs
       fillUnder(g, mid, HILL_MID)
-      bush(g, w * 0.63, at(mid, w * 0.63) + 6 * k, 180 * s, 44 * s, MAPLE, 3)
-      bush(g, w * 0.05, at(mid, w * 0.05) + 6 * k, 130 * s, 30 * s, ROUND, 4)
+      bush(g, w * 0.63, at(mid, w * 0.63) + 6 * k, 180 * s, 44 * s, MAPLE, 3, MID)
+      bush(g, w * 0.05, at(mid, w * 0.05) + 6 * k, 130 * s, 30 * s, ROUND, 4, MID)
 
       // a path: its far stretch winds over the middle hills, its near one comes down the meadow toward us
       const crestX = w * 0.53
@@ -375,10 +405,6 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       fillUnder(g, near, mg)
       path(w * 0.4, h + 8 * k, crestX, at(near, crestX) + 3 * k, 76 * s, 3 * s, 80 * s)
 
-      // shrubs on the meadow
-      bush(g, w * 0.25, at(near, w * 0.25) + 8 * k, 120 * s, 32 * s, ROUND, 5)
-      bush(g, w * 0.8, at(near, w * 0.8) + 10 * k, 110 * s, 28 * s, MAPLE, 6)
-
       // tufts of grass over the meadow and along the middle hills
       const tuft = (x: number, y: number, size: number) => {
         for (let j = -2; j <= 2; j++) {
@@ -403,6 +429,10 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
         tuft(x, at(mid, x) + (8 + r() * 20) * k, (4 + r() * 3) * k)
       }
       g.fill()
+
+      // shrubs on the meadow
+      bush(g, w * 0.25, at(near, w * 0.25) + 8 * k, 120 * s, 32 * s, ROUND, 5, NEAR)
+      bush(g, w * 0.8, at(near, w * 0.8) + 10 * k, 110 * s, 28 * s, MAPLE, 6, NEAR)
 
       // a few leaves already lying in the grass
       for (let i = 0; i < Math.round(w / 60); i++) {
@@ -530,7 +560,7 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       }
       // the shaded leaves first, so the lit ones lie on top
       twigs.sort((a, b) => a.lit - b.lit)
-      return { bx, by, cx, cy, rx, ry, layer, lx, ly, twigs, ph: r() * 6.3 }
+      return { near: 1, bx, by, cx, cy, rx, ry, layer, lx, ly, twigs, ph: r() * 6.3 }
     }
 
     const makeCloud = (cw: number, seed: number) => {
@@ -609,6 +639,7 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
         const ch = cw * 0.45
         return { img: makeCloud(cw, 90 + i), x: w * fx - cw / 2, y: at(far, w * fx) - ch * (0.78 + 0.1 * i), w: cw, h: ch, drift: 0.7 + i * 0.2 }
       })
+      garden = plantGarden({ w, ground: bandTop + 4 * k, k: Math.max(0.62, k * Math.min(1, Math.max(0.72, w / 900))), dpr, palette: DAY })
       // grass along the front
       blades = []
       backBlades = []
@@ -809,43 +840,13 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       }
       flyers = flyers.filter((l) => l.x > -30 && l.x < w + 40 && l.y > -60 && l.rest < 9)
 
-      // leaves on the trees: springs that the wind sways and the pointer pushes, but never lets go of
-      const R = Math.max(40, 66 * s)
-      const K = 150
-      const C = 11
-      const push = 1.5 * K * R
-      for (const tree of trees) {
-        const lean = -(0.004 + 0.016 * gust) + 0.004 * Math.sin(t * 1.1 + tree.ph)
-        const close = active && px > tree.cx - tree.rx - R && px < tree.cx + tree.rx + R && py > tree.cy - tree.ry - R && py < tree.cy + tree.ry + R
-        for (const tw of tree.twigs) {
-          const sway = (0.6 + 2.2 * gust) * s
-          const gx = Math.sin(t * 3.1 + tw.ph) * sway
-          const gy = Math.cos(t * 2.3 + tw.ph * 1.3) * sway * 0.5
-          let fx = 0
-          let fy = 0
-          if (close) {
-            const wx = tw.x + lean * (tw.y - tree.by) + tw.ox
-            const wy = tw.y + tw.oy
-            const dx = wx - px
-            const dy = wy - py
-            const d = Math.hypot(dx, dy)
-            if (d < R) {
-              const f = 1 - d / R
-              const nx = d > 0.5 ? dx / d : Math.cos(tw.ph)
-              const ny = d > 0.5 ? dy / d : Math.sin(tw.ph)
-              fx = nx * push * f * f + mvx * 3 * f
-              fy = ny * push * f * f + mvy * 3 * f
-              // straining against the stem
-              fx += (Math.random() - 0.5) * 900 * f
-              fy += (Math.random() - 0.5) * 900 * f
-            }
-          }
-          tw.vx += (fx - K * (tw.ox - gx) - C * tw.vx) * dt
-          tw.vy += (fy - K * (tw.oy - gy) - C * tw.vy) * dt
-          tw.ox += tw.vx * dt
-          tw.oy += tw.vy * dt
-        }
-      }
+      // leaves on the trees and bushes: springs that the wind sways and the pointer pushes, but never lets go of
+      const push = { x: px, y: py, vx: mvx, vy: mvy, active, reach: Math.max(40, 66 * s) }
+      const sway = (0.6 + 2.2 * gust) * s
+      for (const tree of trees) stirCrown(tree, dt, t, sway, push, -(0.004 + 0.016 * gust) + 0.004 * Math.sin(t * 1.1 + tree.ph), tree.by)
+      for (const shrub of shrubs) stirCrown(shrub, dt, t, sway, push)
+
+      garden?.move(dt, { x: px, y: py, vx: mvx, active })
 
       // grass bends away from the pointer
       const reachG = 54 * k
@@ -894,6 +895,12 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       ctx.globalAlpha = 1
       ctx.drawImage(back, 0, 0, w, h)
 
+      for (const shrub of shrubs) {
+        for (const tw of shrub.twigs) {
+          stamp(tw.img, tw.x + tw.ox, tw.y + tw.oy, tw.size, tw.rot + tw.ox * 0.04 + (still ? 0 : Math.sin(t * 4 + tw.ph) * 0.08 * (0.4 + gust)))
+        }
+      }
+
       for (const tree of trees) {
         const lean = still ? -0.008 : -(0.004 + 0.016 * gust) + 0.004 * Math.sin(t * 1.1 + tree.ph)
         ctx.setTransform(dpr, 0, dpr * lean, dpr, -dpr * lean * tree.by, 0)
@@ -919,6 +926,7 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
       drawBlades(backBlades, bandTop + 2 * k, BLADE_BACK, t, gust)
+      garden?.draw(ctx, t, -(2 + 6 * gust) * k, gust, still)
       ctx.fillStyle = GROUND
       ctx.fillRect(0, bandTop, w, h - bandTop + 1)
       drawBlades(blades, bandTop + 4 * k, GROUND, t, gust)
@@ -944,7 +952,8 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
     resize()
     if (reduce) return () => ro.disconnect()
 
-    window.addEventListener('pointermove', onMove, { passive: true })
+    // only where there is a real mouse: on phones the scene just moves by itself
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) window.addEventListener('pointermove', onMove, { passive: true })
     document.addEventListener('pointerleave', clearPointer)
 
     let raf = 0
