@@ -540,8 +540,7 @@ html.dark.theme-automation,
   color: rgb(var(--c-ink));
   transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-#opening svg { width: min(64vw, 300px); animation: opening-name 600ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.opened #opening svg { animation: none; }
+#opening svg { width: min(64vw, 300px); animation: opening-name 1600ms cubic-bezier(0.65, 0, 0.35, 1) both; }
 #opening.opening-done { opacity: 0; pointer-events: none; }
 @keyframes opening-name {
   from { clip-path: inset(0 100% 0 0); }
@@ -559,19 +558,22 @@ html.dark.theme-automation,
   background: rgb(var(--c-teal-tint));
   will-change: transform;
 }
-.curtain-cover { animation: curtain-cover 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.curtain-lift { animation: curtain-lift 420ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.curtain-cover { animation: curtain-cover 500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.curtain-lift { animation: curtain-lift 600ms cubic-bezier(0.65, 0, 0.35, 1) both; }
 .curtain-text { width: 100%; margin-top: -136px; }
-.curtain-cover .curtain-text { animation: curtain-text 280ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.curtain-cover .curtain-text { animation: curtain-text 400ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.curtain-cover .curtain-title { animation: curtain-title 1100ms 250ms cubic-bezier(0.65, 0, 0.35, 1) both; }
 @keyframes curtain-cover { from { transform: translateY(100%); } to { transform: none; } }
 @keyframes curtain-lift { from { transform: none; } to { transform: translateY(-101%); } }
+/* the overhang keeps letter tails from being cut off */
+@keyframes curtain-title { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% 0); } }
 @keyframes curtain-text { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .load-line::after, #opening svg { animation: none; }
-  .curtain-cover { animation-name: curtain-fade; }
+  .curtain-cover { animation: curtain-fade 320ms both; }
   .curtain-lift { animation: curtain-fade 200ms reverse both; }
-  .curtain-cover .curtain-text { animation: none; }
+  .curtain-cover .curtain-text, .curtain-cover .curtain-title { animation: none; }
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 

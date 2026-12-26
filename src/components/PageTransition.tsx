@@ -5,9 +5,15 @@ import { finishOpening } from '../lib/opening'
 import Home from '../pages/Home'
 import { LAZY_PAGES, preloadAllPages, preloadPage } from '../routes'
 
-/** How long the panel takes to cover the page, and to leave (ms). Keep in step with .curtain in index.css. */
-const COVER = 320
-const LIFT = 420
+/**
+ * The panel shows for 2 seconds in all: it slides in and its title draws (COVER), then it leaves (LIFT).
+ * In ms; keep in step with .curtain in index.css. With reduced motion it only fades in and out.
+ */
+const COVER = 1400
+const LIFT = 600
+const COVER_REDUCED = 320
+const LIFT_REDUCED = 200
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Curtain = { path: string; phase: 'cover' | 'lift' }
 
@@ -24,7 +30,7 @@ function CurtainPanel({ path, phase }: Curtain) {
     <div className={`curtain curtain-${phase} ${accent}`} aria-hidden>
       <div className="curtain-text page">
         <p className="label text-teal">{label}</p>
-        <p className="mt-2 font-display text-[30px] font-bold leading-tight tracking-tightest text-ink sm:text-[44px]">{title}</p>
+        <p className="curtain-title mt-2 font-display text-[30px] font-bold leading-tight tracking-tightest text-ink sm:text-[44px]">{title}</p>
         <span className="load-line mt-5" />
       </div>
     </div>
@@ -68,7 +74,7 @@ export default function PageTransition() {
       return
     }
     let current = true
-    const covered = new Promise((done) => window.setTimeout(done, COVER))
+    const covered = new Promise((done) => window.setTimeout(done, reducedMotion() ? COVER_REDUCED : COVER))
     Promise.all([covered, preloadPage(location.pathname)]).then(
       () => current && swap(),
       // the file is gone, most likely because the site was updated since this tab was opened
@@ -92,7 +98,7 @@ export default function PageTransition() {
   const lifting = curtain?.phase === 'lift'
   useEffect(() => {
     if (!lifting) return
-    const timer = window.setTimeout(() => setCurtain(null), LIFT)
+    const timer = window.setTimeout(() => setCurtain(null), reducedMotion() ? LIFT_REDUCED : LIFT)
     return () => window.clearTimeout(timer)
   }, [lifting])
 
