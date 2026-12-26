@@ -60,8 +60,8 @@ const CARD_VIDEO: Record<Slug, Cut & { wide?: Cut; bg: string; label: string }> 
     poster: rxVideoPoster,
     still: rxVideoStill,
     wide: { src: rxWide, poster: rxWidePoster, still: rxWideStill },
-    bg: 'bg-[#F7DCCF]',
-    label: 'Animation of the delivery automation: staff save four receipts and run the workflow, code copies the details into the courier’s sheet, slips go on the bags, the courier delivers one, and the tasks are marked complete',
+    bg: 'bg-[#17181D]',
+    label: 'Animation of the delivery automation as objects on its dark canvas: the workflow runs on a stack of receipts, the details move to the courier’s sheet, slips are printed and go on the bags, and one bag reaches the patient’s door with its task complete',
   },
   'enlighten-me': {
     src: enVideo,
