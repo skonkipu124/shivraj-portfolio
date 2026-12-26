@@ -1,5 +1,3 @@
-import type { Slug } from './cases'
-
 export const EXPERIENCE = [
   {
     role: 'UI/UX Designer & Front-End Product Engineer',
@@ -33,21 +31,17 @@ export const EXPERIENCE = [
   },
 ]
 
-/** `seenIn` links each group of skills to the case studies that show them. */
-export const STACK: { title: string; items: string[]; seenIn: Slug[] }[] = [
+export const STACK: { title: string; items: string[] }[] = [
   {
     title: 'Product & UX',
     items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
-    seenIn: ['authcare', 'enlighten-me'],
   },
   {
     title: 'Engineering & Automation',
     items: ['React', 'TypeScript', 'Tailwind CSS', 'JavaScript', 'HTML/CSS', 'Framer', 'n8n Workflow Automation', 'REST APIs'],
-    seenIn: ['pharmacy-automation', 'authcare'],
   },
   {
     title: 'Interaction & Prototyping',
     items: ['Figma', 'Rive', 'Lottie', 'Interactive State Prototyping'],
-    seenIn: ['enlighten-me'],
   },
 ]
