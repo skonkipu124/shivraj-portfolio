@@ -32,7 +32,7 @@ export default function Footer() {
           <div className="absolute inset-0" style={{ background: 'radial-gradient(640px 280px at 50% 0%, var(--footer-glow, rgba(40,70,190,0.3)), transparent 100%)' }} />
         </div>
       </div>
-      <div className={`foot-top page relative z-10`}>
+      <div className="foot-top page relative z-10">
         {/* dark mode splits into two equal halves: the invitation, and the Capricorn poster at the same height */}
         <div className={light ? '' : 'foot-halves grid lg:grid-cols-2 lg:gap-16'}>
           <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
