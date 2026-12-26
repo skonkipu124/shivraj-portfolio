@@ -1,5 +1,5 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, LifeBuoy, ListChecks, MapPin, PenLine, Timer, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
@@ -401,15 +401,8 @@ function MobileStack() {
   )
 }
 
-const HERO_TAGS = [
-  { label: 'Clinical Workflows', Icon: Stethoscope, pos: 'left-[-2%] top-[10%] sm:left-[-10%] sm:top-[18%]', delay: 0 },
-  { label: 'Design Systems', Icon: LayoutGrid, pos: 'right-[-2%] top-[66%] sm:right-[-8%] sm:top-[50%]', delay: 1.2 },
-  { label: 'React + TypeScript', Icon: Code2, pos: 'left-[2%] top-[84%] sm:left-[-4%] sm:top-[80%]', delay: 2.4 },
-]
-
-/** Portrait in a circular cutout, with domain tags floating around it. */
+/** Portrait in a circular cutout. */
 function HeroPortrait() {
-  const reduce = useReducedMotion()
   return (
     <figure className="relative mx-auto aspect-square w-full max-w-[420px]">
       <div className="absolute inset-[6%] overflow-hidden rounded-full">
@@ -422,42 +415,7 @@ function HeroPortrait() {
           className="h-full w-full rounded-full object-cover"
         />
       </div>
-
-      {HERO_TAGS.map((t) => (
-        <m.div
-          key={t.label}
-          className={`absolute ${t.pos} z-10 hidden sm:block`}
-          animate={reduce ? undefined : { y: [0, -6, 0] }}
-          transition={{ duration: 5, ease: 'easeInOut', repeat: Infinity, delay: t.delay }}
-        >
-          <span className="flex items-center gap-2 rounded-full border border-line bg-surface/95 py-1.5 pl-1.5 pr-3.5 text-[13px] font-semibold text-ink shadow-[0_12px_30px_-14px_rgba(17,24,39,0.35)] backdrop-blur-sm dark:shadow-[0_12px_30px_-12px_rgba(0,0,0,0.7)]">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-tint text-teal">
-              <t.Icon size={14} aria-hidden />
-            </span>
-            {t.label}
-          </span>
-        </m.div>
-      ))}
     </figure>
-  )
-}
-
-/** Phones: the domain tags sit in a row under the portrait instead of over it. */
-function HeroTagRow() {
-  return (
-    <ul className="order-first -mt-1 flex flex-wrap justify-center gap-1.5 sm:hidden">
-      {HERO_TAGS.map((t) => (
-        <li
-          key={t.label}
-          className="flex items-center gap-1 rounded-full border border-line bg-surface py-[3px] pl-[3px] pr-2.5 text-[12px] font-semibold text-ink [@media(max-width:374px)]:text-[11.5px]"
-        >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-teal-tint text-teal">
-            <t.Icon size={11} aria-hidden />
-          </span>
-          {t.label}
-        </li>
-      ))}
-    </ul>
   )
 }
 
@@ -476,13 +434,12 @@ export default function Home() {
       <section className="page relative flex min-h-[calc(100svh-68px)] flex-col justify-center gap-4 pb-6 pt-3 sm:grid sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-12 lg:gap-10 short:!py-6">
         <div className="lg:col-span-7">
         <Reveal>
-          <p className="inline-flex items-center gap-2 rounded-full border border-teal-line bg-teal-tint px-3.5 py-1.5 text-[13.5px] font-medium text-teal">
+          <p className="flex items-center gap-2.5 text-[14px] font-medium text-teal sm:text-[15px]">
             <span className="relative flex h-2 w-2" aria-hidden>
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-30 motion-reduce:hidden" />
               <span className="glow-dot relative inline-flex h-2 w-2 rounded-full bg-teal" />
             </span>
-            <span className="sm:hidden">Open to full-time roles</span>
-            <span className="hidden sm:inline">Open to Full-Time Healthcare Product Engineer &amp; UX/UI Designer Roles</span>
+            Open to full-time healthcare roles
           </p>
         </Reveal>
         <Reveal delay={0.06}>
@@ -492,29 +449,28 @@ export default function Home() {
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
-          <p className="mt-2.5 max-w-[62ch] text-[15.5px] leading-normal sm:hidden">
-            Healthcare Product Engineer &amp; UX/UI Designer with 7+ years of experience.
+          <p className="mt-2.5 max-w-[62ch] text-[15.5px] leading-normal short:!mt-4 short:!text-[16.5px] sm:mt-6 sm:text-[18px] sm:leading-[inherit]">
+            7+ years building human-centered interfaces, design systems and automated clinical workflows, with an M.Sc. in
+            UX/UI &amp; Interaction Design.
           </p>
-          <p className="mt-6 hidden max-w-[62ch] text-[18px] short:!mt-4 short:!text-[16.5px] sm:block">
-            Healthcare Product Engineer and UX/UI Designer with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years of
-            experience building human-centered interfaces, design systems, and automated clinical workflows.
+          <p className="mt-3 text-[12.5px] font-medium text-muted sm:mt-4 sm:text-[15px]">
+            Clinical workflows · Design systems · <span className="whitespace-nowrap">React + TypeScript</span>
           </p>
         </Reveal>
-        <Reveal delay={0.18} className="mt-5 grid grid-cols-2 gap-2.5 short:!mt-6 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
+        <Reveal delay={0.18} className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 short:!mt-6 sm:mt-8 sm:gap-x-7">
           <button
             onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
-            className="btn-primary w-full px-3 sm:w-auto sm:px-5"
+            className="btn-primary btn-solid px-3.5 sm:px-5"
           >
-            <span className="sm:hidden">View Work</span>
-            <span className="hidden sm:inline">Explore Selected Work</span>
+            Explore Selected Work
             <span className="inline-flex overflow-hidden" aria-hidden>
               <ArrowDown size={16} className="arrow-nudge" />
             </span>
           </button>
-          <Link to="/about" className="btn-secondary w-full px-3 sm:w-auto sm:px-5">
+          <Link to="/about" className="group inline-flex min-h-[44px] items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold sm:text-[16px] text-ink transition-colors hover:text-teal">
             <span className="sm:hidden">About Me</span>
             <span className="hidden sm:inline">About My Background</span>
-            <ArrowRight size={16} aria-hidden />
+            <ArrowRight size={16} aria-hidden className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none" />
           </Link>
         </Reveal>
         <Reveal delay={0.22} className="mt-3 text-[13px] text-muted short:!mt-4 sm:mt-6 sm:text-[15px]">
@@ -536,7 +492,6 @@ export default function Home() {
         <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-492px),230px)] shrink-0 sm:w-[clamp(220px,calc(100svh-640px),400px)] lg:order-none lg:col-span-5 lg:w-full lg:max-w-[calc(100svh-190px)]">
           <HeroPortrait />
         </Reveal>
-        <HeroTagRow />
       </section>
       </div>
 
