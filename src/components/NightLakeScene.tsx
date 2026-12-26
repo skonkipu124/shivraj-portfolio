@@ -12,8 +12,8 @@ import { NIGHT, plantGarden, type Garden } from '../lib/garden'
  *
  * The water is alive: it sways gently, lines of light drift across it, and the moon's reflection shimmers. A mouse
  * pointer sets off ripples wherever it moves over the lake; they spread, wobble the reflections they pass through
- * and fade, and a pointer resting on the water keeps dimpling it. The flowers and the
- * leaves on the tree lean out of its way. Phones and tablets have none of that and just watch the scene move.
+ * and fade, and a pointer resting on the water keeps dimpling it. The grass, the flowers
+ * and the leaves on the tree lean out of its way. Phones and tablets have none of that and just watch the scene move.
  *
  * One canvas. The sky glow, moon, hills, water and tree are painted once per resize; only the stars, clouds, water,
  * tree, grass, flowers and fireflies move, at about 30 fps while the footer is on screen and the tab is visible. Reduced motion shows a
@@ -28,7 +28,7 @@ type Spark = { y: number; dx: number; f: number; ph: number }
 /** a faint line of light drifting across the water */
 type Flow = { x: number; y: number; len: number; a: number; v: number; ph: number }
 type Ripple = { x: number; y: number; age: number; life: number; amp: number }
-type Blade = { x: number; h: number; w: number; bend: number; ph: number }
+type Blade = { x: number; h: number; w: number; bend: number; ph: number; /** how far the pointer pushes its tip aside */ push: number }
 /** a mountain on a ridgeline: where its top is (as a fraction of the width), how high, and how far each side runs */
 type Peak = [x: number, h: number, left: number, right: number]
 /** a ridgeline, and which of its mountains each px column belongs to */
@@ -36,6 +36,8 @@ type Range = { line: Float32Array; owner: Int8Array }
 type Cloud = { img: HTMLCanvasElement; x: number; y: number; w: number; h: number; v: number }
 type Meteor = { x: number; y: number; vx: number; vy: number; age: number; life: number; len: number }
 
+/** ripples on the water at one time: enough to look alive, few enough to stay smooth */
+const MOST_RIPPLES = 7
 /** css px across a firefly's glow; the light itself is about as big as a star */
 const FLY = 13
 /** the grass and the near shore; the strip under the scene (Footer) continues it in the same colour */
@@ -624,13 +626,13 @@ export default function NightLakeScene({ className = '' }: { className?: string 
         for (let i = 0; i < n; i++) {
           const off = (gr() - 0.5) * 2
           const bh = H * (0.35 + gr() * 0.65)
-          blades.push({ x: cxp + off * 12 * k, h: bh, w: (2 + gr() * 2.6) * k, bend: (off * 0.5 + (gr() - 0.5) * 0.6) * bh * 0.55, ph: gr() * 6.3 })
+          blades.push({ x: cxp + off * 12 * k, h: bh, w: (2 + gr() * 2.6) * k, bend: (off * 0.5 + (gr() - 0.5) * 0.6) * bh * 0.55, ph: gr() * 6.3, push: 0 })
         }
       }
       tall = blades.length
       for (let x = -10; x < w + 10; x += (3 + gr() * 5) * Math.max(0.7, k)) {
         const bh = (8 + gr() * 16) * k
-        blades.push({ x, h: bh, w: (2 + gr() * 2) * k, bend: (gr() - 0.5) * bh * 0.8, ph: gr() * 6.3 })
+        blades.push({ x, h: bh, w: (2 + gr() * 2) * k, bend: (gr() - 0.5) * bh * 0.8, ph: gr() * 6.3, push: 0 })
       }
     }
 
@@ -658,6 +660,7 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     let lastX = -1e4 // where the last ripple it made was
     let lastY = -1e4
     let restFor = 0
+    let sinceDrop = 0
     const locate = () => {
       if (cx < -1e3) {
         px = -1e4
@@ -670,16 +673,20 @@ export default function NightLakeScene({ className = '' }: { className?: string 
     }
     const onWater = () => px > 0 && px < w && py > lake + 3 * k && py < band
     const drop = (x: number, y: number, amp: number) => {
-      if (ripples.length >= 40) ripples.shift()
-      ripples.push({ x, y, age: 0, life: 2.6 + Math.random() * 0.8, amp })
+      if (ripples.length >= MOST_RIPPLES) return
+      ripples.push({ x, y, age: 0, life: 3 + Math.random() * 0.8, amp })
+      sinceDrop = 0
     }
     const stir = (dt: number) => {
+      sinceDrop += dt
       if (!onWater()) {
         lastX = -1e4
         restFor = 0
         return
       }
-      if (Math.hypot(px - lastX, (py - lastY) * 2) > 22 * Math.max(0.7, s)) {
+      if (Math.hypot(px - lastX, (py - lastY) * 2) > 60 * Math.max(0.7, s)) {
+        // a long sweep leaves a few rings well apart, not one for every step
+        if (sinceDrop < 0.38) return
         drop(px, py, 1)
         lastX = px
         lastY = py
@@ -688,7 +695,7 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       }
       // a pointer resting on the water keeps dimpling it
       restFor += dt
-      if (restFor > 1.2) {
+      if (restFor > 1.8) {
         drop(px, py, 0.55)
         restFor = 0
       }
@@ -715,6 +722,14 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       const vy = active && was > -1e3 && dt > 0 ? Math.max(-500, Math.min(500, (py - wasY) / dt)) * 0.45 : 0
       stirCrown(crown, dt, t, 1.1 * s, { x: px, y: py, vx, vy, active, reach: Math.max(40, 66 * s) }, leanAt(t), h)
       garden?.move(dt, { x: px, y: py, vx, active })
+      // the grass parts around the pointer; tall blades feel it from higher up and bend further
+      for (const b of blades) {
+        let target = 0
+        const reach = (26 + 0.55 * (b.h / k)) * k
+        const dx = b.x + b.bend * 0.6 - px
+        if (active && Math.abs(dx) < reach && py > band - b.h - 16 * k) target = (dx < 0 ? -1 : 1) * (1 - Math.abs(dx) / reach) * Math.min(34 * k, 0.75 * b.h)
+        b.push += (target - b.push) * Math.min(1, dt * (target ? 13 : 4))
+      }
       for (const f of flies) moveFirefly(f, air, t, dt)
       // now and then something touches the water on its own
       nextDrip -= dt
@@ -748,6 +763,9 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       }
     }
 
+    /** How far a ripple has spread: quick at first, slowing as it loses strength. */
+    const frontOf = (rp: Ripple) => 150 * Math.max(0.7, s) * (1 - Math.exp(-rp.age * 0.55))
+
     /** How far the water's sway and any passing ripples move a point on it, for wobbling the reflections. */
     const wobble = (x: number, y: number, t: number): [number, number] => {
       let ox = Math.sin(t * 0.9 + y * 0.09) * 1.2 * s
@@ -757,7 +775,7 @@ export default function NightLakeScene({ className = '' }: { className?: string 
         const dx = x - rp.x
         const dy = (y - rp.y) / flat
         const d = Math.hypot(dx, dy)
-        const off = d - rp.age * 60 * Math.max(0.7, s)
+        const off = d - frontOf(rp)
         if (off > 0 || off < -44 * s) continue
         const wave = Math.sin(off * 0.35) * Math.exp(off / (18 * s)) * (1 - rp.age / rp.life) * rp.amp * 4 * s
         ox += (dx / (d || 1)) * wave
@@ -852,25 +870,30 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       }
       ctx.globalCompositeOperation = 'source-over'
       if (!still) {
-        const lw = Math.max(1, 1.1 * k)
         for (const rp of ripples) {
           const u = rp.age / rp.life
           const flat = 0.28 + 0.4 * ((rp.y - lake) / (h - lake))
-          const front = rp.age * 60 * Math.max(0.7, s)
-          const fade = (1 - u) * (1 - u) * rp.amp
-          for (let j = 0; j < 3; j++) {
-            const rr = front - j * 11 * Math.max(0.7, s)
-            if (rr <= 2) continue
-            const a = fade * (1 - j * 0.3) * Math.min(1, rr / 12)
-            // a bright crest with a dark trough just inside it
-            ctx.lineWidth = lw
-            ctx.strokeStyle = `rgba(${LIGHT}, ${0.42 * a})`
+          const front = frontOf(rp)
+          const fade = Math.pow(1 - u, 1.6) * Math.min(1, rp.age * 5) * rp.amp
+          // two rings, thinning as they spread: the slope facing us catches the light and the far side stays dim, with
+          // a dark trough inside the crest
+          for (let j = 0; j < 2; j++) {
+            const rr = front - j * (9 + 9 * u) * Math.max(0.7, s)
+            if (rr <= 3) continue
+            const a = fade * (j ? 0.5 : 1)
+            const thick = Math.max(0.8, (2.4 - 1.5 * u) * k)
+            ctx.lineWidth = thick
+            ctx.strokeStyle = `rgba(3, 10, 20, ${0.38 * a})`
+            ctx.beginPath()
+            ctx.ellipse(rp.x, rp.y - thick, rr, rr * flat, 0, 0, Math.PI * 2)
+            ctx.stroke()
+            ctx.strokeStyle = `rgba(${LIGHT}, ${0.2 * a})`
             ctx.beginPath()
             ctx.ellipse(rp.x, rp.y, rr, rr * flat, 0, 0, Math.PI * 2)
             ctx.stroke()
-            ctx.strokeStyle = `rgba(2, 8, 16, ${0.4 * a})`
+            ctx.strokeStyle = `rgba(${LIGHT}, ${0.42 * a})`
             ctx.beginPath()
-            ctx.ellipse(rp.x, rp.y, Math.max(1, rr - 2.5 * lw), Math.max(1, (rr - 2.5 * lw) * flat), 0, 0, Math.PI * 2)
+            ctx.ellipse(rp.x, rp.y, rr, rr * flat, 0, Math.PI * 0.12, Math.PI * 0.88)
             ctx.stroke()
           }
         }
@@ -927,9 +950,10 @@ export default function NightLakeScene({ className = '' }: { className?: string 
       for (let i = from; i < to; i++) {
         const b = blades[i]
         const sway = still ? 0 : (Math.sin(t * 1.1 + b.ph + b.x * 0.004) * 1.6 + Math.sin(t * 2.3 + b.ph * 2) * 0.5) * k * (b.h / (60 * k))
-        const tipX = b.x + b.bend + sway
-        const tipY = band - b.h
-        const qx = b.x + (b.bend + sway) * 0.08 - b.w * 0.45
+        const tipX = b.x + b.bend + sway + b.push
+        // a blade that is pushed over also dips
+        const tipY = band - b.h + Math.min(b.h * 0.4, (b.push * b.push) / (2.4 * b.h))
+        const qx = b.x + (b.bend + sway) * 0.08 + b.push * 0.3 - b.w * 0.45
         const qy = band - b.h * 0.72
         ctx.moveTo(b.x - b.w / 2, band + 2)
         ctx.quadraticCurveTo(qx, qy, tipX, tipY)
