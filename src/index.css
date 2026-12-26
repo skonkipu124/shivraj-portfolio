@@ -676,39 +676,41 @@ html.dark.theme-automation,
 .dark .peek-blue { --peek: 122 162 255; }
 .dark .peek-coral { --peek: 255 148 120; }
 .dark .peek-green { --peek: 82 207 176; }
-.peek-photo { width: clamp(124px, calc(100svh - 540px), 230px); }
-@media (min-width: 640px) { .peek-photo { width: clamp(220px, calc(100svh - 700px), 380px); } }
-@media (min-width: 1024px) { .peek-photo { width: min(100%, 390px, calc(100svh - 290px)); } }
+/* --d is the photo's width. The top skill sits above the circle, the other two beside its lower edge. */
+.peek { --d: clamp(124px, calc(100svh - 560px), 224px); }
+@media (min-width: 640px) { .peek { --d: clamp(220px, calc(100svh - 700px), 380px); } }
+@media (min-width: 1024px) { .peek { --d: min(100% - 30px, 380px, 100svh - 300px); } }
+.peek-photo { width: var(--d); margin-top: 40px; }
+.peek-spot { position: absolute; }
+.peek-spot[data-at='0'] { left: 50%; bottom: calc(100% + 1px); transform: translateX(-50%); }
+.peek-spot[data-at='215'] { right: calc(78.7% + 8px); top: calc(91% + 4px); text-align: right; }
+.peek-spot[data-at='145'] { left: calc(78.7% + 8px); top: calc(91% + 4px); text-align: left; }
+.peek-lines { margin-top: calc(52px - var(--d) * 0.09); }
 .peek-track { stroke: rgb(var(--c-line-strong)); stroke-width: 0.35; }
 .peek-ring {
-  stroke: rgb(var(--peek, var(--c-teal)));
+  stroke: rgb(var(--peek));
   stroke-width: 0.9;
-  stroke-linecap: round;
   stroke-dasharray: 1 1.1;
-  stroke-dashoffset: 1.05;
+  stroke-dashoffset: 1;
   opacity: 0;
-  transition: stroke-dashoffset 0.9s cubic-bezier(0.65, 0, 0.35, 1), stroke 0.6s ease, opacity 0.3s ease 0.5s;
+  /* going back, it unwinds into the skill it came from */
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.5, 0, 0.3, 1), opacity 0.15s ease 0.6s;
 }
-.peek[data-open] .peek-ring { stroke-dashoffset: 0; opacity: 1; transition-delay: 0s; }
+[data-on] > .peek-ring { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 1s cubic-bezier(0.5, 0, 0.25, 1), opacity 0.1s ease; }
+.peek-dot { fill: rgb(var(--c-muted)); transition: fill 0.3s ease; }
+[data-on] > .peek-dot { fill: rgb(var(--peek)); }
 .peek-skill {
   display: flex;
   min-height: 44px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 4px;
-  text-align: center;
-  font-size: 13px;
+  white-space: nowrap;
+  font-size: 13.5px;
   font-weight: 600;
   line-height: 1.3;
   color: rgb(var(--c-ink));
   transition: color 0.4s ease, opacity 0.4s ease;
 }
-@media (min-width: 640px) {
-  .peek-skill { padding: 0 11px; font-size: 14.5px; white-space: nowrap; }
-}
-@media (min-width: 1024px) and (max-width: 1199px) {
-  .peek-skill { padding: 0 8px; font-size: 13px; }
-}
+.peek-spot[data-at='0'] > .peek-skill { align-items: flex-end; min-height: 40px; padding: 0 16px 6px; }
+@media (min-width: 640px) { .peek-skill { font-size: 14.5px; } }
 .peek-skill > span {
   padding-bottom: 3px;
   background: linear-gradient(rgb(var(--peek)), rgb(var(--peek))) center bottom / 0 2px no-repeat;
@@ -733,6 +735,6 @@ html.dark.theme-automation,
 }
 .peek-line[data-on] { opacity: 1; visibility: visible; transform: none; transition: opacity 0.45s ease 0.2s, transform 0.45s ease 0.2s, visibility 0s; }
 @media (prefers-reduced-motion: reduce) {
-  .peek-ring { stroke-dashoffset: 0; transition: opacity 0.3s ease; }
+  .peek-ring, [data-on] > .peek-ring { stroke-dashoffset: 0; transition: opacity 0.3s ease; }
   .peek-line { transform: none; }
 }

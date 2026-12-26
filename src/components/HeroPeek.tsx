@@ -1,6 +1,6 @@
 import { useReducedMotion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import clinicalClip from '../assets/peek/clinical-workflows.mp4'
@@ -11,10 +11,11 @@ import reactClip from '../assets/peek/react-app.mp4'
 import reactStill from '../assets/peek/react-app.jpg'
 import { stepLenses, type Lens } from '../lib/lens'
 
+/** `at` is where the skill sits around the photo, in degrees clockwise from the top. index.css places the text there. */
 const PEEKS = [
-  { skill: ['Clinical', 'workflows'], line: 'AuthCare, see the case study', to: '/work/authcare', clip: clinicalClip, still: clinicalStill, tint: 'peek-blue' },
-  { skill: ['Design', 'systems'], line: 'Pharmacy automation, see the parts', to: '/work/pharmacy-automation#system', clip: systemsClip, still: systemsStill, tint: 'peek-coral' },
-  { skill: ['React +', 'TypeScript'], line: 'AuthCare, see the working app', to: '/work/authcare#app', clip: reactClip, still: reactStill, tint: 'peek-green' },
+  { skill: ['Clinical', 'workflows'], line: 'AuthCare, see the case study', to: '/work/authcare', clip: clinicalClip, still: clinicalStill, tint: 'peek-blue', at: 0 },
+  { skill: ['Design', 'systems'], line: 'Pharmacy automation, see the parts', to: '/work/pharmacy-automation#system', clip: systemsClip, still: systemsStill, tint: 'peek-coral', at: 215 },
+  { skill: ['React +', 'TypeScript'], line: 'AuthCare, see the working app', to: '/work/authcare#app', clip: reactClip, still: reactStill, tint: 'peek-green', at: 145 },
 ]
 
 /** Wait before opening, so passing over a skill does nothing, and before closing, so a small slip doesn't either (ms). */
@@ -27,15 +28,25 @@ const HINT_AFTER = 4500
 const HINT_FOR = 3200
 const HINT_KEY = 'sk-peek-hint'
 
-/** Width of the lens's soft edge, as a share of the circle's radius. */
-const EDGE = 0.45
+/** Head start the ring gets on the clip, so the two finish together (ms). */
+const RING_LEAD = 180
 
-/** Shiv's photo with the skills under it. Each skill opens the photo like a lens onto a short clip of the work. */
+/** Width of the lens's soft edge, as a share of the circle's width. */
+const EDGE = 0.3
+
+/** The point on the edge of a 100 x 100 circle next to a skill. */
+function spot(at: number, radius = 50) {
+  const a = (at * Math.PI) / 180
+  return { x: 50 + radius * Math.sin(a), y: 50 - radius * Math.cos(a) }
+}
+
+/**
+ * Shiv's photo with the skills around it. From the skill you point at, a ring wraps around the photo and a lens opens
+ * onto a short clip of the work.
+ */
 export default function HeroPeek() {
   const reduce = useReducedMotion()
   const [active, setActive] = useState<number | null>(null)
-  /** The last peek opened, so the ring keeps its color while it closes. */
-  const [shown, setShown] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const photo = useRef<HTMLImageElement>(null)
   const layers = useRef<(HTMLDivElement | null)[]>([])
@@ -49,6 +60,8 @@ export default function HeroPeek() {
     lenses: PEEKS.map((): Lens => ({ open: 0, speed: 0 })),
     stack: PEEKS.map((_, i) => i),
     active: null as number | null,
+    /** Width of the circle, in pixels. */
+    size: 0,
     frame: 0,
     last: 0,
   })
@@ -76,9 +89,12 @@ export default function HeroPeek() {
         el.style.opacity = String(p)
         return
       }
-      const r = p * (1 + EDGE) * 50
+      // the lens grows from the skill's side of the circle, and is past the far side before it settles
+      const q = Math.min(1, p * 1.1)
+      const r = q * (1 + EDGE) * engine.current.size
+      const { x, y } = spot(PEEKS[i].at)
       el.style.maskImage = el.style.webkitMaskImage =
-        p === 1 ? 'none' : `radial-gradient(circle closest-side, #000 ${Math.max(0, (r - EDGE * 50) * 2)}%, transparent ${r * 2}%)`
+        q === 1 ? 'none' : `radial-gradient(circle at ${x}% ${y}%, #000 ${Math.max(0, r - EDGE * engine.current.size)}px, transparent ${r}px)`
       el.style.opacity = String(Math.min(1, p * 2.5))
       v.style.transform = p === 1 ? 'none' : `scale(${1 + 0.14 * (1 - p)})`
     })
@@ -93,6 +109,7 @@ export default function HeroPeek() {
     const e = engine.current
     if (e.frame) return
     e.last = performance.now()
+    e.size = layers.current[0]?.offsetWidth ?? 0
     const tick = (now: number) => {
       const dt = Math.min(0.04, Math.max(0, (now - e.last) / 1000))
       e.last = now
@@ -108,7 +125,6 @@ export default function HeroPeek() {
     async (i: number | null) => {
       window.clearTimeout(timer.current)
       setActive(i)
-      if (i !== null) setShown(i)
       wanted.current += 1
       const token = wanted.current
       const e = engine.current
@@ -121,7 +137,8 @@ export default function HeroPeek() {
       load(i)
       if (!reduce) {
         if (e.lenses[i].open === 0 && v.readyState > 0) v.currentTime = 0
-        await Promise.race([v.play().catch(() => {}), new Promise((r) => window.setTimeout(r, PLAY_WAIT))])
+        const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
+        await Promise.all([wait(RING_LEAD), Promise.race([v.play().catch(() => {}), wait(PLAY_WAIT)])])
       }
       if (token !== wanted.current) return
       e.active = i
@@ -188,7 +205,7 @@ export default function HeroPeek() {
   return (
     <div
       ref={root}
-      className={`peek ${PEEKS[shown].tint}`}
+      className="peek"
       data-open={active !== null || undefined}
       onPointerDown={press}
       onPointerEnter={(ev) => {
@@ -199,12 +216,18 @@ export default function HeroPeek() {
       onBlur={(ev) => !ev.currentTarget.contains(ev.relatedTarget) && !touched.current && later(null, CLOSE_AFTER)}
       onKeyDown={(ev) => ev.key === 'Escape' && show(null)}
     >
-      <figure className="peek-photo relative mx-auto aspect-square">
+      <div className="peek-photo relative mx-auto aspect-square">
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" fill="none" aria-hidden>
           <circle cx="50" cy="50" r="49.4" className="peek-track" />
-          {/* two halves, so the ring draws up both sides from the skills below */}
-          <path d="M50 99.4A49.4 49.4 0 0 1 50 .6" pathLength={1} className="peek-ring" />
-          <path d="M50 99.4A49.4 49.4 0 0 0 50 .6" pathLength={1} className="peek-ring" />
+          {PEEKS.map((p, i) => {
+            const dot = spot(p.at, 49.4)
+            return (
+              <g key={p.clip} className={p.tint} data-on={active === i || undefined}>
+                <circle cx="50" cy="50" r="49.4" pathLength={1} transform={`rotate(${p.at - 90} 50 50)`} className="peek-ring" />
+                <circle cx={dot.x} cy={dot.y} r="1" className="peek-dot" />
+              </g>
+            )
+          })}
         </svg>
         <div className="absolute inset-[3.2%] isolate overflow-hidden rounded-full">
           <img ref={photo} src={portrait} alt="Shivraj Konkipudi" width={640} height={640} decoding="async" className="h-full w-full object-cover" />
@@ -214,35 +237,34 @@ export default function HeroPeek() {
             </div>
           ))}
         </div>
-      </figure>
-
-      <ul className="mt-2 grid grid-cols-3 sm:mt-3 sm:flex sm:justify-center">
-        {PEEKS.map((p, i) => (
-          <li key={p.to} className={p.tint} style={{ '--n': i } as CSSProperties}>
-            <Link
-              to={p.to}
-              className="peek-skill"
-              data-on={active === i || undefined}
-              aria-label={`${p.skill.join(' ')}: ${p.line}`}
-              onPointerEnter={enter(i)}
-              onPointerLeave={() => window.clearTimeout(timer.current)}
-              onClick={tap(i)}
-              onFocus={(ev) => {
-                if (!ev.currentTarget.matches(':focus-visible')) return
-                used.current = true
-                show(i)
-              }}
-            >
-              <span>
-                {p.skill[0]} <br className="sm:hidden" />
-                {p.skill[1]}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-      {/* always takes up its line, so nothing moves when it appears; the skills above are the same links for keyboards */}
-      <div className="relative h-7 text-[13px] sm:text-[14px]" aria-hidden>
+        <ul>
+          {PEEKS.map((p, i) => (
+            <li key={p.to} className={`peek-spot ${p.tint}`} data-at={p.at}>
+              <Link
+                to={p.to}
+                className="peek-skill"
+                data-on={active === i || undefined}
+                aria-label={`${p.skill.join(' ')}: ${p.line}`}
+                onPointerEnter={enter(i)}
+                onPointerLeave={() => window.clearTimeout(timer.current)}
+                onClick={tap(i)}
+                onFocus={(ev) => {
+                  if (!ev.currentTarget.matches(':focus-visible')) return
+                  used.current = true
+                  show(i)
+                }}
+              >
+                <span>
+                  {p.skill[0]} {p.at !== 0 && <br />}
+                  {p.skill[1]}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {/* always takes up its line, so nothing moves when it appears; the skills are the same links for keyboards */}
+      <div className="peek-lines relative h-7 text-[13px] sm:text-[14px]" aria-hidden>
         {PEEKS.map((p, i) => (
           <Link key={p.to} to={p.to} tabIndex={-1} className={`peek-line ${p.tint}`} data-on={active === i || undefined}>
             {p.line} <ArrowRight size={14} />

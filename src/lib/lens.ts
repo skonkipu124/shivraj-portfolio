@@ -5,7 +5,7 @@
 export type Lens = { open: number; speed: number }
 
 /** How quickly a lens follows its target. Critically damped, so it eases in and out and never overshoots. */
-const OPENING = 4.8
+const OPENING = 5.2
 const CLOSING = 5.4
 const REST = 0.004
 
