@@ -37,7 +37,7 @@ type Cloud = { img: HTMLCanvasElement; x: number; y: number; w: number; h: numbe
 type Meteor = { x: number; y: number; vx: number; vy: number; age: number; life: number; len: number }
 
 /** ripples on the water at one time: enough to look alive, few enough to stay smooth */
-const MOST_RIPPLES = 7
+const MOST_RIPPLES = 12
 /** css px across a firefly's glow; the light itself is about as big as a star */
 const FLY = 13
 /** the grass and the near shore; the strip under the scene (Footer) continues it in the same colour */
@@ -684,9 +684,9 @@ export default function NightLakeScene({ className = '' }: { className?: string 
         restFor = 0
         return
       }
-      if (Math.hypot(px - lastX, (py - lastY) * 2) > 60 * Math.max(0.7, s)) {
+      if (Math.hypot(px - lastX, (py - lastY) * 2) > 45 * Math.max(0.7, s)) {
         // a long sweep leaves a few rings well apart, not one for every step
-        if (sinceDrop < 0.38) return
+        if (sinceDrop < 0.24) return
         drop(px, py, 1)
         lastX = px
         lastY = py
