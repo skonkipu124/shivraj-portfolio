@@ -364,6 +364,28 @@ html.dark.theme-automation,
   .work-glow { animation: none; will-change: auto; }
 }
 
+/* ── Selected Work: the heading and cards hold still while the next cards stack, then the footer covers them ──
+   Sticky positioning only. lib/deck.ts measures the pieces and sets data-pin and the lengths used here. The run-out
+   after the last card keeps the finished stack in place while the footer, pulled up by the negative margin, slides
+   over it. */
+.deck { --hold: 34svh; margin-bottom: calc(-1 * var(--cover, 0px) - 96px); /* 96px: the footer's own top margin */ }
+.deck-screen { position: absolute; width: 0; height: 100svh; visibility: hidden; }
+.deck-zoom { zoom: var(--zoom, 1); }
+.deck-card { position: sticky; top: calc(var(--card-top) + var(--i, 0) * var(--step)); }
+.deck-card-tall { height: calc(100svh - var(--card-top)); }
+.deck-runout { height: calc(var(--cover) + var(--hold)); }
+/* spans the scroll from the first card at rest to the last, for the cards easing back */
+.deck-travel { position: absolute; top: calc(-1 * var(--card-top)); width: 1px; height: var(--travel); pointer-events: none; }
+.deck[data-pin='frame'] .deck-head { position: sticky; top: 84px; z-index: 10; }
+.deck[data-pin='frame'] .deck-card-tall { padding-top: 0; }
+/* the panel's top edge rests behind the nav and its bottom edge below the screen */
+.deck-backdrop { position: relative; height: 100%; }
+.deck[data-pin='frame'] .deck-backdrop { position: sticky; top: 28px; height: 100svh; }
+.deck[data-pin='frame'] .deck-glow-field { bottom: auto; height: 1900px; }
+.deck[data-pin='none'] { margin-bottom: 0; }
+.deck[data-pin='none'] .deck-card { position: static; height: auto; }
+.deck[data-pin='none'] .deck-card article > :first-child { min-height: 220px; }
+.deck[data-pin='none'] .deck-runout { display: none; }
 /* Phones: stacked work cards shrink and dim as the next card slides over them.
    Driven by page scroll on the compositor; the range per card is set from JS. */
 .stack-card { transform-origin: top center; }
@@ -571,3 +593,45 @@ html.dark.theme-automation,
   50% { opacity: 0.95; }
 }
 @media (prefers-reduced-motion: reduce) { .sky-twinkle { animation: none; opacity: 0.6; } }
+
+/* ── Footer: fills the screen under the nav exactly, everything in view at the end of the page ──
+   Text and spacing follow --fh, the room under the nav, between a readable minimum and their full size, and the
+   landscape takes what is left. lvh is the height with a phone's toolbars tucked away, as they are at the end of a
+   scroll. If a window is too short even for the minimums, the footer simply grows. */
+.foot { --fh: calc(100lvh - 68px); min-height: var(--fh); }
+#contact { scroll-margin-top: 68px; }
+.foot-top { padding-top: clamp(16px, var(--fh) * 0.045, 80px); padding-bottom: clamp(8px, var(--fh) * 0.02, 24px); }
+.foot-title { font-size: min(6vw, clamp(21px, var(--fh) * 0.041, 30px)); }
+.foot-text { margin-top: clamp(6px, var(--fh) * 0.016, 16px); font-size: clamp(13.5px, var(--fh) * 0.0245, 17px); line-height: 1.5; }
+.foot-place { margin-top: clamp(4px, var(--fh) * 0.011, 12px); font-size: clamp(12.5px, var(--fh) * 0.0225, 15px); line-height: 1.5; }
+.foot-links { padding-top: clamp(10px, var(--fh) * 0.024, 32px); }
+.foot-halves { row-gap: clamp(8px, var(--fh) * 0.022, 56px); }
+.foot-sign { height: clamp(96px, var(--fh) * 0.4 - 98px, 360px); }
+.foot-sign-name { margin-top: clamp(4px, var(--fh) * 0.012, 20px); font-size: clamp(20px, var(--fh) * 0.038, 30px); }
+.foot-sign-goat { font-size: clamp(13px, var(--fh) * 0.024, 17px); }
+.foot-sign-traits { margin-top: clamp(6px, var(--fh) * 0.013, 16px); font-size: clamp(12px, var(--fh) * 0.021, 15px); }
+.foot-scene { position: relative; flex: 1 1 0; min-height: 72px; }
+.foot-bar { gap: 4px; padding-block: 10px; font-size: clamp(9.5px, 3vw, 12px); line-height: 1.5; }
+.foot-stack { font-size: clamp(9px, 2.65vw, 12px); }
+/* on phones the lake sits close under the Capricorn: the moon rises beside its caption, and the sky fades in */
+@media (max-width: 1023px) {
+  .foot-scene[data-land] { margin-top: -28px; }
+  .foot-scene[data-land] canvas { -webkit-mask-image: linear-gradient(transparent, #000 14px); mask-image: linear-gradient(transparent, #000 14px); }
+}
+@media (min-width: 640px) {
+  .foot-title-big { font-size: clamp(26px, var(--fh) * 0.056, 38px); }
+  .foot-bar { gap: 8px 12px; padding-block: clamp(12px, var(--fh) * 0.028, 24px); font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  .foot-top { padding-top: clamp(20px, var(--fh) * 0.075, 80px); }
+  .foot-title { font-size: clamp(24px, var(--fh) * 0.047, 30px); }
+  .foot-title-big { font-size: clamp(26px, var(--fh) * 0.056, 38px); }
+  .foot-text { font-size: clamp(15px, var(--fh) * 0.026, 17px); }
+  .foot-place { font-size: clamp(14px, var(--fh) * 0.023, 15px); }
+  .foot-sign { height: auto; min-height: clamp(200px, var(--fh) * 0.4, 380px); }
+  .foot-sign-name { font-size: clamp(22px, var(--fh) * 0.044, 30px); }
+}
+/* wide screens have open sky beside the text, so the trees may reach up into it */
+@media (min-width: 1280px) {
+  .foot-scene-meadow { margin-top: calc(-1 * clamp(40px, var(--fh) * 0.32 - 120px, 120px)); }
+}

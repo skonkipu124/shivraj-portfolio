@@ -1,6 +1,6 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDown, ArrowRight, Code2, LayoutGrid, LifeBuoy, ListChecks, MapPin, PenLine, Stethoscope, Timer, type LucideIcon } from 'lucide-react'
-import { Fragment, useEffect, useRef, type ReactNode } from 'react'
+import { Fragment, useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import portrait from '../assets/shivraj-portrait.webp'
 import Page from '../components/Page'
@@ -20,6 +20,7 @@ import rxVideoPoster from '../assets/pharmacy/delivery-loop-poster.jpg'
 import { GitHubLink } from '../components/ContactActions'
 import { SITE } from '../config'
 import { CASE_ACCENT, CASES, CASE_ORDER, type Slug } from '../data/cases'
+import { dockedAt, revealFocused, useDeck } from '../lib/deck'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 import { useMedia } from '../lib/useMedia'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -96,7 +97,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
   const reduce = useReducedMotion()
   // as later cards slide over, earlier cards settle back slightly (depth cue)
   const target = 1 - (total - 1 - index) * 0.04
-  const scale = useTransform(progress, [index / total, 1], [1, reduce ? 1 : target])
+  const scale = useTransform(progress, [Math.min(index / (total - 1), 0.999), 1], [1, reduce ? 1 : target])
   return (
     <m.article
       initial={{ opacity: 0, y: 16 }}
@@ -182,17 +183,21 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
   )
 }
 
-/** Scroll-stacking deck: on large screens each card pins below the nav, short enough to show its button, and the next slides over it. */
+/** Large screens: each card slides over the last, leaving a thin edge of it showing. See lib/deck.ts. */
 function StackedWork() {
-  const ref = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const travel = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: travel, offset: ['start start', 'end start'] })
   return (
-    <div ref={ref} className="space-y-8 lg:space-y-20 lg:pb-10">
+    <div className="deck-stack relative" onFocus={revealFocused}>
+      <div ref={travel} className="deck-travel" aria-hidden />
       {CASE_ORDER.map((s, i) => (
-        <div key={s} className="[--step:24px] short:[--step:8px] [@media(min-width:1024px)_and_(min-height:560px)]:sticky" style={{ top: `calc(80px + ${i} * var(--step))` }}>
-          <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
+        <div key={s} className="deck-card grid [&+&]:mt-20" style={{ '--i': i } as CSSProperties}>
+          <div className="deck-zoom grid min-w-0">
+            <WorkCard slug={s} index={i} total={CASE_ORDER.length} progress={scrollYProgress} />
+          </div>
         </div>
       ))}
+      <div className="deck-runout" aria-hidden />
     </div>
   )
 }
@@ -281,9 +286,6 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
   )
 }
 
-/** One phone card: as the next card slides over it, it eases back and dims. */
-const NAV_H = 68
-
 /**
  * Phones: each card is a screen-sized sticky block in the normal page flow, so the
  * next one slides over the last as you scroll. Plain browser scrolling, no snapping.
@@ -299,18 +301,22 @@ function MobileStack() {
   useEffect(() => {
     const el = root.current
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const wraps = Array.from(el.children) as HTMLElement[]
+    const wraps = Array.from(el.querySelectorAll<HTMLElement>(':scope > .deck-card'))
     const cards = wraps.map((w) => w.firstElementChild as HTMLElement)
 
     if (CSS.supports('animation-timeline: scroll()')) {
       // Scroll positions (px) where each next card starts entering and where it docks.
       const measure = () => {
-        const top = el.getBoundingClientRect().top + window.scrollY
-        const h = wraps[0].offsetHeight
+        const pinned = getComputedStyle(wraps[0]).position === 'sticky'
         cards.forEach((c, i) => {
           if (i === cards.length - 1) return
-          const nextTop = top + (i + 1) * h
-          c.style.setProperty('--stack-range', `${nextTop - window.innerHeight}px ${nextTop - NAV_H}px`)
+          if (!pinned) {
+            delete c.dataset.shrink
+            return
+          }
+          const docked = dockedAt(el, i + 1)
+          const enters = docked + parseFloat(getComputedStyle(wraps[i + 1]).top) - window.innerHeight
+          c.style.setProperty('--stack-range', `${enters}px ${docked}px`)
           c.dataset.shrink = ''
         })
       }
@@ -328,10 +334,12 @@ function MobileStack() {
     const update = () => {
       raf = 0
       const vh = window.innerHeight
+      const { position, top } = getComputedStyle(wraps[0])
+      const dock = parseFloat(top)
       cards.forEach((c, i) => {
         const next = wraps[i + 1]
         if (!next) return
-        const p = Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - NAV_H)))
+        const p = position === 'sticky' ? Math.min(1, Math.max(0, (vh - next.getBoundingClientRect().top) / (vh - dock))) : 0
         c.style.transform = `translate3d(0, ${-14 * p}px, 0) scale(${1 - 0.1 * p})`
         ;(c.lastElementChild as HTMLElement).style.opacity = String(0.35 * p)
       })
@@ -350,11 +358,11 @@ function MobileStack() {
   }, [])
 
   return (
-    <div ref={root}>
+    <div ref={root} className="deck-stack" onFocus={revealFocused}>
       {CASE_ORDER.map((s, i) => (
         <div
           key={s}
-          className="sticky top-[68px] h-[calc(100svh-68px)] pb-4 pt-4 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-3"
+          className="deck-card deck-card-tall pb-4 pt-4 [@media(max-height:700px)]:pb-3 [@media(max-height:700px)]:pt-3"
           style={{ zIndex: i }}
         >
           <div className="stack-card relative h-full">
@@ -363,6 +371,7 @@ function MobileStack() {
           </div>
         </div>
       ))}
+      <div className="deck-runout" aria-hidden />
     </div>
   )
 }
@@ -430,6 +439,8 @@ function HeroTagRow() {
 export default function Home() {
   usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
+  const work = useRef<HTMLElement>(null)
+  useDeck(work, desktopStack)
   return (
     <Page>
       <div className="relative">
@@ -510,18 +521,27 @@ export default function Home() {
         <ProofStrip items={KPIS} glass />
       </div>
 
-      <section id="selected-work" className="page scroll-mt-1 pt-12 sm:scroll-mt-[-44px] sm:pt-20 lg:scroll-mt-[-36px]">
-        <div className="relative isolate py-8 sm:py-14">
-          {/* bottom layer: soft colour glows */}
-          <div className="pointer-events-none absolute -inset-x-3 inset-y-0 -z-20 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:-inset-y-10 lg:rounded-none" aria-hidden>
-            <span className="work-glow work-glow-a" />
-            <span className="work-glow work-glow-b" />
-            <span className="work-glow work-glow-c" />
+      <section ref={work} id="selected-work" className="deck page scroll-mt-1 pt-12 sm:scroll-mt-[-52px] sm:pt-20">
+        <div className="relative isolate pt-8 sm:pt-14">
+          <div className="deck-screen" aria-hidden />
+          {/* the glows and the glass hold still with the heading while the cards scroll over them */}
+          <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
+            <div className="deck-backdrop">
+              {/* bottom layer: soft colour glows */}
+              <div className="absolute -inset-x-3 inset-y-0 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:rounded-none">
+                <div className="deck-glow-field absolute inset-0">
+                  <span className="work-glow work-glow-a" />
+                  <span className="work-glow work-glow-b" />
+                  <span className="work-glow work-glow-c" />
+                </div>
+              </div>
+              {/* middle layer: frosted glass panel */}
+              <div className="work-glass absolute -inset-x-3 inset-y-0 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" />
+            </div>
           </div>
-          {/* middle layer: frosted glass panel */}
-          <div className="work-glass pointer-events-none absolute -inset-x-3 inset-y-0 -z-10 rounded-[28px] sm:-inset-x-8 sm:rounded-[36px]" aria-hidden />
           {/* top layer: heading and cards */}
-          <Reveal className="mb-8 flex flex-col items-center gap-3 text-center sm:mb-10">
+          <div className="deck-head mb-8 sm:mb-10">
+            <Reveal className="deck-zoom flex flex-col items-center gap-3 text-center">
             <div>
               <p className="label text-teal">Selected Work</p>
               <h2 className="mt-2 text-[30px] font-bold leading-tight sm:text-[36px]">Three healthcare products, designed end to end</h2>
@@ -529,7 +549,8 @@ export default function Home() {
             <p className="max-w-[60ch] text-[15px] text-muted">
               Two product concepts and one automation in daily use at four pharmacy locations. All patient details shown are made up.
             </p>
-          </Reveal>
+            </Reveal>
+          </div>
           {desktopStack ? <StackedWork /> : <MobileStack />}
         </div>
       </section>
