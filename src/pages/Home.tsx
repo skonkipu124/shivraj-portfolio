@@ -159,7 +159,7 @@ function WorkCard({ slug, index, total, progress }: { slug: Slug; index: number;
       style={{ scale, transformOrigin: 'top center' }}
       className={`${CASE_ACCENT[slug]} work-card group grid grid-cols-1 overflow-hidden rounded-2xl lg:grid-cols-12`}
     >
-      <div className={`relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[400px] short:!min-h-0 ${CARD_VIDEO[slug].bg}`}>
+      <div className={`relative aspect-video overflow-hidden lg:col-span-7 lg:aspect-auto lg:min-h-[max(400px,min(26vw,100svh-400px,620px))] short:!min-h-0 ${CARD_VIDEO[slug].bg}`}>
         <CardVideo slug={slug} />
       </div>
       <div className="flex flex-col bg-surface p-6 short:!px-6 short:!py-4 sm:p-7 lg:col-span-5">
@@ -425,7 +425,7 @@ export default function Home() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <h1 className="mt-3.5 max-w-[900px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,7vh,58px)]">
+          <h1 className="mt-3.5 max-w-[960px] text-[clamp(26px,7.6vw,30px)] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7vh,max(58px,3.9vw)),76px)]">
             <span className="sm:hidden">I design and build calm software for healthcare.</span>
             <span className="hidden sm:inline">I design and engineer calm, error-resistant web systems for healthcare.</span>
           </h1>
@@ -485,7 +485,7 @@ export default function Home() {
           <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
             <div className="deck-backdrop">
               {/* bottom layer: soft colour glows */}
-              <div className="absolute -inset-x-3 inset-y-0 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:rounded-none">
+              <div className="absolute -inset-x-3 inset-y-0 overflow-hidden rounded-[28px] sm:-inset-x-8 sm:rounded-[36px] lg:-inset-x-16 lg:overflow-x-visible lg:overflow-y-clip lg:rounded-none">
                 <div className="deck-glow-field absolute inset-0">
                   <span className="work-glow work-glow-a" />
                   <span className="work-glow work-glow-b" />
