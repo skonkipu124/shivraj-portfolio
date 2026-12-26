@@ -725,6 +725,36 @@ html.dark.theme-automation,
   .foot-scene-meadow { margin-top: calc(-1 * clamp(40px, var(--fh) * 0.32 - 120px, 120px)); }
 }
 
+/* ── Phones: the home page's first screen ─────────────────────────────
+   Photo, text and buttons are centered and always fit under the nav while the browser's toolbars show (svh). The hero
+   itself is as tall as the screen with the toolbars tucked away (lvh), so the next section doesn't peek in when they
+   shrink. --gap is the space between the pieces: it opens up on taller phones, and the photo takes the rest. */
+@media (max-width: 639px) {
+  .hero {
+    --gap: clamp(8px, 100svh * 0.04 - 12px, 24px);
+    --bars: calc(100lvh - 100svh);
+    display: flex;
+    min-height: calc(100svh - 68px + var(--bars));
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap);
+    padding-block: 8px calc(12px + var(--bars));
+    text-align: center;
+  }
+  .hero-status, .hero-actions { justify-content: center; }
+  .hero-status { transition: opacity 0.25s ease; }
+  /* two full lines, as large as the width allows */
+  .hero-title { margin-top: calc(var(--gap) * 0.6); font-size: clamp(24px, (100vw - 40px) / 11.3, 35px); }
+  .hero-text { margin-top: calc(var(--gap) * 0.6); font-size: clamp(14.5px, 3.95vw, 17px); line-height: 1.5; text-wrap: balance; }
+  .hero-actions { margin-top: var(--gap); }
+  .hero-place { margin-top: calc(var(--gap) * 0.6); line-height: 1.5; }
+  @media (max-width: 374px) { .hero-actions > * { font-size: 14px; } } /* keeps both on one row */
+  /* an open peek's link takes the status line's place, so it needs no empty line of its own */
+  .hero .peek-lines { height: 24px; margin: var(--gap) 0 calc(-24px - var(--gap)); z-index: 1; }
+  .hero:has(.peek[data-open]) .hero-status { opacity: 0; }
+}
+
 /* ── Hero photo: each skill opens a peek into the work ────────────────
    HeroPeek.tsx moves the lens itself. The ring, the skills and the line below follow with the transitions here. */
 .peek-coral { --peek: 190 62 28; }
@@ -734,7 +764,7 @@ html.dark.theme-automation,
 .dark .peek-green { --peek: 82 207 176; }
 .dark .peek-react { --peek: 97 218 251; }
 /* --d is the photo's width. The icons are centered on the ring, so the top one reaches half its height above it. */
-.peek { --d: clamp(148px, calc(100svh - 540px), 212px); }
+.peek { --d: clamp(96px, calc(76svh - 304px), 260px); }
 @media (min-width: 640px) { .peek { --d: clamp(200px, calc(100svh - 700px), 330px); } }
 /* on wide screens the photo ends exactly on the column's right edge, as far from the side as the headline is */
 @media (min-width: 1024px) { .peek { --d: min(clamp(340px, 24vw, 420px), 100svh - 300px); width: var(--d); margin-left: auto; } }
