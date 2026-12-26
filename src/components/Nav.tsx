@@ -115,7 +115,7 @@ export default function Nav() {
 
   return (
     <header className="sticky top-0 z-50 h-[68px] border-b border-line bg-canvas/90 backdrop-blur-md">
-      <nav className="page flex h-full items-center justify-between" aria-label="Primary">
+      <nav className="header-row flex h-full items-center justify-between" aria-label="Primary">
         <Link
           to="/"
           id="site-logo"
@@ -181,7 +181,7 @@ export default function Nav() {
             transition={{ duration: 0.3, ease: EASE }}
             className="border-b border-line bg-canvas md:hidden"
           >
-            <div className="page flex flex-col items-end py-2 text-right">
+            <div className="header-row flex flex-col items-end py-2 text-right">
               <button onClick={goToWork} className={`${linkBase} !px-0 text-ink`}>Work</button>
               <Link to="/about" className={`${linkBase} !px-0 text-ink`}>About</Link>
               <button onClick={openResume} className={`${linkBase} !px-0 text-ink`}>Resume ↗</button>
