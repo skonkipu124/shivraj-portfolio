@@ -2,7 +2,7 @@ import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from '
 import { ArrowDown, ArrowRight, LifeBuoy, ListChecks, MapPin, PenLine, Timer, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import portrait from '../assets/shivraj-portrait.webp'
+import HeroPeek from '../components/HeroPeek'
 import Page from '../components/Page'
 import ProofStrip from '../components/ProofStrip'
 import InViewVideo from '../components/InViewVideo'
@@ -401,24 +401,6 @@ function MobileStack() {
   )
 }
 
-/** Portrait in a circular cutout. */
-function HeroPortrait() {
-  return (
-    <figure className="relative mx-auto aspect-square w-full max-w-[420px]">
-      <div className="absolute inset-[6%] overflow-hidden rounded-full">
-        <img
-          src={portrait}
-          alt="Shivraj Konkipudi"
-          width={640}
-          height={640}
-          decoding="async"
-          className="h-full w-full rounded-full object-cover"
-        />
-      </div>
-    </figure>
-  )
-}
-
 export default function Home() {
   usePageMeta(undefined, 'Healthcare Product Engineer & UX/UI Designer. Three healthcare products, including an automation in daily use at four pharmacy locations.')
   const desktopStack = useMedia(DESKTOP_STACK)
@@ -453,9 +435,6 @@ export default function Home() {
             7+ years building human-centered interfaces, design systems and automated clinical workflows, with an M.Sc. in
             UX/UI &amp; Interaction Design.
           </p>
-          <p className="mt-3 text-[12.5px] font-medium text-muted sm:mt-4 sm:text-[15px]">
-            Clinical workflows · Design systems · <span className="whitespace-nowrap">React + TypeScript</span>
-          </p>
         </Reveal>
         <Reveal delay={0.18} className="mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 short:!mt-6 sm:mt-8 sm:gap-x-7">
           <button
@@ -489,8 +468,8 @@ export default function Home() {
         </Reveal>
         </div>
 
-        <Reveal delay={0.12} className="order-first mx-auto w-[clamp(132px,calc(100svh-492px),230px)] shrink-0 sm:w-[clamp(220px,calc(100svh-640px),400px)] lg:order-none lg:col-span-5 lg:w-full lg:max-w-[calc(100svh-190px)]">
-          <HeroPortrait />
+        <Reveal delay={0.12} className="order-first w-full shrink-0 lg:order-none lg:col-span-5">
+          <HeroPeek />
         </Reveal>
       </section>
       </div>
