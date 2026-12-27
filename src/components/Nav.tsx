@@ -20,11 +20,13 @@ function ActiveBar() {
 }
 
 function ThemeToggle() {
-  const { theme, toggle } = useTheme()
+  const { theme, toggle, prepare } = useTheme()
   const dark = theme === 'dark'
   return (
     <button
       onClick={toggle}
+      onPointerEnter={prepare}
+      onFocus={prepare}
       aria-label={dark ? 'Switch to day shift (light theme)' : 'Switch to night shift (dark theme)'}
       title={dark ? 'Day shift' : 'Night shift'}
       className="relative inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-line bg-surface text-ink transition-colors duration-200 hover:border-teal hover:text-teal"

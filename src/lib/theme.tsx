@@ -1,9 +1,14 @@
 import { useSyncExternalStore } from 'react'
+import { preloadScenes } from './scenes'
 
 export type Theme = 'light' | 'dark'
 /** Holds a manual pick only. With nothing stored, the site follows the device's light/dark setting. */
 const KEY = 'sk-theme-choice'
 const listeners = new Set<() => void>()
+const subscribe = (cb: () => void) => {
+  listeners.add(cb)
+  return () => listeners.delete(cb)
+}
 const query = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null
 
 function read(): Theme {
@@ -14,10 +19,11 @@ function systemTheme(): Theme {
   return query?.matches ? 'dark' : 'light'
 }
 
-function apply(next: Theme) {
+/** `fade` blends the colors; the switch (ThemeSky.tsx) swaps them out of sight instead. */
+function apply(next: Theme, fade: boolean) {
   const root = document.documentElement
-  if (root.classList.contains('dark') === (next === 'dark')) return
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (read() === next) return
+  if (fade && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     root.classList.add('theme-switching')
     window.setTimeout(() => root.classList.remove('theme-switching'), 500)
   }
@@ -25,8 +31,16 @@ function apply(next: Theme) {
   listeners.forEach((l) => l())
 }
 
-/** Shared theme store: the class on <html> is the source of truth (set before paint by index.html). */
+/** The theme being switched to, while a switch is in progress. */
+let current: Theme | null = null
+
+/**
+ * Shared theme store: the class on <html> is the source of truth (set before paint by index.html).
+ * Starts the transition, which calls `swapTheme` once the page is out of sight and `endSwitch` when it is back. Presses in between
+ * do nothing, so pressing quickly can't pile up switches.
+ */
 function setTheme(next: Theme) {
+  if (current) return
   try {
     // Picking what the device already uses goes back to following the device.
     if (next === systemTheme()) localStorage.removeItem(KEY)
@@ -34,8 +48,19 @@ function setTheme(next: Theme) {
   } catch {
     /* storage unavailable */
   }
-  apply(next)
+  preloadScenes(next)
+  current = next
+  listeners.forEach((l) => l())
 }
+
+export const swapTheme = (next: Theme) => apply(next, false)
+
+export function endSwitch() {
+  current = null
+  listeners.forEach((l) => l())
+}
+
+export const useThemeSwitch = () => useSyncExternalStore(subscribe, () => current, () => null)
 
 // When the device switches light/dark (e.g. iOS auto at sunset), follow it and drop any manual pick.
 query?.addEventListener('change', () => {
@@ -44,17 +69,15 @@ query?.addEventListener('change', () => {
   } catch {
     /* storage unavailable */
   }
-  apply(systemTheme())
+  apply(systemTheme(), true)
 })
 
 export function useTheme() {
   const theme = useSyncExternalStore(
-    (cb) => {
-      listeners.add(cb)
-      return () => listeners.delete(cb)
-    },
+    subscribe,
     read,
     () => 'light' as Theme,
   )
-  return { theme, toggle: () => setTheme(theme === 'dark' ? 'light' : 'dark') }
+  const other: Theme = theme === 'dark' ? 'light' : 'dark'
+  return { theme, toggle: () => setTheme(other), prepare: () => preloadScenes(other) }
 }

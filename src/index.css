@@ -721,6 +721,17 @@ html.dark.theme-automation,
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
+/* ── Light/dark switch: a soft sky over a ridge, in the site's own blues (see ThemeSky) ── */
+.theme-sky { position: fixed; inset: 0 0 auto; z-index: 90; height: 100lvh; overflow: hidden; }
+.theme-sky, .theme-sky [data-part] { will-change: transform, opacity; }
+.sky-light { background: linear-gradient(#FAFAFA, #EDF2FC 42%, #FBEFE3 74%); }
+.sky-dark { background: linear-gradient(#0B0C10, #101830 48%, #22335C 78%); }
+.sky-dusk { background: linear-gradient(#59658F, #9C97BC 42%, #E3BDB4 74%); }
+.sky-ridge { position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; }
+.sky-body { --size: clamp(92px, 13svh, 124px); position: absolute; left: calc(50% - var(--size) / 2); top: calc(36% - var(--size) / 2); width: var(--size); height: var(--size); overflow: visible; border-radius: 50%; }
+.sky-body-light { background: radial-gradient(closest-side, rgb(243 192 120 / 0.5) 60%, transparent); }
+.sky-body-dark { background: radial-gradient(closest-side, rgb(160 185 240 / 0.16), transparent); }
+
 /* ── Dark footer: one sky from the page's own background down to the lake (see NightSky) ── */
 .night-sky {
   background: linear-gradient(180deg, rgb(var(--c-canvas)) 0%, #0A101C 30%, #0B1624 62%, #0C1B2A 100%);

@@ -5,6 +5,7 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import CursorGlow from './components/CursorGlow'
 import StarField from './components/StarField'
+import ThemeSky from './components/ThemeSky'
 import LeafField from './components/LeafField'
 import { useTheme } from './lib/theme'
 import { ResumeProvider } from './components/ResumeModal'
@@ -41,6 +42,7 @@ export default function App() {
             <Nav />
             <PageTransition />
             <Footer />
+            <ThemeSky />
           </ResumeProvider>
         </Router>
       </MotionConfig>

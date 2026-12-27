@@ -1,16 +1,11 @@
 import { useInView } from 'framer-motion'
-import { lazy, useRef } from 'react'
+import { useRef } from 'react'
 import { Reveal } from '../lib/motion'
+import { AutumnScene, CapricornPoster, NightLakeScene, NightSky } from '../lib/scenes'
 import LazyScene from './LazyScene'
 import { useTheme } from '../lib/theme'
 import LocationLine from './LocationLine'
 import { ContactRow } from './ContactActions'
-
-// The drawings are a good share of the site's code and sit at the very bottom, so they load on the way down.
-const CapricornPoster = lazy(() => import('./CapricornPoster'))
-const AutumnScene = lazy(() => import('./AutumnScene'))
-const NightLakeScene = lazy(() => import('./NightLakeScene'))
-const NightSky = lazy(() => import('./NightSky'))
 
 export default function Footer() {
   const ref = useRef<HTMLElement>(null)

@@ -1,4 +1,11 @@
 import { Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
+import { sceneLoading } from '../lib/scenes'
+
+/** Shows nothing, but lets the light/dark switch know that a drawing is still on its way. */
+function Loading() {
+  useEffect(sceneLoading, [])
+  return null
+}
 
 /**
  * Holds a drawing's space on the page, then loads its code when the reader is about two screens away.
@@ -23,7 +30,7 @@ export default function LazyScene({ className, children }: { className: string; 
   }, [])
   return (
     <div ref={ref} className={className} aria-hidden>
-      {near && <Suspense fallback={null}>{children}</Suspense>}
+      {near && <Suspense fallback={<Loading />}>{children}</Suspense>}
     </div>
   )
 }
