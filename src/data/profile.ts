@@ -48,7 +48,7 @@ export const SKILLS: { title: string; items: string[]; note?: string }[] = [
   {
     title: 'Healthcare',
     items: ['Prior Authorizations', 'Claims & Audits', 'HIPAA-aware UX', 'PrimeRx, CoverMyMeds, Nimble'],
-    note: 'Also learning and applying HL7 FHIR R4, Da Vinci PAS, NCPDP D.0, and RxNorm in my AuthCare case study.',
+    note: 'Also learning HL7 FHIR R4, Da Vinci PAS, NCPDP D.0, and RxNorm.',
   },
 ]
 
