@@ -102,7 +102,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
         <section className="mt-7">
           <h3 className="label mb-2">Summary</h3>
           <p className="text-[15px]">
-            UX engineer and product designer for healthcare, with an M.Sc. in UX/UI &amp; Interaction Design and 7+ years of
+            UX engineer and product designer for healthcare, with an M.S. in UX/UI &amp; Interaction Design and 7+ years of
             experience in human-centered interfaces, design systems, and motion. Takes products from research and Figma to
             working software with agentic AI workflows, including an automation in daily use at four pharmacy locations.
           </p>
@@ -124,17 +124,10 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
           </ul>
         </section>
 
-        <section className="mt-7 grid gap-6 sm:grid-cols-2">
-          <div>
-            <h3 className="label mb-2">Education</h3>
-            <p className="font-semibold text-ink">M.Sc. UX/UI &amp; Interaction Design</p>
-            <p className="text-sm text-muted">Touro University · 2024</p>
-          </div>
-          <div>
-            <h3 className="label mb-2">Certification</h3>
-            <p className="font-semibold text-ink">Certified Pharmacy Technician</p>
-            <p className="text-sm text-muted">Clinical &amp; payer workflow knowledge</p>
-          </div>
+        <section className="mt-7">
+          <h3 className="label mb-2">Education</h3>
+          <p className="font-semibold text-ink">M.S. UX/UI &amp; Interaction Design</p>
+          <p className="text-sm text-muted">Touro University · 2024</p>
         </section>
 
         <section className="mt-7">

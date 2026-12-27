@@ -31,19 +31,24 @@ export const EXPERIENCE = [
   },
 ]
 
-/** Skills on the About page, design first. */
-export const SKILLS: { title: string; items: string[] }[] = [
+/** Tools and domains on the About page. */
+export const SKILLS: { title: string; items: string[]; note?: string }[] = [
   {
     title: 'Product & UX',
-    items: ['Information Architecture', 'Clinical Workflow Mapping', 'Design Systems', 'WCAG 2.1 AA Accessibility', 'Usability Testing'],
+    items: ['Workflow Mapping', 'Information Architecture', 'Design Systems', 'WCAG 2.1 AA', 'Usability Testing'],
   },
   {
-    title: 'Interaction & Prototyping',
+    title: 'Design & Motion',
     items: ['Figma', 'Framer', 'Rive', 'Lottie', 'Interactive State Prototyping'],
   },
   {
-    title: 'UX Engineering',
-    items: ['Agentic AI Workflows', 'React', 'TypeScript', 'Tailwind CSS', 'HTML/CSS', 'n8n Workflow Automation'],
+    title: 'Building & Automation',
+    items: ['n8n', 'Agentic AI Workflows', 'React', 'TypeScript', 'Tailwind CSS', 'HTML/CSS'],
+  },
+  {
+    title: 'Healthcare',
+    items: ['Prior Authorizations', 'Claims & Audits', 'HIPAA-aware UX', 'PrimeRx, CoverMyMeds, Nimble'],
+    note: 'Also learning and applying HL7 FHIR R4, Da Vinci PAS, NCPDP D.0, and RxNorm in my AuthCare case study.',
   },
 ]
 

@@ -34,7 +34,7 @@ import { useMedia } from '../lib/useMedia'
 import { usePageMeta } from '../lib/usePageMeta'
 
 const KPIS = [
-  { value: 'M.Sc. UX/UI', label: 'Interaction Design & HCI Graduate' },
+  { value: 'M.S. UX/UI', label: 'Interaction Design & HCI Graduate' },
   { value: '7+ Years', label: 'Product Design, UI Systems & Prototyping' },
   { value: '4 Locations', label: 'Multi-Site Healthcare Web & Ops Interfaces' },
   { value: 'End-to-End', label: 'UX Research, Figma Systems & React UI' },
@@ -426,14 +426,13 @@ export default function Home() {
         </Reveal>
         <Reveal delay={0.06}>
           <h1 className="hero-title max-w-[960px] font-bold sm:mt-6 leading-[1.06] short:!mt-4 sm:text-[52px] lg:text-[clamp(38px,7vh,54px)] xl:text-[clamp(40px,min(7.6vh,max(56px,3.35vw)),70px)]">
-            <span className="sm:hidden">I design and build calm products for healthcare.</span>
-            <span className="hidden sm:inline">I design and build calm, error-resistant products for healthcare.</span>
+            I design and build calm, error-resistant products for healthcare.
           </h1>
         </Reveal>
         <Reveal delay={0.12}>
           <p className="hero-text max-w-[62ch] short:!mt-4 short:!text-[16.5px] sm:mt-6 sm:text-[18px] sm:leading-[inherit]">
-            UX engineer and product designer with 7+ years in human-centered interfaces and design systems, and an M.Sc. in
-            UX/UI &amp; Interaction Design.
+            Product designer &amp; UX engineer · M.S. in UX/UI &amp; Interaction Design. 7+ years turning complex workflows into
+            simple, working software.
           </p>
         </Reveal>
         <Reveal delay={0.18} className="hero-actions flex flex-wrap items-center gap-x-3 gap-y-1 short:!mt-6 sm:mt-8 sm:gap-x-7">
