@@ -721,6 +721,34 @@ html.dark.theme-automation,
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
+/* ── Light/dark switch: the sky that covers the page while its colors change (see ThemeSky) ── */
+.theme-sky { position: fixed; inset: 0 0 auto; z-index: 90; height: 100lvh; overflow: hidden; }
+.theme-sky [data-part] { will-change: transform, opacity; }
+.sky-day { background: linear-gradient(#8CC8F0, #CFE9F5 48%, #FFF6DF 78%); }
+.sky-night { background: linear-gradient(#070A14, #0B1624 45%, #1D4058 80%); }
+.sky-dusk { background: linear-gradient(#33436F, #C9777A 42%, #F6A45F 62%, #FFD48A 78%); }
+.sky-cloud { position: absolute; fill: #fff; opacity: 0.85; }
+.sky-land { position: absolute; bottom: 0; left: 0; width: 100%; height: 42%; }
+/* sun and moon sit on opposite sides of a wheel whose middle is behind the hills; half a turn swaps them */
+.sky-wheel { --reach: 44svh; position: absolute; left: 50%; top: 80svh; width: 0; height: 0; }
+.sky-body {
+  --size: clamp(84px, 13svh, 132px);
+  position: absolute;
+  left: calc(var(--size) / -2);
+  top: calc(var(--size) / -2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  transform: translateY(calc(-1 * var(--reach)));
+}
+.sky-body-next { transform: rotate(180deg) translateY(calc(-1 * var(--reach))); }
+.sky-body-light { background: #FFD25E; box-shadow: 0 0 0 16px rgb(255 214 110 / 0.35), 0 0 0 38px rgb(255 224 150 / 0.2), 0 0 90px 30px rgb(255 226 150 / 0.5); }
+.sky-body-dark {
+  background: radial-gradient(circle at 34% 38%, #CFE2F1 0 11%, transparent 12%), radial-gradient(circle at 64% 60%, #CFE2F1 0 15%, transparent 16%),
+    radial-gradient(circle at 62% 26%, #D6E8F5 0 7%, transparent 8%), #F1F9FF;
+  box-shadow: 0 0 0 18px rgb(190 220 250 / 0.08), 0 0 80px 26px rgb(160 205 245 / 0.28);
+}
+
 /* ── Dark footer: one sky from the page's own background down to the lake (see NightSky) ── */
 .night-sky {
   background: linear-gradient(180deg, rgb(var(--c-canvas)) 0%, #0A101C 30%, #0B1624 62%, #0C1B2A 100%);
