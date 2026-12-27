@@ -217,7 +217,7 @@ export default function About() {
           <div className="about-float">
             <Reveal delay={0.1} className="about-panel card">
               <p className="label text-center">At a glance</p>
-              <div className="about-who flex items-center gap-4">
+              <div className="about-who flex items-center justify-center gap-4">
                 <img
                   src={portrait}
                   alt="Shivraj Konkipudi"
@@ -228,7 +228,7 @@ export default function About() {
                 />
                 <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
               </div>
-              <ContactRow className="about-links" />
+              <ContactRow className="about-links justify-center" />
               <dl className="about-facts border-t border-line">
                 {META.map((m) => (
                   <div key={m.k} data-fact={m.k} className="relative pl-[30px]">
