@@ -107,7 +107,7 @@ export default function Nav() {
     setMenuPath(() => ((typeof open === 'function' ? open(menuOpen) : open) ? pathname : null))
 
   return (
-    <header className="sticky top-0 z-50 h-[68px] border-b border-line bg-canvas/90 backdrop-blur-md">
+    <header id="site-header" className="sticky top-0 z-50 h-[68px] border-b border-line bg-canvas/90 backdrop-blur-md">
       <nav className="header-row flex h-full items-center justify-between" aria-label="Primary">
         <Link
           to="/"
