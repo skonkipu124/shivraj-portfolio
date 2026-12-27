@@ -3,6 +3,7 @@ import n8n from '../../assets/pharmacy/n8n.webp'
 import nimble from '../../assets/pharmacy/nimble.webp'
 import slip from '../../assets/pharmacy/slip.webp'
 import { Reveal } from '../../lib/motion'
+import ZoomImage from '../ZoomImage'
 
 const SCREENS = [
   {
@@ -39,9 +40,9 @@ export default function StaffScreens() {
         {SCREENS.map((s, i) => (
           <li key={s.title}>
             <Reveal delay={(i % 2) * 0.06}>
-              <a href={s.src} target="_blank" rel="noreferrer" aria-label={`Open full size: ${s.title}`} className="block overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal">
+              <ZoomImage src={s.src} alt={s.alt} title={s.title} width={1600} height={1000} className="w-full overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal">
                 <img src={s.src} alt={s.alt} width={1600} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" />
-              </a>
+              </ZoomImage>
               <h3 className="mt-3 text-[17px] font-semibold">
                 {i + 1}. {s.title}
               </h3>

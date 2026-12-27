@@ -2,6 +2,7 @@ import { Check, X } from 'lucide-react'
 import { IDEAS, type Idea } from '../../data/authcare'
 import { Reveal } from '../../lib/motion'
 import Fold from '../case/Fold'
+import ZoomImage from '../ZoomImage'
 import SwipeRow, { SWIPE_ITEM } from './SwipeRow'
 
 /** Design questions, each answered by comparing real screens. The first shows its options; the others show the choice and fold the rest. */
@@ -44,15 +45,15 @@ function Option({ o, size }: { o: Idea['options'][number]; size: Idea['size'] })
   const Icon = o.chosen ? Check : X
   return (
     <>
-      <a
-        href={o.image}
-        target="_blank"
-        rel="noreferrer"
-        aria-label={`Open full size: ${o.name}`}
-        className={`block overflow-hidden rounded-2xl border transition-colors hover:border-teal ${o.chosen ? 'border-teal ring-1 ring-teal' : 'border-line'}`}
+      <ZoomImage
+        src={o.image}
+        alt={o.alt}
+        title={o.name}
+        {...size}
+        className={`w-full overflow-hidden rounded-2xl border transition-colors hover:border-teal ${o.chosen ? 'border-teal ring-1 ring-teal' : 'border-line'}`}
       >
         <img src={o.image} alt={o.alt} {...size} loading="lazy" decoding="async" className="block h-auto w-full" />
-      </a>
+      </ZoomImage>
       <div className="mt-3">
         <h5 className="text-[17px] font-semibold">{o.name}</h5>
         <span className={`inline-flex items-center gap-1 text-[13.5px] font-semibold ${o.chosen ? 'text-teal' : 'text-muted'}`}>

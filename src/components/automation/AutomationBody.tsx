@@ -6,11 +6,15 @@ import type { CaseStudy } from '../../data/cases'
 import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead } from '../case/CaseParts'
 import KeyDecisions from '../case/KeyDecisions'
+import ZoomImage from '../ZoomImage'
 import AutomationSystem from './AutomationSystem'
 import CourierButtonDemo from './CourierButtonDemo'
 import ReceiptParser from './ReceiptParser'
 import StaffScreens from './StaffScreens'
 import WorkflowCanvas from './WorkflowCanvas'
+
+const CANVAS_ALT =
+  'Screenshot of the n8n canvas: four rows of connected steps, with 28 steps in the first row, 13 in the second, 4 in the third and 2 in the last.'
 
 export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
@@ -111,17 +115,17 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
           </p>
           {/* Phones: keep the wide canvas readable and let it scroll sideways inside its frame. */}
           <div className="overflow-x-auto rounded-2xl border border-[#34363F] bg-[#171717]">
-            <a href={realCanvas} target="_blank" rel="noreferrer" aria-label="Open full size: the real n8n workflow" className="block w-[1100px] p-3 lg:w-auto">
+            <ZoomImage src={realCanvas} alt={CANVAS_ALT} title="The real n8n workflow" width={1848} height={456} className="w-[1100px] p-3 lg:w-full">
               <img
                 src={realCanvas}
-                alt="Screenshot of the n8n canvas: four rows of connected steps, with 28 steps in the first row, 13 in the second, 4 in the third and 2 in the last."
+                alt={CANVAS_ALT}
                 width={1848}
                 height={456}
                 loading="lazy"
                 decoding="async"
                 className="block h-auto w-full"
               />
-            </a>
+            </ZoomImage>
           </div>
           <p className="mt-3 text-[13.5px] text-muted">
             <span className="lg:hidden">Swipe sideways to see it all. </span>A real screenshot with no patient data. Private details are covered. Select it to open it full size.

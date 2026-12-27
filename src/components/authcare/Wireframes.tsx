@@ -1,5 +1,6 @@
 import { Reveal } from '../../lib/motion'
 import Fold from '../case/Fold'
+import ZoomImage from '../ZoomImage'
 import SwipeRow, { SWIPE_ITEM } from './SwipeRow'
 import columns from '../../assets/authcare/wireframes/intake-chart-request.jpg'
 import oneSide from '../../assets/authcare/wireframes/one-side-at-a-time.jpg'
@@ -58,9 +59,9 @@ function Row({ frames, label }: { frames: typeof FRAMES; label: string }) {
       {frames.map((f, i) => (
         <li key={f.title} className={SWIPE_ITEM}>
           <Reveal delay={(i % 3) * 0.06}>
-            <div className="rounded-2xl border border-neutral-200 bg-white p-2">
+            <ZoomImage src={f.image} alt={f.alt} title={f.title} width={1600} height={1000} className="w-full rounded-2xl border border-neutral-200 bg-white p-2 transition-colors hover:border-teal">
               <img src={f.image} alt={f.alt} width={1600} height={1000} loading="lazy" decoding="async" className="block h-auto w-full" />
-            </div>
+            </ZoomImage>
             <h4 className="mt-3 text-[17px] font-semibold">{f.title}</h4>
             <p className="mt-0.5 text-[15px]">{f.note}</p>
           </Reveal>
