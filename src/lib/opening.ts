@@ -1,5 +1,8 @@
-/** Longest the opening screen waits for the fonts, how long the name glides to the header, and the fades (ms). */
-const FONT_WAIT = 300
+import { cover } from './cover'
+import { pageReady } from './ready'
+import { wait } from './wait'
+
+/** How long the name glides to the header, and the fades (ms). */
 const GLIDE = 800
 const LAND_FADE = 150
 const FADE = 400
@@ -11,8 +14,6 @@ const SETTLE = 250
 const TRAIL = 10
 const TRAIL_STEP = 1.5
 const TRAIL_OPACITY = 0.14
-/** The two index.html fetches early; the small code labels can arrive later. */
-const MAIN_FONTS = ['16px "Inter Variable"', '700 16px "Plus Jakarta Sans Variable"']
 
 /**
  * The drawn name in index.html is the header logo's text as outlines: its size, left edge and baseline in the
@@ -22,26 +23,7 @@ const MAIN_FONTS = ['16px "Inter Variable"', '700 16px "Plus Jakarta Sans Variab
 const NAME = { width: 796, fontSize: 100, left: 0, baseline: 80, ascent: 1.038 }
 
 let done = false
-let open = () => {}
-const opened = new Promise<void>((r) => {
-  open = r
-})
-
-/**
- * Runs `fn` once the opening screen has gone, or right away if there is none. For downloads and other work the page
- * can start a moment later, because anything heavy during the glide makes it stutter. Returns a cancel function.
- */
-export function afterOpening(fn: () => void) {
-  if (!document.getElementById('opening')) {
-    fn()
-    return () => {}
-  }
-  let live = true
-  opened.then(() => live && fn())
-  return () => {
-    live = false
-  }
-}
+const uncover = document.getElementById('opening') ? cover() : () => {}
 
 /** Resolves when the browser is idle, or after `ms`. Safari has no requestIdleCallback, so it waits two frames. */
 const idle = (ms: number) =>
@@ -75,28 +57,27 @@ function overLogo(svg: SVGSVGElement, logo: HTMLElement) {
 }
 
 /**
- * Ends the opening screen that index.html shows while the site loads. Once the main fonts are here and the name has
- * finished drawing (1.2s in index.css), the name glides to the top left and becomes the header logo as the page
- * appears behind it, a little over 2 seconds in all. With reduced motion the screen only fades out.
+ * Ends the opening screen that index.html shows while the site loads. It stays until the page is
+ * really there (lib/ready.ts) and the name has finished drawing (1.2s in index.css). Then the name glides to the top left and becomes the header logo as the page
+ * appears behind it. With reduced motion the screen only fades out.
  */
 export function finishOpening() {
   if (done) return
   done = true
   const el = document.getElementById('opening')
-  if (!el) return open()
-  const wait = (ms: number) => new Promise((r) => window.setTimeout(r, ms))
+  if (!el) return uncover()
   const end = () => {
     const logo = document.getElementById('site-logo')
     if (logo) logo.style.opacity = ''
     el.remove()
-    open()
+    uncover()
   }
-  const limit = window.setTimeout(end, LIMIT)
   const svg = el.querySelector('svg')
   const drawing = svg?.getAnimations()[0]
   const drawn = drawing?.finished.catch(() => {})
-  const fonts = Promise.all(MAIN_FONTS.map((f) => document.fonts.load(f))).catch(() => {})
-  Promise.all([drawn, Promise.race([fonts, wait(FONT_WAIT)])]).then(async () => {
+  pageReady(0, drawn).then(async () => {
+    const limit = window.setTimeout(end, LIMIT)
+    await drawn
     if (drawing) await idle(SETTLE)
     const logo = document.getElementById('site-logo')
     if (svg && logo && drawing) {

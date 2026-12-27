@@ -1,13 +1,14 @@
 import { useReducedMotion } from 'framer-motion'
 import { Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { afterOpening } from '../lib/opening'
+import { afterCover } from '../lib/cover'
 import { isPaused, onPauseChange } from '../lib/pause'
 
 /**
  * Muted looping video that starts from the beginning the first time it is half on screen,
- * pauses while scrolled away or with the header's pause button, and resumes when it comes back. The video and its poster only start
- * downloading once it is close to the screen and the opening screen has gone, so it does not slow down the first page load.
+ * pauses while scrolled away or with the header's pause button, and resumes when it comes back. The video
+ * only starts downloading once it is close to the screen and nothing hides the page any more. Until then the poster, its
+ * first frame, stands in for it (lib/ready.ts waits for that one).
  *
  * With reduced motion it never plays by itself and shows `still` if there is one, otherwise the poster.
  *
@@ -22,7 +23,6 @@ export default function InViewVideo({ src, poster, still, label, className = '' 
   const ref = useRef<HTMLVideoElement>(null)
   const reduce = useReducedMotion()
   const [blocked, setBlocked] = useState(false)
-  const [near, setNear] = useState(false)
 
   useEffect(() => {
     const v = ref.current
@@ -71,7 +71,6 @@ export default function InViewVideo({ src, poster, still, label, className = '' 
     const nearby = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return
-        setNear(true)
         ensureLoaded()
         nearby.disconnect()
       },
@@ -89,7 +88,7 @@ export default function InViewVideo({ src, poster, still, label, className = '' 
       else v.pause()
     }
     const offPause = reduce ? () => {} : onPauseChange(update)
-    const cancel = afterOpening(() => {
+    const cancel = afterCover(() => {
       nearby.observe(v)
       if (!reduce) io.observe(v)
     })
@@ -104,7 +103,7 @@ export default function InViewVideo({ src, poster, still, label, className = '' 
 
   return (
     <>
-      <video ref={ref} src={src} poster={near ? (reduce && still) || poster : undefined} className={className} muted loop playsInline preload="none" aria-label={label} />
+      <video ref={ref} src={src} poster={(reduce && still) || poster} className={className} muted loop playsInline preload="none" aria-label={label} />
       {blocked && (
         <button
           type="button"

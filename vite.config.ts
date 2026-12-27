@@ -11,7 +11,7 @@ const PAGE_ENTRIES: Record<string, string[]> = {
 }
 
 /**
- * Lets the browser fetch the main fonts, and the code of the page being opened, along with the main script
+ * Lets the browser fetch the main fonts, the portrait, and the code of the page being opened, along with the main script
  * instead of finding out about them only after that script has run.
  */
 function earlyHints(): Plugin {
@@ -41,7 +41,10 @@ function earlyHints(): Plugin {
             return [path, [...names.reduce((seen, n) => withImports(n, seen), new Set<string>())].map((n) => `/${n}`)]
           }),
         )
-        const fonts = files.filter((f) => /(inter|plus-jakarta-sans)-latin-wght.*\.woff2$/.test(f.fileName))
+        // Shiv's photo is on the first screen of these pages, and the opening screen waits for it
+        const portrait = files.find((f) => /shivraj-portrait.*\.webp$/.test(f.fileName))
+        if (!portrait) throw new Error('early-hints: the portrait was not built')
+        const fonts = files.filter((f) => /(inter|plus-jakarta-sans|jetbrains-mono)-latin-wght.*\.woff2$/.test(f.fileName))
         return [
           ...fonts.map(
             (f): HtmlTagDescriptor => ({
@@ -52,7 +55,7 @@ function earlyHints(): Plugin {
           ),
           {
             tag: 'script',
-            children: `(${JSON.stringify(pages)}[location.pathname.replace(/\\/+$/,'')]||[]).forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)})`,
+            children: `var p=location.pathname.replace(/\\/+$/,'');if(p===''||p==='/about'){var i=document.createElement('link');i.rel='preload';i.as='image';i.href='/${portrait.fileName}';document.head.appendChild(i)}(${JSON.stringify(pages)}[p]||[]).forEach(function(h){var l=document.createElement('link');l.rel='modulepreload';l.href=h;document.head.appendChild(l)})`,
             injectTo: 'head',
           },
         ]

@@ -9,7 +9,7 @@ import systemsClip from '../assets/peek/design-systems.mp4'
 import systemsStill from '../assets/peek/design-systems.jpg'
 import reactClip from '../assets/peek/react-app.mp4'
 import reactStill from '../assets/peek/react-app.jpg'
-import { afterOpening } from '../lib/opening'
+import { afterCover } from '../lib/cover'
 import { stepLenses, type Lens } from '../lib/lens'
 import { isPaused } from '../lib/pause'
 import { useEscape } from '../lib/useEscape'
@@ -170,7 +170,7 @@ export default function HeroPeek() {
     let hint = 0
     let end = 0
     const start = () => {
-      cancel = afterOpening(() => {
+      cancel = afterCover(() => {
         idle = window.setTimeout(() => PEEKS.forEach((_, i) => load(i)), 500)
       })
       if (reduce || sessionStorage.getItem(HINT_KEY)) return

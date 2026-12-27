@@ -42,7 +42,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
   }, [sections])
 
   return (
-    <div className="sticky top-[68px] z-40 mt-10 border-y border-line bg-canvas/95 backdrop-blur-md">
+    <div className="sticky top-[68px] z-40 mt-10 border-y border-line bg-canvas/[0.97]">
       <div className="page flex items-center">
       <Link
         to="/"
