@@ -13,7 +13,7 @@
   --c-subtle: 243 244 246;      /* #F3F4F6 */
   --c-ink: 17 24 39;            /* #111827 */
   --c-body: 75 85 99;           /* #4B5563 */
-  --c-muted: 107 114 128;       /* #6B7280 */
+  --c-muted: 92 98 110;         /* #5C626E: 4.5:1 or more on every light background, the pointer light included */
   --c-teal: 47 86 214;          /* #2F56D6 deep periwinkle blue, pairs with dark #7AA2FF */
   --c-teal-hover: 36 67 176;     /* #2443B0 */
   --c-teal-tint: 239 243 255;   /* #EFF3FF */
@@ -29,8 +29,8 @@
   color-scheme: light;
 
   /* Pointer light (CursorGlow): the page's accent, kept pale so body text stays readable */
-  --glow-a: rgb(var(--c-teal) / 0.2);
-  --glow-b: rgb(var(--c-teal) / 0.09);
+  --glow-a: rgb(var(--c-teal) / 0.13);
+  --glow-b: rgb(var(--c-teal) / 0.06);
 
   /* Room left on screen under the sticky header (68px) and the case study section bar (50px).
      Pictures, players and demos size themselves to this so their controls stay in view. */
@@ -48,7 +48,7 @@
   --c-subtle: 29 30 37;
   --c-ink: 236 238 245;         /* #ECEEF5 */
   --c-body: 172 177 192;        /* #ACB1C0 */
-  --c-muted: 130 136 152;       /* #828898 */
+  --c-muted: 142 148 164;       /* #8E94A4 */
   --c-teal: 122 162 255;        /* #7AA2FF accent blue */
   --c-teal-hover: 162 191 255;  /* #A2BFFF */
   --c-teal-tint: 21 29 58;      /* #151D3A */
@@ -87,6 +87,10 @@
       color 450ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1) !important;
   }
 }
+
+/* The header's pause button (lib/pause.ts): loops stop where they are. The pulse around a dot would freeze as a ring, so it goes. */
+.motion-paused :is(.canopy-sway, .canopy-bob, .arrow-nudge, .work-glow, .footer-sweep, .sky-twinkle, .flow-line, .icon-loop) { animation-play-state: paused !important; }
+.motion-paused .animate-ping { display: none; }
 
 /* ── Dark edition lighting ───────────────────────────────── */
 .dark body {
@@ -190,7 +194,7 @@ html.theme-enlighten,
   --c-subtle: 243 237 250;      /* #F3EDFA */
   --c-ink: 30 18 48;            /* #1E1230 deep plum */
   --c-body: 79 67 99;           /* #4F4363 */
-  --c-muted: 117 104 138;       /* #75688A */
+  --c-muted: 102 91 121;        /* #665B79 */
 }
 html.dark.theme-enlighten,
 .dark #site-header.accent-enlighten {
@@ -233,7 +237,7 @@ html.theme-automation,
   --c-subtle: 248 240 235;      /* #F8F0EB */
   --c-ink: 38 24 19;            /* #261813 */
   --c-body: 90 73 66;           /* #5A4942 */
-  --c-muted: 120 99 90;         /* #78635A */
+  --c-muted: 112 92 84;         /* #705C54 */
   --c-danger: 159 18 57;        /* rose, so errors stay apart from the coral */
 }
 html.dark.theme-automation,
@@ -268,7 +272,7 @@ html.theme-authcare,
   --c-subtle: 236 244 240;      /* #ECF4F0 */
   --c-ink: 16 32 28;            /* #10201C */
   --c-body: 66 84 78;           /* #42544E */
-  --c-muted: 94 112 105;        /* #5E7069 */
+  --c-muted: 85 101 95;         /* #55655F */
 }
 html.dark.theme-authcare,
 .dark #site-header.accent-authcare {
@@ -300,7 +304,7 @@ html.theme-authcare.dark body {
 }
 html.theme-authcare,
 .accent-authcare {
-  --c-teal: 22 118 98;          /* #167662 sea green */
+  --c-teal: 21 113 94;          /* #15715E sea green */
   --c-teal-hover: 16 92 76;     /* #105C4C */
   --c-teal-tint: 231 246 240;   /* #E7F6F0 */
   --c-teal-line: 190 226 213;   /* #BEE2D5 */
@@ -332,7 +336,7 @@ html.dark.theme-enlighten,
 }
 html.theme-automation,
 .accent-automation {
-  --c-teal: 190 62 28;          /* #BE3E1C burnt coral */
+  --c-teal: 180 58 26;          /* #B43A1A burnt coral */
   --c-teal-hover: 156 48 20;    /* #9C3014 */
   --c-teal-tint: 255 241 236;   /* #FFF1EC */
   --c-teal-line: 255 216 203;   /* #FFD8CB */
@@ -498,15 +502,15 @@ html.dark.theme-automation,
   .about-aside { margin-top: -48px; }
   .about-float { position: sticky; top: 68px; display: flex; height: calc(100svh - 68px); align-items: center; }
 }
-/* On laptops the panel closes up so every row still fits; in shorter windows it leaves out one the text also covers.
+/* On laptops the panel closes up, and in shorter windows a little more, so every row still fits.
    Below 1200px the rows wrap onto more lines, so each step comes sooner. */
 @media (min-width: 1024px) and (min-height: 560px) and (max-height: 739px), (min-width: 1024px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 779px) {
   .about-panel { --gap: 14px; --photo: 72px; }
   .about-name { font-size: 19px; }
 }
 @media (min-width: 1024px) and (min-height: 560px) and (max-height: 665px), (min-width: 1024px) and (max-width: 1199px) and (min-height: 560px) and (max-height: 689px) {
-  .about-panel { --gap: 11px; --photo: 56px; }
-  .about-facts [data-fact='Domain Fluency'] { display: none; }
+  .about-panel { --gap: 6px; --photo: 44px; }
+  .about-name { font-size: 18px; }
 }
 /* Phones: stacked work cards shrink and dim as the next card slides over them.
    Driven by page scroll on the compositor; the range per card is set from JS. */

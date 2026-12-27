@@ -18,7 +18,7 @@ export default function CycleIcon({ size = 24 }: { size?: number }) {
   return (
     <span
       ref={ref}
-      className="inline-flex"
+      className="icon-loop inline-flex"
       style={
         reduce
           ? undefined

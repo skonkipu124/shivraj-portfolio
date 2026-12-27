@@ -30,6 +30,8 @@ export default function Page({ children }: { children: ReactNode }) {
   return (
     <m.main
       id="main"
+      tabIndex={-1} // so focus can be put here (PageAnnouncer)
+      className="outline-none"
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, ease: EASE }}

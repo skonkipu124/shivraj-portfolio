@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { COLORS, leafPath, type Shape } from '../lib/leaves'
+import { motionNow, isPaused, onPauseChange } from '../lib/pause'
 
 /**
  * Light-mode counterpart to the night sky: a handful of autumn leaves drifting down the page.
  * Each leaf sways side to side as it falls, slowly turns, and tumbles (flips over) like a real
  * leaf catching the air. Kept sparse and soft so it stays in the background.
  *
- * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
+ * One fixed <canvas> behind everything. Runs at ~30fps, stops while the tab is hidden or motion is paused (lib/pause.ts),
  * and draws a still scatter of leaves when the user prefers reduced motion.
  */
 
@@ -119,7 +120,7 @@ export default function LeafField() {
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       if (reseed) seed()
-      draw(performance.now())
+      draw(motionNow())
     }
 
     resize()
@@ -130,10 +131,11 @@ export default function LeafField() {
     }
 
     let raf = 0
-    let last = performance.now()
+    let last = motionNow()
     let lastDraw = 0
-    const loop = (now: number) => {
+    const loop = (ms: number) => {
       raf = requestAnimationFrame(loop)
+      const now = motionNow(ms)
       if (now - lastDraw < 33) return
       const dt = Math.min(0.1, (now - last) / 1000)
       last = now
@@ -147,19 +149,21 @@ export default function LeafField() {
       draw(now)
     }
 
-    const onVisibility = () => {
+    const start = () => {
       cancelAnimationFrame(raf)
-      if (document.hidden) return
-      last = performance.now()
+      if (document.hidden || isPaused()) return
+      last = motionNow()
       raf = requestAnimationFrame(loop)
     }
-    document.addEventListener('visibilitychange', onVisibility)
-    raf = requestAnimationFrame(loop)
+    document.addEventListener('visibilitychange', start)
+    const offPause = onPauseChange(start)
+    start()
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
-      document.removeEventListener('visibilitychange', onVisibility)
+      document.removeEventListener('visibilitychange', start)
+      offPause()
     }
   }, [])
 

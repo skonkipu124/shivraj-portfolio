@@ -1,12 +1,14 @@
 import { AnimatePresence, m } from 'framer-motion'
-import { ArrowDown, Check, Copy, Menu, Moon, Sun, X } from 'lucide-react'
+import { ArrowDown, Check, Copy, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { pageAccent } from '../data/cases'
 import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
+import { togglePause, usePaused } from '../lib/pause'
 import { useTheme } from '../lib/theme'
+import { useMedia } from '../lib/useMedia'
 import { useResume } from './ResumeModal'
 import HeaderCanopy from './HeaderCanopy'
 import SlidingMark from './SlidingMark'
@@ -49,12 +51,48 @@ function ThemeToggle() {
   )
 }
 
+/** Nothing moves by itself for people whose device asks for less motion, so they get no pause button. */
+const MOVES = '(prefers-reduced-motion: no-preference)'
+
+/** Pauses everything that moves by itself (lib/pause.ts). The narrowest phones get it as a line in the menu instead. */
+function PauseToggle({ className = '' }: { className?: string }) {
+  const paused = usePaused()
+  if (!useMedia(MOVES)) return null
+  const Icon = paused ? Play : Pause
+  return (
+    <button
+      type="button"
+      onClick={togglePause}
+      aria-label={paused ? 'Play background motion' : 'Pause background motion'}
+      title={paused ? 'Play motion' : 'Pause motion'}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors duration-200 hover:border-teal hover:text-teal ${className}`}
+    >
+      <Icon size={16} aria-hidden />
+    </button>
+  )
+}
+
+function PauseMenuItem() {
+  const paused = usePaused()
+  if (!useMedia(MOVES)) return null
+  return (
+    <button type="button" onClick={togglePause} className={`${linkBase} !px-0 text-ink min-[360px]:hidden`}>
+      {paused ? 'Play motion' : 'Pause motion'}
+    </button>
+  )
+}
+
 function ContactPopover({ onClose }: { onClose: () => void }) {
   const { copied, copy } = useCopy()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const onDoc = (e: MouseEvent) => !ref.current?.parentElement?.contains(e.target as Node) && onClose()
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      const box = ref.current
+      if (box?.contains(document.activeElement)) box.parentElement?.querySelector('button')?.focus()
+      onClose()
+    }
     document.addEventListener('mousedown', onDoc)
     document.addEventListener('keydown', onKey)
     return () => {
@@ -141,7 +179,8 @@ export default function Nav() {
           <button onClick={openResume} className={`${linkBase} text-body hover:text-ink`}>
             Resume <span aria-hidden className="ml-1">↗</span>
           </button>
-          <div className="ml-1">
+          <div className="ml-1 flex gap-1.5">
+            <PauseToggle />
             <ThemeToggle />
           </div>
           <div className="relative ml-2">
@@ -157,6 +196,7 @@ export default function Nav() {
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
+        <PauseToggle className="max-[359px]:hidden" />
         <ThemeToggle />
         <button
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink md:hidden"
@@ -182,6 +222,7 @@ export default function Nav() {
               <Link to="/" state={HOME_STATE} onClick={() => setMenuOpen(false)} className={`${linkBase} !px-0 text-ink`}>Home</Link>
               <Link to="/about" className={`${linkBase} !px-0 text-ink`}>About</Link>
               <button onClick={openResume} className={`${linkBase} !px-0 text-ink`}>Resume ↗</button>
+              <PauseMenuItem />
               <button
                 onClick={() => {
                   setMenuOpen(false)

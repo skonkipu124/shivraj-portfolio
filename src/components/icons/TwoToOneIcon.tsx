@@ -1,5 +1,6 @@
 import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { usePaused } from '../../lib/pause'
 
 /** Seconds for each beat of the loop. */
 const BEATS = {
@@ -182,14 +183,15 @@ function Laptop() {
 export default function TwoToOneIcon({ size = 24 }: { size?: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { margin: '-20px' })
+  const paused = usePaused()
   const reduce = !!useReducedMotion()
 
   useEffect(() => {
     const svg = ref.current
     if (!svg || reduce) return
-    if (inView) svg.unpauseAnimations()
+    if (inView && !paused) svg.unpauseAnimations()
     else svg.pauseAnimations()
-  }, [inView, reduce])
+  }, [inView, paused, reduce])
 
   return (
     <svg

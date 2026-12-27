@@ -11,6 +11,8 @@ import reactClip from '../assets/peek/react-app.mp4'
 import reactStill from '../assets/peek/react-app.jpg'
 import { afterOpening } from '../lib/opening'
 import { stepLenses, type Lens } from '../lib/lens'
+import { isPaused } from '../lib/pause'
+import { useEscape } from '../lib/useEscape'
 
 /** `at` is where the skill's icon sits on the ring, in degrees clockwise from the top. */
 const PEEKS = [
@@ -153,6 +155,9 @@ export default function HeroPeek() {
     [load, reduce, run],
   )
 
+  // works for a peek opened with the pointer too, wherever the keyboard is
+  useEscape(active !== null, useCallback(() => void show(null), [show]))
+
   const later = (i: number | null, ms: number) => {
     window.clearTimeout(timer.current)
     timer.current = window.setTimeout(() => show(i), ms)
@@ -171,7 +176,7 @@ export default function HeroPeek() {
       if (reduce || sessionStorage.getItem(HINT_KEY)) return
       hint = window.setTimeout(() => {
         const box = root.current?.getBoundingClientRect()
-        if (used.current || document.hidden || !box || box.top < 0 || box.bottom > window.innerHeight + 40) return
+        if (used.current || document.hidden || isPaused() || !box || box.top < 0 || box.bottom > window.innerHeight + 40) return
         sessionStorage.setItem(HINT_KEY, '1')
         show(0)
         end = window.setTimeout(() => !used.current && show(null), HINT_FOR)
@@ -224,7 +229,6 @@ export default function HeroPeek() {
       }}
       onPointerLeave={(ev) => ev.pointerType !== 'touch' && later(null, CLOSE_AFTER)}
       onBlur={(ev) => !ev.currentTarget.contains(ev.relatedTarget) && !touched.current && later(null, CLOSE_AFTER)}
-      onKeyDown={(ev) => ev.key === 'Escape' && show(null)}
     >
       <div className="peek-photo relative mx-auto aspect-square">
         <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full overflow-visible" fill="none" aria-hidden>

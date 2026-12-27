@@ -1,5 +1,6 @@
 import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { usePaused } from '../../lib/pause'
 
 /**
  * Seconds per week: the page rests; it swings down from one top corner as the perforation
@@ -169,14 +170,15 @@ function Digit({ week }: { week: number }) {
 export default function FlipCalendarIcon({ size = 24 }: { size?: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { margin: '-20px' })
+  const paused = usePaused()
   const reduce = useReducedMotion()
 
   useEffect(() => {
     const svg = ref.current
     if (!svg || reduce) return
-    if (inView) svg.unpauseAnimations()
+    if (inView && !paused) svg.unpauseAnimations()
     else svg.pauseAnimations()
-  }, [inView, reduce])
+  }, [inView, paused, reduce])
 
   const weeks = Array.from({ length: WEEKS }, (_, w) => w)
 

@@ -99,7 +99,7 @@ export function SearchBox({ label }: { label: string }) {
   return (
     <span className="flex h-10 items-center gap-2 rounded-md border bg-white px-2.5 focus-within:outline focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-[#154665]" style={{ borderColor: '#7D7E78' }}>
       <Search size={15} className="shrink-0" style={{ color: t.text2 }} aria-hidden />
-      <input aria-label={label} placeholder={label} className="min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#62666D] sm:text-[14px]" style={{ color: t.text }} />
+      <input aria-label={label} placeholder={label} className="w-full min-w-0 flex-1 bg-transparent text-[16px] outline-none placeholder:text-[#62666D] sm:text-[14px]" style={{ color: t.text }} />
     </span>
   )
 }

@@ -39,7 +39,7 @@ export default function ReceiptParser() {
         ))}
       </div>
 
-      <div className="mt-5 grid gap-5 short:!mt-3 lg:grid-cols-2">
+      <div className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-5 short:!mt-3 lg:grid-cols-2">
         <div className="rounded-xl border border-line bg-surface p-5 text-[13.5px] leading-relaxed text-body">
           <div className="flex flex-wrap justify-between gap-4">
             <div>
@@ -66,7 +66,7 @@ export default function ReceiptParser() {
               <p>{mark('city', 'ROCKVILLE, MD 20850')}</p>
             </div>
           </div>
-          <div className="mt-5 grid grid-cols-[auto_1fr_auto] gap-x-5 border-y border-line py-2.5">
+          <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)_auto] gap-x-5 [overflow-wrap:anywhere] border-y border-line py-2.5">
             <span className="font-semibold text-ink">Prescription #</span>
             <span className="font-semibold text-ink">Dispensed medication</span>
             <span className="font-semibold text-ink">Fill #</span>
@@ -98,8 +98,8 @@ export default function ReceiptParser() {
                       active === f.id ? 'bg-teal-tint' : ''
                     }`}
                   >
-                    <span className="text-muted">{f.column}</span>
-                    <span className="font-mono text-[13px] text-ink">{f.value}</span>
+                    <span className="min-w-0 text-muted [overflow-wrap:anywhere]">{f.column}</span>
+                    <span className="min-w-0 font-mono text-[13px] text-ink [overflow-wrap:anywhere]">{f.value}</span>
                   </button>
                 </li>
               ))}

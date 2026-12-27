@@ -272,7 +272,7 @@ function MobileWorkCard({ slug }: { slug: Slug }) {
           </span>
           <h3 className="text-[20px] font-bold leading-[1.2] [@media(max-height:700px)]:text-[18px] [@media(max-width:359px)]:text-[17px]">{short.title}</h3>
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[13px] leading-[1.3] [@media(max-width:359px)]:text-[12px]">
-            <span className="font-medium text-muted" aria-label={`Role: ${short.role}`}>{short.role}</span>
+            <span className="font-medium text-muted"><span className="sr-only">Role: </span>{short.role}</span>
             <span className="h-1 w-1 shrink-0 rounded-full bg-line-strong" aria-hidden />
             <span className="shrink-0 rounded-full bg-teal-tint px-2 py-0.5 font-mono text-[10.5px] font-semibold uppercase tracking-label text-teal">
               {c.label === 'Live Production Workflow & Internal Tool' ? 'Live' : 'Prototype'}
