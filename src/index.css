@@ -746,11 +746,11 @@ html.dark.theme-automation,
 .sky-light { background: linear-gradient(#FAFAFA, #EDF2FC 42%, #FBEFE3 74%); }
 .sky-dark { background: linear-gradient(#0B0C10, #101830 48%, #22335C 78%); }
 .sky-dusk { background: linear-gradient(#59658F, #9C97BC 42%, #E3BDB4 74%); }
-.sky-ridge { position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; overflow: visible; }
+.sky-hill { position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; mask: var(--wide) 0 0 / 100% 100% no-repeat; }
 .sky-body { --size: clamp(92px, 13svh, 124px); position: absolute; left: calc(50% - var(--size) / 2); top: calc(36% - var(--size) / 2); width: var(--size); height: var(--size); overflow: visible; border-radius: 50%; }
 /* upright screens: both hills in view, one for the sun or moon to rise behind and one to set behind (see arc in ThemeSky) */
 @media (orientation: portrait) {
-  .sky-ridge { top: 56%; bottom: auto; left: -50vw; width: 246vw; height: 61.5vw; }
+  .sky-hill { top: 56%; bottom: auto; left: -50vw; width: 246vw; height: 246vw; mask-image: var(--upright); }
   .sky-body { top: calc(44% - var(--size) / 2); }
 }
 .sky-body-light { background: radial-gradient(closest-side, rgb(243 192 120 / 0.5) 60%, transparent); }

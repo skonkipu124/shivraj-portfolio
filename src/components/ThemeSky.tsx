@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { scenesReady } from '../lib/scenes'
 import { endSwitch, swapTheme, useThemeSwitch, type Theme } from '../lib/theme'
 
@@ -88,15 +88,27 @@ function Body({ theme }: { theme: Theme }) {
   )
 }
 
-/** The same ridge day and night, only its colors differ. It reaches far below its box, so it can be placed higher up. */
-function Ridge({ theme }: { theme: Theme }) {
-  const [far, near] = theme === 'light' ? ['#DDE5F6', '#CBD7F0'] : ['#1A2644', '#111A31']
-  return (
-    <svg className="sky-ridge" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice">
-      <path fill={far} d="M0 190C130 170 210 90 330 84S520 176 650 172 850 60 980 54s200 116 330 122S1500 120 1600 104V1600H0Z" />
-      <path fill={near} d="M0 268C190 210 330 226 520 262S850 232 1010 212s380 82 590 24V1600H0Z" />
-    </svg>
-  )
+/** The ridge's two hills, the far one first: outline (in a 1600 x 400 box) and colors. */
+const HILLS = [
+  { top: 'M0 190C130 170 210 90 330 84S520 176 650 172 850 60 980 54s200 116 330 122S1500 120 1600 104', light: '#DDE5F6', dark: '#1A2644' },
+  { top: 'M0 268C190 210 330 226 520 262S850 232 1010 212s380 82 590 24', light: '#CBD7F0', dark: '#111A31' },
+]
+
+/** A hill as a mask, going down to `height` in the hill's own units. */
+const mask = (top: string, height: number) =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 ${height}" preserveAspectRatio="xMidYMax slice"><path d="${top}V${height}H0Z"/></svg>`)}")`
+
+/**
+ * Each hill is a single shape cut out of its two colors, and the colors blend inside it. Two hills in different colors
+ * on top of each other would let the one behind show along the soft edge, as a thin outline.
+ */
+function Ridge({ from, to }: { from?: Theme; to: Theme }) {
+  return HILLS.map((hill) => (
+    <div key={hill.top} className="sky-hill" style={{ '--wide': mask(hill.top, 400), '--upright': mask(hill.top, 1600) } as CSSProperties}>
+      {from && <div className="absolute inset-0" style={{ background: hill[from] }} />}
+      <div data-part="hill-to" className="absolute inset-0" style={{ background: hill[to] }} />
+    </div>
+  ))
 }
 
 function Scene({ to }: { to: Theme }) {
@@ -127,9 +139,7 @@ function Scene({ to }: { to: Theme }) {
             play(part('body-to'), { transform: arc(-set, 0, upright) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
             play(part('sky-to'), { opacity: [0, 1] }, SKY),
             play(part('dusk'), { opacity: [0, 1, 0] }, SKY),
-            play(part('ridge-to'), { opacity: [0, 1] }, SKY),
-            // once it is covered, so its edge doesn't show through as a thin line
-            play(part('ridge-from'), { opacity: [1, 0] }, { delay: SKY.delay + SKY.duration, duration: 120 }),
+            ...[...el.querySelectorAll('[data-part="hill-to"]')].map((hill) => play(hill, { opacity: [0, 1] }, SKY)),
             ...(to === 'light' ? [play(part('leaves'), { opacity: [0, 1] }, LEAVES)] : []),
           ]
       await play(el, { opacity: [0, 1] }, { duration: still ? FADE_STILL : FADE_OUT })
@@ -154,8 +164,7 @@ function Scene({ to }: { to: Theme }) {
       <div data-part="dusk" className="sky-dusk absolute inset-0 opacity-0" />
       {!still && <div data-part="body-from" className="absolute inset-0"><Body theme={from} /></div>}
       <div data-part="body-to" className="absolute inset-0"><Body theme={to} /></div>
-      {!still && <div data-part="ridge-from" className="absolute inset-0"><Ridge theme={from} /></div>}
-      <div data-part="ridge-to" className="absolute inset-0"><Ridge theme={to} /></div>
+      <Ridge from={still ? undefined : from} to={to} />
       {to === 'light' && <div data-part="leaves" className="absolute inset-0"><PageBackdrop theme="light" /></div>}
     </div>
   )
