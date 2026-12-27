@@ -10,7 +10,7 @@ export default function HighlightsBar({ items }: { items: Highlight[] }) {
     <Reveal className="page">
       <dl
         aria-label="Highlights"
-        className="grid grid-cols-2 overflow-hidden rounded-[20px] border border-teal/35 bg-surface/[0.92] shadow-[0_18px_50px_-18px_rgb(var(--c-teal)_/_0.5)] lg:grid-cols-4 lg:py-3"
+        className="grid grid-cols-2 overflow-hidden rounded-[20px] border border-teal/35 bg-surface/[0.92] shadow-[0_6px_20px_-12px_rgb(var(--c-teal)_/_0.28)] lg:grid-cols-4 lg:py-3"
       >
         {items.map(({ value, label, short = label, Icon }) => (
           <div

@@ -409,12 +409,12 @@ export default function Home() {
   useDeck(work, desktopStack)
   return (
     <Page>
-      <div className="relative">
-      {/* Phones: the hero fills the screen below the nav, everything centered; .hero in index.css sizes the photo and
-          the spacing to the height. On laptops it leaves room for the highlights bar below when the
-          window is tall enough. Text and portrait shrink on shorter screens so the buttons are
+      <div className="hero-screen relative flex flex-col justify-center sm:min-h-[calc(100svh-68px)] lg:min-h-[min(calc(100svh-102px),866px)]">
+      {/* The hero and the highlights bar are centered on the first screen as one group, so the bar stays close to the text.
+          Phones: the hero fills the screen below the nav, everything centered; .hero in index.css sizes the photo and
+          the spacing to the height. Text and portrait shrink on shorter screens so the buttons are
           always in view. */}
-      <section className="hero page relative sm:grid sm:min-h-[calc(100svh-68px)] sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-168px),800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
+      <section className="hero page relative sm:grid sm:items-center sm:gap-8 sm:py-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
         <div>
         <Reveal>
           <p className="hero-status flex items-center gap-2.5 text-[14px] font-medium text-teal sm:text-[15px]">
@@ -472,9 +472,8 @@ export default function Home() {
           <HeroPeek />
         </Reveal>
       </section>
-      </div>
-
       <HighlightsBar items={HIGHLIGHTS} />
+      </div>
 
       <section ref={work} id="selected-work" className="deck page scroll-mt-1 pt-12 sm:scroll-mt-[-52px] sm:pt-20">
         <div className="relative isolate pt-8 sm:pt-14">
