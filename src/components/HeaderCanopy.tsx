@@ -3,15 +3,15 @@ import { leafD, type Shape } from '../lib/leaves'
 
 /**
  * The header's share of the footer's scene. The footer is the ground, so the header is what hangs overhead: a branch
- * of the same tree. By day it has the tree's autumn leaves and a few have come loose; by night it is a blue
- * silhouette, like the tree by the lake, with three small stars around it.
+ * of the same tree. By day it has the tree's autumn leaves and a few have come loose; by night it is a
+ * silhouette in the page's own color, like the tree by the lake, with three small stars around it.
  *
  * Still, but for a very slow sway, and nothing here answers the pointer. Colors and layout are in index.css (.canopy).
  */
 
-/** Leaf colors: a few of the autumn tree's and of the night tree's (TONES in AutumnScene, LEAF_TONES in NightLakeScene). */
+/** The autumn tree's leaf colors (TONES in AutumnScene), and how much of the page's accent each night leaf holds. */
 const DAY = ['#FAD05A', '#F7B43C', '#F3962A', '#EB7A21', '#DF611D', '#E3B843']
-const NIGHT = ['#24496A', '#1F4160', '#1B3D59', '#173450', '#122A42', '#1F4160']
+const NIGHT = ['50%', '45%', '41%', '36%', '31%', '45%']
 
 type Point = [number, number]
 type Twig = { from: Point; bend: Point; to: Point; width: number; leaves: number }
@@ -83,27 +83,30 @@ function LeafMark({ x, y, rot, size, shape, tone }: Leaf) {
 
 export default function HeaderCanopy() {
   return (
-    <div className="canopy" aria-hidden>
-      <svg className="canopy-loose" width={180} height={H} viewBox={`0 0 180 ${H}`}>
-        {LOOSE.map((leaf, i) => (
-          <g key={i} className="canopy-bob" style={{ animationDelay: `${i * -2.6}s` }}>
-            <LeafMark {...leaf} />
-          </g>
+    <>
+      <div className="header-tint" aria-hidden />
+      <div className="canopy" aria-hidden>
+        <svg className="canopy-loose" width={180} height={H} viewBox={`0 0 180 ${H}`}>
+          {LOOSE.map((leaf, i) => (
+            <g key={i} className="canopy-bob" style={{ animationDelay: `${i * -2.6}s` }}>
+              <LeafMark {...leaf} />
+            </g>
+          ))}
+        </svg>
+        {STARS.map(({ x, y, size, glow }) => (
+          <span key={x} className="canopy-star" style={{ left: `${x}%`, top: y, width: size, height: size, opacity: glow }} />
         ))}
-      </svg>
-      {STARS.map(({ x, y, size, glow }) => (
-        <span key={x} className="canopy-star" style={{ left: `${x}%`, top: y, width: size, height: size, opacity: glow }} />
-      ))}
-      <svg className="canopy-branch" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
-        <g className="canopy-sway">
-          {TWIGS.map((twig, i) => (
-            <path key={i} className="bark" d={bark(twig)} />
-          ))}
-          {LEAVES.map((leaf, i) => (
-            <LeafMark key={i} {...leaf} />
-          ))}
-        </g>
-      </svg>
-    </div>
+        <svg className="canopy-branch" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
+          <g className="canopy-sway">
+            {TWIGS.map((twig, i) => (
+              <path key={i} className="bark" d={bark(twig)} />
+            ))}
+            {LEAVES.map((leaf, i) => (
+              <LeafMark key={i} {...leaf} />
+            ))}
+          </g>
+        </svg>
+      </div>
+    </>
   )
 }
