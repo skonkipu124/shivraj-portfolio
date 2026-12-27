@@ -777,6 +777,36 @@ html.dark.theme-automation,
 }
 @media (prefers-reduced-motion: reduce) { .sky-twinkle { animation: none; opacity: 0.6; } }
 
+/* ── Header: a branch of the footer's tree, with a few falling leaves by day and a few stars by night (HeaderCanopy) ──
+   It lives in the empty space between the name and the menu, so it is never behind words or buttons, and drops its
+   parts one by one as that space gets smaller. */
+.canopy { position: relative; flex: 1 1 0; min-width: 0; align-self: stretch; margin-inline: 12px 8px; overflow: hidden; pointer-events: none; container-type: inline-size;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px calc(100% - 8px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px calc(100% - 8px), transparent); }
+.canopy > * { position: absolute; top: 0; }
+.canopy-branch { right: 0; }
+.canopy-loose { right: 330px; }
+.canopy-star { border-radius: 50%; background: #E2E8FF; box-shadow: 0 0 5px rgb(150 190 255 / 0.55); }
+.canopy-star, .dark .canopy-loose { display: none; }
+.dark .canopy-star { display: block; }
+/* a little softer than in the footer, so the menu stays the first thing seen */
+.canopy-branch, .canopy-loose { opacity: 0.82; }
+.dark .canopy-branch { opacity: 1; }
+.canopy .leaf { fill: var(--day); }
+.dark .canopy .leaf { fill: var(--night); }
+.canopy .bark { fill: #8A5A36; }
+.dark .canopy .bark { fill: #1D3A54; }
+.canopy .vein { stroke: rgb(110 45 15 / 0.3); }
+.dark .canopy .vein { stroke: rgb(5 11 20 / 0.45); }
+.canopy-sway { transform-origin: 100% 0; animation: canopy-sway 9s ease-in-out infinite alternate; }
+.canopy-bob { transform-box: fill-box; transform-origin: center; animation: canopy-bob 7s ease-in-out infinite alternate; }
+@keyframes canopy-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.9deg); } }
+@keyframes canopy-bob { from { transform: translateY(-2px) rotate(-7deg); } to { transform: translateY(2px) rotate(9deg); } }
+@media (min-width: 768px) { .canopy { margin-right: 20px; } }
+@container (max-width: 520px) { .canopy > .canopy-loose, .canopy > .canopy-star:nth-of-type(n + 2) { display: none; } }
+@container (max-width: 300px) { .canopy-branch { right: -10px; scale: 0.66; transform-origin: 100% 0; } }
+@container (max-width: 80px) { .canopy-branch { display: none; } }
+@media (prefers-reduced-motion: reduce) { .canopy-sway, .canopy-bob { animation: none; } }
+
 /* ── Footer: fills the screen under the nav exactly, everything in view at the end of the page ──
    Text and spacing follow --fh, the room under the nav, between a readable minimum and their full size, and the
    landscape takes what is left. lvh is the height with a phone's toolbars tucked away, as they are at the end of a
