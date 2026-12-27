@@ -1,10 +1,10 @@
 import { m, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDown, ArrowRight, LifeBuoy, ListChecks, MapPin, PenLine, Timer, type LucideIcon } from 'lucide-react'
+import { ArrowDown, ArrowRight, Clock, GraduationCap, Layers, LifeBuoy, ListChecks, MapPin, PenLine, Timer, type LucideIcon } from 'lucide-react'
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import HeroPeek from '../components/HeroPeek'
 import Page from '../components/Page'
-import ProofStrip from '../components/ProofStrip'
+import HighlightsBar, { type Highlight } from '../components/HighlightsBar'
 import InViewVideo from '../components/InViewVideo'
 import MergeCirclesIcon from '../components/icons/MergeCirclesIcon'
 import NudgeIcon from '../components/icons/NudgeIcon'
@@ -34,11 +34,11 @@ import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 import { useMedia } from '../lib/useMedia'
 import { usePageMeta } from '../lib/usePageMeta'
 
-const KPIS = [
-  { value: 'M.S. UX/UI', label: 'Interaction Design & HCI Graduate' },
-  { value: '7+ Years', label: 'Product Design, UI Systems & Prototyping' },
-  { value: '4 Locations', label: 'Multi-Site Healthcare Web & Ops Interfaces' },
-  { value: 'End-to-End', label: 'UX Research, Figma Systems & React UI' },
+const HIGHLIGHTS: Highlight[] = [
+  { value: 'M.S. UX/UI', label: 'Interaction & HCI', Icon: GraduationCap },
+  { value: '7+ Years', label: 'Design & prototyping', short: 'Product design', Icon: Clock },
+  { value: '4 Locations', label: 'Healthcare web & ops', short: 'Healthcare sites', Icon: MapPin },
+  { value: 'End-to-End', label: 'Research to React UI', short: 'Research to React', Icon: Layers },
 ]
 
 type Cut = { src: string; poster: string; still?: string }
@@ -411,10 +411,10 @@ export default function Home() {
     <Page>
       <div className="relative">
       {/* Phones: the hero fills the screen below the nav, everything centered; .hero in index.css sizes the photo and
-          the spacing to the height. On laptops it leaves room for the numbers strip below when the
+          the spacing to the height. On laptops it leaves room for the highlights bar below when the
           window is tall enough. Text and portrait shrink on shorter screens so the buttons are
           always in view. */}
-      <section className="hero page relative sm:grid sm:min-h-[calc(100svh-68px)] sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-200px),800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
+      <section className="hero page relative sm:grid sm:min-h-[calc(100svh-68px)] sm:content-center sm:items-center sm:gap-8 sm:py-10 lg:min-h-[min(calc(100svh-168px),800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-12 short:!py-6">
         <div>
         <Reveal>
           <p className="hero-status flex items-center gap-2.5 text-[14px] font-medium text-teal sm:text-[15px]">
@@ -474,9 +474,7 @@ export default function Home() {
       </section>
       </div>
 
-      <div className="case-glass">
-        <ProofStrip items={KPIS} glass />
-      </div>
+      <HighlightsBar items={HIGHLIGHTS} />
 
       <section ref={work} id="selected-work" className="deck page scroll-mt-1 pt-12 sm:scroll-mt-[-52px] sm:pt-20">
         <div className="relative isolate pt-8 sm:pt-14">
