@@ -1,6 +1,7 @@
 import { m } from 'framer-motion'
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
+import { glide } from '../lib/jump'
 import { EASE } from '../lib/motion'
 
 /** Route wrapper: instant scroll-to-top (or to a requested anchor) + calm fade-in. */
@@ -15,7 +16,7 @@ export default function Page({ children }: { children: ReactNode }) {
       const el = document.getElementById(target)
       if (el) {
         // let layout settle; a new page starts at the anchor, and one that is already open glides to it
-        const behavior = arrived.current ? 'smooth' : ('instant' as ScrollBehavior)
+        const behavior = arrived.current ? glide() : ('instant' as ScrollBehavior)
         requestAnimationFrame(() => el.scrollIntoView({ behavior, block: 'start' }))
         return
       }

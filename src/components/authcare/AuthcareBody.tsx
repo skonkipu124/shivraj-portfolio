@@ -16,6 +16,8 @@ import Evolution from './Evolution'
 import Ideation from './Ideation'
 import LiveDemo from './LiveDemo'
 import Wireframes from './Wireframes'
+import { glide } from '../../lib/jump'
+import NewTab from '../NewTab'
 
 const CROP_LEVELS_ALT = 'The patient list. Each row has a color bar, a status in words such as Information requested, and the next step.'
 const CROP_DENIED_ALT = 'The Prior authorization panel after a denial. Step therapy: metformin is marked Not accepted, with the insurer’s reason.'
@@ -123,7 +125,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-[14px] text-muted">The final app, opening on who needs help first.</p>
             <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-primary">
-              Open the live demo <ArrowUpRight size={16} aria-hidden />
+              Open the live demo <ArrowUpRight size={16} aria-hidden /><NewTab />
             </a>
           </div>
         </Reveal>
@@ -148,7 +150,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         <p className="mt-3 text-[13.5px] text-muted">
           Source:{' '}
           <a href={AMA_SURVEY} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
-            American Medical Association survey of 1,000 physicians, 2025
+            American Medical Association survey of 1,000 physicians, 2025<NewTab />
           </a>
         </p>
         <Reveal className="mt-8">
@@ -186,13 +188,13 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             <span key={j.name}>
               {i > 0 && ' and '}
               <a href={j.href} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
-                {j.name}
+                {j.name}<NewTab />
               </a>
             </span>
           ))}
           , and{' '}
           <a href={CMS_DEADLINES} target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-ink">
-            Medicare’s decision deadlines
+            Medicare’s decision deadlines<NewTab />
           </a>
           . Interviews with specialists come next.
         </p>
@@ -251,7 +253,7 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
         <Fold
           label="See all six versions and what each one taught me"
           className="mt-8 [&_.card]:scroll-mt-[130px]"
-          onOpen={(el) => el.querySelector('.card')?.scrollIntoView({ behavior: 'smooth' })}
+          onOpen={(el) => el.querySelector('.card')?.scrollIntoView({ behavior: glide() })}
         >
           <Evolution />
         </Fold>

@@ -29,6 +29,7 @@ import rxWideStill from '../assets/pharmacy/label-loop-wide-still.jpg'
 import { SITE } from '../config'
 import { CASE_ACCENT, CASES, CASE_ORDER, type Slug } from '../data/cases'
 import { dockedAt, revealFocused, useDeck } from '../lib/deck'
+import { jumpTo } from '../lib/jump'
 import { EASE, Reveal, VIEWPORT } from '../lib/motion'
 import { useMedia } from '../lib/useMedia'
 import { usePageMeta } from '../lib/usePageMeta'
@@ -437,7 +438,7 @@ export default function Home() {
         </Reveal>
         <Reveal delay={0.18} className="hero-actions flex flex-wrap items-center gap-x-3 gap-y-1 short:!mt-6 sm:mt-8 sm:gap-x-7">
           <button
-            onClick={() => document.getElementById('selected-work')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => jumpTo('selected-work')}
             className="btn-primary btn-solid px-3.5 sm:px-5"
           >
             Explore Selected Work

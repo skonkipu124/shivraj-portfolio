@@ -2,6 +2,8 @@ import { ArrowUpRight, Code2, Play } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { AUTHCARE_DEMO, AUTHCARE_REPO, SHOT, STAGES } from '../../data/authcare'
 import BrowserFrame from '../BrowserFrame'
+import { glide } from '../../lib/jump'
+import NewTab from '../NewTab'
 
 const FINAL = STAGES[STAGES.length - 1]
 /** The hosted single-file preview blocks third-party frames. */
@@ -20,16 +22,16 @@ export default function LiveDemo() {
   }, [open])
   const start = () => {
     setOpen(true)
-    frame.current?.scrollIntoView({ behavior: 'smooth' })
+    frame.current?.scrollIntoView({ behavior: glide() })
   }
   return (
     <div>
       <div className="mb-4 flex flex-wrap gap-3">
         <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-          Open full screen <ArrowUpRight size={15} aria-hidden />
+          Open full screen <ArrowUpRight size={15} aria-hidden /><NewTab />
         </a>
         <a href={AUTHCARE_REPO} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-          <Code2 size={16} aria-hidden /> View the code
+          <Code2 size={16} aria-hidden /> View the code<NewTab />
         </a>
       </div>
       <div ref={frame} className="scroll-mt-[130px]">
@@ -46,7 +48,7 @@ export default function LiveDemo() {
                 </button>
               )}
               <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className={`${START} ${IS_PREVIEW ? '' : 'lg:hidden'}`}>
-                Open the demo <ArrowUpRight size={18} aria-hidden />
+                Open the demo <ArrowUpRight size={18} aria-hidden /><NewTab />
               </a>
             </div>
           </div>
