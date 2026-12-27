@@ -60,7 +60,7 @@ const OUTSIDE_WORK = [
 ]
 
 const META = [
-  { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
+  { Icon: Briefcase, k: 'Role Focus', v: 'Product Designer, UX Engineer, or UX/UI Designer' },
   { Icon: GraduationCap, k: 'Education', v: 'M.S. UX/UI & Interaction Design — Touro University (2024)' },
   { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
