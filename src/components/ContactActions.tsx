@@ -95,25 +95,25 @@ export function ContactRow({ className = '', address = false }: { className?: st
       <EmailLink address={address} />
       {SITE.linkedinUrl && (
         <Named name="LinkedIn">
-          <a href={SITE.linkedinUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="LinkedIn">
+          <a href={SITE.linkedinUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="LinkedIn (opens in a new tab)">
             <LinkedInIcon size={18} />
           </a>
         </Named>
       )}
       {SITE.githubUrl && (
         <Named name="GitHub">
-          <a href={SITE.githubUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="GitHub">
+          <a href={SITE.githubUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="GitHub (opens in a new tab)">
             <GitHubIcon size={20} />
           </a>
         </Named>
       )}
-      <Named name="Download resume">
+      <Named name={SITE.resumeUrl ? 'Download resume' : 'View resume'}>
         {SITE.resumeUrl ? (
           <a href={SITE.resumeUrl} download className={ICON_BUTTON} aria-label="Download resume">
             <FileDown size={20} aria-hidden />
           </a>
         ) : (
-          <button onClick={openResume} className={ICON_BUTTON} aria-label="Download resume">
+          <button onClick={openResume} aria-haspopup="dialog" className={ICON_BUTTON} aria-label="View resume">
             <FileDown size={20} aria-hidden />
           </button>
         )}

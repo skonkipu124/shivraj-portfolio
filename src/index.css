@@ -80,6 +80,10 @@
   ::selection { background: rgb(var(--c-teal-line)); color: rgb(var(--c-ink)); }
   :focus-visible { outline: 2px solid rgb(var(--c-teal)); outline-offset: 2px; border-radius: 6px; }
   [id] { scroll-margin-top: 92px; }
+  /* jumped to from a link (lib/jump.ts): a whole section needs no outline */
+  .jump-target:focus-visible { outline: none; }
+  /* tabbing to something under the sticky bars brings it out from behind them */
+  main :is(a, button, input, summary, pre) { scroll-margin-block: 134px 24px; }
 
   /* Calm cross-fade when switching themes (only while toggling, so normal interactions stay crisp) */
   html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after {

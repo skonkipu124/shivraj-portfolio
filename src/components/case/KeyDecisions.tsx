@@ -1,5 +1,6 @@
 import { ArrowDown } from 'lucide-react'
 import type { CaseStudy } from '../../data/cases'
+import { jumpTo } from '../../lib/jump'
 
 /** The choices that shaped the project, near the top of the page. Each one jumps to where it is explained. */
 export default function KeyDecisions({ c }: { c: CaseStudy }) {
@@ -14,7 +15,7 @@ export default function KeyDecisions({ c }: { c: CaseStudy }) {
                 href={`#${d.to}`}
                 onClick={(e) => {
                   e.preventDefault()
-                  document.getElementById(d.to)?.scrollIntoView({ behavior: 'smooth' })
+                  jumpTo(d.to)
                 }}
                 className="inline-flex min-h-[44px] items-center gap-1.5 text-teal underline-offset-4 hover:underline md:min-h-[28px]"
               >

@@ -1,13 +1,15 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowDown, Check, Copy, Menu, Moon, Pause, Play, Sun, X } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
 import { pageAccent } from '../data/cases'
+import { jumpTo } from '../lib/jump'
 import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
 import { togglePause, usePaused } from '../lib/pause'
 import { useTheme } from '../lib/theme'
+import { useEscape } from '../lib/useEscape'
 import { useMedia } from '../lib/useMedia'
 import { useResume } from './ResumeModal'
 import HeaderCanopy from './HeaderCanopy'
@@ -120,7 +122,7 @@ function ContactPopover({ onClose }: { onClose: () => void }) {
         </button>
         <button
           onClick={() => {
-            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+            jumpTo('contact')
             onClose()
           }}
           className="btn-secondary !px-3 text-sm"
@@ -145,6 +147,15 @@ export default function Nav() {
   const menuOpen = menuPath === pathname
   const setMenuOpen = (open: boolean | ((v: boolean) => boolean)) =>
     setMenuPath(() => ((typeof open === 'function' ? open(menuOpen) : open) ? pathname : null))
+
+  const menuButton = useRef<HTMLButtonElement>(null)
+  useEscape(
+    menuOpen,
+    useCallback(() => {
+      setMenuPath(null)
+      menuButton.current?.focus()
+    }, []),
+  )
 
   return (
     <header id="site-header" className={`sticky top-0 z-50 h-[68px] border-b border-line text-body ${pageAccent(pathname)}`}>
@@ -199,6 +210,7 @@ export default function Nav() {
         <PauseToggle className="max-[359px]:hidden" />
         <ThemeToggle />
         <button
+          ref={menuButton}
           className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-ink md:hidden"
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
@@ -226,7 +238,7 @@ export default function Nav() {
               <button
                 onClick={() => {
                   setMenuOpen(false)
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })
+                  jumpTo('contact')
                 }}
                 className="btn-primary my-2 w-full"
               >

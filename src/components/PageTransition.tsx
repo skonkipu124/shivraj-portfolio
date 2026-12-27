@@ -114,6 +114,15 @@ export default function PageTransition() {
     return () => cancelAnimationFrame(frame)
   }, [ready])
 
+  // While the panel covers the page, nothing under it can be reached with the keyboard or a screen reader.
+  const covering = curtain?.phase === 'cover'
+  useEffect(() => {
+    if (!covering) return
+    const hidden = [document.getElementById('main'), document.getElementById('contact')]
+    hidden.forEach((el) => el?.setAttribute('inert', ''))
+    return () => hidden.forEach((el) => el?.removeAttribute('inert'))
+  }, [covering])
+
   const lifting = curtain?.phase === 'lift'
   useEffect(() => {
     if (!lifting) return

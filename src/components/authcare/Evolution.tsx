@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { SHOT, STAGES, type Stage } from '../../data/authcare'
 import { EASE } from '../../lib/motion'
 import ZoomImage from '../ZoomImage'
+import { glide } from '../../lib/jump'
 
 const VERDICT: Record<Stage['verdict'], string> = {
   Start: 'border-line bg-subtle text-body',
@@ -22,7 +23,7 @@ export default function Evolution() {
   useEffect(() => {
     const el = strip.current
     const tab = el?.children[at] as HTMLElement | undefined
-    if (el && tab) el.scrollTo({ left: tab.offsetLeft - (el.clientWidth - tab.clientWidth) / 2, behavior: 'smooth' })
+    if (el && tab) el.scrollTo({ left: tab.offsetLeft - (el.clientWidth - tab.clientWidth) / 2, behavior: glide() })
   }, [at])
 
   const onKey = (e: KeyboardEvent) => {

@@ -1,5 +1,6 @@
 import { ArrowUpRight, MousePointerClick, PenTool } from 'lucide-react'
 import BrowserFrame from '../BrowserFrame'
+import NewTab from '../NewTab'
 
 const IS_PREVIEW = import.meta.env.MODE === 'preview'
 
@@ -25,7 +26,7 @@ export default function FigmaPrototype({ url, title, poster }: { url: string; ti
           Original Figma prototype · click through it like the real product
         </p>
         <a href={url} target="_blank" rel="noreferrer" className="btn-secondary !text-[14px]">
-          <PenTool size={15} aria-hidden /> Open full screen in Figma <ArrowUpRight size={15} aria-hidden />
+          <PenTool size={15} aria-hidden /> Open full screen in Figma <ArrowUpRight size={15} aria-hidden /><NewTab />
         </a>
       </div>
       <BrowserFrame title={`${title} · Figma prototype`} badge="Interactive">

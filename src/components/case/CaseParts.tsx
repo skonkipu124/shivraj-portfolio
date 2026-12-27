@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUp, ChevronRight, Lock, ShieldCheck, TriangleAlert } fr
 import { Link } from 'react-router-dom'
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { CaseStudy, FlowStep } from '../../data/cases'
+import { glide, jumpTo } from '../../lib/jump'
 import { EASE, Reveal } from '../../lib/motion'
 import SlidingMark from '../SlidingMark'
 
@@ -25,7 +26,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
   useEffect(() => {
     const nav = navRef.current
     const link = nav?.querySelector<HTMLElement>(`a[href="#${active}"]`)
-    if (nav && link) nav.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' })
+    if (nav && link) nav.scrollTo({ left: link.offsetLeft - 16, behavior: glide() })
   }, [active])
   useEffect(() => {
     const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[]
@@ -59,7 +60,7 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
             href={`#${s.id}`}
             onClick={(e) => {
               e.preventDefault()
-              document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth' })
+              jumpTo(s.id)
             }}
             className={`relative inline-flex min-h-[48px] shrink-0 items-center gap-1.5 px-2.5 text-[14px] font-medium transition-colors duration-200 ${
               active === s.id ? 'text-ink' : 'text-muted hover:text-ink'
@@ -76,7 +77,10 @@ export function SubNav({ sections }: { sections: NavSection[] }) {
       </nav>
       <button
         type="button"
-        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        onClick={() => {
+          document.getElementById('main')?.focus({ preventScroll: true })
+          window.scrollTo({ top: 0, behavior: glide() })
+        }}
         aria-label="Scroll to top"
         className="ml-1 inline-flex min-h-[48px] min-w-[44px] shrink-0 flex-col items-center justify-center gap-0.5 border-l border-line px-2 text-muted transition-colors hover:text-ink sm:border-l-0"
       >
