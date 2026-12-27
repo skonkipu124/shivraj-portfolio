@@ -11,20 +11,24 @@ const ICON_BUTTON = 'btn-secondary w-[44px] shrink-0 !px-0 dark:bg-ink/5'
 
 /**
  * Starts an email to the address in the visitor's own mail app (or Gmail, if that is what their browser opens), and
- * copies the address too, for computers with no mail app set up.
+ * copies the address too, for computers with no mail app set up. With `address` the button spells the address out.
  */
-function EmailIconLink() {
+function EmailLink({ address = false }: { address?: boolean }) {
   const { copied, copy } = useCopy()
   return (
     <span className="relative inline-flex">
-      <Named name="Email me" hidden={copied}>
+      <Named name="Email me" hidden={copied || address}>
         <a
           href={`mailto:${SITE.email}`}
           onClick={() => copy(SITE.email)}
-          className="btn-primary w-[44px] shrink-0 !px-0"
+          className={address ? 'btn-primary shrink-0 !px-4 text-[13.5px] sm:!px-5 sm:text-[15px]' : 'btn-primary w-[44px] shrink-0 !px-0'}
           aria-label={`Email ${SITE.email}`}
         >
-          {copied ? <Check size={20} aria-hidden /> : <Mail size={20} aria-hidden />}
+          {/* narrow phones need the icon's room for the address */}
+          <span className={address ? 'hidden sm:inline' : ''} aria-hidden>
+            {copied ? <Check size={20} /> : <Mail size={20} />}
+          </span>
+          {address && SITE.email}
         </a>
       </Named>
       {/* starts at the button's edge on wide screens, where the row begins at the page margin */}
@@ -63,12 +67,15 @@ function Named({ name, hidden = false, children }: { name: string; hidden?: bool
   )
 }
 
-/** Every way to get in touch on one line, as icons: email, LinkedIn, GitHub and the resume. */
-export function ContactRow({ className = '' }: { className?: string }) {
+/**
+ * Every way to get in touch on one line, as icons: email, LinkedIn, GitHub and the resume.
+ * The `short` row, in the footer, spells out the email address and leaves out GitHub.
+ */
+export function ContactRow({ className = '', short = false }: { className?: string; short?: boolean }) {
   const { openResume } = useResume()
   return (
-    <div data-quiet="box" className={`flex items-center gap-3 ${className}`}>
-      <EmailIconLink />
+    <div data-quiet="box" className={`flex items-center ${short ? 'gap-2 sm:gap-3' : 'gap-3'} ${className}`}>
+      <EmailLink address={short} />
       {SITE.linkedinUrl && (
         <Named name="LinkedIn">
           <a href={SITE.linkedinUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="LinkedIn">
@@ -76,7 +83,7 @@ export function ContactRow({ className = '' }: { className?: string }) {
           </a>
         </Named>
       )}
-      {SITE.githubUrl && (
+      {SITE.githubUrl && !short && (
         <Named name="GitHub">
           <a href={SITE.githubUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="GitHub">
             <GitHubIcon size={20} />

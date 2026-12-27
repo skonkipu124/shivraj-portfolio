@@ -722,7 +722,7 @@ html.dark.theme-automation,
 .foot-top { padding-top: clamp(16px, var(--fh) * 0.045, 80px); padding-bottom: clamp(8px, var(--fh) * 0.02, 24px); }
 .foot-title { font-size: min(6vw, clamp(21px, var(--fh) * 0.041, 30px)); }
 .foot-text { margin-top: clamp(6px, var(--fh) * 0.016, 16px); font-size: clamp(13.5px, var(--fh) * 0.0245, 17px); line-height: 1.5; }
-.foot-place { margin-top: clamp(4px, var(--fh) * 0.011, 12px); font-size: clamp(12.5px, var(--fh) * 0.0225, 15px); line-height: 1.5; }
+.foot-place { margin-top: clamp(8px, var(--fh) * 0.018, 18px); font-size: clamp(12.5px, var(--fh) * 0.0225, 15px); line-height: 1.5; }
 .foot-links { padding-top: clamp(10px, var(--fh) * 0.024, 32px); }
 .foot-halves { row-gap: clamp(8px, var(--fh) * 0.022, 56px); }
 .foot-sign { height: clamp(96px, var(--fh) * 0.4 - 98px, 360px); }

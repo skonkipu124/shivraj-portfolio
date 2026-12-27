@@ -37,17 +37,15 @@ export default function Footer() {
         <div className={light ? '' : 'foot-halves grid lg:grid-cols-2 lg:gap-16'}>
           <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
             <h2 data-quiet className={`foot-title font-bold leading-[1.15] ${light ? 'foot-title-big' : ''}`}>
-              Hiring a Product Designer, Product Engineer or UX/UI Designer?
+              Hiring a Product Designer, <span className="sm:whitespace-nowrap">UX Engineer,</span> or UX/UI Designer?
             </h2>
             <p data-quiet className="foot-text mx-auto max-w-read lg:mx-0">
-              Authorized to work in the U.S. under{' '}
-              <span className="whitespace-nowrap">F-1</span> STEM OPT (<span className="whitespace-nowrap">E-Verify</span> eligible). Let's build{' '}
-              <span className="whitespace-nowrap">high-trust</span> healthcare products.
+              Let’s build <span className="whitespace-nowrap">high-trust</span> healthcare products.
             </p>
+            <ContactRow short className="foot-links justify-center lg:mt-auto lg:justify-start" />
             <div data-quiet>
-              <LocationLine className="foot-place" split={!light} />
+              <LocationLine className="foot-place" split />
             </div>
-            <ContactRow className="foot-links justify-center lg:mt-auto lg:justify-start" />
           </Reveal>
           {!light && (
             <div className="foot-sign relative mx-auto w-full max-w-[520px] lg:max-w-none">
