@@ -16,18 +16,15 @@ const ICON_BUTTON = 'btn-secondary w-[44px] shrink-0 !px-0 dark:bg-ink/5'
 function EmailLink({ address = false }: { address?: boolean }) {
   const { copied, copy } = useCopy()
   return (
-    <span className="relative inline-flex">
+    <span className={`relative inline-flex ${address ? 'basis-full justify-center sm:basis-auto' : ''}`}>
       <Named name="Email me" hidden={copied || address}>
         <a
           href={`mailto:${SITE.email}`}
           onClick={() => copy(SITE.email)}
-          className={address ? 'btn-primary shrink-0 !px-4 text-[13.5px] sm:!px-5 sm:text-[15px]' : 'btn-primary w-[44px] shrink-0 !px-0'}
+          className={address ? 'btn-primary shrink-0' : 'btn-primary w-[44px] shrink-0 !px-0'}
           aria-label={`Email ${SITE.email}`}
         >
-          {/* narrow phones need the icon's room for the address */}
-          <span className={address ? 'hidden sm:inline' : ''} aria-hidden>
-            {copied ? <Check size={20} /> : <Mail size={20} />}
-          </span>
+          {copied ? <Check size={20} aria-hidden /> : <Mail size={20} aria-hidden />}
           {address && SITE.email}
         </a>
       </Named>
@@ -69,13 +66,13 @@ function Named({ name, hidden = false, children }: { name: string; hidden?: bool
 
 /**
  * Every way to get in touch on one line, as icons: email, LinkedIn, GitHub and the resume.
- * The `short` row, in the footer, spells out the email address and leaves out GitHub.
+ * With `address`, in the footer, the email button spells out the address; on phones it takes a line of its own.
  */
-export function ContactRow({ className = '', short = false }: { className?: string; short?: boolean }) {
+export function ContactRow({ className = '', address = false }: { className?: string; address?: boolean }) {
   const { openResume } = useResume()
   return (
-    <div data-quiet="box" className={`flex items-center ${short ? 'gap-2 sm:gap-3' : 'gap-3'} ${className}`}>
-      <EmailLink address={short} />
+    <div data-quiet="box" className={`flex items-center gap-3 ${address ? 'flex-wrap gap-y-2.5' : ''} ${className}`}>
+      <EmailLink address={address} />
       {SITE.linkedinUrl && (
         <Named name="LinkedIn">
           <a href={SITE.linkedinUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="LinkedIn">
@@ -83,7 +80,7 @@ export function ContactRow({ className = '', short = false }: { className?: stri
           </a>
         </Named>
       )}
-      {SITE.githubUrl && !short && (
+      {SITE.githubUrl && (
         <Named name="GitHub">
           <a href={SITE.githubUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="GitHub">
             <GitHubIcon size={20} />

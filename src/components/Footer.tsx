@@ -42,7 +42,7 @@ export default function Footer() {
             <p data-quiet className="foot-text mx-auto max-w-read lg:mx-0">
               Let’s build <span className="whitespace-nowrap">high-trust</span> healthcare products.
             </p>
-            <ContactRow short className="foot-links justify-center lg:mt-auto lg:justify-start" />
+            <ContactRow address className="foot-links justify-center lg:mt-auto lg:justify-start" />
             <div data-quiet>
               <LocationLine className="foot-place" split />
             </div>
