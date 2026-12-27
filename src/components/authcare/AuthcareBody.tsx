@@ -119,9 +119,20 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           </div>
         </Reveal>
         <Reveal className="fit-screen [--chrome:60px]">
-          <ZoomImage src={FINAL.image} alt={FINAL.alt} title="The final app" {...SHOT} className="w-full overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal">
+          <a
+            href={AUTHCARE_DEMO}
+            target="_blank"
+            rel="noreferrer"
+            className="group relative block w-full overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal"
+          >
             <img src={FINAL.image} alt={FINAL.alt} {...SHOT} decoding="async" className="block h-auto w-full" />
-          </ZoomImage>
+            {/* shows on hover and keyboard focus; the button below says the same on touch screens */}
+            <span className="absolute inset-0 flex items-center justify-center bg-[#0B1622]/45 opacity-0 transition-opacity duration-[250ms] ease-calm group-hover:opacity-100 group-focus-visible:opacity-100">
+              <span className="inline-flex min-h-[52px] items-center gap-2.5 rounded-full bg-[#144066] px-6 text-[16px] font-semibold text-white shadow-[0_14px_40px_-10px_rgba(0,0,0,0.6)]">
+                View live demo <ArrowUpRight size={18} aria-hidden /><NewTab />
+              </span>
+            </span>
+          </a>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-[14px] text-muted">The final app, opening on who needs help first.</p>
             <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-primary">
