@@ -23,14 +23,21 @@ const FADE_STILL = 200
 const WAIT = 2500
 
 /**
- * Points on the arc, from the top of the sky (0 degrees) to out of sight behind the ridge (105), measured from where
- * the sun and moon stand in index.css. `from` and `to` are degrees; the left side is negative.
+ * Points on the arc between two angles, measured from where the sun and moon stand at the top of the sky (0 degrees) in
+ * index.css. The left side is negative, and SET degrees is out of sight behind the ridge. Wide screens get a wide, low
+ * arc. On upright ones that would be a narrow, tall ellipse, so there it is a true half circle that then drops straight
+ * down.
  */
-const arc = (from: number, to: number) =>
+const arc = (from: number, to: number, upright: boolean) =>
   Array.from({ length: 22 }, (_, i) => {
     const angle = ((from + ((to - from) * i) / 21) * Math.PI) / 180
-    return `translate(calc(min(35vw, 560px) * ${Math.sin(angle).toFixed(4)}), ${((1 - Math.cos(angle)) * 48).toFixed(3)}lvh)`
+    if (!upright) return `translate(calc(min(35vw, 560px) * ${Math.sin(angle).toFixed(4)}), ${((1 - Math.cos(angle)) * 48).toFixed(3)}lvh)`
+    const past = Math.max(0, Math.abs(angle) - Math.PI / 2)
+    const x = past ? Math.sign(angle) : Math.sin(angle)
+    const y = past ? 1 + past : 1 - Math.cos(angle)
+    return `translate(${(x * 38).toFixed(3)}vw, ${(y * 38).toFixed(3)}vw)`
   })
+const SET = { wide: 105, upright: 125 }
 
 /**
  * The page's own stars and leaves: this copies the canvas of StarField or LeafField, which runs behind the sky.
@@ -81,13 +88,13 @@ function Body({ theme }: { theme: Theme }) {
   )
 }
 
-/** The same ridge day and night, only its colors differ. */
+/** The same ridge day and night, only its colors differ. It reaches far below its box, so it can be placed higher up. */
 function Ridge({ theme }: { theme: Theme }) {
   const [far, near] = theme === 'light' ? ['#DDE5F6', '#CBD7F0'] : ['#1A2644', '#111A31']
   return (
     <svg className="sky-ridge" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice">
-      <path fill={far} d="M0 190C130 170 210 90 330 84S520 176 650 172 850 60 980 54s200 116 330 122S1500 120 1600 104V400H0Z" />
-      <path fill={near} d="M0 268C190 210 330 226 520 262S850 232 1010 212s380 82 590 24V400H0Z" />
+      <path fill={far} d="M0 190C130 170 210 90 330 84S520 176 650 172 850 60 980 54s200 116 330 122S1500 120 1600 104V1600H0Z" />
+      <path fill={near} d="M0 268C190 210 330 226 520 262S850 232 1010 212s380 82 590 24V1600H0Z" />
     </svg>
   )
 }
@@ -109,12 +116,15 @@ function Scene({ to }: { to: Theme }) {
     }
     const part = (name: string) => el.querySelector(`[data-part="${name}"]`)!
 
+    const upright = window.matchMedia('(orientation: portrait)').matches
+    const set = upright ? SET.upright : SET.wide
+
     const run = async () => {
       const scene = still
         ? []
         : [
-            play(part('body-from'), { transform: arc(0, 105) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
-            play(part('body-to'), { transform: arc(-105, 0) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
+            play(part('body-from'), { transform: arc(0, set, upright) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
+            play(part('body-to'), { transform: arc(-set, 0, upright) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
             play(part('sky-to'), { opacity: [0, 1] }, SKY),
             play(part('dusk'), { opacity: [0, 1, 0] }, SKY),
             play(part('ridge-to'), { opacity: [0, 1] }, SKY),
