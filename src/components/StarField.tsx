@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
 import { useTheme } from '../lib/theme'
+import { motionNow, isPaused, onPauseChange } from '../lib/pause'
 
 /**
  * Quiet page-wide night sky: a sparse scatter of stars that twinkle unevenly like real
  * starlight, and every few seconds a single thin falling star streaks across at its own angle and fades out.
  *
- * One fixed <canvas> behind everything. Runs at ~30fps, pauses while the tab is hidden,
+ * One fixed <canvas> behind everything. Runs at ~30fps, stops while the tab is hidden or motion is paused (lib/pause.ts),
  * and draws a still sky (no twinkle, no falling stars) when the user prefers reduced motion.
  */
 
@@ -52,7 +53,7 @@ export default function StarField() {
     let h = 0
     let stars: Star[] = []
     const meteors: Meteor[] = []
-    let nextMeteor = performance.now() + rand(1500, 4000)
+    let nextMeteor = motionNow() + rand(1500, 4000)
 
     const seed = () => {
       // ~1 star per 28k px², so a laptop screen gets ~45 and a phone ~15 (never fewer than 14)
@@ -68,7 +69,7 @@ export default function StarField() {
           // slow drift + quicker shimmer + fast scintillation, like air turbulence on starlight
           f: [rand(0.3, 0.7), rand(1.8, 3.2), rand(5.5, 9.5)] as [number, number, number],
           ph: [rand(0, 6.3), rand(0, 6.3), rand(0, 6.3)] as [number, number, number],
-          glintAt: performance.now() / 1000 + rand(1, 14),
+          glintAt: motionNow() / 1000 + rand(1, 14),
           glintLen: rand(0.25, 0.45),
         }
       })
@@ -91,7 +92,7 @@ export default function StarField() {
       canvas.height = Math.round(h * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       if (reseed) seed()
-      draw(performance.now())
+      draw(motionNow())
     }
 
     const spawn = () => {
@@ -192,7 +193,7 @@ export default function StarField() {
       }
     }
 
-    redrawRef.current = () => draw(performance.now())
+    redrawRef.current = () => draw(motionNow())
     resize()
     window.addEventListener('resize', resize)
 
@@ -204,10 +205,11 @@ export default function StarField() {
     }
 
     let raf = 0
-    let last = performance.now()
+    let last = motionNow()
     let lastDraw = 0
-    const loop = (now: number) => {
+    const loop = (ms: number) => {
       raf = requestAnimationFrame(loop)
+      const now = motionNow(ms)
       if (now - lastDraw < 33) return // ~30fps is plenty for slow twinkles
       const dt = Math.min(0.1, (now - last) / 1000)
       last = now
@@ -225,20 +227,22 @@ export default function StarField() {
       draw(now)
     }
 
-    const onVisibility = () => {
+    const start = () => {
       cancelAnimationFrame(raf)
-      if (document.hidden) return
-      last = performance.now()
+      if (document.hidden || isPaused()) return
+      last = motionNow()
       nextMeteor = last + rand(1500, 4000)
       raf = requestAnimationFrame(loop)
     }
-    document.addEventListener('visibilitychange', onVisibility)
-    raf = requestAnimationFrame(loop)
+    document.addEventListener('visibilitychange', start)
+    const offPause = onPauseChange(start)
+    start()
 
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
-      document.removeEventListener('visibilitychange', onVisibility)
+      document.removeEventListener('visibilitychange', start)
+      offPause()
       redrawRef.current = () => {}
     }
   }, [])

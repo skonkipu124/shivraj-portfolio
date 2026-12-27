@@ -5,6 +5,7 @@ import { afterOpening, finishOpening } from '../lib/opening'
 import { SIGNATURE_MS } from '../lib/signature'
 import Home from '../pages/Home'
 import { LAZY_PAGES, preloadAllPages, preloadPage } from '../routes'
+import PageAnnouncer from './PageAnnouncer'
 import Signature from './Signature'
 
 /**
@@ -144,6 +145,7 @@ export default function PageTransition() {
         <FirstPageReady />
       </Suspense>
       {curtain && <CurtainPanel {...curtain} />}
+      <PageAnnouncer path={shown.pathname} />
     </>
   )
 }

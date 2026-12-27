@@ -149,7 +149,7 @@ export default function AutomationBody({ c }: { c: CaseStudy }) {
               The code looks for “Apt”, “Suite” or “Unit” first. If it finds none, it checks for a number right after a word like “Drive” or “Street”.
             </p>
           </div>
-          <pre className="overflow-x-auto rounded-xl bg-[#17181D] p-4 font-mono text-[12.5px] leading-relaxed text-[#E4E6ED]" tabIndex={0} aria-label="Simplified JavaScript from the address step">
+          <pre className="overflow-x-auto rounded-xl bg-[#17181D] p-4 font-mono text-[12.5px] leading-relaxed text-[#E4E6ED]" tabIndex={0} role="region" aria-label="Simplified JavaScript from the address step">
             <code>{ADDRESS_RULE}</code>
           </pre>
         </Reveal>

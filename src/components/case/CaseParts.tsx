@@ -1,7 +1,7 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { ArrowLeft, ArrowUp, ChevronRight, Lock, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import type { CaseStudy, FlowStep } from '../../data/cases'
 import { EASE, Reveal } from '../../lib/motion'
 import SlidingMark from '../SlidingMark'
@@ -138,26 +138,39 @@ export function BeforeAfter({
   initial?: 'legacy' | 'redesigned'
 }) {
   const [mode, setMode] = useState(initial)
+  const id = useId()
+  const onKey = (e: KeyboardEvent<HTMLElement>) => {
+    const to = ({ ArrowLeft: 'legacy', Home: 'legacy', ArrowRight: 'redesigned', End: 'redesigned' } as const)[e.key]
+    if (!to) return
+    e.preventDefault()
+    setMode(to)
+    e.currentTarget.querySelector<HTMLElement>(`[data-mode="${to}"]`)?.focus()
+  }
   return (
     <div className="card p-4 sm:p-6">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div role="tablist" aria-label="Workflow view" className="glass-deep inline-flex rounded-full border border-line bg-subtle p-1">
+        <div role="tablist" aria-label="Workflow view" onKeyDown={onKey} className="glass-deep inline-flex rounded-full border border-line bg-subtle p-1">
           {(
             [
               ['legacy', labels[0]],
               ['redesigned', labels[1]],
             ] as const
-          ).map(([id, label]) => (
+          ).map(([m, label]) => (
             <button
-              key={id}
+              key={m}
+              type="button"
               role="tab"
-              aria-selected={mode === id}
-              onClick={() => setMode(id)}
+              id={`${id}-${m}`}
+              data-mode={m}
+              aria-selected={mode === m}
+              aria-controls={`${id}-panel`}
+              tabIndex={mode === m ? 0 : -1}
+              onClick={() => setMode(m)}
               className={`relative inline-flex min-h-[44px] items-center rounded-full px-4 text-[14px] font-medium transition-colors duration-200 ${
-                mode === id ? 'text-ink' : 'text-muted hover:text-ink'
+                mode === m ? 'text-ink' : 'text-muted hover:text-ink'
               }`}
             >
-              {mode === id && (
+              {mode === m && (
                 <SlidingMark id="ba-pill" className="absolute inset-0 rounded-full border border-line bg-surface shadow-sm" />
               )}
               <span className="relative">{label}</span>
@@ -168,11 +181,13 @@ export function BeforeAfter({
           {mode === 'legacy' ? (notes?.[0] ?? `${c.legacy.filter((s) => s.pain).length} friction points across 5 steps`) : (notes?.[1] ?? 'Same job, one connected system')}
         </p>
       </div>
+      <div role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-${mode}`}>
       <AnimatePresence mode="wait">
         <m.div key={mode} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25, ease: EASE }}>
           <Flow steps={mode === 'legacy' ? c.legacy : c.redesigned} mode={mode} />
         </m.div>
       </AnimatePresence>
+      </div>
     </div>
   )
 }

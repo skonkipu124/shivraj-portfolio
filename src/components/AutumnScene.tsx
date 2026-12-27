@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { stirCrown, type Crown, type Twig } from '../lib/crown'
 import { DAY, plantGarden, type Garden } from '../lib/garden'
 import { leafPath, type Shape } from '../lib/leaves'
+import { motionNow, isPaused, onPauseChange } from '../lib/pause'
 
 /**
  * Light-mode footer: an autumn meadow in a flat, storybook style. Rolling green hills with a winding path and a
@@ -944,7 +945,7 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       layout()
       build()
       seedFlyers()
-      draw(performance.now() / 1000, reduce)
+      draw(motionNow() / 1000, reduce)
     }
 
     const ro = new ResizeObserver(resize)
@@ -966,12 +967,13 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       const dt = Math.min(0.05, (now - (last || now)) / 1000)
       last = now
       lastDraw = now
-      step(dt, now / 1000)
-      draw(now / 1000)
+      const t = motionNow(now) / 1000
+      step(dt, t)
+      draw(t)
     }
     const start = () => {
       cancelAnimationFrame(raf)
-      if (!visible || document.hidden) return
+      if (!visible || document.hidden || isPaused()) return
       last = 0
       raf = requestAnimationFrame(loop)
     }
@@ -981,6 +983,7 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
     })
     io.observe(canvas)
     document.addEventListener('visibilitychange', start)
+    const offPause = onPauseChange(start)
 
     return () => {
       cancelAnimationFrame(raf)
@@ -989,6 +992,7 @@ export default function AutumnScene({ className = '' }: { className?: string }) 
       window.removeEventListener('pointermove', onMove)
       document.removeEventListener('pointerleave', clearPointer)
       document.removeEventListener('visibilitychange', start)
+      offPause()
     }
   }, [])
 

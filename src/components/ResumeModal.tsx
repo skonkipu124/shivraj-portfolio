@@ -20,6 +20,7 @@ export function ResumeProvider({ children }: { children: ReactNode }) {
 }
 
 function ResumeDialog({ onClose }: { onClose: () => void }) {
+  const overlay = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
   const [printNote, setPrintNote] = useState(false)
 
@@ -29,9 +30,13 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     document.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    // everything behind the resume is out of reach, for the Tab key and for screen readers
+    const behind = Array.from(overlay.current?.parentElement?.children ?? []).filter((el) => el !== overlay.current && !el.hasAttribute('inert'))
+    behind.forEach((el) => el.setAttribute('inert', ''))
     return () => {
       document.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      behind.forEach((el) => el.removeAttribute('inert'))
       prev?.focus()
     }
   }, [onClose])
@@ -46,6 +51,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
 
   return (
     <m.div
+      ref={overlay}
       className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-ink/30 dark:bg-black/70 px-3 py-6 sm:py-12"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -81,7 +87,7 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
               aria-label="Close resume"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line text-body hover:border-teal hover:text-teal"
             >
-              <X size={18} />
+              <X size={18} aria-hidden />
             </button>
           </div>
         </div>

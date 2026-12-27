@@ -1,5 +1,6 @@
 import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { usePaused } from '../../lib/pause'
 
 /** Delay between each circle starting its move, in seconds: 80 ms reads as a visible ripple. */
 const STAGGER = 0.08
@@ -38,14 +39,15 @@ const SPLINES = Array(4).fill('0.8 0 0.2 1').join(';')
 export default function MergeCirclesIcon({ size = 24 }: { size?: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { margin: '-20px' })
+  const paused = usePaused()
   const reduce = useReducedMotion()
 
   useEffect(() => {
     const svg = ref.current
     if (!svg || reduce) return
-    if (inView) svg.unpauseAnimations()
+    if (inView && !paused) svg.unpauseAnimations()
     else svg.pauseAnimations()
-  }, [inView, reduce])
+  }, [inView, paused, reduce])
 
   return (
     <svg

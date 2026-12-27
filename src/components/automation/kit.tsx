@@ -72,9 +72,10 @@ export function RunButton({ state, disabled, onClick }: { state: RunState; disab
   return (
     <button
       type="button"
-      disabled={disabled || state === 'running'}
-      onClick={onClick}
-      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-teal px-5 text-[15px] font-semibold text-on-teal transition-colors enabled:hover:bg-teal-hover disabled:opacity-50"
+      disabled={disabled}
+      aria-disabled={state === 'running' || undefined} // not disabled, so keyboard focus stays here
+      onClick={state === 'running' ? undefined : onClick}
+      className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-teal px-5 text-[15px] font-semibold text-on-teal transition-colors enabled:hover:bg-teal-hover disabled:opacity-50 aria-disabled:cursor-default aria-disabled:bg-teal aria-disabled:opacity-50"
     >
       {state === 'done' ? <RotateCcw size={16} aria-hidden /> : <Play size={16} aria-hidden />}
       {state === 'filing' ? 'Run' : state === 'running' ? 'Creating slips…' : 'Start again'}

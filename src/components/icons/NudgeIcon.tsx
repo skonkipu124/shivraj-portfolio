@@ -14,7 +14,7 @@ export default function NudgeIcon({ Icon, size = 24 }: { Icon: LucideIcon; size?
   return (
     <span
       ref={ref}
-      className="inline-flex"
+      className="icon-loop inline-flex"
       style={reduce ? undefined : { animation: 'icon-nudge 2.4s cubic-bezier(0.8, 0, 0.2, 1) infinite', animationPlayState: inView ? 'running' : 'paused' }}
     >
       <Icon size={size} />

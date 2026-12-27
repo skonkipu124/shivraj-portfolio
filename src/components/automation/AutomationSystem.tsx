@@ -15,10 +15,10 @@ const SPEC: SystemSpec = {
       Bag.
     </span>
   ),
-  markStyle: { background: '#BE3E1C', color: '#FFFFFF' },
+  markStyle: { background: '#B43A1A', color: '#FFFFFF' },
   markNote: 'Staff use this between patients, so each step is one word and one button.',
   colors: [
-    { name: 'Coral', use: 'Run and saved', hex: '#BE3E1C', dark: '#FF9478' },
+    { name: 'Coral', use: 'Run and saved', hex: '#B43A1A', dark: '#FF9478' },
     { name: 'Paper', use: 'Background', hex: '#FDFAF8', dark: '#0F0A09' },
     { name: 'Ink', use: 'Text', hex: '#261813', dark: '#F8EFEB' },
     { name: 'Amber', use: 'In progress', hex: '#B45309', dark: '#FBBF24' },

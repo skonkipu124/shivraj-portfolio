@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isPaused, onPauseChange } from '../lib/pause'
 
 /**
  * Capricorn as a star system, for the dark-mode footer. When it scrolls into view the stars come out and shine,
@@ -306,9 +307,9 @@ export default function CapricornStars({ className = '' }: { className?: string 
 
     // ---------- timing ----------
     let started = false // the intro starts the first time a good part of it is in view
-    let clock = 0 // seconds of intro played; the clock only runs while it is on screen
+    let clock = isPaused() ? introEnd : 0 // seconds of intro played; the clock only runs while it is on screen
     let prev = -1
-    let introDone = reduce
+    let introDone = reduce || isPaused()
     let raf = 0
     let last = 0
     let visible = false
@@ -349,7 +350,15 @@ export default function CapricornStars({ className = '' }: { className?: string 
     const run = () => {
       cancelAnimationFrame(raf)
       prev = -1
-      if (reduce || !started || !visible || document.hidden) return
+      if (reduce) return
+      if (isPaused()) {
+        // paused part way through the intro: show the finished drawing
+        if (!introDone) clock = introEnd
+        introDone = true
+        render()
+        return
+      }
+      if (!started || !visible || document.hidden) return
       raf = requestAnimationFrame(loop)
     }
 
@@ -366,6 +375,7 @@ export default function CapricornStars({ className = '' }: { className?: string 
     const ro = new ResizeObserver(render)
     ro.observe(wrap)
     document.addEventListener('visibilitychange', run)
+    const offPause = onPauseChange(run)
     render()
 
     return () => {
@@ -373,6 +383,7 @@ export default function CapricornStars({ className = '' }: { className?: string 
       io.disconnect()
       ro.disconnect()
       document.removeEventListener('visibilitychange', run)
+      offPause()
     }
   }, [])
 

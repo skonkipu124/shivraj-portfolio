@@ -35,16 +35,19 @@ export default function EmergencyScreen() {
   const [msgs, setMsgs] = useState<Msg[]>(START)
   const headRef = useRef<HTMLHeadingElement>(null)
   const btnRef = useRef<HTMLButtonElement>(null)
+  const used = useRef(false)
 
   useEffect(() => {
+    // back to the Emergency button on closing, once the chat behind can be reached again
     if (open) headRef.current?.focus()
+    else if (used.current) btnRef.current?.focus()
+    used.current = open
   }, [open])
 
   const close = (safe: boolean) => {
     setOpen(false)
     setPicked(null)
     if (safe) setMsgs((m) => [...m, { from: 'buddy', text: 'I’m really glad you’re safe. I’m here whenever you want to talk.' }])
-    btnRef.current?.focus()
   }
 
   const chosen = OPTIONS.find((o) => o.id === picked)
@@ -52,7 +55,7 @@ export default function EmergencyScreen() {
   return (
     <BrowserFrame title="EnlightenME · Chat with Danny" badge="Sample data">
       <div className="relative overflow-hidden text-white" style={{ background: NAVY }}>
-        <div className={`grid transition-[min-height] duration-300 sm:grid-cols-[minmax(0,1fr)_180px] ${open ? 'min-h-[760px] sm:min-h-[clamp(440px,calc(var(--fit)-38px),600px)]' : 'min-h-[440px] short:!min-h-[425px]'}`}>
+        <div inert={open} className={`grid transition-[min-height] duration-300 sm:grid-cols-[minmax(0,1fr)_180px] ${open ? 'min-h-[760px] sm:min-h-[clamp(440px,calc(var(--fit)-38px),600px)]' : 'min-h-[440px] short:!min-h-[425px]'}`}>
           {/* Chat */}
           <div className="flex flex-col p-4 sm:p-5">
             <p className="text-[12px] text-white/50">Issue with breathing · Today</p>
@@ -72,7 +75,7 @@ export default function EmergencyScreen() {
             <div className="mt-4 flex h-11 items-center rounded-full bg-white/10 px-4 text-[13px] text-white/60">Reply…</div>
           </div>
           {/* Buddy column with pinned Emergency */}
-          <div className="order-first flex flex-row items-center justify-between gap-3 border-b border-white/10 p-4 sm:order-none sm:flex-col sm:justify-start sm:border-b-0 sm:border-l" style={{ background: PANEL }}>
+          <div className="order-first flex flex-row flex-wrap items-center justify-between gap-3 border-b border-white/10 p-4 sm:order-none sm:flex-col sm:justify-start sm:border-b-0 sm:border-l" style={{ background: PANEL }}>
             <button
               ref={btnRef}
               onClick={() => setOpen(true)}
@@ -103,7 +106,6 @@ export default function EmergencyScreen() {
             >
               <m.div
                 role="dialog"
-                aria-modal="true"
                 aria-labelledby="em-title"
                 className="max-h-full w-full max-w-[520px] overflow-y-auto rounded-2xl border border-white/10 p-5 short:!px-5 short:!py-3"
                 style={{ background: PANEL }}

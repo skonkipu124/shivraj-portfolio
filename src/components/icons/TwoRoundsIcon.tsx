@@ -1,5 +1,6 @@
 import { useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef } from 'react'
+import { usePaused } from '../../lib/pause'
 
 /** Seconds: a beat, check row one, a beat, check row two, hold, clear, rest. */
 const LEAD = 0.3
@@ -43,14 +44,15 @@ function fade(i: number) {
 export default function TwoRoundsIcon({ size = 24 }: { size?: number }) {
   const ref = useRef<SVGSVGElement>(null)
   const inView = useInView(ref, { margin: '-20px' })
+  const paused = usePaused()
   const reduce = useReducedMotion()
 
   useEffect(() => {
     const svg = ref.current
     if (!svg || reduce) return
-    if (inView) svg.unpauseAnimations()
+    if (inView && !paused) svg.unpauseAnimations()
     else svg.pauseAnimations()
-  }, [inView, reduce])
+  }, [inView, paused, reduce])
 
   return (
     <svg

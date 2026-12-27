@@ -1,9 +1,10 @@
 import { AnimatePresence, m } from 'framer-motion'
 import { Check, FileDown, Mail } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useCallback, useState, type ReactNode } from 'react'
 import { SITE } from '../config'
 import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
+import { useEscape } from '../lib/useEscape'
 import { GitHubIcon, LinkedInIcon } from './icons/BrandIcons'
 import { useResume } from './ResumeModal'
 
@@ -49,16 +50,35 @@ function EmailLink({ address = false }: { address?: boolean }) {
   )
 }
 
-/** Names an icon button on hover and keyboard focus. The button carries the same name for screen readers. */
+/**
+ * Names an icon button on hover and keyboard focus. The button carries the same name for screen readers. The name stays
+ * while the pointer is on it (the gap below it counts too), and Escape hides it (WCAG 1.4.13).
+ */
 function Named({ name, hidden = false, children }: { name: string; hidden?: boolean; children: ReactNode }) {
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const open = (hovered || focused) && !hidden
+  useEscape(
+    open,
+    useCallback(() => {
+      setHovered(false)
+      setFocused(false)
+    }, []),
+  )
   return (
-    <span className="group relative inline-flex">
+    <span
+      className="relative inline-flex"
+      onPointerEnter={(e) => e.pointerType !== 'touch' && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={(e) => setFocused(e.target.matches(':focus-visible'))}
+      onBlur={() => setFocused(false)}
+    >
       {children}
       <span
         aria-hidden
-        className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-canvas opacity-0 transition-opacity duration-200 ease-calm ${hidden ? '' : 'group-hover:opacity-100 group-has-[:focus-visible]:opacity-100'}`}
+        className={`absolute bottom-full left-1/2 z-10 -translate-x-1/2 pb-3 transition-opacity duration-200 ease-calm ${open ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
       >
-        {name}
+        <span className="block whitespace-nowrap rounded-full bg-ink px-3 py-1 text-xs font-medium text-canvas">{name}</span>
       </span>
     </span>
   )

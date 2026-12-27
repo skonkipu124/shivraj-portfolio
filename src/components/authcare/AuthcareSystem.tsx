@@ -96,7 +96,7 @@ export default function AuthcareSystem({ n }: { n: string }) {
       name: 'Switch, search and source',
       note: 'Move between requests, find a record, or open the proof behind a fact.',
       node: (
-        <div className="grid gap-3">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
           <Segmented label="Request" options={[['Mounjaro', 'Docs needed'], ['Tretinoin', 'Approved']]} value={drug} onChange={setDrug} />
           <SearchBox label="Search patients" />
           <SourceChip>HbA1c 8.4%, Jun 14, 2026</SourceChip>

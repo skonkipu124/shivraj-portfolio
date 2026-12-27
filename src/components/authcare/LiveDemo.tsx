@@ -1,5 +1,5 @@
 import { ArrowUpRight, Code2, Play } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AUTHCARE_DEMO, AUTHCARE_REPO, SHOT, STAGES } from '../../data/authcare'
 import BrowserFrame from '../BrowserFrame'
 
@@ -13,6 +13,11 @@ const START =
 export default function LiveDemo() {
   const [open, setOpen] = useState(false)
   const frame = useRef<HTMLDivElement>(null)
+  const app = useRef<HTMLIFrameElement>(null)
+  // the button that was pressed is gone, so the keyboard carries on inside the demo
+  useEffect(() => {
+    if (open) app.current?.focus({ preventScroll: true })
+  }, [open])
   const start = () => {
     setOpen(true)
     frame.current?.scrollIntoView({ behavior: 'smooth' })
@@ -30,7 +35,7 @@ export default function LiveDemo() {
       <div ref={frame} className="scroll-mt-[130px]">
       <BrowserFrame title="authcare.vercel.app" badge="Live app">
         {open ? (
-          <iframe title="AuthCare live demo" src={AUTHCARE_DEMO} allow="clipboard-write" className="block h-[clamp(400px,calc(var(--fit)-38px),720px)] w-full" />
+          <iframe ref={app} title="AuthCare live demo" src={AUTHCARE_DEMO} allow="clipboard-write" className="block h-[clamp(400px,calc(var(--fit)-38px),720px)] w-full" />
         ) : (
           <div className="relative overflow-hidden lg:h-[clamp(400px,calc(var(--fit)-38px),720px)]">
             <img src={FINAL.image} alt="" {...SHOT} loading="lazy" decoding="async" className="block h-auto w-full" />
