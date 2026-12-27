@@ -8,6 +8,7 @@ import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead } from '../case/CaseParts'
 import Fold from '../case/Fold'
 import KeyDecisions from '../case/KeyDecisions'
+import ZoomImage from '../ZoomImage'
 import AuthcareSystem from './AuthcareSystem'
 import CompareSlider from './CompareSlider'
 import EvidenceCheck from './EvidenceCheck'
@@ -15,6 +16,9 @@ import Evolution from './Evolution'
 import Ideation from './Ideation'
 import LiveDemo from './LiveDemo'
 import Wireframes from './Wireframes'
+
+const CROP_LEVELS_ALT = 'The patient list. Each row has a color bar, a status in words such as Information requested, and the next step.'
+const CROP_DENIED_ALT = 'The Prior authorization panel after a denial. Step therapy: metformin is marked Not accepted, with the insurer’s reason.'
 
 export const SECTIONS = [
   { id: 'problem', n: '01', label: 'Problem' },
@@ -113,9 +117,9 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           </div>
         </Reveal>
         <Reveal className="fit-screen [--chrome:60px]">
-          <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="group block overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal" aria-label="Open the AuthCare live demo">
+          <ZoomImage src={FINAL.image} alt={FINAL.alt} title="The final app" {...SHOT} className="w-full overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal">
             <img src={FINAL.image} alt={FINAL.alt} {...SHOT} decoding="async" className="block h-auto w-full" />
-          </a>
+          </ZoomImage>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <p className="text-[14px] text-muted">The final app, opening on who needs help first.</p>
             <a href={AUTHCARE_DEMO} target="_blank" rel="noreferrer" className="btn-primary">
@@ -263,12 +267,12 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
           {WALKTHROUGH.map((s, i) => (
             <li key={s.title}>
               <Reveal delay={(i % 2) * 0.06}>
-                <a href={s.image} target="_blank" rel="noreferrer" aria-label={`Open full size: ${s.title}`} className="block overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal">
+                <ZoomImage src={s.image} alt={s.alt} title={s.title} {...SHOT} className="w-full overflow-hidden rounded-2xl border border-line transition-colors hover:border-teal">
                   <picture>
                     <source media="(max-width: 639px)" srcSet={s.phone.src} width={s.phone.width} height={s.phone.height} />
                     <img src={s.image} alt={s.alt} {...SHOT} loading="lazy" decoding="async" className="block h-auto w-full" />
                   </picture>
-                </a>
+                </ZoomImage>
                 <h3 className="mt-3 text-[17px] font-semibold">
                   {i + 1}. {s.title}
                 </h3>
@@ -325,15 +329,17 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             </p>
             <p className="mt-3 text-[15.5px]">Red means one thing in the list: an insurer is waiting for an answer today.</p>
           </div>
-          <img
-            src={cropLevels}
-            alt="The patient list. Each row has a color bar, a status in words such as Information requested, and the next step."
-            width={1480}
-            height={652}
-            loading="lazy"
-            decoding="async"
-            className="block h-auto w-full border-t border-line lg:border-l lg:border-t-0"
-          />
+          <ZoomImage src={cropLevels} alt={CROP_LEVELS_ALT} title="Color says how urgent, words say why" width={1480} height={652} className="w-full border-t border-line lg:border-l lg:border-t-0">
+            <img
+              src={cropLevels}
+              alt={CROP_LEVELS_ALT}
+              width={1480}
+              height={652}
+              loading="lazy"
+              decoding="async"
+              className="block h-auto w-full"
+            />
+          </ZoomImage>
         </Reveal>
 
         <Reveal id="decision-denial" className="card mt-4 grid scroll-mt-[136px] items-center overflow-hidden lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
@@ -347,15 +353,17 @@ export default function AuthcareBody({ c }: { c: CaseStudy }) {
             </p>
           </div>
           <div className="flex justify-center border-t border-line bg-[#E3F1EC] lg:border-l lg:border-t-0">
-            <img
-              src={cropDenied}
-              alt="The Prior authorization panel after a denial. Step therapy: metformin is marked Not accepted, with the insurer’s reason."
-              width={552}
-              height={890}
-              loading="lazy"
-              decoding="async"
-              className="block h-auto w-full max-w-[min(400px,calc(max(420px,var(--fit))*0.62))]"
-            />
+            <ZoomImage src={cropDenied} alt={CROP_DENIED_ALT} title="A denial is the start of the next task" width={552} height={890} className="w-full max-w-[min(400px,calc(max(420px,var(--fit))*0.62))]">
+              <img
+                src={cropDenied}
+                alt={CROP_DENIED_ALT}
+                width={552}
+                height={890}
+                loading="lazy"
+                decoding="async"
+                className="block h-auto w-full"
+              />
+            </ZoomImage>
           </div>
         </Reveal>
         <div className="mt-14">

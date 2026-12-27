@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { SHOT, STAGES, type Stage } from '../../data/authcare'
 import { EASE } from '../../lib/motion'
+import ZoomImage from '../ZoomImage'
 
 const VERDICT: Record<Stage['verdict'], string> = {
   Start: 'border-line bg-subtle text-body',
@@ -64,12 +65,12 @@ export default function Evolution() {
 
       {/* Wide screens: picture and notes side by side, so the arrows are always on screen with the picture. */}
       <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${at}`} className="lg:flex">
-        <a
-          href={s.image}
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`Open full size: ${s.name}`}
-          className="relative block bg-subtle lg:w-[min(68%,max(560px,calc((var(--fit)-150px)*1.6)))] lg:shrink-0 lg:self-start short:!w-[min(68%,max(560px,calc((var(--fit)-70px)*1.6)))]"
+        <ZoomImage
+          src={s.image}
+          alt={s.alt}
+          title={s.name}
+          {...SHOT}
+          className="w-full bg-subtle lg:w-[min(68%,max(560px,calc((var(--fit)-150px)*1.6)))] lg:shrink-0 lg:self-start short:!w-[min(68%,max(560px,calc((var(--fit)-70px)*1.6)))]"
           style={{ aspectRatio: `${SHOT.width} / ${SHOT.height}` }}
         >
           <AnimatePresence initial={false}>
@@ -87,7 +88,7 @@ export default function Evolution() {
               className="absolute inset-0 h-full w-full"
             />
           </AnimatePresence>
-        </a>
+        </ZoomImage>
         <div className="flex min-w-0 flex-1 flex-col border-t border-line p-5 sm:p-6 lg:border-l lg:border-t-0 lg:p-5">
           <p className="mb-3 text-[13px] text-muted sm:hidden">Tap the picture to open it full size.</p>
           <div className="flex items-center justify-between gap-4">

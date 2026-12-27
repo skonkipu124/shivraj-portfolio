@@ -5,6 +5,7 @@ import { CASE_MEDIA, CASE_PROCESS } from '../../data/media'
 import { Reveal } from '../../lib/motion'
 import { BeforeAfter, SectionHead, Surface } from '../case/CaseParts'
 import KeyDecisions from '../case/KeyDecisions'
+import ZoomImage from '../ZoomImage'
 import FigmaPrototype from '../sandboxes/FigmaPrototype'
 import EmergencyShowcase from './EmergencyShowcase'
 import EnlightenFlow from './EnlightenFlow'
@@ -108,16 +109,25 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
                 <p className="text-[15px]">{p.body}</p>
               </div>
               <div className="glass-deep flex items-center justify-center border-t border-line bg-subtle p-4 md:border-l md:border-t-0">
-                <img
+                <ZoomImage
                   src={p.image}
                   alt={p.alt}
+                  title={p.title}
                   width={p.width}
                   height={p.height}
-                  loading="lazy"
-                  className={`h-auto w-full rounded-lg object-contain ${p.tall ? '' : 'max-h-[380px]'}`}
+                  className="w-full"
                   // at most 460px tall; set as a width so the space is right before the picture loads
                   style={p.tall ? { maxWidth: Math.round((460 * p.width) / p.height) } : undefined}
-                />
+                >
+                  <img
+                    src={p.image}
+                    alt={p.alt}
+                    width={p.width}
+                    height={p.height}
+                    loading="lazy"
+                    className={`h-auto w-full rounded-lg object-contain ${p.tall ? '' : 'max-h-[380px]'}`}
+                  />
+                </ZoomImage>
               </div>
             </Reveal>
           ))}
@@ -154,7 +164,9 @@ export default function EnlightenBody({ c }: { c: CaseStudy }) {
             <div className="grid gap-4 sm:grid-cols-2">
               {media.map((m) => (
                 <Reveal key={m.src} className="card overflow-hidden">
-                  <img src={m.src} alt={m.caption} width={m.width} height={m.height} className="h-auto w-full" loading="lazy" />
+                  <ZoomImage src={m.src} alt={m.caption} title={m.caption.split(':')[0]} width={m.width} height={m.height} className="w-full">
+                    <img src={m.src} alt={m.caption} width={m.width} height={m.height} className="h-auto w-full" loading="lazy" />
+                  </ZoomImage>
                   <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{m.caption}</p>
                 </Reveal>
               ))}
