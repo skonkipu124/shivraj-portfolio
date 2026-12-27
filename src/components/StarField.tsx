@@ -246,6 +246,7 @@ export default function StarField() {
   return (
     <canvas
       ref={canvasRef}
+      data-backdrop="dark" // ThemeSky shows these same stars while the page changes theme
       className="pointer-events-none fixed left-0 top-0 -z-10 h-screen w-full"
       // large-viewport height, so the canvas never changes size as the iOS toolbar hides and
       // shows; translateZ keeps it on its own layer so scrolling doesn't repaint it

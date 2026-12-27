@@ -166,7 +166,7 @@ export default function LeafField() {
   return (
     <canvas
       ref={canvasRef}
-      data-leaves // ThemeSky shows these same leaves while the page changes to light
+      data-backdrop="light" // ThemeSky shows these same leaves while the page changes theme
       className="pointer-events-none fixed left-0 top-0 -z-10 h-screen w-full"
       style={{ height: '100lvh', transform: 'translateZ(0)' }}
       aria-hidden

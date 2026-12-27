@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { scenesReady } from '../lib/scenes'
 import { endSwitch, swapTheme, useThemeSwitch, type Theme } from '../lib/theme'
 
@@ -32,22 +32,39 @@ const arc = (from: number, to: number) =>
     return `translate(calc(min(35vw, 560px) * ${Math.sin(angle).toFixed(4)}), ${((1 - Math.cos(angle)) * 48).toFixed(3)}lvh)`
   })
 
-/** x and y in percent of the sky, radius in px. */
-const STARS = [
-  [8, 22, 1], [15, 47, 0.8], [22, 12, 1.4], [29, 34, 0.8], [36, 20, 1], [43, 9, 0.8], [58, 15, 1.1], [64, 38, 0.8],
-  [71, 24, 1.5], [78, 10, 0.8], [84, 42, 1], [91, 19, 1.1], [95, 50, 0.8], [5, 58, 0.8],
-]
+/**
+ * The page's own stars and leaves: this copies the canvas of StarField or LeafField, which runs behind the sky.
+ * Every star and leaf is in the same place as on the page, so they carry on as the page fades in. Once the page has
+ * changed theme and dropped that canvas, the last picture stays.
+ */
+function PageBackdrop({ theme }: { theme: Theme }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useLayoutEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    let raf = 0
+    const copy = () => {
+      raf = requestAnimationFrame(copy)
+      const page = document.querySelector<HTMLCanvasElement>(`canvas[data-backdrop="${theme}"]`)
+      if (!page?.width) return
+      if (canvas.width !== page.width || canvas.height !== page.height) {
+        canvas.width = page.width
+        canvas.height = page.height
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(page, 0, 0)
+    }
+    copy()
+    return () => cancelAnimationFrame(raf)
+  }, [theme])
+  return <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+}
 
 function Sky({ theme }: { theme: Theme }) {
   return (
     <div className={`absolute inset-0 sky-${theme}`}>
-      {theme === 'dark' && (
-        <svg className="absolute inset-0 h-full w-full" fill="#DCE5F7">
-          {STARS.map(([x, y, r]) => (
-            <circle key={x} cx={`${x}%`} cy={`${y}%`} r={r} opacity="0.6" />
-          ))}
-        </svg>
-      )}
+      {theme === 'dark' && <PageBackdrop theme="dark" />}
     </div>
   )
 }
@@ -73,34 +90,6 @@ function Ridge({ theme }: { theme: Theme }) {
       <path fill={near} d="M0 268C190 210 330 226 520 262S850 232 1010 212s380 82 590 24V400H0Z" />
     </svg>
   )
-}
-
-/**
- * The leaves in the morning sky are the page's own: this copies LeafField's canvas, which is already running behind the
- * sky, so every leaf is in the same place when the page fades in and simply keeps falling.
- */
-function Leaves() {
-  const ref = useRef<HTMLCanvasElement>(null)
-  useEffect(() => {
-    const canvas = ref.current
-    const ctx = canvas?.getContext('2d')
-    if (!canvas || !ctx) return
-    let raf = 0
-    const copy = () => {
-      raf = requestAnimationFrame(copy)
-      const page = document.querySelector<HTMLCanvasElement>('canvas[data-leaves]')
-      if (!page?.width) return // the page hasn't changed to light yet
-      if (canvas.width !== page.width || canvas.height !== page.height) {
-        canvas.width = page.width
-        canvas.height = page.height
-      }
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      ctx.drawImage(page, 0, 0)
-    }
-    copy()
-    return () => cancelAnimationFrame(raf)
-  }, [])
-  return <canvas ref={ref} className="absolute inset-0 h-full w-full" />
 }
 
 function Scene({ to }: { to: Theme }) {
@@ -157,7 +146,7 @@ function Scene({ to }: { to: Theme }) {
       <div data-part="body-to" className="absolute inset-0"><Body theme={to} /></div>
       {!still && <div data-part="ridge-from" className="absolute inset-0"><Ridge theme={from} /></div>}
       <div data-part="ridge-to" className="absolute inset-0"><Ridge theme={to} /></div>
-      {to === 'light' && <div data-part="leaves" className="absolute inset-0"><Leaves /></div>}
+      {to === 'light' && <div data-part="leaves" className="absolute inset-0"><PageBackdrop theme="light" /></div>}
     </div>
   )
 }
