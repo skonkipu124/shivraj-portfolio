@@ -155,10 +155,23 @@
   .chip { @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-label; }
 }
 
+/* Print / Save PDF. With the resume open, only the resume prints: everything beside it is dropped and its overlay
+   becomes normal flow, because a fixed overlay would repeat, cut off, on every page. Always dark text on white. */
+@page { margin: 0.5in; }
 @media print {
-  body * { visibility: hidden; }
-  #resume-print, #resume-print * { visibility: visible; }
-  #resume-print { position: absolute; inset: 0; padding: 0; box-shadow: none; border: 0; }
+  .dark {
+    --c-canvas: 255 255 255; --c-surface: 255 255 255; --c-line: 229 231 235;
+    --c-ink: 17 24 39; --c-body: 75 85 99; --c-muted: 107 114 128; --c-teal: 47 86 214;
+    color-scheme: light;
+  }
+  :has(#resume-print) > :not(#resume-print, :has(#resume-print)) { display: none !important; }
+  :has(> #resume-print) { position: static !important; display: block !important; overflow: visible !important; padding: 0 !important; background: none !important; }
+  html:has(#resume-print), body:has(#resume-print) { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+  #resume-print { max-width: none; padding: 0; border: 0; box-shadow: none; background: none; zoom: 0.8; }
+  /* fits one Letter page */
+  #resume-print section { margin-top: 20px; }
+  #resume-print section > ul > li { margin-top: 12px; }
+  #resume-print li, #resume-print section > div { break-inside: avoid; }
   .no-print { display: none !important; }
 }
 
