@@ -19,7 +19,7 @@ function systemTheme(): Theme {
   return query?.matches ? 'dark' : 'light'
 }
 
-/** `fade` blends the colors; the sky (ThemeSky.tsx) swaps them out of sight instead. */
+/** `fade` blends the colors; the switch (ThemeSky.tsx) swaps them out of sight instead. */
 function apply(next: Theme, fade: boolean) {
   const root = document.documentElement
   if (read() === next) return
@@ -31,16 +31,15 @@ function apply(next: Theme, fade: boolean) {
   listeners.forEach((l) => l())
 }
 
-/** A switch in progress: the sky opens from (x, y), the middle of the button that was pressed. */
-export type ThemeSwitch = { to: Theme; x: number; y: number }
-let current: ThemeSwitch | null = null
+/** The theme being switched to, while a switch is in progress. */
+let current: Theme | null = null
 
 /**
  * Shared theme store: the class on <html> is the source of truth (set before paint by index.html).
- * Starts the sky, which calls `swapTheme` once it covers the page and `endSwitch` when it is gone. Presses in between
+ * Starts the transition, which calls `swapTheme` once the page is out of sight and `endSwitch` when it is back. Presses in between
  * do nothing, so pressing quickly can't pile up switches.
  */
-function setTheme(next: Theme, button: Element) {
+function setTheme(next: Theme) {
   if (current) return
   try {
     // Picking what the device already uses goes back to following the device.
@@ -50,8 +49,7 @@ function setTheme(next: Theme, button: Element) {
     /* storage unavailable */
   }
   preloadScenes(next)
-  const box = button.getBoundingClientRect()
-  current = { to: next, x: box.left + box.width / 2, y: box.top + box.height / 2 }
+  current = next
   listeners.forEach((l) => l())
 }
 
@@ -81,5 +79,5 @@ export function useTheme() {
     () => 'light' as Theme,
   )
   const other: Theme = theme === 'dark' ? 'light' : 'dark'
-  return { theme, toggle: (button: Element) => setTheme(other, button), prepare: () => preloadScenes(other) }
+  return { theme, toggle: () => setTheme(other), prepare: () => preloadScenes(other) }
 }

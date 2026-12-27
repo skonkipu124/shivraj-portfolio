@@ -24,7 +24,7 @@ function ThemeToggle() {
   const dark = theme === 'dark'
   return (
     <button
-      onClick={(e) => toggle(e.currentTarget)}
+      onClick={toggle}
       onPointerEnter={prepare}
       onFocus={prepare}
       aria-label={dark ? 'Switch to day shift (light theme)' : 'Switch to night shift (dark theme)'}

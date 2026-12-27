@@ -27,7 +27,7 @@ export function sceneLoading() {
   }
 }
 
-export const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
+const nextFrame = () => new Promise<void>((r) => requestAnimationFrame(() => r()))
 
 /** Resolves once every drawing near the screen is in place and painted, or after `limit` ms. */
 export async function scenesReady(limit: number) {
