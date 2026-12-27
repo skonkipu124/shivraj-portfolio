@@ -780,7 +780,7 @@ html.dark.theme-automation,
 @keyframes canopy-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.9deg); } }
 @keyframes canopy-bob { from { transform: translateY(-2px) rotate(-7deg); } to { transform: translateY(2px) rotate(9deg); } }
 @media (min-width: 768px) { .canopy { margin-right: 20px; } }
-@container (max-width: 520px) { .canopy > .canopy-loose, .canopy > .canopy-star:nth-of-type(n + 4) { display: none; } }
+@container (max-width: 520px) { .canopy > .canopy-loose, .canopy > .canopy-star:nth-of-type(n + 2) { display: none; } }
 @container (max-width: 300px) { .canopy-branch { right: -10px; scale: 0.66; transform-origin: 100% 0; } }
 @container (max-width: 80px) { .canopy-branch { display: none; } }
 @media (prefers-reduced-motion: reduce) { .canopy-sway, .canopy-bob { animation: none; } }

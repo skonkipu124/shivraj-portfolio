@@ -4,7 +4,7 @@ import { leafD, type Shape } from '../lib/leaves'
 /**
  * The header's share of the footer's scene. The footer is the ground, so the header is what hangs overhead: a branch
  * of the same tree. By day it has the tree's autumn leaves and a few have come loose; by night it is a blue
- * silhouette, like the tree by the lake, with a few small stars around it.
+ * silhouette, like the tree by the lake, with three small stars around it.
  *
  * Still, but for a very slow sway, and nothing here answers the pointer. Colors and layout are in index.css (.canopy).
  */
@@ -65,15 +65,11 @@ const LOOSE: Leaf[] = [
   { x: 24, y: 30, rot: 110, size: 6.5, shape: 'birch', tone: 4 },
 ]
 
-/** `x` is in percent, so the stars spread out with the space; `y` and `size` are in px. The first three show on phones. */
+/** `x` is in percent, so the stars spread out with the space; `y` and `size` are in px. Only the first shows on phones. */
 const STARS = [
-  { x: 60, y: 47, size: 2, glow: 0.75 },
   { x: 87, y: 52, size: 2.5, glow: 0.85 },
-  { x: 38, y: 55, size: 1.5, glow: 0.55 },
-  { x: 11, y: 20, size: 2, glow: 0.7 },
-  { x: 23, y: 45, size: 1.5, glow: 0.5 },
-  { x: 33, y: 14, size: 3, glow: 0.9 },
-  { x: 49, y: 27, size: 1.5, glow: 0.6 },
+  { x: 33, y: 17, size: 2.5, glow: 0.85 },
+  { x: 54, y: 46, size: 2, glow: 0.65 },
 ]
 
 function LeafMark({ x, y, rot, size, shape, tone }: Leaf) {
