@@ -460,7 +460,7 @@ html.dark.theme-automation,
 .deck[data-pin='none'] .deck-card article > :first-child { min-height: 220px; }
 .deck[data-pin='none'] .deck-runout { display: none; }
 /* ── About: the contact panel floats in the middle of the screen under the nav (68px) while the text scrolls ──
-   It is in place from the first pixel of scroll: the column starts right under the nav, undoing the page's 80px top
+   It is in place from the first pixel of scroll: the column starts right under the nav, undoing the page's 48px top
    padding. At the end of the text it lets go and scrolls away with the page, before the footer arrives. */
 .about-panel { --gap: 20px; padding: 24px; }
 .about-photo { width: 64px; height: 64px; }
@@ -471,7 +471,7 @@ html.dark.theme-automation,
   .dark .about-panel { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 24px 60px -20px rgb(0 0 0 / 0.85); }
 }
 @media (min-width: 1024px) and (min-height: 560px) {
-  .about-aside { margin-top: -80px; }
+  .about-aside { margin-top: -48px; }
   .about-float { position: sticky; top: 68px; display: flex; height: calc(100svh - 68px); align-items: center; }
 }
 /* On laptops the panel closes up so every row still fits; in shorter windows it leaves out rows the text also covers.

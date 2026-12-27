@@ -16,9 +16,9 @@ export const SITE = {
   githubUrl: 'https://github.com/skonkipu124',
 
   /** Shown in the hero, contact menu, footer, About page and resume. */
-  location: 'Gaithersburg, Maryland · DC metro',
+  location: 'Gaithersburg, Maryland · D.C. metro',
   /** Leave empty to show the location on its own. */
-  workPreference: 'Open to remote, hybrid or relocation',
+  workPreference: 'Open to remote, hybrid, or relocation',
 
   /** TODO: path or URL to the resume PDF. Drop the file in /public and use '/Shivraj-Konkipudi-Resume.pdf' */
   resumeUrl: '',
