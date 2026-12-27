@@ -40,6 +40,10 @@ export default function Footer() {
             <ContactRow address className="foot-links justify-center lg:mt-auto lg:justify-start" />
             <div data-quiet>
               <LocationLine className="foot-place" split />
+              <p className="foot-auth text-muted">
+                Authorized to work in the U.S. under <span className="whitespace-nowrap">F-1 STEM OPT</span>{' '}
+                <span className="whitespace-nowrap">(E-Verify employers).</span>
+              </p>
             </div>
           </Reveal>
           {!light && (

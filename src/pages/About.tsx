@@ -1,7 +1,6 @@
-import { Briefcase, Cpu, Dumbbell, Gamepad2, GraduationCap, MapPin, MoonStar, Pill, ShieldCheck, type LucideIcon } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { Briefcase, Cpu, Dumbbell, Gamepad2, GraduationCap, MoonStar, Pill, TrendingUp, type LucideIcon } from 'lucide-react'
+import { Fragment, type ReactNode } from 'react'
 import { ContactRow } from '../components/ContactActions'
-import { SITE } from '../config'
 import portrait from '../assets/shivraj-portrait.webp'
 import LocationLine from '../components/LocationLine'
 import Page from '../components/Page'
@@ -59,19 +58,29 @@ const OUTSIDE_WORK = [
   { Icon: Gamepad2, title: 'Games, anime, and writing', body: 'FIFA, keeping up with One Piece, and writing poetry in English and Telugu.' },
 ]
 
-/** The panel's rows. Each `sub` item stays whole when the line wraps. */
-const META: { Icon: LucideIcon; k: string; v: string; sub?: string[] }[] = [
-  { Icon: Briefcase, k: 'Role Focus', v: 'Product Designer, UX\u00a0Engineer, or\u00a0UX/UI\u00a0Designer' },
-  { Icon: GraduationCap, k: 'Education', v: 'M.S. UX/UI & Interaction Design', sub: ['Touro University', '2024'] },
-  { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
+/** The panel's rows. Items in one line are joined with dots, and each stays whole when the line wraps. */
+const META: { Icon: LucideIcon; k: string; lines: string[][]; sub?: string[] }[] = [
+  { Icon: Briefcase, k: 'Role Focus', lines: [['Product Designer', 'UX Engineer', 'UX/UI Designer']] },
+  { Icon: GraduationCap, k: 'Education', lines: [['M.S. UX/UI & Interaction Design']], sub: ['Touro University', '2024'] },
+  { Icon: Pill, k: 'Domain Fluency', lines: [['Pharmacy, prior auth, and insurance workflows']] },
   {
-    Icon: ShieldCheck,
-    k: 'Work Authorization',
-    v: 'Authorized to work in the U.S.',
-    sub: ['F-1 STEM OPT', 'Form I-983 Ready', 'E-Verify Employer Eligible'],
+    Icon: TrendingUp,
+    k: 'Track Record',
+    lines: [['7+ yrs across design, motion & interfaces'], ['60–90 min workflows cut to ~12 min']],
   },
-  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference ? [SITE.workPreference] : undefined },
 ]
+
+function Dotted({ items }: { items: string[] }) {
+  return items.map((x, i) => (
+    <Fragment key={x}>
+      {i > 0 && ' '}
+      <span className="inline-block">
+        {x}
+        {i < items.length - 1 && ' ·'}
+      </span>
+    </Fragment>
+  ))
+}
 
 function H2({ children }: { children: string }) {
   return <h2 className="text-[26px] font-bold leading-tight sm:text-[30px]">{children}</h2>
@@ -237,18 +246,14 @@ export default function About() {
                       <m.Icon size={18} className="absolute left-0 top-[3px] text-teal" aria-hidden />
                       {m.k}
                     </dt>
-                    <dd className="mt-0.5 text-[14.5px] font-semibold leading-snug text-ink [text-wrap:pretty]">{m.v}</dd>
+                    {m.lines.map((line) => (
+                      <dd key={line[0]} className="mt-0.5 text-[14.5px] font-semibold leading-snug text-ink [dd+&]:mt-1.5 [text-wrap:pretty]">
+                        <Dotted items={line} />
+                      </dd>
+                    ))}
                     {m.sub && (
                       <dd className="mt-0.5 text-[13px] leading-snug text-muted">
-                        {m.sub.map((x, i) => (
-                          <span key={x}>
-                            {i > 0 && ' '}
-                            <span className="inline-block">
-                              {x}
-                              {i < m.sub!.length - 1 && ' ·'}
-                            </span>
-                          </span>
-                        ))}
+                        <Dotted items={m.sub} />
                       </dd>
                     )}
                   </div>
