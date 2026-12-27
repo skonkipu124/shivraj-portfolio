@@ -775,7 +775,7 @@ html.dark.theme-automation,
   .hero-status, .hero-actions { justify-content: center; }
   .hero-status { transition: opacity 0.25s ease; }
   @media (max-width: 350px) { .hero-status { font-size: 12.5px; } } /* keeps it on one line */
-  /* two full lines, as large as the width allows */
+  /* three full lines, as large as the width allows */
   .hero-title { margin-top: calc(var(--gap) * 0.6); font-size: clamp(24px, (100vw - 40px) / 11.3, 35px); }
   .hero-text { margin-top: calc(var(--gap) * 0.6); font-size: clamp(14.5px, 3.95vw, 17px); line-height: 1.5; text-wrap: balance; }
   .hero-actions { margin-top: var(--gap); }

@@ -61,7 +61,7 @@ const OUTSIDE_WORK = [
 
 const META = [
   { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
-  { Icon: GraduationCap, k: 'Education', v: 'M.Sc. UX/UI & Interaction Design — Touro University (2024)' },
+  { Icon: GraduationCap, k: 'Education', v: 'M.S. UX/UI & Interaction Design — Touro University (2024)' },
   { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
     Icon: ShieldCheck,
@@ -94,8 +94,8 @@ export default function About() {
             <Reveal delay={0.06} className="order-last mt-7 space-y-3.5 text-[16px] sm:order-none sm:mt-5">
               <p>
                 I design healthcare software and build working versions of it. Right now I do that for a four-location pharmacy
-                group, where the people using the screen are mid-call, getting interrupted, and can’t afford a mistake. I also
-                hold a pharmacy technician license, so I’m not guessing how a pharmacy works. I watch it happen every day.
+                group, where the people using the screen are mid-call, getting interrupted, and can’t afford a mistake. I’m not
+                guessing how a pharmacy works. I watch it happen every day.
               </p>
               <p>
                 Mostly, I like finding the messy part everyone just puts up with, cutting the extra clicks, and making it simple
