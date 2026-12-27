@@ -378,3 +378,6 @@ export const CASE_ACCENT: Record<Slug, string> = {
   'pharmacy-automation': 'accent-automation',
   'enlighten-me': 'accent-enlighten',
 }
+
+/** The same for any page, by its address. */
+export const pageAccent = (pathname: string) => CASE_ACCENT[pathname.split('/')[2] as Slug] ?? 'accent-site'
