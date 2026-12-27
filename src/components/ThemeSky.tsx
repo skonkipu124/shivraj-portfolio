@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { scenesReady } from '../lib/scenes'
 import { endSwitch, swapTheme, useThemeSwitch, type Theme } from '../lib/theme'
 
@@ -14,6 +14,8 @@ import { endSwitch, swapTheme, useThemeSwitch, type Theme } from '../lib/theme'
 const FADE_OUT = 320
 const TRAVEL = { delay: 140, duration: 1040 }
 const SKY = { delay: 260, duration: 640 }
+/** The leaves show up once the morning is mostly here. */
+const LEAVES = { delay: 620, duration: 480 }
 const FADE_IN = 420
 /** With reduced motion: each of the two fades. */
 const FADE_STILL = 200
@@ -73,6 +75,34 @@ function Ridge({ theme }: { theme: Theme }) {
   )
 }
 
+/**
+ * The leaves in the morning sky are the page's own: this copies LeafField's canvas, which is already running behind the
+ * sky, so every leaf is in the same place when the page fades in and simply keeps falling.
+ */
+function Leaves() {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas?.getContext('2d')
+    if (!canvas || !ctx) return
+    let raf = 0
+    const copy = () => {
+      raf = requestAnimationFrame(copy)
+      const page = document.querySelector<HTMLCanvasElement>('canvas[data-leaves]')
+      if (!page?.width) return // the page hasn't changed to light yet
+      if (canvas.width !== page.width || canvas.height !== page.height) {
+        canvas.width = page.width
+        canvas.height = page.height
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+      ctx.drawImage(page, 0, 0)
+    }
+    copy()
+    return () => cancelAnimationFrame(raf)
+  }, [])
+  return <canvas ref={ref} className="absolute inset-0 h-full w-full" />
+}
+
 function Scene({ to }: { to: Theme }) {
   const from: Theme = to === 'dark' ? 'light' : 'dark'
   const ref = useRef<HTMLDivElement>(null)
@@ -101,6 +131,7 @@ function Scene({ to }: { to: Theme }) {
             play(part('ridge-to'), { opacity: [0, 1] }, SKY),
             // once it is covered, so its edge doesn't show through as a thin line
             play(part('ridge-from'), { opacity: [1, 0] }, { delay: SKY.delay + SKY.duration, duration: 120 }),
+            ...(to === 'light' ? [play(part('leaves'), { opacity: [0, 1] }, LEAVES)] : []),
           ]
       await play(el, { opacity: [0, 1] }, { duration: still ? FADE_STILL : FADE_OUT })
       if (!live) return
@@ -126,6 +157,7 @@ function Scene({ to }: { to: Theme }) {
       <div data-part="body-to" className="absolute inset-0"><Body theme={to} /></div>
       {!still && <div data-part="ridge-from" className="absolute inset-0"><Ridge theme={from} /></div>}
       <div data-part="ridge-to" className="absolute inset-0"><Ridge theme={to} /></div>
+      {to === 'light' && <div data-part="leaves" className="absolute inset-0"><Leaves /></div>}
     </div>
   )
 }
