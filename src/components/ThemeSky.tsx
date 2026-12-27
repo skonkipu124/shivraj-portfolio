@@ -3,23 +3,32 @@ import { scenesReady } from '../lib/scenes'
 import { endSwitch, swapTheme, useThemeSwitch, type Theme } from '../lib/theme'
 
 /**
- * The light/dark switch. The page fades out to a pale sky over a quiet ridge, the sun sets behind it, and the moon
- * and a few stars come up as the sky darkens (or the other way round). Then the page fades back in. About 1.6 seconds
- * in all.
+ * The light/dark switch. The page fades out to a pale sky over a quiet ridge. The sun and the moon travel one arc: as
+ * the sun goes down on the right, the moon comes up on the left and the sky darkens (or the other way round). Then the
+ * page fades back in. About 1.7 seconds in all.
  *
  * The page changes theme while it is out of sight, and stays there until the footer's drawings have arrived if they
  * are near the screen, so nothing is seen loading. Only opacity and transform move, which keeps running smoothly while
  * the browser is busy with the page. With reduced motion nothing moves: it only fades.
  */
 const FADE_OUT = 320
-const SET = { delay: 120, duration: 520 }
+const TRAVEL = { delay: 140, duration: 1040 }
 const SKY = { delay: 260, duration: 640 }
-const RISE = { delay: 560, duration: 620 }
 const FADE_IN = 420
 /** With reduced motion: each of the two fades. */
 const FADE_STILL = 200
 /** Longest the page stays hidden for drawings that are slow to arrive (ms). */
 const WAIT = 2500
+
+/**
+ * Points on the arc, from the top of the sky (0 degrees) to out of sight behind the ridge (105), measured from where
+ * the sun and moon stand in index.css. `from` and `to` are degrees; the left side is negative.
+ */
+const arc = (from: number, to: number) =>
+  Array.from({ length: 22 }, (_, i) => {
+    const angle = ((from + ((to - from) * i) / 21) * Math.PI) / 180
+    return `translate(calc(min(35vw, 560px) * ${Math.sin(angle).toFixed(4)}), ${((1 - Math.cos(angle)) * 48).toFixed(3)}lvh)`
+  })
 
 /** x and y in percent of the sky, radius in px. */
 const STARS = [
@@ -85,13 +94,13 @@ function Scene({ to }: { to: Theme }) {
       const scene = still
         ? []
         : [
-            play(part('body-from'), { transform: ['none', 'translate(7vw, 44lvh)'] }, { ...SET, easing: 'cubic-bezier(0.5, 0, 0.8, 0.7)' }),
+            play(part('body-from'), { transform: arc(0, 105) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
+            play(part('body-to'), { transform: arc(-105, 0) }, { ...TRAVEL, easing: 'cubic-bezier(0.45, 0, 0.35, 1)' }),
             play(part('sky-to'), { opacity: [0, 1] }, SKY),
             play(part('dusk'), { opacity: [0, 1, 0] }, SKY),
             play(part('ridge-to'), { opacity: [0, 1] }, SKY),
             // once it is covered, so its edge doesn't show through as a thin line
             play(part('ridge-from'), { opacity: [1, 0] }, { delay: SKY.delay + SKY.duration, duration: 120 }),
-            play(part('body-to'), { transform: ['translate(-7vw, 44lvh)', 'none'] }, { ...RISE, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }),
           ]
       await play(el, { opacity: [0, 1] }, { duration: still ? FADE_STILL : FADE_OUT })
       if (!live) return
