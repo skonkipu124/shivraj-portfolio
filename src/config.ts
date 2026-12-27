@@ -10,7 +10,7 @@ export const SITE = {
   email: 'shivraj.designs@gmail.com',
 
   /** TODO: full LinkedIn profile URL, e.g. https://www.linkedin.com/in/your-handle/ */
-  linkedinUrl: 'https://www.linkedin.com/in/shivraj-konkipudi/',
+  linkedinUrl: 'https://www.linkedin.com/in/shivrajkonkipudi/',
 
   /** GitHub profile URL. Leave empty to hide the GitHub links. */
   githubUrl: 'https://github.com/skonkipu124',
