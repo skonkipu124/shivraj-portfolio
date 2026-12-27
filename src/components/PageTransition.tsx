@@ -18,6 +18,8 @@ const COVER = SIGN_DELAY + SIGNATURE_MS + SIGN_HOLD
 const LIFT = 600
 const COVER_REDUCED = 320
 const LIFT_REDUCED = 200
+/** On <html> from the page swap until the panel is gone: the header fades to the new page's colors (index.css). */
+const HEADER_FADE = 'header-fading'
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Curtain = { to: Location; phase: 'cover' | 'lift' }
@@ -94,7 +96,11 @@ export default function PageTransition() {
     let current = true
     const covered = new Promise((done) => window.setTimeout(done, reducedMotion() ? COVER_REDUCED : COVER))
     Promise.all([covered, preloadPage(location.pathname)]).then(
-      () => current && swap(),
+      () => {
+        if (!current) return
+        document.documentElement.classList.add(HEADER_FADE)
+        swap()
+      },
       // the file is gone, most likely because the site was updated since this tab was opened
       () => current && window.location.assign(location.pathname),
     )
@@ -119,6 +125,11 @@ export default function PageTransition() {
     const timer = window.setTimeout(() => setCurtain(null), reducedMotion() ? LIFT_REDUCED : LIFT)
     return () => window.clearTimeout(timer)
   }, [lifting])
+
+  const idle = curtain === null
+  useEffect(() => {
+    if (idle) document.documentElement.classList.remove(HEADER_FADE)
+  }, [idle])
 
   // Start fetching a page as soon as someone points at, touches or tabs to its link.
   useEffect(() => {

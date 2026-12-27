@@ -718,6 +718,28 @@ html.dark.theme-automation,
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
+/* ── The header stays in view while the panel covers the page, so it keeps the old page's colors until the pages swap,
+   then fades to the new ones as the panel leaves (PageTransition.tsx adds the class). The color variables themselves
+   fade, so everything in the header moves together; its own hover fades pause meanwhile, or they would run ahead.
+   Registering a variable as numbers is what lets it fade. */
+@property --c-canvas { syntax: '<number>+'; inherits: true; initial-value: 250 250 250; }
+@property --c-surface { syntax: '<number>+'; inherits: true; initial-value: 255 255 255; }
+@property --c-line { syntax: '<number>+'; inherits: true; initial-value: 229 231 235; }
+@property --c-ink { syntax: '<number>+'; inherits: true; initial-value: 17 24 39; }
+@property --c-body { syntax: '<number>+'; inherits: true; initial-value: 75 85 99; }
+@property --c-muted { syntax: '<number>+'; inherits: true; initial-value: 107 114 128; }
+@property --c-teal { syntax: '<number>+'; inherits: true; initial-value: 47 86 214; }
+@property --c-teal-hover { syntax: '<number>+'; inherits: true; initial-value: 36 67 176; }
+@property --c-on-teal { syntax: '<number>+'; inherits: true; initial-value: 255 255 255; }
+.header-fading #site-header {
+  transition: 600ms cubic-bezier(0.65, 0, 0.35, 1);
+  transition-property: --c-canvas, --c-surface, --c-line, --c-ink, --c-body, --c-muted, --c-teal, --c-teal-hover, --c-on-teal;
+}
+.header-fading #site-header *,
+.header-fading #site-header *::before,
+.header-fading #site-header *::after { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { .header-fading #site-header { transition-duration: 200ms; } }
+
 /* ── Light/dark switch: a soft sky over a ridge, in the site's own blues (see ThemeSky) ── */
 .theme-sky { position: fixed; inset: 0 0 auto; z-index: 90; height: 100lvh; overflow: hidden; }
 .theme-sky, .theme-sky [data-part] { will-change: transform, opacity; }
