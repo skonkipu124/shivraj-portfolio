@@ -83,30 +83,27 @@ function LeafMark({ x, y, rot, size, shape, tone }: Leaf) {
 
 export default function HeaderCanopy() {
   return (
-    <>
-      <div className="header-tint" aria-hidden />
-      <div className="canopy" aria-hidden>
-        <svg className="canopy-loose" width={180} height={H} viewBox={`0 0 180 ${H}`}>
-          {LOOSE.map((leaf, i) => (
-            <g key={i} className="canopy-bob" style={{ animationDelay: `${i * -2.6}s` }}>
-              <LeafMark {...leaf} />
-            </g>
-          ))}
-        </svg>
-        {STARS.map(({ x, y, size, glow }) => (
-          <span key={x} className="canopy-star" style={{ left: `${x}%`, top: y, width: size, height: size, opacity: glow }} />
-        ))}
-        <svg className="canopy-branch" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
-          <g className="canopy-sway">
-            {TWIGS.map((twig, i) => (
-              <path key={i} className="bark" d={bark(twig)} />
-            ))}
-            {LEAVES.map((leaf, i) => (
-              <LeafMark key={i} {...leaf} />
-            ))}
+    <div className="canopy" aria-hidden>
+      <svg className="canopy-loose" width={180} height={H} viewBox={`0 0 180 ${H}`}>
+        {LOOSE.map((leaf, i) => (
+          <g key={i} className="canopy-bob" style={{ animationDelay: `${i * -2.6}s` }}>
+            <LeafMark {...leaf} />
           </g>
-        </svg>
-      </div>
-    </>
+        ))}
+      </svg>
+      {STARS.map(({ x, y, size, glow }) => (
+        <span key={x} className="canopy-star" style={{ left: `${x}%`, top: y, width: size, height: size, opacity: glow }} />
+      ))}
+      <svg className="canopy-branch" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
+        <g className="canopy-sway">
+          {TWIGS.map((twig, i) => (
+            <path key={i} className="bark" d={bark(twig)} />
+          ))}
+          {LEAVES.map((leaf, i) => (
+            <LeafMark key={i} {...leaf} />
+          ))}
+        </g>
+      </svg>
+    </div>
   )
 }

@@ -3,7 +3,8 @@
 @tailwind utilities;
 
 /* ── Theme tokens (RGB channels so Tailwind opacity modifiers work) ── */
-:root {
+:root,
+#site-header.accent-site {
   --c-canvas: 250 250 250;      /* #FAFAFA warm alabaster */
   --c-surface: 255 255 255;
   --c-well: 248 250 252;
@@ -37,7 +38,8 @@
 }
 
 /* Dark edition: deep clinical night, teal light sources, hairline glass-free surfaces */
-.dark {
+.dark,
+.dark #site-header.accent-site {
   --c-canvas: 11 12 16;         /* #0B0C10 near-black */
   --c-surface: 22 23 28;        /* #16171C charcoal */
   --c-well: 16 17 22;
@@ -178,7 +180,8 @@
 /* ── EnlightenME case study theme ─────────────────────────────
    Plum, lavender and orchid sampled from the EnlightenME brand video.
    Applied to <html> only while the EnlightenME case study is open. */
-html.theme-enlighten {
+html.theme-enlighten,
+#site-header.accent-enlighten {
   --c-canvas: 251 248 254;      /* #FBF8FE lavender mist */
   --c-surface: 255 255 255;
   --c-well: 248 244 253;
@@ -189,7 +192,8 @@ html.theme-enlighten {
   --c-body: 79 67 99;           /* #4F4363 */
   --c-muted: 117 104 138;       /* #75688A */
 }
-html.dark.theme-enlighten {
+html.dark.theme-enlighten,
+.dark #site-header.accent-enlighten {
   --c-canvas: 15 7 22;          /* #0F0716 plum black */
   --c-surface: 26 15 36;        /* #1A0F24 */
   --c-well: 20 10 29;
@@ -220,7 +224,8 @@ html.dark.theme-enlighten { --footer-glow: rgba(120, 40, 130, 0.28); }
 /* ── Pharmacy automation case study theme ─────────────────────
    Coral from the n8n run button, over warm paper-bag neutrals.
    Applied to <html> only while the pharmacy case study is open. */
-html.theme-automation {
+html.theme-automation,
+#site-header.accent-automation {
   --c-canvas: 253 250 248;      /* #FDFAF8 warm paper */
   --c-well: 252 247 244;
   --c-line: 238 228 222;        /* #EEE4DE */
@@ -231,7 +236,8 @@ html.theme-automation {
   --c-muted: 120 99 90;         /* #78635A */
   --c-danger: 159 18 57;        /* rose, so errors stay apart from the coral */
 }
-html.dark.theme-automation {
+html.dark.theme-automation,
+.dark #site-header.accent-automation {
   --c-canvas: 15 10 9;          /* #0F0A09 */
   --c-surface: 27 20 18;        /* #1B1412 */
   --c-well: 21 15 13;
@@ -253,7 +259,8 @@ html.theme-automation.dark body {
 /* ── AuthCare case study theme ───────────────────────────────
    Sea green from the app's approval panel, over faintly green neutrals.
    Applied to <html> only while the AuthCare case study is open. */
-html.theme-authcare {
+html.theme-authcare,
+#site-header.accent-authcare {
   --c-canvas: 247 251 249;      /* #F7FBF9 */
   --c-well: 243 249 246;
   --c-line: 220 231 226;        /* #DCE7E2 */
@@ -263,7 +270,8 @@ html.theme-authcare {
   --c-body: 66 84 78;           /* #42544E */
   --c-muted: 94 112 105;        /* #5E7069 */
 }
-html.dark.theme-authcare {
+html.dark.theme-authcare,
+.dark #site-header.accent-authcare {
   --c-canvas: 8 14 13;          /* #080E0D */
   --c-surface: 17 25 23;        /* #111917 */
   --c-well: 12 19 17;
@@ -718,27 +726,13 @@ html.dark.theme-automation,
   @keyframes curtain-fade { from { opacity: 0; } to { opacity: 1; } }
 }
 
-/* ── The header stays in view while the panel covers the page, so it keeps the old page's colors until the pages swap,
-   then fades to the new ones as the panel leaves (PageTransition.tsx adds the class). The color variables themselves
-   fade, so everything in the header moves together; its own hover fades pause meanwhile, or they would run ahead.
-   Registering a variable as numbers is what lets it fade. */
-@property --c-canvas { syntax: '<number>+'; inherits: true; initial-value: 250 250 250; }
-@property --c-surface { syntax: '<number>+'; inherits: true; initial-value: 255 255 255; }
-@property --c-line { syntax: '<number>+'; inherits: true; initial-value: 229 231 235; }
-@property --c-ink { syntax: '<number>+'; inherits: true; initial-value: 17 24 39; }
-@property --c-body { syntax: '<number>+'; inherits: true; initial-value: 75 85 99; }
-@property --c-muted { syntax: '<number>+'; inherits: true; initial-value: 107 114 128; }
-@property --c-teal { syntax: '<number>+'; inherits: true; initial-value: 47 86 214; }
-@property --c-teal-hover { syntax: '<number>+'; inherits: true; initial-value: 36 67 176; }
-@property --c-on-teal { syntax: '<number>+'; inherits: true; initial-value: 255 255 255; }
-.header-fading #site-header {
-  transition: 600ms cubic-bezier(0.65, 0, 0.35, 1);
-  transition-property: --c-canvas, --c-surface, --c-line, --c-ink, --c-body, --c-muted, --c-teal, --c-teal-hover, --c-on-teal;
-}
-.header-fading #site-header *,
-.header-fading #site-header *::before,
-.header-fading #site-header *::after { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .header-fading #site-header { transition-duration: 200ms; } }
+/* ── Header: one flat color per page, the same as the panel that covers the page on the way there ──
+   Nav.tsx gives it the accent class of the page being opened, so it has that page's colors from the click on, while the
+   old page is still behind the panel. It changes at once: its hover fades would lag behind the rest. */
+#site-header { background: rgb(var(--c-teal-tint)); }
+#site-header:has(~ .curtain-cover) *,
+#site-header:has(~ .curtain-cover) *::before,
+#site-header:has(~ .curtain-cover) *::after { transition: none !important; }
 
 /* ── Light/dark switch: a soft sky over a ridge, in the site's own blues (see ThemeSky) ── */
 .theme-sky { position: fixed; inset: 0 0 auto; z-index: 90; height: 100lvh; overflow: hidden; }
@@ -780,9 +774,6 @@ html.dark.theme-automation,
 /* ── Header: a branch of the footer's tree, with a few falling leaves by day and a few stars by night (HeaderCanopy) ──
    It lives in the empty space between the name and the menu, so it is never behind words or buttons, and drops its
    parts one by one as that space gets smaller. */
-/* a wash of the page's accent over the header, so each page's color is plain to see */
-.header-tint { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: rgb(var(--c-teal) / 0.07); }
-.dark .header-tint { background: rgb(var(--c-teal) / 0.055); }
 .canopy { position: relative; flex: 1 1 0; min-width: 0; align-self: stretch; margin-inline: 12px 8px; overflow: hidden; pointer-events: none; container-type: inline-size;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px calc(100% - 8px), transparent); mask-image: linear-gradient(90deg, transparent, #000 48px calc(100% - 8px), transparent); }
 .canopy > * { position: absolute; top: 0; }
@@ -795,9 +786,9 @@ html.dark.theme-automation,
 .canopy-branch, .canopy-loose { opacity: 0.82; }
 .dark .canopy-branch { opacity: 1; }
 .canopy .leaf { fill: var(--day); }
-.dark .canopy .leaf { fill: color-mix(in srgb, rgb(var(--c-teal)) var(--night), rgb(var(--c-canvas))); }
+.dark .canopy .leaf { fill: color-mix(in srgb, rgb(var(--c-teal)) var(--night), rgb(var(--c-teal-tint))); }
 .canopy .bark { fill: #8A5A36; }
-.dark .canopy .bark { fill: color-mix(in srgb, rgb(var(--c-teal)) 34%, rgb(var(--c-canvas))); }
+.dark .canopy .bark { fill: color-mix(in srgb, rgb(var(--c-teal)) 34%, rgb(var(--c-teal-tint))); }
 .canopy .vein { stroke: rgb(110 45 15 / 0.3); }
 .dark .canopy .vein { stroke: rgb(5 11 20 / 0.45); }
 .canopy-sway { transform-origin: 100% 0; animation: canopy-sway 9s ease-in-out infinite alternate; }

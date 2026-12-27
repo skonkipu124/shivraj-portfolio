@@ -1,6 +1,6 @@
 import { startTransition, Suspense, useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigationType, type Location } from 'react-router-dom'
-import { CASE_ACCENT, CASES, type Slug } from '../data/cases'
+import { CASES, pageAccent, type Slug } from '../data/cases'
 import { afterOpening, finishOpening } from '../lib/opening'
 import { SIGNATURE_MS } from '../lib/signature'
 import Home from '../pages/Home'
@@ -18,8 +18,6 @@ const COVER = SIGN_DELAY + SIGNATURE_MS + SIGN_HOLD
 const LIFT = 600
 const COVER_REDUCED = 320
 const LIFT_REDUCED = 200
-/** On <html> from the page swap until the panel is gone: the header fades to the new page's colors (index.css). */
-const HEADER_FADE = 'header-fading'
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 type Curtain = { to: Location; phase: 'cover' | 'lift' }
@@ -27,16 +25,16 @@ type Curtain = { to: Location; phase: 'cover' | 'lift' }
 /** What the panel says while the next page gets ready. */
 function describe({ pathname, hash, state }: Location) {
   const c = CASES[pathname.split('/')[2] as Slug]
-  if (c) return { label: `Case study ${c.index}`, title: c.title, accent: CASE_ACCENT[c.slug] }
+  if (c) return { label: `Case study ${c.index}`, title: c.title }
   const toWork = state?.scrollTo === 'selected-work' || hash === '#selected-work'
   const title = pathname.startsWith('/about') ? 'About' : toWork ? 'Work' : 'Home'
-  return { label: 'Shivraj Konkipudi', title, accent: 'accent-site' }
+  return { label: 'Shivraj Konkipudi', title }
 }
 
 function CurtainPanel({ to, phase }: Curtain) {
-  const { label, title, accent } = describe(to)
+  const { label, title } = describe(to)
   return (
-    <div className={`curtain curtain-${phase} ${accent}`} aria-hidden>
+    <div className={`curtain curtain-${phase} ${pageAccent(to.pathname)}`} aria-hidden>
       <div className="curtain-text page">
         <div>
           <p className="label text-teal">{label}</p>
@@ -96,11 +94,7 @@ export default function PageTransition() {
     let current = true
     const covered = new Promise((done) => window.setTimeout(done, reducedMotion() ? COVER_REDUCED : COVER))
     Promise.all([covered, preloadPage(location.pathname)]).then(
-      () => {
-        if (!current) return
-        document.documentElement.classList.add(HEADER_FADE)
-        swap()
-      },
+      () => current && swap(),
       // the file is gone, most likely because the site was updated since this tab was opened
       () => current && window.location.assign(location.pathname),
     )
@@ -125,11 +119,6 @@ export default function PageTransition() {
     const timer = window.setTimeout(() => setCurtain(null), reducedMotion() ? LIFT_REDUCED : LIFT)
     return () => window.clearTimeout(timer)
   }, [lifting])
-
-  const idle = curtain === null
-  useEffect(() => {
-    if (idle) document.documentElement.classList.remove(HEADER_FADE)
-  }, [idle])
 
   // Start fetching a page as soon as someone points at, touches or tabs to its link.
   useEffect(() => {

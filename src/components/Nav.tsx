@@ -3,6 +3,7 @@ import { ArrowDown, Check, Copy, Menu, Moon, Sun, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { SITE } from '../config'
+import { pageAccent } from '../data/cases'
 import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
 import { useTheme } from '../lib/theme'
@@ -108,7 +109,7 @@ export default function Nav() {
     setMenuPath(() => ((typeof open === 'function' ? open(menuOpen) : open) ? pathname : null))
 
   return (
-    <header id="site-header" className="sticky top-0 z-50 h-[68px] border-b border-line bg-canvas/90 backdrop-blur-md">
+    <header id="site-header" className={`sticky top-0 z-50 h-[68px] border-b border-line text-body ${pageAccent(pathname)}`}>
       <nav className="header-row flex h-full items-center justify-between" aria-label="Primary">
         <Link
           to="/"
