@@ -1,4 +1,4 @@
-# Shivraj Konkipudi — Healthcare Product Engineer & UX/UI Portfolio
+# Shivraj Konkipudi — Healthcare UX Engineer & UX/UI Portfolio
 
 React + TypeScript + Tailwind CSS + Framer Motion + Lucide React (Vite).
 

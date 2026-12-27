@@ -153,8 +153,8 @@ export const CASES: Record<Slug, CaseStudy> = {
       build: ['PDF receipts', 'n8n + JavaScript', 'Courier sheet'],
       stack: ['n8n', 'JavaScript', 'Python (Flask)', 'Google Sheets'],
       metrics: [
-        { value: '1.5–3 hrs', label: 'Saved a day (est.)' },
-        { value: '5 min', label: 'Per 100 receipts' },
+        { value: '~12 min', label: 'Down from 60–90' },
+        { value: '~7 min', label: 'Of that hands-on' },
         { value: '2 → 1', label: 'People per site' },
       ],
     },
@@ -166,7 +166,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     bullets: [
       'Reads the patient’s name, address and prescription number from each PDF receipt, so nobody has to type them',
       'Built with help from AI on made-up orders, then switched to plain JavaScript before using real ones',
-      'Saves about 1.5 to 3 hours of typing a day at each location (estimate), with one person making the slips instead of two',
+      'Cuts a daily batch of 60 deliveries from 60–90 minutes to about 12, with one person making the slips instead of two',
       'Role: UI/UX Designer & Product Engineer · n8n, JavaScript, Google Sheets',
     ],
     lede:
@@ -185,7 +185,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     metrics: [
       { value: '2 → 1', label: 'People making slips, per location' },
-      { value: '1.5–3 hrs', label: 'Typing saved a day, per location (estimate)' },
+      { value: '~12 min', label: 'For 60 deliveries, down from 60–90' },
       { value: '60–100', label: 'Deliveries a day, per location' },
       { value: '4 Locations', label: 'Each with its own logins' },
     ],
@@ -193,8 +193,8 @@ export const CASES: Record<Slug, CaseStudy> = {
       {
         kind: 'Cognitive Load',
         label: 'Staff time',
-        title: 'Each slip took up to 2 minutes',
-        body: 'Each location sends out 60 to 100 deliveries a day. Typing the slips kept two people at two computers.',
+        title: 'Slips took 60 to 90 minutes a day',
+        body: 'That was for a batch of 60 deliveries, and each location sends out 60 to 100 a day. Typing the slips kept two people at two computers.',
       },
       {
         kind: 'Compliance / Error Risk',
@@ -212,7 +212,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     legacy: [
       { title: 'Print the receipt', detail: 'Download each one from the order system' },
       { title: 'Open the courier’s site', detail: 'Each courier has its own website' },
-      { title: 'Type the details', detail: 'About 1.5 to 2 minutes for each slip', pain: 'Typing mistakes' },
+      { title: 'Type the details', detail: '60 to 90 minutes a day for 60 deliveries', pain: 'Typing mistakes' },
       { title: 'Print the slip', detail: 'Then start again with the next receipt', pain: 'Two people busy' },
       { title: 'Find and bag', detail: 'Match each slip to its medication', pain: 'Last-minute rush' },
     ],
@@ -220,7 +220,7 @@ export const CASES: Record<Slug, CaseStudy> = {
       { title: 'Save the receipt', detail: 'Click a button and choose courier or UPS' },
       { title: 'Press Run', detail: 'One click handles every saved receipt' },
       { title: 'The code reads them', detail: 'It fills in the courier’s spreadsheet' },
-      { title: 'Slips come back', detail: 'About 5 minutes for 100 receipts' },
+      { title: 'Slips come back', detail: 'About 12 minutes in all for 60 deliveries' },
       { title: 'Find and bag', detail: 'The same person packs the orders' },
     ],
     above: [],
@@ -234,7 +234,7 @@ export const CASES: Record<Slug, CaseStudy> = {
     ],
     outcomes: [
       { title: 'One person instead of two', body: 'Making slips used to take eight people across the four locations. Now it takes four. The same person also bags the orders, so everyone else can do other work the pharmacy needs.' },
-      { title: 'About 1.5 to 3 hours saved a day', body: 'This is my estimate for each location: 60 to 100 slips a day, at 1.5 to 2 minutes each by hand. Now 100 receipts take about 5 minutes, and the slips are ready before the courier arrives.' },
+      { title: 'From 60–90 minutes to about 12', body: 'That is for a daily batch of 60 deliveries. Only about 7 of those minutes are hands-on: saving the PDFs, running the automation and clicking print. The slips are ready before the courier arrives.' },
       { title: 'No more retyping', body: 'Names, addresses and prescription numbers go straight from the receipt to the courier’s spreadsheet, so nobody has to copy them by hand.' },
     ],
     tradeoffs: [
