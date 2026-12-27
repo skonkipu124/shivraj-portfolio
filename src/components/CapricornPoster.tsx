@@ -13,7 +13,7 @@ export default function CapricornPoster({ className = '' }: { className?: string
         <span className="font-display font-bold leading-none tracking-tightest text-ink">Capricorn</span>
         <span className="foot-sign-goat leading-none text-body">The goat</span>
       </p>
-      <p data-quiet className="foot-sign-traits flex items-center gap-3 leading-none text-muted">
+      <p data-quiet className="foot-sign-traits flex items-center gap-3 text-muted">
         <span>Patient</span>
         <span className="h-3.5 w-px bg-line-strong" />
         <span>Independent</span>

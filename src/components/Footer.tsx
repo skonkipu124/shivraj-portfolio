@@ -1,10 +1,11 @@
 import { useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { BadgeCheck, BriefcaseBusiness, MapPin, type LucideIcon } from 'lucide-react'
+import { useRef, type ReactNode } from 'react'
+import { SITE } from '../config'
 import { Reveal } from '../lib/motion'
 import { AutumnScene, CapricornPoster, NightLakeScene, NightSky } from '../lib/scenes'
 import LazyScene from './LazyScene'
 import { useTheme } from '../lib/theme'
-import LocationLine from './LocationLine'
 import { ContactRow } from './ContactActions'
 
 export default function Footer() {
@@ -32,19 +33,24 @@ export default function Footer() {
         <div className={light ? '' : 'foot-halves grid lg:grid-cols-2 lg:gap-16'}>
           <Reveal className="mx-auto flex w-full max-w-[720px] flex-col text-center lg:mx-0 lg:text-left">
             <h2 data-quiet className={`foot-title font-bold leading-[1.15] ${light ? 'foot-title-big' : ''}`}>
-              Hiring a Product Designer, <span className="sm:whitespace-nowrap">UX Engineer,</span> or UX/UI Designer?
+              <span className="block">Hiring a Product Designer,</span>{' '}
+              <span className="block">
+                <span className="whitespace-nowrap">UX Engineer,</span> or UX/UI Designer?
+              </span>
             </h2>
             <p data-quiet className="foot-text mx-auto max-w-read lg:mx-0">
               Let’s build <span className="whitespace-nowrap">high-trust</span> healthcare products.
             </p>
             <ContactRow address className="foot-links justify-center lg:mt-auto lg:justify-start" />
-            <div data-quiet>
-              <LocationLine className="foot-place" split />
-              <p className="foot-auth text-muted">
+            {/* xl: one line each, even where the last one reaches a little into the gap between the halves */}
+            <ul data-quiet className="foot-details mx-auto w-fit text-muted lg:mx-0 xl:w-max">
+              <Detail icon={MapPin}>{SITE.location}</Detail>
+              {SITE.workPreference && <Detail icon={BriefcaseBusiness}>{SITE.workPreference}</Detail>}
+              <Detail icon={BadgeCheck}>
                 Authorized to work in the U.S. under <span className="whitespace-nowrap">F-1 STEM OPT</span>{' '}
                 <span className="whitespace-nowrap">(E-Verify employers).</span>
-              </p>
-            </div>
+              </Detail>
+            </ul>
           </Reveal>
           {!light && (
             <div className="foot-sign relative mx-auto w-full max-w-[520px] lg:max-w-none">
@@ -82,6 +88,16 @@ export default function Footer() {
         </>
       )}
     </footer>
+  )
+}
+
+/** One fact under the contact buttons. The icons form a column where the text is left-aligned; centered text goes without. */
+function Detail({ icon: Icon, children }: { icon: LucideIcon; children: ReactNode }) {
+  return (
+    <li className="lg:flex lg:gap-2.5">
+      <Icon className="foot-details-icon hidden shrink-0 text-teal lg:block" aria-hidden />
+      <span className="block text-balance">{children}</span>
+    </li>
   )
 }
 
