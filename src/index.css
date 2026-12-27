@@ -569,13 +569,12 @@ html.dark.theme-automation,
 
 /* ── Case studies: tinted glass panels over the night sky ─────────────
    .glass       outer panel (every .card inside .case-glass gets this too)
-   .glass-inner box sitting inside a panel: tint only, never a second blur
+   .glass-inner box sitting inside a panel
    .glass-deep  the darker half of a split panel / image well
    .glass-accent the accent-tinted callout (Next steps)
    Tints come from the theme tokens, so the EnlightenME plum theme follows along.
-   Only outer panels blur, and only on devices with a fine pointer: on phones the
-   panels are a slightly denser tint with no backdrop-filter, so iOS Safari never
-   re-blurs the animated star canvas on every scroll frame. */
+   No panel uses a backdrop-filter: the leaves and stars move behind the page all the time, so
+   every blurred panel was worked out again on every frame, which made scrolling choppy. */
 .case-glass {
   --glass-a: 0.62;
   --glass-b: 0.4;
@@ -615,15 +614,6 @@ html.dark.theme-automation,
 }
 .case-glass .glass-danger { background: rgb(var(--c-danger-tint) / 0.5); }
 .dark .case-glass .glass-danger { background: rgb(var(--c-danger-tint) / 0.45); }
-@media (hover: hover) and (pointer: fine) {
-  .case-glass .card,
-  .case-glass .glass,
-  .case-glass .glass-accent {
-    -webkit-backdrop-filter: blur(6px) saturate(140%);
-    backdrop-filter: blur(6px) saturate(140%);
-  }
-  .case-glass { --glass-a: 0.5; --glass-b: 0.3; }
-}
 
 /* ── Case study 02 workflow canvas: dots travel along the connectors, and the running step spins ── */
 .flow-line { stroke-dasharray: 1 8; stroke-linecap: round; animation: flow-dots 0.7s linear infinite; }
@@ -802,8 +792,8 @@ html.dark.theme-automation,
 .dark .canopy .bark { fill: color-mix(in srgb, rgb(var(--c-teal)) 34%, rgb(var(--c-teal-tint))); }
 .canopy .vein { stroke: rgb(110 45 15 / 0.3); }
 .dark .canopy .vein { stroke: rgb(5 11 20 / 0.45); }
-.canopy-sway { transform-origin: 100% 0; animation: canopy-sway 9s ease-in-out infinite alternate; }
-.canopy-bob { transform-box: fill-box; transform-origin: center; animation: canopy-bob 7s ease-in-out infinite alternate; }
+.canopy-sway { overflow: visible; transform-origin: 100% 0; will-change: transform; animation: canopy-sway 9s ease-in-out infinite alternate; }
+.canopy-bob { position: absolute; will-change: transform; animation: canopy-bob 7s ease-in-out infinite alternate; }
 @keyframes canopy-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.9deg); } }
 @keyframes canopy-bob { from { transform: translateY(-2px) rotate(-7deg); } to { transform: translateY(2px) rotate(9deg); } }
 @media (min-width: 768px) { .canopy { margin-right: 20px; } }

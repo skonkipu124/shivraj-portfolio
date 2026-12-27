@@ -83,8 +83,8 @@ export default function StarField() {
       // the canvas's own CSS height (100lvh) stays fixed as the toolbar moves
       const nh = canvas.clientHeight || window.innerHeight
       if (nw === w && nh === h) return
-      // phones: 1.5x looks the same for shapes this small and soft, with about half the pixels to fill
-      const dpr = Math.min(window.devicePixelRatio || 1, nw < 640 ? 1.5 : 2)
+      // 1.5x looks the same as 2x for shapes this small and soft, with about half the pixels to fill
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const reseed = Math.abs(nw - w) > 40 || Math.abs(nh - h) > 160 || !stars.length
       w = nw
       h = nh
