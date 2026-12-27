@@ -7,6 +7,7 @@ import { EASE } from '../lib/motion'
 import { useCopy } from '../lib/useCopy'
 import { useTheme } from '../lib/theme'
 import { useResume } from './ResumeModal'
+import HeaderCanopy from './HeaderCanopy'
 import SlidingMark from './SlidingMark'
 
 const linkBase =
@@ -116,6 +117,8 @@ export default function Nav() {
         >
           Shivraj Konkipudi
         </Link>
+
+        <HeaderCanopy />
 
         <div className="hidden items-center gap-1 md:flex">
           <NavLink to="/" end state={HOME_STATE} className={({ isActive }) => `${linkBase} ${isActive ? 'text-ink' : 'text-body hover:text-ink'}`}>
