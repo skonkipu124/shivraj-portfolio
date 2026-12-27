@@ -5,7 +5,8 @@ import SwipeRow, { SWIPE_ITEM } from './SwipeRow'
 
 /*
  * Low-fidelity wireframes of the screens the original product requirements describe.
- * Drawn on a 400 x 250 grid. Only the part each frame is about uses the accent color.
+ * Drawn on a 400 x 250 grid. Always white paper with gray lines, in light and dark
+ * mode (.wire-paper in index.css). The part each frame is about gets a darker outline and a gray fill.
  */
 
 const Box = ({ x, y, w, h, r = 3, on, fill = 'fill-surface', dash }: { x: number; y: number; w: number; h: number; r?: number; on?: boolean; fill?: string; dash?: boolean }) => (
@@ -235,7 +236,7 @@ function Row({ frames, label }: { frames: typeof FRAMES; label: string }) {
       {frames.map((f, i) => (
         <li key={f.title} className={SWIPE_ITEM}>
           <Reveal delay={(i % 3) * 0.06}>
-            <div className="rounded-2xl border border-line bg-subtle p-2">
+            <div className="wire-paper rounded-2xl border border-line bg-surface p-2">
               <svg viewBox="0 0 400 250" role="img" aria-label={f.alt} className="block h-auto w-full font-sans">
                 {f.draw}
               </svg>
