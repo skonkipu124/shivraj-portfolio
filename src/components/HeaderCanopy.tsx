@@ -1,11 +1,10 @@
 import type { CSSProperties } from 'react'
 import { leafD, type Shape } from '../lib/leaves'
-import { SIGN_LINKS, SIGN_STARS, SIGN_VIEW, starCorners } from '../lib/capricorn'
 
 /**
  * The header's share of the footer's scene. The footer is the ground, so the header is what hangs overhead: a branch
  * of the same tree. By day it has the tree's autumn leaves and a few have come loose; by night it is a blue
- * silhouette, like the tree by the lake, and the Capricorn shines beside it.
+ * silhouette, like the tree by the lake, with a few small stars around it.
  *
  * Still, but for a very slow sway, and nothing here answers the pointer. Colors and layout are in index.css (.canopy).
  */
@@ -66,6 +65,17 @@ const LOOSE: Leaf[] = [
   { x: 24, y: 30, rot: 110, size: 6.5, shape: 'birch', tone: 4 },
 ]
 
+/** `x` is in percent, so the stars spread out with the space; `y` and `size` are in px. The first three show on phones. */
+const STARS = [
+  { x: 60, y: 47, size: 2, glow: 0.75 },
+  { x: 87, y: 52, size: 2.5, glow: 0.85 },
+  { x: 38, y: 55, size: 1.5, glow: 0.55 },
+  { x: 11, y: 20, size: 2, glow: 0.7 },
+  { x: 23, y: 45, size: 1.5, glow: 0.5 },
+  { x: 33, y: 14, size: 3, glow: 0.9 },
+  { x: 49, y: 27, size: 1.5, glow: 0.6 },
+]
+
 function LeafMark({ x, y, rot, size, shape, tone }: Leaf) {
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed()})`}>
@@ -85,17 +95,9 @@ export default function HeaderCanopy() {
           </g>
         ))}
       </svg>
-      <svg className="canopy-sign" width={84} height={H} viewBox={`${SIGN_VIEW.x - 365} ${SIGN_VIEW.y - 295} 730 590`}>
-        <path
-          d={SIGN_LINKS.map(([a, b]) => `M${SIGN_STARS[a].x} ${SIGN_STARS[a].y}L${SIGN_STARS[b].x} ${SIGN_STARS[b].y}`).join('')}
-          stroke="#96D7FF"
-          strokeOpacity={0.28}
-          strokeWidth={6}
-        />
-        {SIGN_STARS.map((s, i) => (
-          <polygon key={i} points={starCorners(s).map((c) => c.map((v) => v.toFixed(1))).join(' ')} fill="#EAF5FF" />
-        ))}
-      </svg>
+      {STARS.map(({ x, y, size, glow }) => (
+        <span key={x} className="canopy-star" style={{ left: `${x}%`, top: y, width: size, height: size, opacity: glow }} />
+      ))}
       <svg className="canopy-branch" width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
         <g className="canopy-sway">
           {TWIGS.map((twig, i) => (

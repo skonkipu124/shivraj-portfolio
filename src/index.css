@@ -755,7 +755,7 @@ html.dark.theme-automation,
 }
 @media (prefers-reduced-motion: reduce) { .sky-twinkle { animation: none; opacity: 0.6; } }
 
-/* ── Header: a branch of the footer's tree, with its falling leaves by day and the Capricorn by night (HeaderCanopy) ──
+/* ── Header: a branch of the footer's tree, with a few falling leaves by day and a few stars by night (HeaderCanopy) ──
    It lives in the empty space between the name and the menu, so it is never behind words or buttons, and drops its
    parts one by one as that space gets smaller. */
 .canopy { position: relative; flex: 1 1 0; min-width: 0; align-self: stretch; margin-inline: 12px 8px; overflow: hidden; pointer-events: none; container-type: inline-size;
@@ -763,9 +763,9 @@ html.dark.theme-automation,
 .canopy > * { position: absolute; top: 0; }
 .canopy-branch { right: 0; }
 .canopy-loose { right: 330px; }
-.canopy-sign { right: 330px; filter: drop-shadow(0 0 2px rgb(110 180 255 / 0.7)); }
-.canopy-sign, .dark .canopy-loose { display: none; }
-.dark .canopy-sign { display: block; }
+.canopy-star { border-radius: 50%; background: #E2E8FF; box-shadow: 0 0 5px rgb(150 190 255 / 0.55); }
+.canopy-star, .dark .canopy-loose { display: none; }
+.dark .canopy-star { display: block; }
 /* a little softer than in the footer, so the menu stays the first thing seen */
 .canopy-branch, .canopy-loose { opacity: 0.82; }
 .dark .canopy-branch { opacity: 1; }
@@ -780,7 +780,7 @@ html.dark.theme-automation,
 @keyframes canopy-sway { from { transform: rotate(-0.7deg); } to { transform: rotate(0.9deg); } }
 @keyframes canopy-bob { from { transform: translateY(-2px) rotate(-7deg); } to { transform: translateY(2px) rotate(9deg); } }
 @media (min-width: 768px) { .canopy { margin-right: 20px; } }
-@container (max-width: 520px) { .canopy > .canopy-loose, .canopy > .canopy-sign { display: none; } }
+@container (max-width: 520px) { .canopy > .canopy-loose, .canopy > .canopy-star:nth-of-type(n + 4) { display: none; } }
 @container (max-width: 300px) { .canopy-branch { right: -10px; scale: 0.66; transform-origin: 100% 0; } }
 @container (max-width: 80px) { .canopy-branch { display: none; } }
 @media (prefers-reduced-motion: reduce) { .canopy-sway, .canopy-bob { animation: none; } }

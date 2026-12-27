@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { SIGN_LINKS as LINKS, SIGN_STARS as STARS, SIGN_VIEW as VIEW, starCorners } from '../lib/capricorn'
 
 /**
  * Capricorn as a star system, for the dark-mode footer. When it scrolls into view the stars come out and shine,
@@ -11,6 +10,23 @@ import { SIGN_LINKS as LINKS, SIGN_STARS as STARS, SIGN_VIEW as VIEW, starCorner
  * reduced motion everything is drawn once, still.
  */
 
+/** Where the stars sit (drawing units), their outer and inner radius, and their turn in degrees. */
+const STARS = [
+  { x: 742.8, y: 238.0, r: 19.8, ri: 12.2, rot: -30.8 },
+  { x: 686.5, y: 316.1, r: 29.8, ri: 17.0, rot: -26.5 },
+  { x: 155.9, y: 408.3, r: 28.0, ri: 16.8, rot: -35.8 },
+  { x: 382.9, y: 415.1, r: 18.5, ri: 11.5, rot: -30.8 },
+  { x: 78.0, y: 431.7, r: 19.2, ri: 11.8, rot: -30.5 },
+  { x: 159.4, y: 486.8, r: 12.7, ri: 7.2, rot: 35.0 },
+  { x: 246.6, y: 560.6, r: 20.0, ri: 12.2, rot: -28.9 },
+  { x: 488.9, y: 611.9, r: 10.5, ri: 6.5, rot: -28.8 },
+  { x: 444.2, y: 648.8, r: 18.8, ri: 11.8, rot: -29.7 },
+]
+/** Which stars are joined. */
+const LINKS: [number, number][] = [[0, 1], [1, 3], [1, 7], [2, 3], [2, 4], [4, 5], [5, 6], [6, 8], [7, 8]]
+
+/** the part of the drawing to fit into the box: the stars, with a little air around them */
+const VIEW = { x: 410.4, y: 443.4, w: 730, h: 480 }
 /** css px the canvases reach past the box on every side */
 const BLEED = 48
 
@@ -92,7 +108,12 @@ function timeline(): Plan {
 
 function starShape(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, ri: number, rot: number) {
   ctx.beginPath()
-  starCorners({ x, y, r, ri, rot }).forEach(([cx, cy], k) => (k ? ctx.lineTo(cx, cy) : ctx.moveTo(cx, cy)))
+  for (let k = 0; k < 10; k++) {
+    const a = (rot * Math.PI) / 180 + (k * Math.PI) / 5
+    const rr = k % 2 ? ri : r
+    if (k) ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr)
+    else ctx.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr)
+  }
   ctx.closePath()
 }
 
