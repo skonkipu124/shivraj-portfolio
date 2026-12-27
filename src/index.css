@@ -811,16 +811,17 @@ html.dark.theme-automation,
 .foot { --fh: calc(100lvh - 68px); min-height: var(--fh); }
 #contact { scroll-margin-top: 68px; }
 .foot-top { padding-top: clamp(16px, var(--fh) * 0.045, 80px); padding-bottom: clamp(8px, var(--fh) * 0.02, 24px); }
-.foot-title { font-size: min(6vw, clamp(21px, var(--fh) * 0.041, 30px)); }
+.foot-title { font-size: min(5.8vw, clamp(21px, var(--fh) * 0.041, 30px)); }
 .foot-text { margin-top: clamp(6px, var(--fh) * 0.016, 16px); font-size: clamp(13.5px, var(--fh) * 0.0245, 17px); line-height: 1.5; }
-.foot-place { margin-top: clamp(8px, var(--fh) * 0.018, 18px); font-size: clamp(12.5px, var(--fh) * 0.0225, 15px); line-height: 1.5; }
-.foot-auth { margin-top: clamp(4px, var(--fh) * 0.008, 8px); font-size: clamp(12px, var(--fh) * 0.02, 14px); line-height: 1.5; }
+.foot-details { display: grid; row-gap: clamp(2px, var(--fh) * 0.007, 6px); margin-top: clamp(10px, var(--fh) * 0.024, 24px); font-size: clamp(12.5px, var(--fh) * 0.0225, 15px); line-height: 1.5; }
+/* as tall as a line of text, so it centers on the first one; pulled left so the drawing, not its empty edge, meets the margin */
+.foot-details-icon { width: 18px; height: 1.5em; margin-left: -1px; }
 .foot-links { padding-top: clamp(10px, var(--fh) * 0.024, 32px); }
 .foot-halves { row-gap: clamp(8px, var(--fh) * 0.022, 56px); }
 .foot-sign { height: clamp(96px, var(--fh) * 0.4 - 98px, 360px); }
 .foot-sign-name { margin-top: clamp(4px, var(--fh) * 0.012, 20px); font-size: clamp(20px, var(--fh) * 0.038, 30px); }
 .foot-sign-goat { font-size: clamp(13px, var(--fh) * 0.024, 17px); }
-.foot-sign-traits { margin-top: clamp(6px, var(--fh) * 0.013, 16px); font-size: clamp(12px, var(--fh) * 0.021, 15px); }
+.foot-sign-traits { margin-top: clamp(3px, var(--fh) * 0.009, 12px); font-size: clamp(12px, var(--fh) * 0.021, 15px); line-height: 1.5; }
 .foot-scene { position: relative; flex: 1 1 0; min-height: 72px; }
 .foot-bar { gap: 4px; padding-block: 10px; font-size: clamp(9.5px, 3vw, 12px); line-height: 1.5; }
 .foot-stack { font-size: clamp(9px, 2.65vw, 12px); }
@@ -838,7 +839,10 @@ html.dark.theme-automation,
   .foot-title { font-size: clamp(24px, var(--fh) * 0.047, 30px); }
   .foot-title-big { font-size: clamp(26px, var(--fh) * 0.056, 38px); }
   .foot-text { font-size: clamp(15px, var(--fh) * 0.026, 17px); }
-  .foot-place { font-size: clamp(14px, var(--fh) * 0.023, 15px); }
+  .foot-links { padding-top: clamp(16px, var(--fh) * 0.034, 32px); }
+  .foot-details { margin-top: clamp(14px, var(--fh) * 0.03, 28px); }
+  /* one size for both, so the Capricorn's last line sits level with the last detail beside it */
+  .foot-details, .foot-sign-traits { font-size: clamp(14px, var(--fh) * 0.023, 15px); }
   .foot-sign { height: auto; min-height: clamp(200px, var(--fh) * 0.4, 380px); }
   .foot-sign-name { font-size: clamp(22px, var(--fh) * 0.044, 30px); }
 }
