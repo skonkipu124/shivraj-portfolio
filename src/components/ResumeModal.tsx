@@ -2,7 +2,7 @@ import { AnimatePresence, m } from 'framer-motion'
 import { Download, Printer, X } from 'lucide-react'
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { SITE } from '../config'
-import { EXPERIENCE, STACK } from '../data/profile'
+import { EXPERIENCE, RESUME_EXTRA, SKILLS } from '../data/profile'
 import { EASE } from '../lib/motion'
 
 const ResumeCtx = createContext<{ openResume: () => void }>({ openResume: () => {} })
@@ -95,16 +95,21 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
           <h2 id="resume-title" className="text-[28px] font-bold leading-tight">Shivraj Konkipudi</h2>
           <p className="mt-1 font-medium text-ink">Healthcare UX Engineer · Product Designer · UX/UI Designer</p>
           <p className="mt-2 text-sm text-muted">
-            {SITE.email} · {SITE.location} · Authorized to work in the U.S. (F-1 STEM OPT)
+            {SITE.email} · {SITE.location}
+            <br />
+            {SITE.workPreference && `${SITE.workPreference} · `}Authorized to work in the U.S. (F-1 STEM OPT)
           </p>
         </header>
 
         <section className="mt-7">
           <h3 className="label mb-2">Summary</h3>
           <p className="text-[15px]">
-            UX engineer and product designer for healthcare, with an M.S. in UX/UI &amp; Interaction Design and 7+ years of
-            experience in human-centered interfaces, design systems, and motion. Takes products from research and Figma to
-            working software with agentic AI workflows, including an automation in daily use at four pharmacy locations.
+            Product designer and UX engineer focused on healthcare, with an M.S. in UX/UI &amp; Interaction Design and 7+ years
+            turning complex workflows into simple, working software. Traces the real job first, designs clean screens to WCAG
+            2.1 AA, then uses AI-assisted workflows and n8n to turn them into React and TypeScript builds.
+          </p>
+          <p className="mt-2 text-[15px]">
+            Looking for Product Designer, UX/UI Designer, or UX Engineer roles in healthcare.
           </p>
         </section>
 
@@ -118,25 +123,41 @@ function ResumeDialog({ onClose }: { onClose: () => void }) {
                   <p className="font-mono text-[12px] text-muted">{x.dates}</p>
                 </div>
                 <p className="text-sm text-muted">{x.org}</p>
-                <p className="mt-1 text-[15px]">{x.note}</p>
+                {x.notes.length > 1 ? (
+                  <ul className="mt-1 list-disc space-y-1 pl-5 text-[15px]">
+                    {x.notes.map((n) => (
+                      <li key={n}>{n}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-1 text-[15px]">{x.notes[0]}</p>
+                )}
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="mt-7">
-          <h3 className="label mb-2">Education</h3>
-          <p className="font-semibold text-ink">M.S. UX/UI &amp; Interaction Design</p>
-          <p className="text-sm text-muted">Touro University · 2024</p>
+        <section className="mt-7 grid gap-6 sm:grid-cols-2">
+          <div>
+            <h3 className="label mb-2">Education</h3>
+            <p className="font-semibold text-ink">M.S. UX/UI &amp; Interaction Design</p>
+            <p className="text-sm text-muted">Touro University · 2024</p>
+          </div>
+          <div>
+            <h3 className="label mb-2">Project</h3>
+            <p className="font-semibold text-ink">CommuniCare</p>
+            <p className="text-sm text-muted">Personal safety app, co-designed in grad school. New York Business Plan Competition finalist.</p>
+          </div>
         </section>
 
         <section className="mt-7">
-          <h3 className="label mb-2">Skills</h3>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {STACK.map((s) => (
-              <div key={s.title}>
-                <p className="text-sm font-semibold text-ink">{s.title}</p>
-                <p className="mt-1 text-sm">{s.items.join(' · ')}</p>
+          <h3 className="label mb-2">Tools &amp; domains</h3>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {SKILLS.map((g) => (
+              <div key={g.title}>
+                <p className="text-sm font-semibold text-ink">{g.title}</p>
+                <p className="mt-1 text-sm">{[...g.items, ...(RESUME_EXTRA[g.title] ?? [])].join('\u00a0· ')}</p>
+                {g.note && <p className="mt-1 text-sm text-muted">{g.note}</p>}
               </div>
             ))}
           </div>
