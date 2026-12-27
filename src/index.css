@@ -694,11 +694,12 @@ html.dark.theme-automation,
 .curtain-text { display: grid; gap: 28px; align-items: center; width: 100%; margin-top: -136px; }
 .curtain-signature { width: min(80%, 260px); color: #1C124C; }
 .dark .curtain-signature { color: rgb(var(--c-ink)); }
-/* phones held upright: everything centered in the part of the panel that shows under the header */
+/* phones held upright: the signature above the page name, centered in the part of the panel that shows under the header */
 @media (max-width: 767px) and (orientation: portrait) {
   .curtain { align-items: flex-start; }
   .curtain-text { align-content: center; justify-items: center; height: calc(100svh - 68px); margin-top: 0; text-align: center; }
   .curtain-text .load-line { margin-inline: auto; }
+  .curtain-signature { order: -1; }
 }
 @media (min-width: 768px), (orientation: landscape) {
   .curtain-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; }
