@@ -9,7 +9,7 @@ import Signature from './Signature'
 
 /**
  * The panel slides in, its title draws and the signature is written and held for a moment (COVER), then it leaves
- * (LIFT): about 3.5 seconds in all. In ms; keep in step with .curtain in index.css. With reduced motion the panel only
+ * (LIFT): about 2.8 seconds in all. In ms; keep in step with .curtain in index.css. With reduced motion the panel only
  * fades in and out, with the signature already written.
  */
 const SIGN_DELAY = 300
