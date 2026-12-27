@@ -3,38 +3,69 @@ import { scenesReady } from '../lib/scenes'
 import { endSwitch, swapTheme, useThemeSwitch, type Theme } from '../lib/theme'
 
 /**
- * The light/dark switch. The page fades out to its own plain background, a small sun sets behind a thin line and a
- * moon rises in its place (or the other way round) as the background changes, and the page fades back in. About 1.6
- * seconds in all.
+ * The light/dark switch. The page fades out to a pale sky over a quiet ridge, the sun sets behind it, and the moon
+ * and a few stars come up as the sky darkens (or the other way round). Then the page fades back in. About 1.6 seconds
+ * in all.
  *
  * The page changes theme while it is out of sight, and stays there until the footer's drawings have arrived if they
  * are near the screen, so nothing is seen loading. Only opacity and transform move, which keeps running smoothly while
  * the browser is busy with the page. With reduced motion nothing moves: it only fades.
  */
 const FADE_OUT = 320
-const SET = 460
-const SET_DELAY = 120
-const TINT = 460
-const RISE = 500
+const SET = { delay: 120, duration: 520 }
+const SKY = { delay: 260, duration: 640 }
+const RISE = { delay: 560, duration: 620 }
 const FADE_IN = 420
 /** With reduced motion: each of the two fades. */
 const FADE_STILL = 200
 /** Longest the page stays hidden for drawings that are slow to arrive (ms). */
 const WAIT = 2500
 
-function Body({ theme, part }: { theme: Theme; part: string }) {
+/** x and y in percent of the sky, radius in px. */
+const STARS = [
+  [8, 22, 1], [15, 47, 0.8], [22, 12, 1.4], [29, 34, 0.8], [36, 20, 1], [43, 9, 0.8], [58, 15, 1.1], [64, 38, 0.8],
+  [71, 24, 1.5], [78, 10, 0.8], [84, 42, 1], [91, 19, 1.1], [95, 50, 0.8], [5, 58, 0.8],
+]
+
+function Sky({ theme }: { theme: Theme }) {
   return (
-    <svg data-part={part} className="sky-body" viewBox="0 0 48 48">
+    <div className={`absolute inset-0 sky-${theme}`}>
+      {theme === 'dark' && (
+        <svg className="absolute inset-0 h-full w-full" fill="#DCE5F7">
+          {STARS.map(([x, y, r]) => (
+            <circle key={x} cx={`${x}%`} cy={`${y}%`} r={r} opacity="0.6" />
+          ))}
+        </svg>
+      )}
+    </div>
+  )
+}
+
+function Body({ theme }: { theme: Theme }) {
+  return (
+    <svg className={`sky-body sky-body-${theme}`} viewBox="0 0 48 48">
       {theme === 'light' ? (
-        <circle cx="24" cy="24" r="17" fill="#EDB458" />
+        <circle cx="24" cy="24" r="17" fill="#F3C078" />
       ) : (
-        <path d="M27 6a18 18 0 1 0 15 27A15 15 0 0 1 27 6Z" fill="#C9D4EA" />
+        <path d="M27 6a18 18 0 1 0 15 27A15 15 0 0 1 27 6Z" fill="#DCE5F7" />
       )}
     </svg>
   )
 }
 
+/** The same ridge day and night, only its colors differ. */
+function Ridge({ theme }: { theme: Theme }) {
+  const [far, near] = theme === 'light' ? ['#DDE5F6', '#CBD7F0'] : ['#1A2644', '#111A31']
+  return (
+    <svg className="sky-ridge" viewBox="0 0 1600 400" preserveAspectRatio="xMidYMax slice">
+      <path fill={far} d="M0 190C130 170 210 90 330 84S520 176 650 172 850 60 980 54s200 116 330 122S1500 120 1600 104V400H0Z" />
+      <path fill={near} d="M0 268C190 210 330 226 520 262S850 232 1010 212s380 82 590 24V400H0Z" />
+    </svg>
+  )
+}
+
 function Scene({ to }: { to: Theme }) {
+  const from: Theme = to === 'dark' ? 'light' : 'dark'
   const ref = useRef<HTMLDivElement>(null)
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -43,36 +74,30 @@ function Scene({ to }: { to: Theme }) {
     if (!el) return
     let live = true
     const running: Animation[] = []
-    const play = (target: Element, frames: PropertyIndexedKeyframes, duration: number, easing = 'ease-in-out', delay = 0) => {
-      const a = target.animate(frames, { duration, easing, delay, fill: 'both' })
+    const play = (target: Element, frames: PropertyIndexedKeyframes, options: KeyframeAnimationOptions) => {
+      const a = target.animate(frames, { easing: 'ease-in-out', fill: 'both', ...options })
       running.push(a)
       return a.finished
     }
     const part = (name: string) => el.querySelector(`[data-part="${name}"]`)!
-    const below = 'translateY(105%)'
-
-    // hold the background the page has now; the layer over it follows the new theme once it is in
-    el.style.backgroundColor = getComputedStyle(document.body).backgroundColor
 
     const run = async () => {
-      play(part('tint'), { opacity: [0, 0] }, 0)
-      if (still) {
-        await play(el, { opacity: [0, 1] }, FADE_STILL)
-      } else {
-        play(part('next'), { transform: [below, below] }, 0)
-        const set = play(part('now'), { transform: ['none', below] }, SET, 'cubic-bezier(0.5, 0, 0.75, 0.6)', SET_DELAY)
-        await play(el, { opacity: [0, 1] }, FADE_OUT)
-        if (!live) return
-        swapTheme(to)
-        await set
-      }
+      const scene = still
+        ? []
+        : [
+            play(part('body-from'), { transform: ['none', 'translate(7vw, 44lvh)'] }, { ...SET, easing: 'cubic-bezier(0.5, 0, 0.8, 0.7)' }),
+            play(part('sky-to'), { opacity: [0, 1] }, SKY),
+            play(part('dusk'), { opacity: [0, 1, 0] }, SKY),
+            play(part('ridge-to'), { opacity: [0, 1] }, SKY),
+            // once it is covered, so its edge doesn't show through as a thin line
+            play(part('ridge-from'), { opacity: [1, 0] }, { delay: SKY.delay + SKY.duration, duration: 120 }),
+            play(part('body-to'), { transform: ['translate(-7vw, 44lvh)', 'none'] }, { ...RISE, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }),
+          ]
+      await play(el, { opacity: [0, 1] }, { duration: still ? FADE_STILL : FADE_OUT })
       if (!live) return
-      if (still) swapTheme(to)
-      const ready = scenesReady(WAIT)
-      const tint = play(part('tint'), { opacity: [0, 1] }, still ? 0 : TINT)
-      if (!still) await play(part('next'), { transform: [below, 'none'] }, RISE, 'cubic-bezier(0.22, 1, 0.36, 1)')
-      await Promise.all([tint, ready])
-      if (live) await play(el, { opacity: [1, 0] }, still ? FADE_STILL : FADE_IN)
+      swapTheme(to)
+      await Promise.all([...scene, scenesReady(WAIT)])
+      if (live) await play(el, { opacity: [1, 0] }, { duration: still ? FADE_STILL : FADE_IN })
     }
     run()
       .catch(() => live && swapTheme(to)) // an animation was cut short: still end up in the theme that was asked for
@@ -85,11 +110,13 @@ function Scene({ to }: { to: Theme }) {
 
   return (
     <div ref={ref} className="theme-sky no-print" aria-hidden>
-      <div data-part="tint" className="absolute inset-0 bg-canvas" />
-      <div className="sky-window">
-        {!still && <Body theme={to === 'dark' ? 'light' : 'dark'} part="now" />}
-        <Body theme={to} part="next" />
-      </div>
+      {!still && <Sky theme={from} />}
+      <div data-part="sky-to" className="absolute inset-0"><Sky theme={to} /></div>
+      <div data-part="dusk" className="sky-dusk absolute inset-0 opacity-0" />
+      {!still && <div data-part="body-from" className="absolute inset-0"><Body theme={from} /></div>}
+      <div data-part="body-to" className="absolute inset-0"><Body theme={to} /></div>
+      {!still && <div data-part="ridge-from" className="absolute inset-0"><Ridge theme={from} /></div>}
+      <div data-part="ridge-to" className="absolute inset-0"><Ridge theme={to} /></div>
     </div>
   )
 }
