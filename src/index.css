@@ -696,7 +696,7 @@ html.dark.theme-automation,
 }
 .curtain-cover { animation: curtain-cover 500ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .curtain-lift { animation: curtain-lift 600ms cubic-bezier(0.65, 0, 0.35, 1) both; }
-.curtain-text { display: grid; gap: 28px; align-items: center; width: 100%; margin-top: -136px; }
+.curtain-text { display: grid; gap: 16px; align-items: center; width: 100%; margin-top: -136px; }
 .curtain-signature { width: min(80%, 260px); color: #1C124C; }
 .dark .curtain-signature { color: rgb(var(--c-ink)); }
 /* phones held upright: the signature above the page name, centered in the part of the panel that shows under the header */
@@ -707,8 +707,11 @@ html.dark.theme-automation,
   .curtain-signature { order: -1; }
 }
 @media (min-width: 768px), (orientation: landscape) {
-  .curtain-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 48px; }
-  .curtain-signature { width: min(100%, 460px, 72vh); justify-self: end; margin-right: min(5vw, 80px); }
+  /* side by side with a small gap, and centered as a pair. The title is as wide as its longest line, "Pharmacy Delivery",
+     so that a title on two lines leaves no extra space before the signature. */
+  .curtain-text { grid-template-columns: auto auto; justify-content: center; gap: clamp(20px, 2.8vw, 40px); }
+  .curtain .curtain-title { max-width: 8.8em; font-size: min(44px, 5.2vw); }
+  .curtain-signature { width: min(38vw, 460px, 72vh); }
 }
 .curtain-cover .curtain-text { animation: curtain-text 400ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .curtain-cover .curtain-title { animation: curtain-title 1100ms 250ms cubic-bezier(0.65, 0, 0.35, 1) both; }
