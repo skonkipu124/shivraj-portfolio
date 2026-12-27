@@ -888,15 +888,3 @@ html.dark.theme-automation,
   .peek-ring, [data-on].peek-ring { stroke-dashoffset: 0; transition: opacity 0.3s ease; }
   .peek-line, .peek-names > p, .peek-skill[data-on] > span { transform: none; }
 }
-
-/* Wireframes stay white with neutral lines in every theme, like a sketch on paper. */
-.wire-paper {
-  --c-surface: 255 255 255;
-  --c-subtle: 255 255 255;
-  --c-line: 229 229 229;
-  --c-line-strong: 212 212 212;
-  --c-ink: 23 23 23;
-  --c-muted: 115 115 115;
-  --c-teal: 23 23 23;           /* the highlighted part: near-black outline */
-  --c-teal-tint: 240 240 240;   /* and a light gray fill */
-}
