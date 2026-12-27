@@ -1,4 +1,4 @@
-import { Briefcase, Cpu, Dumbbell, Gamepad2, GraduationCap, MapPin, MoonStar, Pill, ShieldCheck } from 'lucide-react'
+import { Briefcase, Cpu, Dumbbell, Gamepad2, GraduationCap, MapPin, MoonStar, Pill, ShieldCheck, type LucideIcon } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { ContactRow } from '../components/ContactActions'
 import { SITE } from '../config'
@@ -59,17 +59,18 @@ const OUTSIDE_WORK = [
   { Icon: Gamepad2, title: 'Games, anime, and writing', body: 'FIFA, keeping up with One Piece, and writing poetry in English and Telugu.' },
 ]
 
-const META = [
-  { Icon: Briefcase, k: 'Role Focus', v: 'Healthcare Product Engineer · Product Designer · UX/UI Designer' },
-  { Icon: GraduationCap, k: 'Education', v: 'M.S. UX/UI & Interaction Design — Touro University (2024)' },
+/** The panel's rows. Each `sub` item stays whole when the line wraps. */
+const META: { Icon: LucideIcon; k: string; v: string; sub?: string[] }[] = [
+  { Icon: Briefcase, k: 'Role Focus', v: 'Product Designer, UX\u00a0Engineer, or\u00a0UX/UI\u00a0Designer' },
+  { Icon: GraduationCap, k: 'Education', v: 'M.S. UX/UI & Interaction Design', sub: ['Touro University', '2024'] },
   { Icon: Pill, k: 'Domain Fluency', v: 'Clinical, pharmacy and insurance workflows' },
   {
     Icon: ShieldCheck,
     k: 'Work Authorization',
     v: 'Authorized to work in the U.S.',
-    sub: 'F-1 STEM OPT · E-Verify Employer Eligible · Form I-983 Ready',
+    sub: ['F-1 STEM OPT', 'Form I-983 Ready', 'E-Verify Employer Eligible'],
   },
-  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference },
+  { Icon: MapPin, k: 'Location', v: SITE.location, sub: SITE.workPreference ? [SITE.workPreference] : undefined },
 ]
 
 function H2({ children }: { children: string }) {
@@ -216,28 +217,40 @@ export default function About() {
         <aside className="about-aside lg:col-span-4">
           <div className="about-float">
             <Reveal delay={0.1} className="about-panel card">
-              <p className="label text-center">At a glance</p>
-              <div className="about-who flex items-center gap-4">
+              <div className="about-id flex flex-col items-center border-b border-line text-center">
+                <p className="label">At a glance</p>
                 <img
                   src={portrait}
-                  alt="Shivraj Konkipudi"
+                  alt=""
                   width={640}
                   height={640}
                   decoding="async"
                   className="about-photo shrink-0 rounded-full object-cover"
                 />
-                <p className="font-display text-[19px] font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
+                <p className="about-name font-display font-bold leading-tight tracking-tightest text-ink">Shivraj Konkipudi</p>
+                <ContactRow className="about-links justify-center" />
               </div>
-              <ContactRow className="about-links" />
-              <dl className="about-facts border-t border-line">
+              <dl className="about-facts">
                 {META.map((m) => (
                   <div key={m.k} data-fact={m.k} className="relative pl-[30px]">
-                    <dt className="label">
-                      <m.Icon size={18} className="absolute left-0 top-0.5 text-teal" aria-hidden />
+                    <dt className="text-[12.5px] leading-snug text-muted">
+                      <m.Icon size={18} className="absolute left-0 top-[3px] text-teal" aria-hidden />
                       {m.k}
                     </dt>
-                    <dd className="mt-0.5 text-[14.5px] font-medium leading-snug text-ink">{m.v}</dd>
-                    {m.sub && <dd className="mt-1 font-mono text-[12px] leading-relaxed text-muted">{m.sub}</dd>}
+                    <dd className="mt-0.5 text-[14.5px] font-semibold leading-snug text-ink [text-wrap:pretty]">{m.v}</dd>
+                    {m.sub && (
+                      <dd className="mt-0.5 text-[13px] leading-snug text-muted">
+                        {m.sub.map((x, i) => (
+                          <span key={x}>
+                            {i > 0 && ' '}
+                            <span className="inline-block">
+                              {x}
+                              {i < m.sub!.length - 1 && ' ·'}
+                            </span>
+                          </span>
+                        ))}
+                      </dd>
+                    )}
                   </div>
                 ))}
               </dl>

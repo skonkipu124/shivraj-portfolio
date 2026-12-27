@@ -1,7 +1,7 @@
 import { MapPin } from 'lucide-react'
 import { SITE } from '../config'
 
-/** Home base and the work setups on offer, on one line (two on phones, and on wide screens with `split`). */
+/** Home base and the work setups on offer, on one line (two on phones, and everywhere with `split`). */
 export default function LocationLine({ className = '', split = false }: { className?: string; split?: boolean }) {
   return (
     <p className={`text-muted ${className}`}>
@@ -9,8 +9,8 @@ export default function LocationLine({ className = '', split = false }: { classN
       {SITE.location}
       {SITE.workPreference && (
         <>
-          <span className={`hidden sm:inline ${split ? 'lg:hidden' : ''}`}> · </span>
-          <span className={`block sm:inline ${split ? 'lg:block lg:pl-[22px]' : ''}`}>{SITE.workPreference}</span>
+          <span className={`${split ? 'hidden' : 'hidden sm:inline'}`}> · </span>
+          <span className={`block ${split ? 'lg:pl-[22px]' : 'sm:inline'}`}>{SITE.workPreference}</span>
         </>
       )}
     </p>

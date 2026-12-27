@@ -11,20 +11,21 @@ const ICON_BUTTON = 'btn-secondary w-[44px] shrink-0 !px-0 dark:bg-ink/5'
 
 /**
  * Starts an email to the address in the visitor's own mail app (or Gmail, if that is what their browser opens), and
- * copies the address too, for computers with no mail app set up.
+ * copies the address too, for computers with no mail app set up. With `address` the button spells the address out.
  */
-function EmailIconLink() {
+function EmailLink({ address = false }: { address?: boolean }) {
   const { copied, copy } = useCopy()
   return (
-    <span className="relative inline-flex">
-      <Named name="Email me" hidden={copied}>
+    <span className={`relative inline-flex ${address ? 'basis-full justify-center sm:basis-auto' : ''}`}>
+      <Named name="Email me" hidden={copied || address}>
         <a
           href={`mailto:${SITE.email}`}
           onClick={() => copy(SITE.email)}
-          className="btn-primary w-[44px] shrink-0 !px-0"
+          className={address ? 'btn-primary shrink-0' : 'btn-primary w-[44px] shrink-0 !px-0'}
           aria-label={`Email ${SITE.email}`}
         >
           {copied ? <Check size={20} aria-hidden /> : <Mail size={20} aria-hidden />}
+          {address && SITE.email}
         </a>
       </Named>
       {/* starts at the button's edge on wide screens, where the row begins at the page margin */}
@@ -63,12 +64,15 @@ function Named({ name, hidden = false, children }: { name: string; hidden?: bool
   )
 }
 
-/** Every way to get in touch on one line, as icons: email, LinkedIn, GitHub and the resume. */
-export function ContactRow({ className = '' }: { className?: string }) {
+/**
+ * Every way to get in touch on one line, as icons: email, LinkedIn, GitHub and the resume.
+ * With `address`, in the footer, the email button spells out the address; on phones it takes a line of its own.
+ */
+export function ContactRow({ className = '', address = false }: { className?: string; address?: boolean }) {
   const { openResume } = useResume()
   return (
-    <div data-quiet="box" className={`flex items-center gap-3 ${className}`}>
-      <EmailIconLink />
+    <div data-quiet="box" className={`flex items-center gap-3 ${address ? 'flex-wrap gap-y-2.5' : ''} ${className}`}>
+      <EmailLink address={address} />
       {SITE.linkedinUrl && (
         <Named name="LinkedIn">
           <a href={SITE.linkedinUrl} target="_blank" rel="noreferrer" className={ICON_BUTTON} aria-label="LinkedIn">
