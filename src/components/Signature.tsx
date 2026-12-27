@@ -9,7 +9,8 @@ export default function Signature({ delay, still, className }: { delay: number; 
     const canvas = ref.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
-    const scale = (canvas.clientWidth * Math.min(window.devicePixelRatio, 3)) / SIGNATURE_SIZE.width
+    // drawn at twice the screen's sharpness and scaled down by the browser, which keeps the hairlines clean
+    const scale = (canvas.clientWidth * Math.min(window.devicePixelRatio * 2, 4)) / SIGNATURE_SIZE.width
     canvas.width = Math.round(SIGNATURE_SIZE.width * scale)
     canvas.height = Math.round(SIGNATURE_SIZE.height * scale)
     ctx.scale(scale, scale)
