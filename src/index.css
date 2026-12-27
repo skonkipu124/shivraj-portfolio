@@ -850,20 +850,19 @@ html.dark.theme-automation,
 }
 
 /* ── Phones: the home page's first screen ─────────────────────────────
-   Photo, text and buttons are centered and always fit under the nav while the browser's toolbars show (svh). The hero
-   itself is as tall as the screen with the toolbars tucked away (lvh), so the next section doesn't peek in when they
+   Photo, text and buttons are centered and always fit under the nav while the browser's toolbars show (svh). .hero-screen
+   (hero plus highlights bar) is at least as tall as the screen with the toolbars tucked away (lvh), so the next section doesn't peek in when they
    shrink. --gap is the space between the pieces: it opens up on taller phones, and the photo takes the rest. */
 @media (max-width: 639px) {
+  .hero-screen { min-height: calc(100lvh - 68px); }
   .hero {
     --gap: clamp(8px, 100svh * 0.04 - 12px, 24px);
-    --bars: calc(100lvh - 100svh);
     display: flex;
-    min-height: calc(100svh - 68px + var(--bars));
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: var(--gap);
-    padding-block: 8px calc(12px + var(--bars));
+    padding-block: 8px 24px;
     text-align: center;
   }
   .hero-status, .hero-actions { justify-content: center; }
