@@ -66,7 +66,7 @@ const META: { Icon: LucideIcon; k: string; lines: string[][]; sub?: string[] }[]
   {
     Icon: TrendingUp,
     k: 'Track Record',
-    lines: [['7+ yrs across design, motion & interfaces'], ['60–90 min workflows cut to ~12 min']],
+    lines: [['5+ yrs across design, motion & interfaces'], ['60–90 min workflows cut to ~12 min']],
   },
 ]
 
