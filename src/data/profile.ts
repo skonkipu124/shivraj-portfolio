@@ -13,7 +13,7 @@ export const RESUME: {
   headline: 'Product Designer, Healthcare',
   location: 'Gaithersburg, MD · Open to remote, hybrid or relocation',
   summary:
-    'Product designer for healthcare operations, with an M.S. in UX/UI & Interaction Design and 7+ years across design, motion and graphics QA. Designed and built a live delivery automation for a four-location pharmacy group that cut a 60-delivery batch from 60–90 minutes to about 12, and refill tracking that cut medication status calls 64%. Turns observed staff workflows into accessible interfaces and working prototypes, using Figma, React and n8n.',
+    'Product designer for healthcare operations, with an M.S. in UX/UI & Interaction Design and 5+ years across design, motion and graphics QA. Designed and built a live delivery automation for a four-location pharmacy group that cut a 60-delivery batch from 60–90 minutes to about 12, and refill tracking that cut medication status calls 64%. Turns observed staff workflows into accessible interfaces and working prototypes, using Figma, React and n8n.',
   skills: [
     { title: 'Product design', items: 'User flows, wireframes, prototyping, information architecture, design systems, Figma' },
     { title: 'Research and accessibility', items: 'Workflow mapping, user interviews, usability testing, WCAG 2.1 AA' },

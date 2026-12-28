@@ -36,7 +36,7 @@ import { usePageMeta } from '../lib/usePageMeta'
 
 const HIGHLIGHTS: Highlight[] = [
   { value: 'M.S. UX/UI', label: 'Interaction & HCI', Icon: GraduationCap },
-  { value: '7+ Years', label: 'Design & prototyping', short: 'Product design', Icon: Clock },
+  { value: '5+ Years', label: 'Design & prototyping', short: 'Product design', Icon: Clock },
   { value: '4 Locations', label: 'Healthcare web & ops', short: 'Healthcare sites', Icon: MapPin },
   { value: 'End-to-End', label: 'Research to React UI', short: 'Research to React', Icon: Layers },
 ]
@@ -432,7 +432,7 @@ export default function Home() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="hero-text max-w-[62ch] short:!mt-4 short:!text-[16.5px] sm:mt-6 sm:text-[18px] sm:leading-[inherit]">
-            Product designer &amp; UX engineer · M.S. in UX/UI &amp; Interaction Design. 7+ years turning complex workflows into
+            Product designer &amp; UX engineer · M.S. in UX/UI &amp; Interaction Design. 5+ years turning complex workflows into
             simple, working software.
           </p>
         </Reveal>
